@@ -275,6 +275,10 @@ export default function PaychecksScreen() {
   // the header rode along with the rows, mid-list, and the large title coming back cut the scroll short
   // into a snap (HAU-867). 1 shows the rows; `hidden` hides them whatever this is.
   const jumpFade = useSharedValue(1);
+  // Welcome and the paychecks swap through a fade of the list's content (#216): sample data fades Welcome
+  // out before it loads, and the header and rows fade in together once the opening jump has landed. Not
+  // the list itself: the large title and the gear are in it on iOS 27 and stay as they are. 1 shows it.
+  const swapFade = useSharedValue(1);
   // The jump under way: its row, and whether a tap asked for it
   const jump = useRef<{
     index: number;
@@ -617,9 +621,12 @@ export default function PaychecksScreen() {
   // paycheck: at launch, when income returns, and when rows are added before
   // the current paycheck (Pro's earlier months), which moves everything after them.
   useEffect(() => {
-    hidden.set(hasIncome && homeIndex > 0);
+    const hide = hasIncome && homeIndex > 0;
+    hidden.set(hide);
     jumpTo(hasIncome ? homeIndex : 0);
-  }, [hasIncome, homeIndex, jumpTo, hidden]);
+    // A hidden list fades in once it is shown (the reaction below)
+    if (!hide && swapFade.get() < 1) swapFade.set(withTiming(1, FADE));
+  }, [hasIncome, homeIndex, jumpTo, hidden, swapFade]);
 
   // Coming back from another tab opens on the current paycheck again. Closing a
   // sheet or the pay date screen does not: that leaves the tab without changing it.
@@ -651,7 +658,8 @@ export default function PaychecksScreen() {
   const lastBottom = useSharedValue(0);
   // A tapped jump fades the rows and the footer only; the pinned header stays as it is and shows the
   // new month at once. Fading the whole list blanked the header on every month change (HAU-900).
-  const rowsFade = useAnimatedStyle(() => ({ opacity: hidden.value ? 0 : jumpFade.value }));
+  const rowsFade = useAnimatedStyle(() => ({ opacity: hidden.value ? 0 : jumpFade.value * swapFade.value }));
+  const swapStyle = useAnimatedStyle(() => ({ opacity: swapFade.value }));
   const cellLayouts = useMemo(
     () => ({ monthTops, lastBottom, fade: rowsFade }),
     [monthTops, lastBottom, rowsFade]
@@ -699,11 +707,20 @@ export default function PaychecksScreen() {
     router.push("/income-form");
   }, [router]);
 
-  const handleTrySample = useCallback(() => {
+  const loadSample = useCallback(() => {
     useStore.setState({ ...buildDemoData(new Date()), paycheckOverrides: [] });
+  }, []);
+  // Welcome fades out first; the paychecks fade in once they are laid out (the effect on hasIncome)
+  const handleTrySample = useCallback(() => {
+    if (swapFade.get() < 1) return;
     hapticSuccess();
     toast(t("toasts.sampleLoaded"));
-  }, [t]);
+    swapFade.set(
+      withTiming(0, JUMP_FADE_OUT, (finished) => {
+        if (finished) scheduleOnRN(loadSample);
+      })
+    );
+  }, [t, swapFade, loadSample]);
 
   // The first short paycheck still to come, outside the month on screen if there is one; the chart's
   // red bar is easy to miss. The line shows whichever month is on screen, so the header keeps its height.
@@ -730,8 +747,8 @@ export default function PaychecksScreen() {
     : undefined;
 
   const stickyHeaderStyle = useMemo(
-    () => [styles.stickyHeader, { backgroundColor: colors.screenBackground }],
-    [colors]
+    () => [styles.stickyHeader, { backgroundColor: colors.screenBackground }, swapStyle],
+    [colors, swapStyle]
   );
   const summaryFloorStyle = useMemo(() => ({ minHeight: headerFloor.height }), [headerFloor.height]);
   const pinnedDividerStyle = useMemo(
@@ -754,7 +771,7 @@ export default function PaychecksScreen() {
   const listHeader = useMemo(
     () =>
       hasIncome && selectedMonth ? (
-        <View style={stickyHeaderStyle} onLayout={handleHeaderLayout}>
+        <Animated.View style={stickyHeaderStyle} onLayout={handleHeaderLayout}>
           <Animated.View style={summaryFade}>
             <View style={summaryFloorStyle} onLayout={handleSummaryLayout}>
               <View style={styles.heroLabelRow}>
@@ -794,7 +811,7 @@ export default function PaychecksScreen() {
             />
           </View>
           <Animated.View style={pinnedDividerStyle} pointerEvents="none" />
-        </View>
+        </Animated.View>
       ) : undefined,
     [
       hasIncome,
@@ -860,8 +877,13 @@ export default function PaychecksScreen() {
   );
 
   const listEmpty = useMemo(
-    () => (hasIncome ? undefined : <Welcome onAddIncome={handleAddIncome} onTrySample={handleTrySample} />),
-    [hasIncome, handleAddIncome, handleTrySample]
+    () =>
+      hasIncome ? undefined : (
+        <Animated.View style={swapStyle}>
+          <Welcome onAddIncome={handleAddIncome} onTrySample={handleTrySample} />
+        </Animated.View>
+      ),
+    [hasIncome, handleAddIncome, handleTrySample, swapStyle]
   );
 
   // A tapped jump's rows fade back in once they are shown again
@@ -869,6 +891,7 @@ export default function PaychecksScreen() {
     () => hidden.value,
     (isHidden, wasHidden) => {
       if (!isHidden && wasHidden && jumpFade.get() < 1) jumpFade.set(withTiming(1, FADE));
+      if (!isHidden && wasHidden && swapFade.get() < 1) swapFade.set(withTiming(1, FADE));
     }
   );
   // The opening jump hides the whole list, header too, as it lands before anything is laid out. A tapped
