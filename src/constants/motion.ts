@@ -55,3 +55,7 @@ export const ROW_EXITING = FadeOut.duration(DURATION.fade);
 export const LAYOUT_SPRING = LinearTransition.springify()
   .duration(SPRING.snap.duration)
   .dampingRatio(SPRING.snap.dampingRatio);
+
+/** A view that fades in or out in place, under Reduce Motion too (it is a fade, not a move) */
+export const FADE_ENTERING = FadeIn.duration(DURATION.fade).reduceMotion(ReduceMotion.Never);
+export const FADE_EXITING = FadeOut.duration(DURATION.fade).reduceMotion(ReduceMotion.Never);
