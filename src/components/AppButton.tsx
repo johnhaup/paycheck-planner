@@ -1,9 +1,11 @@
-import { useMemo } from "react";
-import { Pressable, StyleSheet, ViewStyle, StyleProp } from "react-native";
+import { useEffect, useMemo } from "react";
+import { ActivityIndicator, Pressable, StyleSheet, ViewStyle, StyleProp } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useColors } from "@/hooks/useColors";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
 import { dimOnPress } from "@/constants/press";
+import { FADE } from "@/constants/motion";
 
 type Variant = "primary" | "destructive" | "outline";
 
@@ -15,6 +17,11 @@ interface Props {
   disabled?: boolean;
   /** Caps Dynamic Type on the label, for buttons pinned in a fixed footer. */
   maxFontSizeMultiplier?: number;
+  /**
+   * Shows a spinner in place of the label, in the same frame, and ignores taps (without dimming).
+   * The label fades in when it turns false. Leave undefined on a button that never waits.
+   */
+  loading?: boolean;
 }
 
 export function AppButton({
@@ -23,9 +30,18 @@ export function AppButton({
   style,
   disabled,
   maxFontSizeMultiplier,
+  loading,
   ...rest
 }: Props) {
   const colors = useColors();
+  const labelOpacity = useSharedValue(loading ? 0 : 1);
+  useEffect(() => {
+    labelOpacity.value = withTiming(loading ? 0 : 1, FADE);
+  }, [loading, labelOpacity]);
+  const labelStyle = useAnimatedStyle(() => ({ opacity: labelOpacity.value }));
+  const spinnerStyle = useAnimatedStyle(() => ({ opacity: 1 - labelOpacity.value }));
+  const spinner = useMemo(() => [StyleSheet.absoluteFill, styles.spinner, spinnerStyle], [spinnerStyle]);
+  const labelColor = variant === "outline" ? "textDefault" : "onPrimary";
 
   const buttonStyle = useMemo(() => {
     const variantStyle =
@@ -42,15 +58,23 @@ export function AppButton({
   }, [variant, style, disabled, colors]);
 
   return (
-    <Pressable style={buttonStyle} disabled={disabled} {...rest}>
-      <AppText
-        variant="bodyStrong"
-        color={variant === "outline" ? "textDefault" : "onPrimary"}
-        maxFontSizeMultiplier={maxFontSizeMultiplier}
-        center
-      >
-        {title}
-      </AppText>
+    <Pressable style={buttonStyle} disabled={disabled || loading} {...rest}>
+      <Animated.View style={labelStyle}>
+        <AppText variant="bodyStrong" color={labelColor} maxFontSizeMultiplier={maxFontSizeMultiplier} center>
+          {title}
+        </AppText>
+      </Animated.View>
+      {loading !== undefined ? (
+        // Once the label is back the stopped spinner is left out of the button's label ("…, Progress halted")
+        <Animated.View
+          style={spinner}
+          pointerEvents="none"
+          accessibilityElementsHidden={!loading}
+          importantForAccessibility={loading ? "auto" : "no-hide-descendants"}
+        >
+          <ActivityIndicator color={colors[labelColor]} animating={loading} hidesWhenStopped={false} />
+        </Animated.View>
+      ) : null}
     </Pressable>
   );
 }
@@ -65,5 +89,9 @@ const styles = StyleSheet.create({
   },
   disabled: {
     opacity: 0.4,
+  },
+  spinner: {
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
