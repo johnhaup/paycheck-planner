@@ -8,6 +8,7 @@ import {
 } from "react-native";
 import { useColors } from "@/hooks/useColors";
 import { MEASUREMENTS } from "@/constants/measurements";
+import { FONT_FAMILY } from "@/constants/font";
 import { AppText } from "@/components/AppText";
 
 /**
@@ -68,6 +69,7 @@ export function AppInput({ style, error, invalid, ref, ...rest }: AppInputProps)
 
 const styles = StyleSheet.create({
   input: {
+    fontFamily: FONT_FAMILY,
     fontSize: MEASUREMENTS.font.md,
     textAlign: TEXT_ALIGN,
     padding: MEASUREMENTS.spacing.base + 2,

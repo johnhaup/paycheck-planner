@@ -12,6 +12,7 @@ import {
 import { useColors } from "@/hooks/useColors";
 import { MEASUREMENTS } from "@/constants/measurements";
 import type { PaletteColor } from "@/constants/palette";
+import { FONT_FAMILY } from "@/constants/font";
 
 type Variant =
   | "hero"
@@ -141,6 +142,7 @@ const styles = StyleSheet.create({
   // With no alignment set, iOS aligns text in an LTR layout by the device
   // language, which the in-app language can contradict
   start: {
+    fontFamily: FONT_FAMILY,
     textAlign: "start",
   },
   center: {

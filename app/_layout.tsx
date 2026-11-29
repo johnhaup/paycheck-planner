@@ -18,6 +18,7 @@ import { usePaydayReminders } from "@/hooks/usePaydayReminders";
 import { useThemeStore } from "@/stores/themeStore";
 import { useProEntitlement } from "@/services/pro";
 import { MEASUREMENTS } from "@/constants/measurements";
+import { FONT_FAMILY } from "@/constants/font";
 import { DIM_ON_PRESS } from "@/constants/press";
 import { initDatabase } from "@/db/init";
 import { SYNC_CONFIG } from "@/db/sync";
@@ -173,7 +174,7 @@ function RootNavigator() {
       titleStyle: { ...styles.toastText, color: colors.textDefault },
       descriptionStyle: { ...styles.toastText, color: colors.textSecondary },
       actionButtonStyle: { backgroundColor: colors.primary },
-      actionButtonTextStyle: { color: colors.onPrimary },
+      actionButtonTextStyle: { ...styles.toastText, color: colors.onPrimary },
     }),
     [colors]
   );
@@ -233,8 +234,9 @@ const styles = StyleSheet.create({
   androidToasts: {
     bottom: 0,
   },
-  // sonner-native draws its own Text, so it needs AppText's alignment too
+  // sonner-native draws its own Text, so it needs AppText's font and alignment too
   toastText: {
+    fontFamily: FONT_FAMILY,
     textAlign: "start",
   },
 });

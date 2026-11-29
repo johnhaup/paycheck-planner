@@ -34,9 +34,10 @@ const SKUS = [PRO_PRODUCT_ID];
 // The purchase footer is pinned like a toolbar, so its text stops growing here and the list keeps the room
 const FOOTER_MAX_SCALE = 1.5;
 // Past this the longest word of the title, tagline and rows is wider than a 375pt phone's 335pt row and
-// iOS breaks it mid-word (React Native cannot hyphenate). The title's widest unbreakable unit is the
-// unlocked title's ru "разблокирован" (152.9pt at 20pt bold by CoreText), which fits up to 2.19x; the rows'
-// is ml "ഓർമ്മപ്പെടുത്തലുകൾ" (140.6pt at 15pt), which fits up to 2.05x (HAU-158, HAU-182).
+// iOS breaks it mid-word (React Native cannot hyphenate). Measured with CoreText in Manrope, falling back per
+// glyph for scripts it lacks as iOS does (#219): the title's widest unbreakable unit is the unlocked title's ru
+// "разблокирован" (153.4pt at 20pt bold), which fits up to 2.18x; the rows' is ml "ഓർമ്മപ്പെടുത്തലുകൾ"
+// (133.5pt at 15pt), which fits a 289pt row up to 2.17x (HAU-158, HAU-182).
 const LIST_MAX_SCALE = 2;
 const FADE_HEIGHT = 32;
 
