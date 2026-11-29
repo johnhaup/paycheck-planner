@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
-import { View, StyleSheet } from "react-native";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { View, StyleSheet, type LayoutChangeEvent, type TextInputInstance } from "react-native";
 import { useStore } from "@/store";
 import { useColors } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
@@ -14,9 +14,17 @@ import { hapticSuccess } from "@/utils/haptics";
 interface Props {
   payDate: string;
   sourceId: string;
+  /**
+   * The list's keyboard offset for the focused field: the space below it down to the card's end,
+   * so the next field and the Add button sit above the keyboard with it. `undefined` when no field
+   * is focused.
+   */
+  onKeyboardOffsetChange: (offset: number | undefined) => void;
 }
 
-export function OneTimeExpenseForm({ payDate, sourceId }: Props) {
+type Field = "payee" | "amount";
+
+export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }: Props) {
   const colors = useColors();
   const t = useT();
   const addExpense = useStore((s) => s.addExpense);
@@ -24,6 +32,43 @@ export function OneTimeExpenseForm({ payDate, sourceId }: Props) {
   const [visible, setVisible] = useState(false);
   const [payee, setPayee] = useState("");
   const [amount, setAmount] = useState("");
+  const amountRef = useRef<TextInputInstance>(null);
+  // Bottom edge of each field and the card's height, from layout (they change with text size)
+  const fieldBottoms = useRef<Record<Field, number>>({ payee: 0, amount: 0 });
+  const cardHeight = useRef(0);
+  const focused = useRef<Field | undefined>(undefined);
+
+  const reportOffset = useCallback(() => {
+    const field = focused.current;
+    onKeyboardOffsetChange(
+      field ? cardHeight.current - fieldBottoms.current[field] + MEASUREMENTS.keyboardOffset : undefined
+    );
+  }, [onKeyboardOffsetChange]);
+
+  const focusField = useCallback(
+    (field: Field | undefined) => {
+      focused.current = field;
+      reportOffset();
+    },
+    [reportOffset]
+  );
+
+  const handleCardLayout = useCallback(
+    (e: LayoutChangeEvent) => {
+      cardHeight.current = e.nativeEvent.layout.height;
+      reportOffset();
+    },
+    [reportOffset]
+  );
+
+  const fieldLayout = useCallback(
+    (field: Field) => (e: LayoutChangeEvent) => {
+      const { y, height } = e.nativeEvent.layout;
+      fieldBottoms.current[field] = y + height;
+      reportOffset();
+    },
+    [reportOffset]
+  );
 
   const handleShow = useCallback(() => {
     setVisible(true);
@@ -33,7 +78,8 @@ export function OneTimeExpenseForm({ payDate, sourceId }: Props) {
     setVisible(false);
     setPayee("");
     setAmount("");
-  }, []);
+    focusField(undefined);
+  }, [focusField]);
 
   const handleAdd = useCallback(() => {
     if (!payee.trim()) {
@@ -75,10 +121,25 @@ export function OneTimeExpenseForm({ payDate, sourceId }: Props) {
   }
 
   return (
-    <AppFormSection key="form" style={cardStyle}>
+    <AppFormSection key="form" style={cardStyle} onLayout={handleCardLayout}>
       <AppText variant="section" style={styles.label}>{t("payDate.oneTime.title")}</AppText>
-      <AppInput value={payee} onChangeText={setPayee} placeholder={t("payDate.oneTime.payee")} />
       <AppInput
+        value={payee}
+        onChangeText={setPayee}
+        placeholder={t("payDate.oneTime.payee")}
+        autoFocus
+        returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => amountRef.current?.focus()}
+        onFocus={() => focusField("payee")}
+        onBlur={() => focusField(undefined)}
+        onLayout={fieldLayout("payee")}
+      />
+      <AppInput
+        ref={amountRef}
+        onFocus={() => focusField("amount")}
+        onBlur={() => focusField(undefined)}
+        onLayout={fieldLayout("amount")}
         value={amount}
         onChangeText={setAmount}
         placeholder={t("payDate.oneTime.amount")}

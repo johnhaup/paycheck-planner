@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   FlatList,
   StyleSheet,
@@ -41,12 +41,6 @@ type ListItem =
 
 function keyExtractor(item: ListItem) {
   return item.key;
-}
-
-// The inline one-time expense form sits at the bottom of the list, so the
-// list itself has to scroll its inputs clear of the keyboard.
-function renderScrollComponent(props: ScrollViewProps) {
-  return <KeyboardAwareScrollView {...props} bottomOffset={MEASUREMENTS.keyboardOffset} />;
 }
 
 type Navigation = {
@@ -205,6 +199,16 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   // so this only follows a later change (#191).
   const buttonInBar = useRef(canMoveBill);
 
+  // The inline one-time expense form sits at the bottom of the list, so the list itself scrolls it
+  // clear of the keyboard: the focused field with the rest of the card below it (next field, Add).
+  const [formKeyboardOffset, setFormKeyboardOffset] = useState<number>();
+  const renderScrollComponent = useCallback(
+    (props: ScrollViewProps) => (
+      <KeyboardAwareScrollView {...props} bottomOffset={formKeyboardOffset ?? MEASUREMENTS.keyboardOffset} />
+    ),
+    [formKeyboardOffset]
+  );
+
   const listData = useMemo(() => {
     const items: ListItem[] = [
       { key: "header", type: "header" },
@@ -270,7 +274,9 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
             />
           );
         case "one-time-form":
-          return <OneTimeExpenseForm payDate={payDate} sourceId={sourceId} />;
+          return (
+            <OneTimeExpenseForm payDate={payDate} sourceId={sourceId} onKeyboardOffsetChange={setFormKeyboardOffset} />
+          );
         case "section-title":
           return <AppSectionHeader title={item.title} trailing={item.trailing} />;
         case "empty":
