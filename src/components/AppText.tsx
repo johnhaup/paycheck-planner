@@ -82,19 +82,30 @@ export function AppText({
  * a text layout. A draw after a mount or an update can go out without one, and the line is then
  * missing until something else redraws it: paid bills on Paychecks turned grey with no line, a
  * different set on every launch (#206). React Native is prebuilt there, so Android draws the line
- * as a view instead: across the middle of the laid-out line, in the text's colour, where the native
- * one sits. Every struck text holds one line (`numberOfLines={1}` or a single word).
+ * as a view instead, in the text's colour, at Manrope's own strike-through position and size (#220):
+ * measured from the laid-out line's baseline and x-height, so a fitted (shrunk) text gets a matching
+ * line. Every struck text holds one line (`numberOfLines={1}` or a single word).
  */
 function StruckText({ style, lineStyle, onTextLayout, ...rest }: TextProps & { lineStyle: TextStyle }) {
   // The view can be wider than its glyphs (a fitted word), so the line takes the laid-out line's extent
-  const [extent, setExtent] = useState<{ left: number; width: number }>();
+  const [line, setLine] = useState<StrikeLine>();
 
   const handleTextLayout = useCallback(
     (event: TextLayoutEvent) => {
-      const line = event.nativeEvent.lines[0];
-      if (line) {
-        setExtent((prev) =>
-          prev && prev.left === line.x && prev.width === line.width ? prev : { left: line.x, width: line.width }
+      const first = event.nativeEvent.lines[0];
+      if (first) {
+        // x-height is measured with the font at its laid-out (fitted) size
+        const height = Math.max(1, first.xHeight / STRIKE_THICKNESS_X_HEIGHTS);
+        const next = {
+          left: first.x,
+          width: first.width,
+          top: first.y + first.ascender - first.xHeight * STRIKE_POSITION_X_HEIGHTS - height / 2,
+          height,
+        };
+        setLine((prev) =>
+          prev && prev.left === next.left && prev.width === next.width && prev.top === next.top && prev.height === next.height
+            ? prev
+            : next
         );
       }
       onTextLayout?.(event);
@@ -105,11 +116,9 @@ function StruckText({ style, lineStyle, onTextLayout, ...rest }: TextProps & { l
   const fontSize = lineStyle.fontSize ?? MEASUREMENTS.font.body;
   const lineViewStyle = [
     styles.strike,
-    extent ?? styles.strikeFull,
-    {
-      height: Math.max(1, fontSize / STRIKE_THICKNESS_RATIO),
-      backgroundColor: lineStyle.textDecorationColor ?? lineStyle.color,
-    },
+    // Before the first layout: across the middle, at about the line's size
+    line ?? [styles.strikeFull, { height: Math.max(1, fontSize / 18) }],
+    { backgroundColor: lineStyle.textDecorationColor ?? lineStyle.color },
   ];
   const textStyle = [style, styles.noDecoration];
 
@@ -125,8 +134,15 @@ function StruckText({ style, lineStyle, onTextLayout, ...rest }: TextProps & { l
   );
 }
 
-/** The line's thickness as a share of the font size, about Roboto's own strike-through */
-const STRIKE_THICKNESS_RATIO = 18;
+type StrikeLine = { left: number; width: number; top: number; height: number };
+
+/**
+ * Manrope's strike-through sits 0.324 em above the baseline (OS/2 yStrikeoutPosition 648 of 2000), and its
+ * x-height is 0.54 em (1080), so 0.6 x-heights; iOS draws it there too. Its declared thickness (50 units, 0.025 em)
+ * is under a pixel at body size, so the line keeps about the weight it had with Roboto: a tenth of the x-height.
+ */
+const STRIKE_POSITION_X_HEIGHTS = 0.6;
+const STRIKE_THICKNESS_X_HEIGHTS = 10;
 
 /**
  * Android shrinks a fitted text while a fold resizes the window and never grows it back: after a fold
