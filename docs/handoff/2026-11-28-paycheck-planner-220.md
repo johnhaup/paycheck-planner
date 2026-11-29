@@ -26,7 +26,7 @@
   pixel (font scale 1.3, 2.0): `ReactTextView.onDraw` → `TextLayoutManager.adjustSpannableFontToFit` re-fits with
   integer span sizes truncated on each step of its binary search. Words in `AppWordWrapText` draw at ~84 % at 2.0
   (so a struck word's line runs a few px past it and sits a little low), and the card's pay amount ends ~17 px short of
-  the "left" line at 1.3. Pre-existing (#206 saw it with Roboto); RN is prebuilt, filed as its own ticket.
+  the "left" line at 1.3. Pre-existing (#206 saw it with Roboto); RN is prebuilt; filed as #225.
 - After an in-session switch to Arabic the November section header can show only its first word; a cold launch
   shows both (same Fabric reload quirk as #206).
 - `emulator -avd` needs `-no-window` on this machine (no Qt xcb). The fold AVD has two displays: pass
