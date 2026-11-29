@@ -89,6 +89,7 @@
       "expo-iap",
       "./plugins/withStoreKitConfiguration.js",
       "./plugins/withOptionalPortrait.js",
+      "./plugins/withAndroidThemeFont.js",
       "expo-sqlite",
       [
         "@johnhaup/expo-cloud-sync",
