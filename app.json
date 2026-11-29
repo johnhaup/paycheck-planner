@@ -90,6 +90,7 @@
       "./plugins/withStoreKitConfiguration.js",
       "./plugins/withOptionalPortrait.js",
       "./plugins/withAndroidThemeFont.js",
+      "./plugins/withFittedText.js",
       "expo-sqlite",
       [
         "@johnhaup/expo-cloud-sync",
