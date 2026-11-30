@@ -1,0 +1,20 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-43-settings-3
+# The end of Settings: Data and Feedback.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Hide cents"
+    timeout: 10000
+- swipe:
+    start: 50%, 80%
+    end: 50%, 20%
+- swipe:
+    start: 50%, 80%
+    end: 50%, 20%
+- extendedWaitUntil:
+    visible: ".*Erase all data.*"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 43-settings-3

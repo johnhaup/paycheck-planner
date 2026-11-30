@@ -1,0 +1,15 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-34-expenses-sort
+# The Sort action sheet.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: ".* a month across .*"
+    timeout: 10000
+- tapOn: "Sort"
+- extendedWaitUntil:
+    visible: "Amount, highest first"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 34-expenses-sort

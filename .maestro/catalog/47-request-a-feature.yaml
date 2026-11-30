@@ -1,0 +1,24 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-47-request-a-feature
+# The Request a feature sheet. Never tap Send: it files a real request.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Hide cents"
+    timeout: 10000
+- swipe:
+    start: 50%, 80%
+    end: 50%, 20%
+- swipe:
+    start: 50%, 80%
+    end: 50%, 20%
+- extendedWaitUntil:
+    visible: ".*Erase all data.*"
+    timeout: 15000
+- tapOn: ".*Request a feature.*"
+- extendedWaitUntil:
+    visible: "What would make Paycheck Planner better for you\\?.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 47-request-a-feature

@@ -1,0 +1,11 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-05-paychecks-short
+# The paycheck the seed left short, reached from the warning under the month total.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: ".*is short by.*"
+- extendedWaitUntil:
+    visible: "[A-Z]{3}, [0-9]+, Brightline Co\\..*-.* left"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 05-paychecks-short

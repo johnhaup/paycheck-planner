@@ -1,0 +1,11 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-03-paychecks-collapsed
+# The large title in the bar and the month chart as pinned pills.
+---
+- runFlow: ../steps/catalog-open.yaml
+- swipe:
+    start: 50%, 65%
+    end: 50%, 15%
+    duration: 400
+- waitForAnimationToEnd
+- takeScreenshot: 03-paychecks-collapsed

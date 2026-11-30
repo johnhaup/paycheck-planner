@@ -1,0 +1,17 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-33-expenses-one-time
+# The One-time filter (the segment comes before the section header in the tree).
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: ".* a month across .*"
+    timeout: 10000
+- tapOn:
+    text: "One-time"
+    index: 0
+- extendedWaitUntil:
+    visible: ".*Car Registration.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 33-expenses-one-time

@@ -1,0 +1,15 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-32-expenses-2
+# Further down the grouped list.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: ".* a month across .*"
+    timeout: 10000
+- swipe:
+    start: 50%, 75%
+    end: 50%, 20%
+    duration: 600
+- waitForAnimationToEnd
+- takeScreenshot: 32-expenses-2

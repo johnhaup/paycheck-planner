@@ -1,0 +1,30 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-49-settings-sync
+# The Sync section with iCloud on. The simulator has no iCloud account, so this one launches with
+# -cloudSyncMock (the module's in-memory cloud with a signed-in account) instead of catalog-open.
+---
+- launchApp:
+    stopApp: true
+    arguments:
+      "--initialUrl": ${METRO_URL}
+      "-EXDevMenuShowsAtLaunch": "NO"
+      "-EXDevMenuShowFloatingActionButton": "NO"
+      "-EXDevMenuIsOnboardingFinished": "YES"
+      "-proStoreMock": true
+      "-cloudSyncMock": "YES"
+- extendedWaitUntil:
+    visible: ".* · left over"
+    timeout: 60000
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Hide cents"
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Turn off and delete iCloud copy.*"
+    direction: DOWN
+    centerElement: true
+- extendedWaitUntil:
+    visible: "Last synced .*|Your budget syncs with iCloud across your devices\\."
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 49-settings-sync

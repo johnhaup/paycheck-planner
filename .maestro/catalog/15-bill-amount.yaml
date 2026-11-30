@@ -1,0 +1,29 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-15-bill-amount
+# The sheet that changes one bill's amount for this paycheck (Pro).
+---
+- runFlow: ../steps/catalog-open.yaml
+- scrollUntilVisible:
+    element:
+      text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
+      index: 0
+    direction: DOWN
+    centerElement: true
+    timeout: 15000
+- tapOn:
+    text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
+    index: 0
+- extendedWaitUntil:
+    visible: "This paycheck"
+    timeout: 10000
+- tapOn:
+    text: "Change .* amount for this paycheck"
+    index: 1
+- extendedWaitUntil:
+    visible: "Save"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Delete"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 15-bill-amount

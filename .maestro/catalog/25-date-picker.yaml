@@ -1,0 +1,19 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-25-date-picker
+# The date sheet, from a source's first pay date.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Income"
+- extendedWaitUntil:
+    visible: "Per month"
+    timeout: 10000
+- tapOn: ".*Brightline Co\\..*"
+- extendedWaitUntil:
+    visible: "Update income source"
+    timeout: 10000
+- tapOn: "[A-Z][a-z]{2}, [A-Z][a-z]{2} [0-9]+, [0-9]{4}"
+- extendedWaitUntil:
+    visible: "Select date"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 25-date-picker

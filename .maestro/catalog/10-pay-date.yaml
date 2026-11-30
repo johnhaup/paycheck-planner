@@ -1,0 +1,20 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-10-pay-date
+# A paycheck with one bill paid.
+---
+- runFlow: ../steps/catalog-open.yaml
+- scrollUntilVisible:
+    element:
+      text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
+      index: 0
+    direction: DOWN
+    centerElement: true
+    timeout: 15000
+- tapOn:
+    text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
+    index: 0
+- extendedWaitUntil:
+    visible: "This paycheck"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 10-pay-date

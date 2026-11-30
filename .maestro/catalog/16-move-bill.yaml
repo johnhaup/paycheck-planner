@@ -1,0 +1,24 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-16-move-bill
+# The Move a bill sheet, opened from the short paycheck.
+---
+- runFlow: ../steps/catalog-open.yaml
+- scrollUntilVisible:
+    element:
+      text: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+      index: 0
+    direction: DOWN
+    centerElement: true
+    timeout: 15000
+- tapOn:
+    text: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+    index: 0
+- extendedWaitUntil:
+    visible: "This paycheck"
+    timeout: 10000
+- tapOn: "Move a bill"
+- extendedWaitUntil:
+    visible: "(?i)to paycheck"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 16-move-bill

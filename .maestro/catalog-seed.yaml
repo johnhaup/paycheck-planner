@@ -1,0 +1,232 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-seed
+# Wipes the app and sets up what the screen catalog (.maestro/catalog/) is shot against: the sample
+# budget, Pro bought through the mock store, payday reminders on, a Vacation set-aside with a goal,
+# and a one-time Car repair that leaves the next Mesa Health paycheck short. On the way it takes the
+# shots that only exist on a fresh, free install. iOS only (the mock store is an iOS launch
+# argument). Run by scripts/catalog.sh.
+---
+- launchApp:
+    clearState: true
+    arguments:
+      "--initialUrl": ${METRO_URL}
+      "-EXDevMenuShowsAtLaunch": "NO"
+      "-EXDevMenuShowFloatingActionButton": "NO"
+      "-EXDevMenuIsOnboardingFinished": "YES"
+      "-proStoreMock": true
+      "-proStoreMockRevoke": true
+- extendedWaitUntil:
+    visible: "Try with sample data"
+    timeout: 60000
+- waitForAnimationToEnd
+- takeScreenshot: 00-welcome
+- tapOn: "Income"
+- extendedWaitUntil:
+    visible: "No income yet"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 20-income-empty
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: "No expenses yet"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 30-expenses-empty
+- tapOn: "Paychecks"
+- extendedWaitUntil:
+    visible: "Try with sample data"
+    timeout: 10000
+
+# The sample budget on the free tier: two months in the chart, then the Go Pro card
+- tapOn: "Try with sample data"
+- extendedWaitUntil:
+    visible: ".* · left over"
+    timeout: 10000
+- extendedWaitUntil:
+    notVisible: "Sample data loaded.*"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 02-paychecks-free
+# Where the free months end. A swipe at the bottom only bounces.
+- repeat:
+    times: 4
+    commands:
+      - swipe:
+          start: 50%, 80%
+          end: 50%, 20%
+- extendedWaitUntil:
+    visible: "See a full year of paychecks"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 06-paychecks-free-end
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Hide cents"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 40-settings-free
+
+# Pro, bought from the Settings row
+- tapOn: "Paycheck Planner Pro.*"
+- extendedWaitUntil:
+    visible: "Buy for \\$2\\.99"
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: 50-paywall
+- tapOn: "Buy for \\$2\\.99"
+- extendedWaitUntil:
+    visible: "Pro is unlocked"
+    timeout: 20000
+- waitForAnimationToEnd
+- takeScreenshot: 51-paywall-unlocked
+- tapOn: "Done"
+- extendedWaitUntil:
+    visible: "Hide cents"
+    timeout: 10000
+
+# Payday reminder on. The switch has no label of its own and "Payday reminder" is the row's text,
+# so it is tapped by position (Settings opens at its top, so the row is always there). A wiped app
+# asks for the notification permission. Settings has to be still first: while the paywall slides
+# away the rows sit lower and the tap lands on Language.
+- waitForAnimationToEnd
+- tapOn:
+    point: 85%, 79%
+- tapOn:
+    text: "Allow"
+    optional: true
+# The alert can be gone by the time that tap lands, and the tap then opens Language, the row under
+# the alert's Allow button.
+- runFlow:
+    when:
+      visible: "Español"
+    commands:
+      - tapOn: "Close"
+- extendedWaitUntil:
+    visible: "Remind me"
+    timeout: 15000
+- extendedWaitUntil:
+    notVisible: "Payday reminders on"
+    timeout: 15000
+- tapOn: "Close"
+
+# A set-aside with a goal and an icon, on every Brightline paycheck
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: ".* a month across .*"
+    timeout: 10000
+- tapOn: "Add expense"
+- extendedWaitUntil:
+    visible: "e.g. Electric Company"
+    timeout: 10000
+- tapOn: "Set-aside.*"
+- extendedWaitUntil:
+    visible: "e.g. Spending money"
+    timeout: 10000
+- tapOn: "e.g. Spending money"
+- inputText: "Vacation"
+- tapOn: "e.g. 150.00"
+- inputText: "150"
+- tapOn: "e.g. 1000"
+- inputText: "1800"
+# Drop the number pad without touching a key
+- tapOn: "(?i)name"
+- waitForAnimationToEnd
+- tapOn: "Travel"
+- tapOn: "Brightline Co."
+- waitForAnimationToEnd
+- swipe:
+    start: 50%, 60%
+    end: 50%, 10%
+- swipe:
+    start: 50%, 60%
+    end: 50%, 10%
+- extendedWaitUntil:
+    visible: "Add set-aside"
+    timeout: 15000
+- tapOn: "Add set-aside"
+- extendedWaitUntil:
+    visible: ".*Set-aside Vacation.*"
+    timeout: 15000
+
+# The next Mesa Health paycheck: its first bill paid
+- tapOn: "Paychecks"
+- extendedWaitUntil:
+    visible: ".* · left over"
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
+      index: 0
+    direction: DOWN
+    centerElement: true
+    timeout: 15000
+- tapOn:
+    text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
+    index: 0
+- extendedWaitUntil:
+    visible: "This paycheck"
+    timeout: 10000
+# Which bills are on it depends on the day the sample was loaded. Never "Mark .* paid": that is
+# also the header's Mark all paid.
+- tapOn: "Mark (Rent|Phone) paid"
+- extendedWaitUntil:
+    visible: "Mark (Rent|Phone) unpaid"
+    timeout: 15000
+- tapOn: "Back"
+- extendedWaitUntil:
+    visible: ".* · left over"
+    timeout: 10000
+
+# The next Brightline paycheck (the sample has two of its bills paid): the set-aside put away, and a one-time Car repair
+# big enough to leave it short on any day ($1,980 pay, $620 or more already on it).
+- scrollUntilVisible:
+    element:
+      text: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+      index: 0
+    direction: DOWN
+    centerElement: true
+    timeout: 15000
+- tapOn:
+    text: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+    index: 0
+- extendedWaitUntil:
+    visible: "This paycheck"
+    timeout: 10000
+- tapOn: "Mark Vacation set aside"
+- extendedWaitUntil:
+    visible: "Mark Vacation unpaid"
+    timeout: 15000
+- repeat:
+    times: 3
+    commands:
+      - swipe:
+          start: 50%, 80%
+          end: 50%, 20%
+- extendedWaitUntil:
+    visible: "Add one-time expense"
+    timeout: 10000
+- tapOn: "Add one-time expense"
+- extendedWaitUntil:
+    visible: "(?i)one-time expense"
+    timeout: 10000
+# The payee field has the focus; the keyboard's next key moves to the amount
+- inputText: "Car repair"
+- pressKey: Enter
+- inputText: "1400"
+# The number pad is shorter than the keyboard it replaces: let the form settle on it
+- extendedWaitUntil:
+    visible: "Delete"
+    timeout: 15000
+- waitForAnimationToEnd
+# Add, by position: with the keyboard up the button's accessibility frame stays where it was
+# before the form moved, under the tab bar, and a tap by its text opens the Expenses tab.
+- tapOn:
+    point: 71%, 61%
+- extendedWaitUntil:
+    visible: "Remove Car repair"
+    timeout: 15000
+# Back on the list, scrolled to that card, now short
+- tapOn: "Back"
+- extendedWaitUntil:
+    visible: "[A-Z]{3}, [0-9]+, Brightline Co\\..*-.* left"
+    timeout: 15000

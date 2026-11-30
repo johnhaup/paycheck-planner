@@ -1,0 +1,20 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-13-pay-date-short
+# The short paycheck: Short by in the summary and Move a bill under it.
+---
+- runFlow: ../steps/catalog-open.yaml
+- scrollUntilVisible:
+    element:
+      text: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+      index: 0
+    direction: DOWN
+    centerElement: true
+    timeout: 15000
+- tapOn:
+    text: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+    index: 0
+- extendedWaitUntil:
+    visible: "This paycheck"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 13-pay-date-short

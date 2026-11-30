@@ -1,0 +1,15 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-36-expense-form
+# A new bill.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: ".* a month across .*"
+    timeout: 10000
+- tapOn: "Add expense"
+- extendedWaitUntil:
+    visible: "e.g. Electric Company"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 36-expense-form
