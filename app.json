@@ -99,7 +99,16 @@
           "backupInclude": [{ "domain": "database", "path": "RKStorage" }]
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 120,
+          "resizeMode": "contain",
+          "backgroundColor": "#14171C"
+        }
+      ]
     ],
     "extra": {
       "router": {},
