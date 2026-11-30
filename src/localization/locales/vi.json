@@ -327,7 +327,8 @@
       "invalidBackup": "Tệp này không phải bản sao lưu của Paycheck Planner."
     },
     "unpaidReminder": "Nhắc hóa đơn chưa trả",
-    "unpaidReminderHint": "Ngày sau khi nhận lương, bạn sẽ được nhắc nếu còn hóa đơn của kỳ lương đó chưa đánh dấu đã trả."
+    "unpaidReminderHint": "Ngày sau khi nhận lương, bạn sẽ được nhắc nếu còn hóa đơn của kỳ lương đó chưa đánh dấu đã trả.",
+    "feedback": "Phản hồi"
   },
   "notifications": {
     "channelName": "Nhắc ngày nhận lương",
@@ -425,5 +426,16 @@
     "restored": "Đã khôi phục Pro",
     "nothingToRestore": "Không tìm thấy giao dịch mua Pro cho tài khoản này",
     "purchaseFailed": "Giao dịch mua không thành công"
+  },
+  "featureRequest": {
+    "title": "Đề xuất tính năng",
+    "hint": "Điều gì sẽ giúp Paycheck Planner tốt hơn cho bạn? Vui lòng không ghi thông tin cá nhân.",
+    "placeholder": "Tôi muốn…",
+    "send": "Gửi",
+    "count": "%{used}/%{max}",
+    "thanks": "Cảm ơn! Đề xuất của bạn đã được gửi.",
+    "invalid": "Hãy mô tả tính năng bằng vài từ, không chỉ một đường liên kết.",
+    "rateLimited": "Quá nhiều yêu cầu. Hãy thử lại sau.",
+    "failed": "Không gửi được. Hãy kiểm tra kết nối và thử lại."
   }
 }

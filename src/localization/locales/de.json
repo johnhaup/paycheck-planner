@@ -328,7 +328,8 @@
       "invalidBackup": "Diese Datei ist keine Paycheck-Planner-Sicherung."
     },
     "unpaidReminder": "Erinnerung an offene Rechnungen",
-    "unpaidReminderHint": "Am Tag nach dem Zahltag wirst du erinnert, falls Rechnungen dieses Gehalts noch nicht als bezahlt markiert sind."
+    "unpaidReminderHint": "Am Tag nach dem Zahltag wirst du erinnert, falls Rechnungen dieses Gehalts noch nicht als bezahlt markiert sind.",
+    "feedback": "Feedback"
   },
   "notifications": {
     "channelName": "Zahltag-Erinnerungen",
@@ -427,5 +428,16 @@
     "restored": "Pro wiederhergestellt",
     "nothingToRestore": "Für diesen Account wurde kein Pro-Kauf gefunden",
     "purchaseFailed": "Der Kauf ist nicht durchgegangen"
+  },
+  "featureRequest": {
+    "title": "Funktion vorschlagen",
+    "hint": "Was würde Paycheck Planner für dich besser machen? Bitte keine persönlichen Daten angeben.",
+    "placeholder": "Ich hätte gern…",
+    "send": "Senden",
+    "count": "%{used}/%{max}",
+    "thanks": "Danke! Dein Vorschlag wurde gesendet.",
+    "invalid": "Beschreibe die Funktion in ein paar Worten, nicht nur mit einem Link.",
+    "rateLimited": "Zu viele Anfragen. Versuche es später erneut.",
+    "failed": "Senden fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
   }
 }

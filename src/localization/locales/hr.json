@@ -329,7 +329,8 @@
       "invalidBackup": "Ova datoteka nije sigurnosna kopija aplikacije Paycheck Planner."
     },
     "unpaidReminder": "Podsjetnik za neplaćene račune",
-    "unpaidReminderHint": "Dan nakon plaće dobit ćete podsjetnik ako neki račun s te plaće nije označen kao plaćen."
+    "unpaidReminderHint": "Dan nakon plaće dobit ćete podsjetnik ako neki račun s te plaće nije označen kao plaćen.",
+    "feedback": "Povratne informacije"
   },
   "notifications": {
     "channelName": "Podsjetnici za plaću",
@@ -429,5 +430,16 @@
     "restored": "Pro je obnovljen",
     "nothingToRestore": "Za ovaj račun nije pronađena Pro kupnja",
     "purchaseFailed": "Kupnja nije uspjela"
+  },
+  "featureRequest": {
+    "title": "Predloži značajku",
+    "hint": "Što bi Paycheck Planner učinilo boljim za vas? Molimo ne navodite osobne podatke.",
+    "placeholder": "Želio/la bih…",
+    "send": "Pošalji",
+    "count": "%{used}/%{max}",
+    "thanks": "Hvala! Vaš prijedlog je poslan.",
+    "invalid": "Opišite značajku s nekoliko riječi, ne samo poveznicom.",
+    "rateLimited": "Previše zahtjeva. Pokušajte kasnije.",
+    "failed": "Slanje nije uspjelo. Provjerite vezu i pokušajte ponovno."
   }
 }

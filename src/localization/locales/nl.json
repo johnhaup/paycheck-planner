@@ -328,7 +328,8 @@
       "invalidBackup": "Dit bestand is geen back-up van Paycheck Planner."
     },
     "unpaidReminder": "Herinnering voor onbetaalde rekeningen",
-    "unpaidReminderHint": "De dag na betaaldag krijg je een seintje als rekeningen van dat salaris nog niet als betaald zijn gemarkeerd."
+    "unpaidReminderHint": "De dag na betaaldag krijg je een seintje als rekeningen van dat salaris nog niet als betaald zijn gemarkeerd.",
+    "feedback": "Feedback"
   },
   "notifications": {
     "channelName": "Betaaldagherinneringen",
@@ -427,5 +428,16 @@
     "restored": "Pro hersteld",
     "nothingToRestore": "Geen Pro-aankoop gevonden voor dit account",
     "purchaseFailed": "De aankoop is niet gelukt"
+  },
+  "featureRequest": {
+    "title": "Functie voorstellen",
+    "hint": "Wat zou Paycheck Planner beter maken voor jou? Laat persoonlijke gegevens weg.",
+    "placeholder": "Ik zou graag…",
+    "send": "Verstuur",
+    "count": "%{used}/%{max}",
+    "thanks": "Bedankt! Je voorstel is verstuurd.",
+    "invalid": "Beschrijf de functie in een paar woorden, niet alleen met een link.",
+    "rateLimited": "Te veel verzoeken. Probeer het later opnieuw.",
+    "failed": "Versturen mislukt. Controleer je verbinding en probeer het opnieuw."
   }
 }

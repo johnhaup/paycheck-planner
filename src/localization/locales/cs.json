@@ -330,7 +330,8 @@
       "invalidBackup": "Tento soubor není záloha Paycheck Planneru."
     },
     "unpaidReminder": "Připomenutí nezaplacených účtů",
-    "unpaidReminderHint": "Den po výplatě vás upozorníme, pokud některý účet z této výplaty není označený jako zaplacený."
+    "unpaidReminderHint": "Den po výplatě vás upozorníme, pokud některý účet z této výplaty není označený jako zaplacený.",
+    "feedback": "Zpětná vazba"
   },
   "notifications": {
     "channelName": "Připomenutí výplaty",
@@ -431,5 +432,16 @@
     "restored": "Pro obnoveno",
     "nothingToRestore": "Pro tento účet nebyl nalezen žádný nákup Pro",
     "purchaseFailed": "Nákup se nepodařil"
+  },
+  "featureRequest": {
+    "title": "Navrhnout funkci",
+    "hint": "Co by Paycheck Planner pro vás vylepšilo? Neuvádějte prosím osobní údaje.",
+    "placeholder": "Chtěl(a) bych…",
+    "send": "Odeslat",
+    "count": "%{used}/%{max}",
+    "thanks": "Děkujeme! Váš návrh byl odeslán.",
+    "invalid": "Popište funkci několika slovy, nejen odkazem.",
+    "rateLimited": "Příliš mnoho požadavků. Zkuste to později.",
+    "failed": "Nepodařilo se odeslat. Zkontrolujte připojení a zkuste to znovu."
   }
 }

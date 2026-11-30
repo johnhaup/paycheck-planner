@@ -328,7 +328,8 @@
       "invalidBackup": "Este arquivo não é um backup do Paycheck Planner."
     },
     "unpaidReminder": "Lembrete de contas não pagas",
-    "unpaidReminderHint": "No dia seguinte ao pagamento, receba um aviso se alguma conta daquele pagamento não estiver marcada como paga."
+    "unpaidReminderHint": "No dia seguinte ao pagamento, receba um aviso se alguma conta daquele pagamento não estiver marcada como paga.",
+    "feedback": "Feedback"
   },
   "notifications": {
     "channelName": "Lembretes de pagamento",
@@ -427,5 +428,16 @@
     "restored": "Pro restaurado",
     "nothingToRestore": "Nenhuma compra do Pro encontrada para esta conta",
     "purchaseFailed": "A compra não foi concluída"
+  },
+  "featureRequest": {
+    "title": "Sugerir um recurso",
+    "hint": "O que deixaria o Paycheck Planner melhor para você? Não inclua dados pessoais.",
+    "placeholder": "Eu gostaria de…",
+    "send": "Enviar",
+    "count": "%{used}/%{max}",
+    "thanks": "Obrigado! Sua sugestão foi enviada.",
+    "invalid": "Descreva o recurso em poucas palavras, não só com um link.",
+    "rateLimited": "Solicitações demais. Tente novamente mais tarde.",
+    "failed": "Não foi possível enviar. Verifique sua conexão e tente novamente."
   }
 }

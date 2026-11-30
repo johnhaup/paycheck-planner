@@ -327,7 +327,8 @@
       "invalidBackup": "このファイルはPaycheck Plannerのバックアップではありません。"
     },
     "unpaidReminder": "未払いの支払いリマインダー",
-    "unpaidReminderHint": "給料日の翌日、その給料の支払いに未払いがあればお知らせします。"
+    "unpaidReminderHint": "給料日の翌日、その給料の支払いに未払いがあればお知らせします。",
+    "feedback": "フィードバック"
   },
   "notifications": {
     "channelName": "給料日のリマインダー",
@@ -425,5 +426,16 @@
     "restored": "Proを復元しました",
     "nothingToRestore": "このアカウントのProの購入が見つかりません",
     "purchaseFailed": "購入を完了できませんでした"
+  },
+  "featureRequest": {
+    "title": "機能をリクエスト",
+    "hint": "Paycheck Planner がもっと便利になるには？ 個人情報は書かないでください。",
+    "placeholder": "こんな機能がほしい…",
+    "send": "送信",
+    "count": "%{used}/%{max}",
+    "thanks": "ありがとうございます。リクエストを送信しました。",
+    "invalid": "リンクだけでなく、機能を短い言葉で説明してください。",
+    "rateLimited": "リクエストが多すぎます。しばらくしてからお試しください。",
+    "failed": "送信できませんでした。接続を確認して、もう一度お試しください。"
   }
 }

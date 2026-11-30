@@ -327,7 +327,8 @@
       "invalidBackup": "此文件不是 Paycheck Planner 备份。"
     },
     "unpaidReminder": "未付账单提醒",
-    "unpaidReminderHint": "发薪次日，如果该次工资中有账单未标记为已付，会提醒你。"
+    "unpaidReminderHint": "发薪次日，如果该次工资中有账单未标记为已付，会提醒你。",
+    "feedback": "反馈"
   },
   "notifications": {
     "channelName": "发薪日提醒",
@@ -425,5 +426,16 @@
     "restored": "已恢复 Pro",
     "nothingToRestore": "未找到此账户的 Pro 购买记录",
     "purchaseFailed": "购买未完成"
+  },
+  "featureRequest": {
+    "title": "建议新功能",
+    "hint": "什么能让 Paycheck Planner 更好用？请勿填写个人信息。",
+    "placeholder": "我希望…",
+    "send": "发送",
+    "count": "%{used}/%{max}",
+    "thanks": "谢谢！你的建议已发送。",
+    "invalid": "请用几句话描述功能，不要只发链接。",
+    "rateLimited": "请求过多，请稍后再试。",
+    "failed": "无法发送。请检查网络连接后重试。"
   }
 }

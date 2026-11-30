@@ -328,7 +328,8 @@
       "invalidBackup": "Bu dosya bir Paycheck Planner yedeği değil."
     },
     "unpaidReminder": "Ödenmemiş fatura hatırlatıcısı",
-    "unpaidReminderHint": "Maaş gününün ertesi günü, o maaşın faturalarından ödendi olarak işaretlenmeyen varsa hatırlatılır."
+    "unpaidReminderHint": "Maaş gününün ertesi günü, o maaşın faturalarından ödendi olarak işaretlenmeyen varsa hatırlatılır.",
+    "feedback": "Geri bildirim"
   },
   "notifications": {
     "channelName": "Maaş günü hatırlatıcıları",
@@ -427,5 +428,16 @@
     "restored": "Pro geri yüklendi",
     "nothingToRestore": "Bu hesapta Pro satın alımı bulunamadı",
     "purchaseFailed": "Satın alma tamamlanamadı"
+  },
+  "featureRequest": {
+    "title": "Özellik iste",
+    "hint": "Paycheck Planner'ı senin için daha iyi ne yapardı? Lütfen kişisel bilgi yazma.",
+    "placeholder": "Şunu isterdim…",
+    "send": "Gönder",
+    "count": "%{used}/%{max}",
+    "thanks": "Teşekkürler! İsteğin gönderildi.",
+    "invalid": "Özelliği yalnızca bir bağlantıyla değil, birkaç kelimeyle anlat.",
+    "rateLimited": "Çok fazla istek. Daha sonra tekrar dene.",
+    "failed": "Gönderilemedi. Bağlantını kontrol edip tekrar dene."
   }
 }

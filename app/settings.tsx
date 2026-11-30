@@ -84,6 +84,10 @@ function SettingsContent() {
     router.push("/currency");
   }, [router]);
 
+  const handleRequestFeature = useCallback(() => {
+    router.push("/feature-request");
+  }, [router]);
+
   const handleToggleReminders = useCallback(
     async (value: boolean) => {
       if (value && locked) {
@@ -312,6 +316,9 @@ function SettingsContent() {
           <AppText variant="caption" style={styles.hint}>
             {t("settings.data.hint")}
           </AppText>
+
+          <AppSectionHeader title={t("settings.feedback")} />
+          <SettingsLinkRow label={t("featureRequest.title")} onPress={handleRequestFeature} />
         </AppFormSection>
       </LayoutAnimationConfig>
     </ScrollView>

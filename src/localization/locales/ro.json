@@ -330,7 +330,8 @@
       "invalidBackup": "Acest fișier nu e un backup Paycheck Planner."
     },
     "unpaidReminder": "Memento pentru facturi neplătite",
-    "unpaidReminderHint": "A doua zi după salariu primești un memento dacă vreo factură din acel salariu nu e marcată ca plătită."
+    "unpaidReminderHint": "A doua zi după salariu primești un memento dacă vreo factură din acel salariu nu e marcată ca plătită.",
+    "feedback": "Feedback"
   },
   "notifications": {
     "channelName": "Mementouri zi de salariu",
@@ -430,5 +431,16 @@
     "restored": "Pro a fost restabilit",
     "nothingToRestore": "Nu s-a găsit nicio achiziție Pro pentru acest cont",
     "purchaseFailed": "Achiziția nu a reușit"
+  },
+  "featureRequest": {
+    "title": "Propune o funcție",
+    "hint": "Ce ar face Paycheck Planner mai bun pentru tine? Te rugăm să nu incluzi date personale.",
+    "placeholder": "Mi-ar plăcea…",
+    "send": "Trimite",
+    "count": "%{used}/%{max}",
+    "thanks": "Mulțumim! Propunerea ta a fost trimisă.",
+    "invalid": "Descrie funcția în câteva cuvinte, nu doar printr-un link.",
+    "rateLimited": "Prea multe cereri. Încearcă mai târziu.",
+    "failed": "Nu s-a putut trimite. Verifică conexiunea și încearcă din nou."
   }
 }

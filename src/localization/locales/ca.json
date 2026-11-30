@@ -331,7 +331,8 @@
       "invalidBackup": "Aquest fitxer no és una còpia de Paycheck Planner."
     },
     "unpaidReminder": "Recordatori de factures pendents",
-    "unpaidReminderHint": "L'endemà del cobrament, rep un avís si alguna factura d'aquell cobrament no està marcada com a pagada."
+    "unpaidReminderHint": "L'endemà del cobrament, rep un avís si alguna factura d'aquell cobrament no està marcada com a pagada.",
+    "feedback": "Comentaris"
   },
   "notifications": {
     "channelName": "Recordatoris de cobrament",
@@ -430,5 +431,16 @@
     "restored": "Pro restaurat",
     "nothingToRestore": "No s'ha trobat cap compra de Pro per a aquest compte",
     "purchaseFailed": "La compra no s'ha completat"
+  },
+  "featureRequest": {
+    "title": "Sol·licita una funció",
+    "hint": "Què faria que Paycheck Planner et fos més útil? No hi incloguis dades personals.",
+    "placeholder": "M'agradaria…",
+    "send": "Envia",
+    "count": "%{used}/%{max}",
+    "thanks": "Gràcies! S'ha enviat la sol·licitud.",
+    "invalid": "Descriu la funció amb unes quantes paraules, no només amb un enllaç.",
+    "rateLimited": "Massa sol·licituds. Torna-ho a provar més tard.",
+    "failed": "No s'ha pogut enviar. Comprova la connexió i torna-ho a provar."
   }
 }

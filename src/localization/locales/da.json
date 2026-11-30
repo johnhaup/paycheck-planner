@@ -328,7 +328,8 @@
       "invalidBackup": "Filen er ikke en sikkerhedskopi fra Paycheck Planner."
     },
     "unpaidReminder": "Påmindelse om ubetalte regninger",
-    "unpaidReminderHint": "Dagen efter lønningsdag får du en påmindelse, hvis nogen af lønnens regninger ikke er markeret som betalt."
+    "unpaidReminderHint": "Dagen efter lønningsdag får du en påmindelse, hvis nogen af lønnens regninger ikke er markeret som betalt.",
+    "feedback": "Feedback"
   },
   "notifications": {
     "channelName": "Lønningsdagspåmindelser",
@@ -427,5 +428,16 @@
     "restored": "Pro gendannet",
     "nothingToRestore": "Der blev ikke fundet noget Pro-køb på denne konto",
     "purchaseFailed": "Købet gik ikke igennem"
+  },
+  "featureRequest": {
+    "title": "Foreslå en funktion",
+    "hint": "Hvad ville gøre Paycheck Planner bedre for dig? Udelad venligst personlige oplysninger.",
+    "placeholder": "Jeg vil gerne…",
+    "send": "Send",
+    "count": "%{used}/%{max}",
+    "thanks": "Tak! Dit forslag er sendt.",
+    "invalid": "Beskriv funktionen med et par ord, ikke kun et link.",
+    "rateLimited": "For mange forespørgsler. Prøv igen senere.",
+    "failed": "Kunne ikke sende. Tjek din forbindelse, og prøv igen."
   }
 }
