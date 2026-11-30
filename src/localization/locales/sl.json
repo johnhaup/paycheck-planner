@@ -330,7 +330,8 @@
       "invalidBackup": "Ta datoteka ni varnostna kopija aplikacije Paycheck Planner."
     },
     "unpaidReminder": "Opomnik za neplačane račune",
-    "unpaidReminderHint": "Dan po plači prejmete opomnik, če kateri od računov te plače ni označen kot plačan."
+    "unpaidReminderHint": "Dan po plači prejmete opomnik, če kateri od računov te plače ni označen kot plačan.",
+    "feedback": "Povratne informacije"
   },
   "notifications": {
     "channelName": "Opomniki za plačo",
@@ -431,5 +432,16 @@
     "restored": "Pro je obnovljen",
     "nothingToRestore": "Za ta račun ni najdenega nakupa Pro",
     "purchaseFailed": "Nakup ni uspel"
+  },
+  "featureRequest": {
+    "title": "Predlagaj funkcijo",
+    "hint": "Kaj bi Paycheck Planner izboljšalo za vas? Ne navajajte osebnih podatkov.",
+    "placeholder": "Želel(a) bi…",
+    "send": "Pošlji",
+    "count": "%{used}/%{max}",
+    "thanks": "Hvala! Vaš predlog je bil poslan.",
+    "invalid": "Opišite funkcijo z nekaj besedami, ne le s povezavo.",
+    "rateLimited": "Preveč zahtev. Poskusite pozneje.",
+    "failed": "Pošiljanje ni uspelo. Preverite povezavo in poskusite znova."
   }
 }

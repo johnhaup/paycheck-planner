@@ -332,7 +332,8 @@
       "invalidBackup": "That file isn't a Paycheck Planner backup."
     },
     "unpaidReminder": "Unpaid bill reminder",
-    "unpaidReminderHint": "The day after payday, get a nudge if any of that paycheck's bills aren't marked paid."
+    "unpaidReminderHint": "The day after payday, get a nudge if any of that paycheck's bills aren't marked paid.",
+    "feedback": "Feedback"
   },
   "notifications": {
     "channelName": "Payday reminders",
@@ -431,5 +432,16 @@
     "restored": "Pro restored",
     "nothingToRestore": "No Pro purchase found for this account",
     "purchaseFailed": "The purchase didn't go through"
+  },
+  "featureRequest": {
+    "title": "Request a feature",
+    "hint": "What would make Paycheck Planner better for you? Please leave out personal details.",
+    "placeholder": "I'd like to…",
+    "send": "Send",
+    "count": "%{used}/%{max}",
+    "thanks": "Thanks! Your request was sent.",
+    "invalid": "Describe the feature in a few words, not only a link.",
+    "rateLimited": "Too many requests. Try again later.",
+    "failed": "Couldn't send. Check your connection and try again."
   }
 }

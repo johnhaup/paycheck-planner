@@ -329,7 +329,8 @@
       "invalidBackup": "Ce fichier n'est pas une sauvegarde Paycheck Planner."
     },
     "unpaidReminder": "Rappel des factures impayées",
-    "unpaidReminderHint": "Le lendemain de la paie, recevez un rappel si des factures de cette paie ne sont pas marquées comme payées."
+    "unpaidReminderHint": "Le lendemain de la paie, recevez un rappel si des factures de cette paie ne sont pas marquées comme payées.",
+    "feedback": "Commentaires"
   },
   "notifications": {
     "channelName": "Rappels de paie",
@@ -428,5 +429,16 @@
     "restored": "Pro restauré",
     "nothingToRestore": "Aucun achat Pro trouvé pour ce compte",
     "purchaseFailed": "L'achat n'a pas abouti"
+  },
+  "featureRequest": {
+    "title": "Suggérer une fonctionnalité",
+    "hint": "Qu'est-ce qui rendrait Paycheck Planner plus utile pour vous ? N'indiquez aucune donnée personnelle.",
+    "placeholder": "J'aimerais…",
+    "send": "Envoyer",
+    "count": "%{used}/%{max}",
+    "thanks": "Merci ! Votre suggestion a été envoyée.",
+    "invalid": "Décrivez la fonctionnalité en quelques mots, pas seulement par un lien.",
+    "rateLimited": "Trop de demandes. Réessayez plus tard.",
+    "failed": "Envoi impossible. Vérifiez votre connexion et réessayez."
   }
 }

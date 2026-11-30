@@ -327,7 +327,8 @@
       "invalidBackup": "File ini bukan cadangan Paycheck Planner."
     },
     "unpaidReminder": "Pengingat tagihan belum dibayar",
-    "unpaidReminderHint": "Sehari setelah gajian, dapatkan pengingat jika ada tagihan dari gaji itu yang belum ditandai dibayar."
+    "unpaidReminderHint": "Sehari setelah gajian, dapatkan pengingat jika ada tagihan dari gaji itu yang belum ditandai dibayar.",
+    "feedback": "Masukan"
   },
   "notifications": {
     "channelName": "Pengingat gajian",
@@ -425,5 +426,16 @@
     "restored": "Pro dipulihkan",
     "nothingToRestore": "Tidak ada pembelian Pro untuk akun ini",
     "purchaseFailed": "Pembelian tidak berhasil"
+  },
+  "featureRequest": {
+    "title": "Minta fitur",
+    "hint": "Apa yang bisa membuat Paycheck Planner lebih baik untuk Anda? Jangan sertakan data pribadi.",
+    "placeholder": "Saya ingin…",
+    "send": "Kirim",
+    "count": "%{used}/%{max}",
+    "thanks": "Terima kasih! Permintaan Anda terkirim.",
+    "invalid": "Jelaskan fiturnya dengan beberapa kata, bukan hanya tautan.",
+    "rateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
+    "failed": "Gagal mengirim. Periksa koneksi Anda dan coba lagi."
   }
 }

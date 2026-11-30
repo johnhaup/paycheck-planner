@@ -328,7 +328,8 @@
       "invalidBackup": "Este ficheiro não é uma cópia de segurança do Paycheck Planner."
     },
     "unpaidReminder": "Lembrete de faturas por pagar",
-    "unpaidReminderHint": "No dia a seguir ao ordenado, receba um aviso se alguma fatura desse ordenado não estiver marcada como paga."
+    "unpaidReminderHint": "No dia a seguir ao ordenado, receba um aviso se alguma fatura desse ordenado não estiver marcada como paga.",
+    "feedback": "Comentários"
   },
   "notifications": {
     "channelName": "Lembretes do dia de pagamento",
@@ -427,5 +428,16 @@
     "restored": "Pro restaurado",
     "nothingToRestore": "Não foi encontrada nenhuma compra do Pro nesta conta",
     "purchaseFailed": "A compra não foi concluída"
+  },
+  "featureRequest": {
+    "title": "Sugerir uma funcionalidade",
+    "hint": "O que tornaria o Paycheck Planner melhor para si? Não inclua dados pessoais.",
+    "placeholder": "Gostaria de…",
+    "send": "Enviar",
+    "count": "%{used}/%{max}",
+    "thanks": "Obrigado! A sua sugestão foi enviada.",
+    "invalid": "Descreva a funcionalidade em poucas palavras, não apenas com uma ligação.",
+    "rateLimited": "Demasiados pedidos. Tente mais tarde.",
+    "failed": "Não foi possível enviar. Verifique a ligação e tente novamente."
   }
 }

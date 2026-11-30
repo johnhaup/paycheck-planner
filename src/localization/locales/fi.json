@@ -328,7 +328,8 @@
       "invalidBackup": "Tiedosto ei ole Paycheck Plannerin varmuuskopio."
     },
     "unpaidReminder": "Maksamattomien laskujen muistutus",
-    "unpaidReminderHint": "Palkkapäivää seuraavana päivänä saat muistutuksen, jos jokin palkan laskuista ei ole merkitty maksetuksi."
+    "unpaidReminderHint": "Palkkapäivää seuraavana päivänä saat muistutuksen, jos jokin palkan laskuista ei ole merkitty maksetuksi.",
+    "feedback": "Palaute"
   },
   "notifications": {
     "channelName": "Palkkapäivämuistutukset",
@@ -427,5 +428,16 @@
     "restored": "Pro palautettu",
     "nothingToRestore": "Tälle tilille ei löytynyt Pro-ostoa",
     "purchaseFailed": "Osto ei mennyt läpi"
+  },
+  "featureRequest": {
+    "title": "Ehdota ominaisuutta",
+    "hint": "Mikä tekisi Paycheck Plannerista sinulle paremman? Älä kirjoita henkilötietoja.",
+    "placeholder": "Haluaisin…",
+    "send": "Lähetä",
+    "count": "%{used}/%{max}",
+    "thanks": "Kiitos! Ehdotuksesi lähetettiin.",
+    "invalid": "Kuvaile ominaisuus muutamalla sanalla, ei pelkällä linkillä.",
+    "rateLimited": "Liian monta pyyntöä. Yritä myöhemmin uudelleen.",
+    "failed": "Lähetys epäonnistui. Tarkista yhteys ja yritä uudelleen."
   }
 }

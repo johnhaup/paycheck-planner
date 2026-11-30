@@ -329,7 +329,8 @@
       "invalidBackup": "Questo file non è un backup di Paycheck Planner."
     },
     "unpaidReminder": "Promemoria bollette non pagate",
-    "unpaidReminderHint": "Il giorno dopo la paga ricevi un promemoria se alcune bollette di quello stipendio non sono segnate come pagate."
+    "unpaidReminderHint": "Il giorno dopo la paga ricevi un promemoria se alcune bollette di quello stipendio non sono segnate come pagate.",
+    "feedback": "Feedback"
   },
   "notifications": {
     "channelName": "Promemoria giorno di paga",
@@ -428,5 +429,16 @@
     "restored": "Pro ripristinato",
     "nothingToRestore": "Nessun acquisto di Pro trovato per questo account",
     "purchaseFailed": "L'acquisto non è andato a buon fine"
+  },
+  "featureRequest": {
+    "title": "Suggerisci una funzione",
+    "hint": "Cosa renderebbe Paycheck Planner migliore per te? Non inserire dati personali.",
+    "placeholder": "Vorrei…",
+    "send": "Invia",
+    "count": "%{used}/%{max}",
+    "thanks": "Grazie! Il tuo suggerimento è stato inviato.",
+    "invalid": "Descrivi la funzione in poche parole, non solo con un link.",
+    "rateLimited": "Troppe richieste. Riprova più tardi.",
+    "failed": "Invio non riuscito. Controlla la connessione e riprova."
   }
 }

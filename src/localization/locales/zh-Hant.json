@@ -327,7 +327,8 @@
       "invalidBackup": "此檔案不是 Paycheck Planner 備份。"
     },
     "unpaidReminder": "未付帳單提醒",
-    "unpaidReminderHint": "發薪隔天，如果該次薪資中有帳單未標示為已付，會提醒你。"
+    "unpaidReminderHint": "發薪隔天，如果該次薪資中有帳單未標示為已付，會提醒你。",
+    "feedback": "意見回饋"
   },
   "notifications": {
     "channelName": "發薪日提醒",
@@ -425,5 +426,16 @@
     "restored": "已回復 Pro",
     "nothingToRestore": "找不到此帳號的 Pro 購買記錄",
     "purchaseFailed": "購買未完成"
+  },
+  "featureRequest": {
+    "title": "建議新功能",
+    "hint": "什麼能讓 Paycheck Planner 更好用？請勿填寫個人資料。",
+    "placeholder": "我希望…",
+    "send": "傳送",
+    "count": "%{used}/%{max}",
+    "thanks": "謝謝！你的建議已送出。",
+    "invalid": "請用幾句話描述功能，不要只貼連結。",
+    "rateLimited": "請求過多，請稍後再試。",
+    "failed": "無法傳送。請檢查網路連線後再試一次。"
   }
 }

@@ -330,7 +330,8 @@
       "invalidBackup": "Ten plik nie jest kopią zapasową Paycheck Planner."
     },
     "unpaidReminder": "Przypomnienie o nieopłaconych rachunkach",
-    "unpaidReminderHint": "Dzień po wypłacie dostaniesz przypomnienie, jeśli któryś rachunek z tej wypłaty nie jest oznaczony jako opłacony."
+    "unpaidReminderHint": "Dzień po wypłacie dostaniesz przypomnienie, jeśli któryś rachunek z tej wypłaty nie jest oznaczony jako opłacony.",
+    "feedback": "Opinie"
   },
   "notifications": {
     "channelName": "Przypomnienia o wypłacie",
@@ -431,5 +432,16 @@
     "restored": "Przywrócono Pro",
     "nothingToRestore": "Nie znaleziono zakupu Pro dla tego konta",
     "purchaseFailed": "Zakup się nie powiódł"
+  },
+  "featureRequest": {
+    "title": "Zaproponuj funkcję",
+    "hint": "Co sprawiłoby, że Paycheck Planner byłby dla Ciebie lepszy? Nie podawaj danych osobowych.",
+    "placeholder": "Chciał(a)bym…",
+    "send": "Wyślij",
+    "count": "%{used}/%{max}",
+    "thanks": "Dziękujemy! Twoja propozycja została wysłana.",
+    "invalid": "Opisz funkcję kilkoma słowami, nie tylko linkiem.",
+    "rateLimited": "Zbyt wiele próśb. Spróbuj ponownie później.",
+    "failed": "Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie."
   }
 }

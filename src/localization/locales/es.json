@@ -328,7 +328,8 @@
       "invalidBackup": "Este archivo no es una copia de Paycheck Planner."
     },
     "unpaidReminder": "Recordatorio de facturas pendientes",
-    "unpaidReminderHint": "El día después del cobro, recibe un aviso si alguna factura de ese cobro no está marcada como pagada."
+    "unpaidReminderHint": "El día después del cobro, recibe un aviso si alguna factura de ese cobro no está marcada como pagada.",
+    "feedback": "Comentarios"
   },
   "notifications": {
     "channelName": "Recordatorios de cobro",
@@ -427,5 +428,16 @@
     "restored": "Pro restaurado",
     "nothingToRestore": "No se encontró ninguna compra de Pro en esta cuenta",
     "purchaseFailed": "La compra no se completó"
+  },
+  "featureRequest": {
+    "title": "Sugerir una función",
+    "hint": "¿Qué haría que Paycheck Planner te fuera más útil? No incluyas datos personales.",
+    "placeholder": "Me gustaría…",
+    "send": "Enviar",
+    "count": "%{used}/%{max}",
+    "thanks": "¡Gracias! Se envió tu sugerencia.",
+    "invalid": "Describe la función en unas palabras, no solo con un enlace.",
+    "rateLimited": "Demasiadas solicitudes. Inténtalo más tarde.",
+    "failed": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo."
   }
 }

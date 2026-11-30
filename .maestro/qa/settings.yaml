@@ -1,5 +1,6 @@
 # The settings journey: appearance, the Language picker (with the app
 # and the gear's label following the language), the Pro row and the gated CSV export,
+# the Request a feature sheet (opened and closed, never sent),
 # and Erase all data with Undo from its toast, then for good, back to Welcome.
 # iOS adds the largest text size.
 appId: com.johnhaup.paycheckplanner
@@ -194,6 +195,37 @@ name: settings
 - extendedWaitUntil:
     visible: ".*Erase all data.*"
     timeout: 10000
+
+# Request a feature (free and Pro) opens its sheet with Send off, then closes. Never tap
+# Send here: the gate must not file a real request (#233). Android closes it with back.
+- scrollUntilVisible:
+    element: ".*Request a feature.*"
+- tapOn: ".*Request a feature.*"
+- extendedWaitUntil:
+    visible: "What would make Paycheck Planner better for you\\?.*"
+    timeout: 10000
+- assertVisible:
+    text: "Send"
+    enabled: false
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - swipe:
+          from: "What would make Paycheck Planner better for you\\?.*"
+          direction: DOWN
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+      - back
+- extendedWaitUntil:
+    notVisible: "What would make Paycheck Planner better for you\\?.*"
+    timeout: 10000
+- scrollUntilVisible:
+    element: ".*Erase all data.*"
+    direction: UP
 
 # Erase all data, then Undo from the toast, which renders over the Settings modal.
 # The toast dismisses itself after 4 s: tap Undo the moment it shows (HAU-102). Under

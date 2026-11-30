@@ -329,7 +329,8 @@
       "invalidBackup": "Ez a fájl nem Paycheck Planner-mentés."
     },
     "unpaidReminder": "Kifizetetlen számlák emlékeztetője",
-    "unpaidReminderHint": "A fizetésnap utáni napon emlékeztetőt kapsz, ha a fizetés valamelyik számlája nincs fizetettként jelölve."
+    "unpaidReminderHint": "A fizetésnap utáni napon emlékeztetőt kapsz, ha a fizetés valamelyik számlája nincs fizetettként jelölve.",
+    "feedback": "Visszajelzés"
   },
   "notifications": {
     "channelName": "Fizetésnapi emlékeztetők",
@@ -428,5 +429,16 @@
     "restored": "Pro visszaállítva",
     "nothingToRestore": "Ehhez a fiókhoz nem található Pro vásárlás",
     "purchaseFailed": "A vásárlás nem sikerült"
+  },
+  "featureRequest": {
+    "title": "Funkció kérése",
+    "hint": "Mitől lenne jobb számodra a Paycheck Planner? Kérjük, ne adj meg személyes adatokat.",
+    "placeholder": "Szeretném, ha…",
+    "send": "Küldés",
+    "count": "%{used}/%{max}",
+    "thanks": "Köszönjük! A kérésed elküldtük.",
+    "invalid": "Írd le a funkciót néhány szóban, ne csak egy linkkel.",
+    "rateLimited": "Túl sok kérés. Próbáld újra később.",
+    "failed": "Nem sikerült elküldeni. Ellenőrizd a kapcsolatot, és próbáld újra."
   }
 }

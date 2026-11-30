@@ -327,7 +327,8 @@
       "invalidBackup": "Fail ini bukan sandaran Paycheck Planner."
     },
     "unpaidReminder": "Peringatan bil belum dibayar",
-    "unpaidReminderHint": "Sehari selepas hari gaji, dapatkan peringatan jika ada bil daripada gaji itu yang belum ditandakan dibayar."
+    "unpaidReminderHint": "Sehari selepas hari gaji, dapatkan peringatan jika ada bil daripada gaji itu yang belum ditandakan dibayar.",
+    "feedback": "Maklum balas"
   },
   "notifications": {
     "channelName": "Peringatan hari gaji",
@@ -425,5 +426,16 @@
     "restored": "Pro dipulihkan",
     "nothingToRestore": "Tiada pembelian Pro ditemui untuk akaun ini",
     "purchaseFailed": "Pembelian tidak berjaya"
+  },
+  "featureRequest": {
+    "title": "Minta ciri",
+    "hint": "Apakah yang akan menjadikan Paycheck Planner lebih baik untuk anda? Jangan sertakan butiran peribadi.",
+    "placeholder": "Saya mahu…",
+    "send": "Hantar",
+    "count": "%{used}/%{max}",
+    "thanks": "Terima kasih! Permintaan anda telah dihantar.",
+    "invalid": "Terangkan ciri itu dalam beberapa perkataan, bukan pautan sahaja.",
+    "rateLimited": "Terlalu banyak permintaan. Cuba lagi nanti.",
+    "failed": "Tidak dapat menghantar. Semak sambungan anda dan cuba lagi."
   }
 }

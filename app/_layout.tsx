@@ -219,6 +219,7 @@ function RootNavigator() {
           <Stack.Screen name="paycheck-amount" options={sheetOptions} />
           <Stack.Screen name="move-bill" options={sheetOptions} />
           <Stack.Screen name="date-picker" options={sheetOptions} />
+          <Stack.Screen name="feature-request" options={sheetOptions} />
         </Stack>
         <Toaster theme={isDark ? "dark" : "light"} toastOptions={toastOptions} {...toasterProps} />
       </ThemeProvider>
