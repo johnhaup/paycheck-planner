@@ -60,3 +60,6 @@ ship/screenshots/android/framed/*
 !ship/screenshots/android/framed/en-US/
 ship/screenshots/android/tablet-*/framed/*
 !ship/screenshots/android/tablet-*/framed/en-US/
+
+# Screen catalog output (scripts/catalog.sh)
+/catalog

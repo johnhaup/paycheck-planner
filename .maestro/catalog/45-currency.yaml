@@ -1,0 +1,14 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-45-currency
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Hide cents"
+    timeout: 10000
+- tapOn: "Currency, .*"
+- extendedWaitUntil:
+    visible: "EUR.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 45-currency

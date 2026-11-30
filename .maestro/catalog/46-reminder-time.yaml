@@ -1,0 +1,21 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-46-reminder-time
+# The time sheet, from the reminder's At row.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Hide cents"
+    timeout: 10000
+- swipe:
+    start: 50%, 75%
+    end: 50%, 30%
+- extendedWaitUntil:
+    visible: "[0-9]+:[0-9]{2}.[AP]M"
+    timeout: 10000
+- tapOn: "[0-9]+:[0-9]{2}.[AP]M"
+- extendedWaitUntil:
+    visible: "Select time"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 46-reminder-time

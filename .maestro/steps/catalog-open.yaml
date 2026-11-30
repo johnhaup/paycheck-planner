@@ -1,0 +1,17 @@
+appId: com.johnhaup.paycheckplanner
+# Starts the app again on Paychecks without clearing its data. Every catalog shot begins here, so
+# any one of them can be run alone after .maestro/catalog-seed.yaml. The mock store keeps the Pro
+# purchase the seed made.
+---
+- launchApp:
+    stopApp: true
+    arguments:
+      "--initialUrl": ${METRO_URL}
+      "-EXDevMenuShowsAtLaunch": "NO"
+      "-EXDevMenuShowFloatingActionButton": "NO"
+      "-EXDevMenuIsOnboardingFinished": "YES"
+      "-proStoreMock": true
+- extendedWaitUntil:
+    visible: ".* · left over"
+    timeout: 60000
+- waitForAnimationToEnd

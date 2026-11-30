@@ -59,6 +59,7 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "test": "bun test",
+    "catalog": "./scripts/catalog.sh",
     "store:doctor": "expo-local-ship doctor",
     "store:create": "expo-local-ship create",
     "store:privacy": "expo-local-ship privacy",

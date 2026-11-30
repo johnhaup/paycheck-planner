@@ -1,0 +1,17 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-26-income-swipe-delete
+# A source swiped left: Delete. The swipe is by points, measured on an iPhone 17 Pro (the QA income flow's).
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Income"
+- extendedWaitUntil:
+    visible: "Per month"
+    timeout: 10000
+- swipe:
+    start: 340, 339
+    end: 80, 339
+- extendedWaitUntil:
+    visible: "Delete"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 26-income-swipe-delete

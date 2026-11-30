@@ -1,0 +1,15 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-23-income-edit-semi-monthly
+# A semi-monthly source: pay days and Adjust to workday.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Income"
+- extendedWaitUntil:
+    visible: "Per month"
+    timeout: 10000
+- tapOn: ".*Mesa Health.*"
+- extendedWaitUntil:
+    visible: "Update income source"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 23-income-edit-semi-monthly

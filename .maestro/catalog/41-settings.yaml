@@ -1,0 +1,11 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-41-settings
+# Settings with Pro unlocked and the payday reminder on.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Hide cents"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 41-settings

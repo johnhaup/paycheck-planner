@@ -1,0 +1,13 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-04-paychecks-month-ahead
+# Another month picked in the chart: the list jumps there and Go to this month appears.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn:
+    text: "[A-Za-z]+( [0-9]{4})?, -?\\$[^,]+ left"
+    index: 2
+- extendedWaitUntil:
+    visible: "Go to this month"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 04-paychecks-month-ahead

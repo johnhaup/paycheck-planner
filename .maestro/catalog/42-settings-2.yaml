@@ -1,0 +1,16 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-42-settings-2
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Hide cents"
+    timeout: 10000
+- swipe:
+    start: 50%, 75%
+    end: 50%, 30%
+- extendedWaitUntil:
+    visible: "Auto-mark paid on link tap"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 42-settings-2

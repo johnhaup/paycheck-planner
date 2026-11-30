@@ -1,0 +1,18 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-37-expense-edit
+# A linked monthly bill with a payment link.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: ".* a month across .*"
+    timeout: 10000
+- tapOn: "(I )?Internet.*"
+- extendedWaitUntil:
+    visible: "e.g. Electric Company|Internet"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "Close"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 37-expense-edit

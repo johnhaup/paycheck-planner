@@ -1,0 +1,19 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-39-set-aside-form
+# A set-aside with a savings goal and an icon (Pro).
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: ".* a month across .*"
+    timeout: 10000
+- tapOn: ".*Set-aside Vacation.*"
+- extendedWaitUntil:
+    visible: "Update set-aside"
+    timeout: 10000
+    optional: true
+- extendedWaitUntil:
+    visible: "(?i)savings goal.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 39-set-aside-form

@@ -1,0 +1,15 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-24-income-edit-bi-weekly
+# A bi-weekly source: first pay date.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Income"
+- extendedWaitUntil:
+    visible: "Per month"
+    timeout: 10000
+- tapOn: ".*Brightline Co\\..*"
+- extendedWaitUntil:
+    visible: "Update income source"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 24-income-edit-bi-weekly

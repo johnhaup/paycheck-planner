@@ -1,0 +1,7 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-01-paychecks
+# The list as it opens, on the paycheck nearest today, with Pro's 12-month chart.
+---
+- runFlow: ../steps/catalog-open.yaml
+- waitForAnimationToEnd
+- takeScreenshot: 01-paychecks

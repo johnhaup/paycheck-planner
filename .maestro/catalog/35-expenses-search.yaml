@@ -1,0 +1,28 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-35-expenses-search
+# Search with a query typed.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: ".* a month across .*"
+    timeout: 10000
+# The search field sits above the top of the list: pull down to bring it out
+- swipe:
+    start: 50%, 40%
+    end: 50%, 70%
+- extendedWaitUntil:
+    visible: "Search bills"
+    timeout: 10000
+- tapOn: "Search bills"
+# Let the keyboard finish rising before typing, or the shot catches it half way
+- extendedWaitUntil:
+    visible: "space"
+    timeout: 10000
+- waitForAnimationToEnd
+- inputText: "car"
+- extendedWaitUntil:
+    visible: ".*Car Payment.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 35-expenses-search

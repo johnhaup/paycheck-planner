@@ -1,0 +1,29 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-11-pay-date-available
+# The end of a pay date: the bills that can be added and the one-time button.
+---
+- runFlow: ../steps/catalog-open.yaml
+- scrollUntilVisible:
+    element:
+      text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
+      index: 0
+    direction: DOWN
+    centerElement: true
+    timeout: 15000
+- tapOn:
+    text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
+    index: 0
+- extendedWaitUntil:
+    visible: "This paycheck"
+    timeout: 10000
+- swipe:
+    start: 50%, 80%
+    end: 50%, 20%
+- swipe:
+    start: 50%, 80%
+    end: 50%, 20%
+- extendedWaitUntil:
+    visible: "Add one-time expense"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 11-pay-date-available

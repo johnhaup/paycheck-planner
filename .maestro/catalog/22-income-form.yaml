@@ -1,0 +1,15 @@
+appId: com.johnhaup.paycheckplanner
+name: catalog-22-income-form
+# A new income source.
+---
+- runFlow: ../steps/catalog-open.yaml
+- tapOn: "Income"
+- extendedWaitUntil:
+    visible: "Per month"
+    timeout: 10000
+- tapOn: "Add income source"
+- extendedWaitUntil:
+    visible: "e.g. Acme Corp"
+    timeout: 10000
+- waitForAnimationToEnd
+- takeScreenshot: 22-income-form
