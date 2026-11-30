@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider, useRouter } from "expo-router";
 import { SQLiteProvider } from "expo-sqlite";
+import { setOptions as setSplashOptions } from "expo-splash-screen";
 import { CloudSyncProvider } from "@johnhaup/expo-cloud-sync";
 import { requireOptionalNativeModule } from "expo";
 import { StatusBar } from "expo-status-bar";
@@ -39,15 +40,17 @@ void requireOptionalNativeModule<{ setRTL: (rtl: boolean) => Promise<void> }>("L
 
 // Held until the database has loaded the stores, so the first screen shows the saved budget and theme
 SplashScreen.preventAutoHideAsync();
+// Cross-fade from the launch screen (dark background, app mark) into the first screen instead of a hard cut (#236). iOS only.
+setSplashOptions({ fade: true, duration: 250 });
 
 const TABS_OPTIONS = { headerShown: false };
 
 const ANDROID_TOOLBAR_HEIGHT = 56;
 
-/** Rendered once `initDatabase` has run. */
+/** Rendered once `initDatabase` has run. Waits a frame so the first screen is on screen before the splash goes, not a blank root view (#236). */
 function HideSplash() {
   useEffect(() => {
-    SplashScreen.hideAsync();
+    requestAnimationFrame(() => SplashScreen.hideAsync());
   }, []);
   return null;
 }
