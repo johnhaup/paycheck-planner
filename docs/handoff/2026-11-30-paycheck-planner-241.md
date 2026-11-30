@@ -28,3 +28,6 @@
 ## Pitfall
 - `scrollUntilVisible` UP to a row counts it as visible while it sits under a translucent header. Scroll to a
   row above the one you tap.
+
+## Merge of main
+- `origin/main` merged in; `.maestro/qa/settings.yaml` conflicted because #243 (#240) fixed the same scroll by scrolling up to `Language, .*`. Took main's version, so this branch's `Light` scroll is dropped and the file equals main's. The branch now carries only this note.

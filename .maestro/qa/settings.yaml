@@ -48,8 +48,6 @@ name: settings
 
 # iOS with no iCloud account (pool and gate simulators have none): the iCloud sync
 # switch is off and disabled under the sign-in hint (HAU-790). Skipped when signed in.
-# Scroll back up to the Appearance segments, not Currency: Maestro counts the Language
-# row as visible while it sits under the sheet header, where a tap misses it (#241).
 - runFlow:
     when:
       platform: iOS
@@ -65,8 +63,10 @@ name: settings
                 enabled: false
                 rightOf: "iCloud sync"
             - assertNotVisible: "Turn off and delete iCloud copy.*"
+      # Language, the top row of Region: scrolling up only to Currency can stop with
+      # Language still under the header, and the Language steps below tap it (#240).
       - scrollUntilVisible:
-          element: "Light"
+          element: "Language, .*"
           direction: UP
 
 # Android: Google Drive sync, signed out in the app (HAU-838). The gate never signs in
@@ -83,8 +83,10 @@ name: settings
       - assertVisible: "Sign in with Google.*"
       - assertNotVisible: "Sign out of Google.*"
       - assertNotVisible: ".*iCloud.*"
+      # Language, the top row of Region: scrolling up only to Currency can stop with
+      # Language still under the header, and the Language steps below tap it (#240).
       - scrollUntilVisible:
-          element: "Light"
+          element: "Language, .*"
           direction: UP
 
 # The Language and Currency sheets have their own X, which goes back to Settings
