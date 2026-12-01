@@ -4,7 +4,6 @@ export const FEATURE_REQUEST_MAX = 1000;
 
 export interface FeatureRequest {
   text: string;
-  pro: boolean;
   platform: "ios" | "android";
   locale: string;
   appVersion: string;
@@ -25,7 +24,6 @@ export function featureRequestBody(request: FeatureRequest) {
   return {
     app: "paycheck-planner",
     text: request.text.trim(),
-    pro: request.pro,
     platform: request.platform,
     locale: request.locale,
     appVersion: request.appVersion,

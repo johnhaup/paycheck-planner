@@ -7,7 +7,6 @@ import { toast } from "sonner-native";
 import { useColors } from "@/hooks/useColors";
 import { useLocale, useT } from "@/hooks/useLocale";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
-import { useIsPro } from "@/services/pro";
 import { sendFeatureRequest } from "@/services/featureRequest";
 import {
   canSendFeatureRequest,
@@ -41,7 +40,6 @@ export default function FeatureRequestScreen() {
   const colors = useColors();
   const t = useT();
   const { localeTag } = useLocale();
-  const isPro = useIsPro();
   const { height: windowHeight, fontScale } = useWindowDimensions();
   const { top: topInset } = useSafeAreaInsets();
   const keyboardHeight = useKeyboardState((state) => state.height);
@@ -64,7 +62,7 @@ export default function FeatureRequestScreen() {
 
   const handleSend = useCallback(async () => {
     setSending(true);
-    const result = await sendFeatureRequest(text, isPro, localeTag);
+    const result = await sendFeatureRequest(text, localeTag);
     setSending(false);
     if (result === "sent") {
       hapticSuccess();
@@ -74,7 +72,7 @@ export default function FeatureRequestScreen() {
     }
     hapticWarning();
     setError(ERRORS[result]);
-  }, [text, isPro, localeTag, t, router]);
+  }, [text, localeTag, t, router]);
 
   const containerStyle = useMemo(
     () => [

@@ -9,7 +9,6 @@ import {
 
 const REQUEST: FeatureRequest = {
   text: "  Show a yearly total  ",
-  pro: true,
   platform: "ios",
   locale: "en-US",
   appVersion: "1.2.0",
@@ -34,8 +33,7 @@ test("posts only the Worker's fields, with the text trimmed", async () => {
   expect(JSON.parse(calls[0].init.body as string)).toEqual({
     app: "paycheck-planner",
     text: "Show a yearly total",
-    pro: true,
-    platform: "ios",
+      platform: "ios",
     locale: "en-US",
     appVersion: "1.2.0",
   });
@@ -43,7 +41,7 @@ test("posts only the Worker's fields, with the text trimmed", async () => {
 
 test("drops anything else on the request", () => {
   const body = featureRequestBody({ ...REQUEST, installId: "x", email: "a@b.c" } as FeatureRequest);
-  expect(Object.keys(body).sort()).toEqual(["app", "appVersion", "locale", "platform", "pro", "text"]);
+  expect(Object.keys(body).sort()).toEqual(["app", "appVersion", "locale", "platform", "text"]);
 });
 
 test.each([
