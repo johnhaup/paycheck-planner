@@ -48,8 +48,12 @@
   "usesThirdPartyContent": false,
   "privacy": [
     {
+      "category": "OTHER_USER_CONTENT",
+      "purposes": [
+        "APP_FUNCTIONALITY"
+      ],
       "data_protections": [
-        "DATA_NOT_COLLECTED"
+        "DATA_NOT_LINKED_TO_YOU"
       ]
     }
   ],
