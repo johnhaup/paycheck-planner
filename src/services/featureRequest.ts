@@ -3,7 +3,7 @@ import Constants from "expo-constants";
 import { postFeatureRequest, type FeatureRequestResult } from "@/utils/featureRequest";
 
 /**
- * The app-requests Worker (johnhaup/paperweight, services/app-requests). Debug builds call
+ * The app-requests Worker (johnhaup/app-requests). Debug builds call
  * `bunx wrangler dev` on this Mac: localhost from the iOS simulator, 10.0.2.2 from the Android emulator.
  */
 export const FEATURE_REQUESTS_URL = __DEV__

@@ -10,3 +10,5 @@ under the old name), so the Release URL is now https://app-requests.johnhaup.wor
 - Verified: typecheck and the featureRequest tests pass; lint passes on the changed files.
 - Follow-up for John: paycheck-planner#252, the Play Data safety answers for the release that ships this.
 - The Worker still needs its first deploy (johnhaup/paperweight#71).
+- Later the same day the Worker moved to its own repo, johnhaup/app-requests; the comment pointing
+  at its contract now says so.
