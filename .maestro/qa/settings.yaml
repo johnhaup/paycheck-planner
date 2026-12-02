@@ -18,7 +18,7 @@ name: settings
     timeout: 60000
 - tapOn: "Try with sample data"
 - extendedWaitUntil:
-    visible: ".* · left over"
+    visible: ".* paychecks"
     timeout: 10000
 - tapOn: "Settings"
 - extendedWaitUntil:
@@ -258,7 +258,7 @@ name: settings
       - tapOn: "Close"
       - runFlow:
           when:
-            visible: ".* · left over"
+            visible: ".* paychecks"
           commands:
             - evalScript: ${output.undone = true}
       - runFlow:
@@ -267,7 +267,7 @@ name: settings
           commands:
             - tapOn: "Try with sample data"
             - extendedWaitUntil:
-                visible: ".* · left over"
+                visible: ".* paychecks"
                 timeout: 15000
             - tapOn: "Settings"
             - extendedWaitUntil:

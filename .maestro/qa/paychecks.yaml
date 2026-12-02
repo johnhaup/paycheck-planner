@@ -174,20 +174,30 @@ env:
           leftOf: "Settings"
           above: ".* · left over"
 
-# Another month's chart column changes the hero; "Go to this month" comes back. The
-# first column not selected: next month mid-month, but after the month's last paycheck
-# home is next month and the other column is this month, to its left (HAU-328).
+# Another month's chart column scrolls the list to that month, its rows under the
+# collapsed pills, and selects it (#257: the hero stays away until the top of the list).
+# The first column not selected: next month mid-month, but after the month's last
+# paycheck home is next month and the other column is this month, to its left (HAU-328).
 - tapOn:
     text: ${MONTH}
     selected: false
 - extendedWaitUntil:
-    visible: "Go to this month"
+    notVisible: ".* · left over"
     timeout: 10000
-- copyTextFrom: ".* · left over"
-- assertTrue: ${maestro.copiedText != output.thisMonth}
-- tapOn: "Go to this month"
+- waitForAnimationToEnd
+- copyTextFrom:
+    text: ${MONTH}
+    selected: true
+- evalScript: ${output.otherMonth = maestro.copiedText.split(' (')[0].split(',')[0]}
+- assertVisible: "(?i)${output.otherMonth} paychecks"
+# The first pill, this month on the free tier, scrolls back to it. By point: once
+# collapsed a column's middle is under the navigation bar (see the pill tap above).
+- tapOn:
+    point: 11%, 17%
 - extendedWaitUntil:
-    visible: ${output.thisMonth}
+    visible:
+      text: ".* \\(this month\\), .*"
+      selected: true
     timeout: 10000
 
 # Pay date: the next Brightline paycheck, the one the sample data puts Internet on.

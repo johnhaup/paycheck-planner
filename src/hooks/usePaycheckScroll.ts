@@ -1,0 +1,363 @@
+import { useCallback, useMemo } from "react";
+import type { FlatList, LayoutChangeEvent } from "react-native";
+import {
+  cancelAnimation,
+  Easing,
+  ReduceMotion,
+  scrollTo,
+  useAnimatedReaction,
+  useAnimatedRef,
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useDerivedValue,
+  useSharedValue,
+  withTiming,
+} from "react-native-reanimated";
+import { scheduleOnRN, scheduleOnUI } from "react-native-worklets";
+import { closeOpenSwipeRow } from "@/components/AppSwipeActions";
+import { CHART_STRIP_HEIGHT } from "@/components/paychecks/MonthBarChart";
+import { MEASUREMENTS } from "@/constants/measurements";
+import { FADE } from "@/constants/motion";
+import type { PaycheckRow } from "@/components/paychecks/types";
+
+/** Once collapsed, the header shows the month pills with room above them (clear of the bar's edge blur) and below */
+export const COLLAPSED_HEADER_HEIGHT = MEASUREMENTS.spacing.lg + CHART_STRIP_HEIGHT + MEASUREMENTS.spacing.base;
+/** A scroll target: a row's key, or this for the top of the list */
+export const LIST_TOP = "";
+/** A row's top and bottom in the list's content, by row key */
+export type RowLayouts = Record<string, readonly [number, number]>;
+
+// Points short of a target offset that count as there
+const SLACK = 0.5;
+// A month counts as on top once its title is within this of the header's bottom edge
+const MONTH_TOP_SLACK = 2;
+// The selected pill slides to the next month as its title (about this tall) passes under the pills
+const MONTH_SLIDE = 48;
+// Points of rows under the pinned header over which its divider fades in
+const DIVIDER_FADE = 8;
+// A tapped scroll takes longer the farther it goes, up to the max
+const GLIDE_MIN_MS = 300;
+const GLIDE_MAX_MS = 600;
+const GLIDE_MS_PER_PT = 0.05;
+const GLIDE_EASING = Easing.inOut(Easing.cubic);
+
+// The list's offset, or null before its first scroll event; without a large title the list starts at 0
+function resolveY(scrollY: number, pinTop: number) {
+  "worklet";
+  if (scrollY !== -Infinity) return scrollY;
+  return pinTop > 0 ? null : 0;
+}
+
+interface Options {
+  rows: PaycheckRow[];
+  /** The bottom of the navigation bar with its title collapsed; 0 where the list starts below the bar */
+  pinTop: number;
+  /** The month the chart shows before the list has reported a position */
+  homeMonthIndex: number;
+}
+
+/**
+ * The Paychecks scroll model. Everything that moves with the list is derived on the UI thread from its
+ * offset and the measured rows: the header's collapse and position, `monthProgress` (the fractional month
+ * at the top, which the chart follows) and the hairline under the pinned pills. Scrolls the app starts
+ * (a tapped month, Today, the opening position, the settle out of a half-collapsed header) are run from
+ * a worklet too, so a drag takes over at once and the header follows them in the same frame.
+ */
+export function usePaycheckScroll({ rows, pinTop, homeMonthIndex }: Options) {
+  const list = useAnimatedRef<FlatList<PaycheckRow>>();
+  // -Infinity until the list's first scroll event
+  const scrollY = useSharedValue(-Infinity);
+  // iOS reports the resting offset under the expanded large title as the first scroll event, when it applies
+  // the navigation bar inset at mount. The large title's height is kept rather than that offset, since an
+  // iPhone Duo's bar changes with the fold. A folded Duo still reports a passing -58 first, from a layout with
+  // the large title on (HAU-629), so a session that starts without one (pinTop 0) learns no height (null).
+  const titleHeight = useSharedValue<number | null | undefined>(undefined);
+  const headerHeight = useSharedValue(0);
+  const listHeight = useSharedValue(0);
+  const rowLayouts = useSharedValue<RowLayouts>({});
+  // The row the list is held at until it is dragged (the opening position): a row key, LIST_TOP, or none
+  const anchor = useSharedValue<string | undefined>(undefined);
+  // The list is unseen until it is at its opening position, from its first frame (Welcome is shown by `open`)
+  const hidden = useSharedValue(true);
+  // Welcome and the paychecks swap through a fade of the list's content (#216). 1 shows it.
+  const swapFade = useSharedValue(1);
+  // A scroll the app runs: its offset this frame, applied by the reaction below
+  const gliding = useSharedValue(false);
+  const glideY = useSharedValue(0);
+  // The month a tapped scroll is going to; the header's text ignores the months it passes. -1 for none.
+  const glideMonth = useSharedValue(-1);
+
+  const monthFirstKeys = useMemo(() => rows.filter((row) => row.monthStart).map((row) => row.paycheck.key), [rows]);
+  const lastKey = rows.at(-1)?.paycheck.key;
+  const firstKey = rows[0]?.paycheck.key;
+
+  // For the worklets below, which are made once: React values reach them through shared values
+  const pin = useDerivedValue(() => pinTop);
+  const firstRow = useDerivedValue(() => firstKey);
+
+  // The top of the list: above 0 by the bar and the large title, since 0 is the collapsed-title position
+  const topY = useDerivedValue(() => {
+    if (pinTop === 0) return 0;
+    const height = titleHeight.value;
+    return height === undefined ? null : -(pinTop + (height ?? 0));
+  });
+
+  const collapseDistance = useDerivedValue(() => Math.max(0, headerHeight.value - COLLAPSED_HEADER_HEIGHT));
+
+  // 0 shows the whole header, 1 only the month pills: a function of the offset alone, so it comes out only at
+  // the top of the list, as the large title does (HAU-854)
+  const collapse = useDerivedValue(() => {
+    const y = resolveY(scrollY.value, pinTop);
+    const distance = collapseDistance.value;
+    if (y === null || distance <= 0) return 0;
+    return Math.min(1, Math.max(0, (y + pinTop) / distance));
+  });
+
+  // The header is drawn over the list where its content would put it, until its pills reach the bar
+  const headerOffset = useDerivedValue(() => {
+    const y = resolveY(scrollY.value, pinTop);
+    return y === null ? 0 : Math.max(-y, pinTop - collapseDistance.value);
+  });
+
+  const monthTops = useDerivedValue(() => monthFirstKeys.map((key) => rowLayouts.value[key]?.[0]));
+
+  // The month at the top as a fractional index: the last month whose title has reached the header's bottom
+  // edge, plus how far the next one has come over its last MONTH_SLIDE points
+  const monthProgress = useDerivedValue(() => {
+    const y = resolveY(scrollY.value, pinTop);
+    const tops = monthTops.value;
+    if (y === null || tops.length === 0) return homeMonthIndex;
+    const line = Math.max(headerHeight.value, y + pinTop + COLLAPSED_HEADER_HEIGHT) + MONTH_TOP_SLACK;
+    let index = 0;
+    while (index + 1 < tops.length && (tops[index + 1] ?? Infinity) <= line) index++;
+    const own = tops[index];
+    const next = tops[index + 1];
+    if (own === undefined || next === undefined) return index;
+    const slide = Math.min(MONTH_SLIDE, next - own);
+    return index + Math.min(1, Math.max(0, (line - (next - slide)) / slide));
+  });
+
+  // The worklets that run the list's scrolls, made once
+  const motion = useMemo(() => {
+    // Where the list rests with a row at the top of its month under the collapsed pills, or at its top
+    const targetY = (key: string | undefined) => {
+      "worklet";
+      if (key === undefined) return null;
+      if (key === LIST_TOP) return topY.value;
+      const top = rowLayouts.value[key]?.[0];
+      return top === undefined ? null : top - pin.value - COLLAPSED_HEADER_HEIGHT;
+    };
+
+    // The rows have been laid out under the header's spacer
+    const laidOut = () => {
+      "worklet";
+      const key = firstRow.value;
+      if (headerHeight.value <= 0) return key === undefined;
+      const first = key === undefined ? undefined : rowLayouts.value[key]?.[0];
+      return first === undefined || first >= headerHeight.value - SLACK;
+    };
+
+    // Shows the list; swapped in from Welcome, the paychecks fade in
+    const reveal = () => {
+      "worklet";
+      hidden.set(false);
+      if (swapFade.value < 1) swapFade.set(withTiming(1, FADE));
+    };
+
+    // Holds the list at its anchor while iOS or new layouts move it, and shows it once it is there
+    const holdAnchor = () => {
+      "worklet";
+      if (anchor.value === undefined || gliding.value) return;
+      const want = targetY(anchor.value);
+      if (want === null) return;
+      const y = resolveY(scrollY.value, pin.value);
+      if (y === null || Math.abs(y - want) > SLACK) {
+        scrollTo(list, 0, want, false);
+        return;
+      }
+      if (laidOut()) reveal();
+    };
+
+    const endGlide = (to: number) => {
+      "worklet";
+      gliding.set(false);
+      glideMonth.set(-1);
+      scrollTo(list, 0, to, false);
+    };
+
+    const glide = (to: number, month: number) => {
+      "worklet";
+      const from = resolveY(scrollY.value, pin.value);
+      if (from === null) return;
+      gliding.set(true);
+      glideMonth.set(month);
+      glideY.set(from);
+      const duration = Math.min(GLIDE_MAX_MS, GLIDE_MIN_MS + Math.abs(to - from) * GLIDE_MS_PER_PT);
+      glideY.set(
+        withTiming(to, { duration, easing: GLIDE_EASING, reduceMotion: ReduceMotion.System }, (finished) => {
+          if (finished) endGlide(to);
+        })
+      );
+    };
+
+    const stop = () => {
+      "worklet";
+      anchor.set(undefined);
+      hidden.set(false);
+      if (gliding.value) cancelAnimation(glideY);
+      gliding.set(false);
+      glideMonth.set(-1);
+    };
+
+    // A list that comes to rest with the header part way scrolls to the nearer finished state (#196): the
+    // whole header out under the collapsed title, or the pills under the bar
+    const settle = () => {
+      "worklet";
+      const y = resolveY(scrollY.value, pin.value);
+      const distance = collapseDistance.value;
+      if (y === null || gliding.value || distance <= 0) return;
+      const pastTitle = y + pin.value;
+      if (pastTitle <= SLACK || pastTitle >= distance - SLACK) return;
+      glide((pastTitle / distance >= 0.5 ? distance : 0) - pin.value, -1);
+    };
+
+    const openAt = (key: string, hide: boolean) => {
+      "worklet";
+      stop();
+      hidden.set(hide);
+      anchor.set(key);
+      if (!hide) reveal();
+      holdAnchor();
+    };
+
+    const glideTo = (key: string, month: number) => {
+      "worklet";
+      const to = targetY(key);
+      if (to === null) return;
+      stop();
+      glide(to, month);
+    };
+
+    return { holdAnchor, settle, stop, openAt, glideTo };
+  }, [
+    list,
+    scrollY,
+    pin,
+    firstRow,
+    topY,
+    collapseDistance,
+    headerHeight,
+    rowLayouts,
+    anchor,
+    hidden,
+    swapFade,
+    gliding,
+    glideY,
+    glideMonth,
+  ]);
+  const { holdAnchor, settle, stop, openAt, glideTo } = motion;
+
+  useAnimatedReaction(
+    () => (gliding.value ? glideY.value : null),
+    (y) => {
+      if (y !== null) scrollTo(list, 0, y, false);
+    }
+  );
+
+  // Layouts that move the anchor's row move the list with it
+  useAnimatedReaction(
+    () => [anchor.value, rowLayouts.value, headerHeight.value, topY.value],
+    () => holdAnchor()
+  );
+
+  const scrollHandler = useAnimatedScrollHandler({
+    onScroll: (event) => {
+      const y = event.contentOffset.y;
+      scrollY.set(y);
+      if (titleHeight.value === undefined) titleHeight.set(pinTop > 0 ? -y - pinTop : null);
+      holdAnchor();
+    },
+    onBeginDrag: () => {
+      stop();
+      scheduleOnRN(closeOpenSwipeRow);
+    },
+    onEndDrag: (event) => {
+      // A drag that hands over to momentum settles when the momentum ends
+      if (!event.velocity?.y) settle();
+    },
+    onMomentumEnd: () => {
+      settle();
+    },
+  });
+
+  /** Puts the list at a row (or LIST_TOP) without animation and holds it there until it is dragged */
+  const open = useCallback((key: string, hide: boolean) => scheduleOnUI(openAt, key, hide), [openAt]);
+  /** An animated scroll to a row's month top under the pills (or LIST_TOP); `month` is the header's month meanwhile */
+  const scrollToRow = useCallback((key: string, month: number) => scheduleOnUI(glideTo, key, month), [glideTo]);
+  /** A tap on the status bar scrolls to the top on its own */
+  const handleScrollToTop = useCallback(() => scheduleOnUI(stop), [stop]);
+
+  const handleListLayout = useCallback(
+    (event: LayoutChangeEvent) => listHeight.set(event.nativeEvent.layout.height),
+    [listHeight]
+  );
+  const handleHeaderLayout = useCallback(
+    (event: LayoutChangeEvent) => headerHeight.set(event.nativeEvent.layout.height),
+    [headerHeight]
+  );
+
+  // The list's content starts with room for the whole header
+  const spacerStyle = useAnimatedStyle(() => ({ height: headerHeight.value }));
+  // Room after the last month so that it too can scroll up to the pinned pills, however few paychecks it has
+  const tailStyle = useAnimatedStyle(() => {
+    const lastTop = monthTops.value.at(-1);
+    const lastBottom = lastKey === undefined ? undefined : rowLayouts.value[lastKey]?.[1];
+    const lastMonthHeight = lastTop === undefined || lastBottom === undefined ? 0 : Math.max(0, lastBottom - lastTop);
+    return {
+      height: Math.max(0, listHeight.value - pinTop - COLLAPSED_HEADER_HEIGHT - lastMonthHeight),
+    };
+  });
+  const listHiddenStyle = useAnimatedStyle(() => ({
+    opacity: hidden.value ? 0 : 1,
+  }));
+  const swapStyle = useAnimatedStyle(() => ({ opacity: swapFade.value }));
+  const headerStyle = useAnimatedStyle(() => ({
+    opacity: hidden.value || resolveY(scrollY.value, pinTop) === null || headerHeight.value <= 0 ? 0 : swapFade.value,
+    transform: [{ translateY: headerOffset.value }],
+  }));
+  // The summary slides under the navigation bar as the chart collapses
+  const summaryStyle = useAnimatedStyle(() => ({
+    opacity: Math.max(0, 1 - collapse.value * 1.5),
+  }));
+  // A hairline under the pinned pills once rows pass under them, so they read as passing under, not cut off
+  const dividerStyle = useAnimatedStyle(() => {
+    const y = resolveY(scrollY.value, pinTop);
+    const under = y === null ? 0 : y + pinTop - collapseDistance.value;
+    return { opacity: Math.min(1, Math.max(0, under / DIVIDER_FADE)) };
+  });
+
+  return {
+    list,
+    scrollHandler,
+    rowLayouts,
+    headerHeight,
+    collapse,
+    monthProgress,
+    glideMonth,
+    swapFade,
+    open,
+    scrollToRow,
+    handleScrollToTop,
+    handleListLayout,
+    handleHeaderLayout,
+    spacerStyle,
+    tailStyle,
+    listHiddenStyle,
+    swapStyle,
+    headerStyle,
+    summaryStyle,
+    dividerStyle,
+  };
+}
+
+export type PaycheckScroll = ReturnType<typeof usePaycheckScroll>;
