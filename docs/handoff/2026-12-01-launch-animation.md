@@ -8,7 +8,7 @@ Asked for by John in an interactive session (no ticket). Branch `splash-animatio
   shapes of `assets/source/splash-icon.svg`. The "$" is an outline of Helvetica Neue Bold, so it
   needs no font. When the database is ready it hides the native screen, turns the page below the
   header up and over the header (rotateX to 165 degrees around the header's lower edge; the back is
-  blank), then fades the cover out while the mark grows to 1.12. About 760 ms. It takes no touches
+  blank), then fades the cover out while the mark grows to 1.12. About 560 ms. It takes no touches
   and is hidden from accessibility, then unmounts.
 - Reduce Motion: no tear, only the fade.
 - `app/_layout.tsx`: `HideSplash` is gone. `DatabaseReady` (inside `SQLiteProvider`) tells
@@ -16,10 +16,15 @@ Asked for by John in an interactive session (no ticket). Branch `splash-animatio
   mounted under the native screen from the first frame.
 
 ## Pitfalls
-- iOS draws the launch image's green more saturated than the same hex in a view (#00E277 against
-  #26DE81 in a simulator recording; paper and background match). So the native screen still
-  cross-fades into the cover (`setOptions({ fade: true, duration: 200 })`) and the tear starts after
-  it. A hard cut would show a small colour jump.
+- The hand-over is a straight cut (John's call, 2026-12-01; the first version cross-faded for 200 ms).
+  In simulator recordings of the dev build the native launch screen's header reads #00E277 and
+  anything drawn in JS reads #26DE81, the launch image from the asset catalog in an RN `Image`
+  included (tried, no gain, dropped). Not known whether a phone shows that difference. If the cut
+  shows a green jump in TestFlight, the cause is on the native side (how the launch storyboard
+  draws the image), not the cover.
+- The dev build cannot show the cut: expo-dev-client dissolves its own launcher into the app.
+  The gate's Release simulator apps in DerivedData on both workers were stale (no CloudSync module,
+  no launch image), so swapping a fresh `main.jsbundle` into one did not work either.
 - End the cover from the animation's own callback (`scheduleOnRN`), not a `setTimeout`: on a busy
   launch the UI thread starts the animation later than JS starts the timer, and the timer cut it off.
 - `simctl io recordVideo --codec h264` dropped the end of every recording on the Air; `--codec hevc`
