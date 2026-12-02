@@ -6,7 +6,7 @@ Asked for by John in an interactive session (no ticket). Branch `splash-animatio
 - `src/components/LaunchAnimation.tsx` (new): a cover drawn over the whole app that copies the native
   launch screen (the mark at 120pt, centred, on #14171C), drawn with `react-native-svg` from the
   shapes of `assets/source/splash-icon.svg`. The "$" is an outline of Helvetica Neue Bold, so it
-  needs no font. When the database is ready it hides the native screen, turns the page below the
+  needs no font. When the database is ready it turns the page below the
   header up and over the header (rotateX to 165 degrees around the header's lower edge; the back is
   blank), then fades the cover out while the mark grows to 1.12. About 560 ms. It takes no touches
   and is hidden from accessibility, then unmounts.
@@ -14,6 +14,12 @@ Asked for by John in an interactive session (no ticket). Branch `splash-animatio
 - `app/_layout.tsx`: `HideSplash` is gone. `DatabaseReady` (inside `SQLiteProvider`) tells
   `RootLayout`, which passes `ready` to `LaunchAnimation`, rendered after the provider so it is
   mounted under the native screen from the first frame.
+
+## Idle flutter (same day, after John found the mark "frozen" before the tear)
+- The cover hides the native screen as soon as it is drawn, not when the database is ready, and
+  the page's lower edge lifts and settles on a loop (`IDLE_LIFT`, `IDLE_MS`) until `ready`. The
+  tear then runs from wherever the page is. Tear 440 ms, fade starts at 220 ms.
+- In the dev build the flutter stutters while the bundle loads; not seen in a Release build yet.
 
 ## Pitfalls
 - The hand-over is a straight cut (John's call, 2026-12-01; the first version cross-faded for 200 ms).

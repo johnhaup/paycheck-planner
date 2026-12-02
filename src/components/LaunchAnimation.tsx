@@ -9,6 +9,8 @@ import Animated, {
   useReducedMotion,
   useSharedValue,
   withDelay,
+  withRepeat,
+  withSequence,
   withTiming,
 } from "react-native-reanimated";
 import Svg, { Path, Rect } from "react-native-svg";
@@ -38,10 +40,13 @@ const PAGE_FRAME = {
 const DOLLAR_PATH =
   "M465.4 643.5H417.5Q420.9 683.6 442.3 704.4Q463.7 725.1 501.8 727.8V756.7H521.9V727.8Q547.4 726.1 563.7 717.6Q580 709.1 589.7 698.3Q599.4 687.4 603.1 676Q606.9 664.6 606.9 657.1Q606.9 648.6 605.7 637.7Q604.5 626.9 598 616Q591.6 605.1 578 595.1Q564.4 585 539.2 578.2Q534.4 576.9 530.2 575.9Q525.9 574.8 521.9 573.8V513.6Q533.4 513.6 541.6 523.2Q549.7 532.7 550.1 546.3H598.4Q597.3 528.6 590.9 515.7Q584.4 502.8 574.2 494.1Q564 485.4 550.6 480.5Q537.2 475.6 521.9 473.9V447.7H501.8V473.9Q486.5 474.9 472.2 479.8Q457.9 484.7 447.1 493.8Q436.2 502.8 429.6 516Q422.9 529.3 422.9 546.6Q422.9 563.6 428.7 575Q434.5 586.4 444.2 594Q453.9 601.7 466.1 606.3Q478.3 610.9 490.9 614.3Q494.3 615 497.2 615.8Q500.1 616.7 501.8 617.3V688.4Q486.2 685.3 475.6 674.1Q465.1 662.9 465.4 643.5ZM521.9 688.4V623.1Q541.9 628.6 550.2 635.2Q558.6 641.8 558.6 655.1Q558.6 663.2 555.2 669.2Q551.8 675.1 546.5 679.2Q541.2 683.3 534.6 685.5Q528 687.7 521.9 688.4ZM501.8 513.6V569.1Q485.5 565.3 478.3 559.2Q471.2 553.1 471.2 541.9Q471.2 534.7 473.8 529.5Q476.3 524.2 480.7 520.6Q485.1 517 490.6 515.3Q496 513.6 501.8 513.6Z";
 
-const TEAR_MS = 500;
+/** While the app loads, the page's lower edge lifts and settles, so the mark is never still */
+const IDLE_LIFT = 0.13;
+const IDLE_MS = 420;
+const TEAR_MS = 440;
 /** The page turns up and over the header; past 90 degrees its blank back shows */
 const TEAR_DEGREES = 165;
-const FADE_DELAY_MS = 260;
+const FADE_DELAY_MS = 220;
 const FADE_MS = 300;
 
 /**
@@ -55,11 +60,21 @@ export function LaunchAnimation({ ready }: { ready: boolean }) {
   const fade = useSharedValue(0);
   const [done, setDone] = useState(false);
 
+  // The cover is the launch screen, so the native one can go as soon as the cover is drawn
   useEffect(() => {
-    if (!ready) return;
-    // One frame later, so the first screen is drawn under the cover before the native launch screen goes (#236)
     const frame = requestAnimationFrame(() => {
       SplashScreen.hideAsync();
+      if (reduceMotion) return;
+      const idle = { duration: IDLE_MS, easing: Easing.inOut(Easing.quad) };
+      tear.value = withRepeat(withSequence(withTiming(IDLE_LIFT, idle), withTiming(0, idle)), -1);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [reduceMotion, tear]);
+
+  useEffect(() => {
+    if (!ready) return;
+    // One frame later, so the first screen is drawn under the cover before it starts to fade (#236)
+    const frame = requestAnimationFrame(() => {
       if (!reduceMotion) {
         tear.value = withTiming(1, { duration: TEAR_MS, easing: Easing.inOut(Easing.quad) });
       }
