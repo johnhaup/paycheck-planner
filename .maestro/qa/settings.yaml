@@ -18,7 +18,7 @@ name: settings
     timeout: 60000
 - tapOn: "Try with sample data"
 - extendedWaitUntil:
-    visible: ".* · left over"
+    visible: ".* paychecks"
     timeout: 10000
 - tapOn: "Settings"
 - extendedWaitUntil:
@@ -68,6 +68,7 @@ name: settings
       - scrollUntilVisible:
           element: "Language, .*"
           direction: UP
+          centerElement: true
 
 # Android: Google Drive sync, signed out in the app (HAU-838). The gate never signs in
 # within the app, so the section asks for a Google sign-in and offers no Sign out.
@@ -88,6 +89,7 @@ name: settings
       - scrollUntilVisible:
           element: "Language, .*"
           direction: UP
+          centerElement: true
 
 # The Language and Currency sheets have their own X, which goes back to Settings
 # without changing the choice (HAU-617).
@@ -258,7 +260,7 @@ name: settings
       - tapOn: "Close"
       - runFlow:
           when:
-            visible: ".* · left over"
+            visible: ".* paychecks"
           commands:
             - evalScript: ${output.undone = true}
       - runFlow:
@@ -267,7 +269,7 @@ name: settings
           commands:
             - tapOn: "Try with sample data"
             - extendedWaitUntil:
-                visible: ".* · left over"
+                visible: ".* paychecks"
                 timeout: 15000
             - tapOn: "Settings"
             - extendedWaitUntil:

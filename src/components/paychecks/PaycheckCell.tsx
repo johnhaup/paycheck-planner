@@ -2,15 +2,13 @@ import { createContext, use, useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
 import { type LayoutChangeEvent, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { type AnimatedStyle, type SharedValue } from "react-native-reanimated";
+import type { RowLayouts } from "@/hooks/usePaycheckScroll";
 import type { PaycheckRow } from "@/components/paychecks/types";
 
-/** Where the list's rows sit in its content, for the code that follows the scroll position. */
+/** Where the list's rows sit in its content, for the scroll model that follows the scroll position. */
 export interface PaycheckCellLayouts {
-  /** Top of each month's first row, by month index */
-  monthTops: SharedValue<number[]>;
-  /** Bottom of the last row */
-  lastBottom: SharedValue<number>;
-  /** The rows' opacity: a tapped jump fades the rows, not the pinned header above them (HAU-900) */
+  rowLayouts: SharedValue<RowLayouts>;
+  /** The rows' opacity: Welcome and the paychecks swap through a fade (#216) */
   fade: AnimatedStyle<ViewStyle>;
 }
 
@@ -26,31 +24,27 @@ interface Props {
 export const PaycheckCellLayoutsContext = createContext<PaycheckCellLayouts | undefined>(undefined);
 
 /**
- * The Paychecks list's `CellRendererComponent`: React Native's own cell, which also
- * records where each month starts. A row's own `onLayout` cannot, its position is
- * relative to the cell; the cell's is relative to the list's content.
+ * The Paychecks list's `CellRendererComponent`: React Native's own cell, which also records where each
+ * row sits, by key. A row's own `onLayout` cannot, its position is relative to the cell; the cell's is
+ * relative to the list's content. By key, not index: a cell that keeps its place keeps its record when
+ * rows are added or removed elsewhere.
  */
 export function PaycheckCell({ item, onLayout, onFocusCapture, style, children }: Props) {
   const layouts = use(PaycheckCellLayoutsContext);
-  const { monthIndex, monthStart, last } = item;
+  const { key } = item.paycheck;
 
   const handleLayout = useCallback(
     (event: LayoutChangeEvent) => {
       onLayout?.(event);
       if (!layouts) return;
       const { y, height } = event.nativeEvent.layout;
-      if (monthStart) {
-        layouts.monthTops.modify((tops) => {
-          "worklet";
-          tops[monthIndex] = y;
-          return tops;
-        });
-      }
-      if (last) {
-        layouts.lastBottom.set(y + height);
-      }
+      layouts.rowLayouts.modify((rows) => {
+        "worklet";
+        rows[key] = [y, y + height];
+        return rows;
+      });
     },
-    [onLayout, layouts, monthIndex, monthStart, last]
+    [onLayout, layouts, key]
   );
 
   const cellStyle = useMemo(() => [style, layouts?.fade], [style, layouts?.fade]);

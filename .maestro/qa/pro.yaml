@@ -59,8 +59,9 @@ name: pro
     visible: ".* · left over"
     timeout: 60000
 
-# The 12-month chart (HAU-316): a tap three months ahead jumps the list there, and
-# "Go to this month" returns to the current paycheck
+# The 12-month chart (HAU-316): a tap three months ahead scrolls the list there, its
+# rows under the collapsed pills (#257), and the top of the list brings back the
+# current month's hero
 - assertNotVisible: "Go Pro to plan a full year ahead"
 - copyTextFrom: ".* · left over"
 - evalScript: ${output.thisMonth = maestro.copiedText}
@@ -68,15 +69,23 @@ name: pro
     text: "[A-Za-z]+( [0-9]{4})?, \\$[^,]+ left"
     index: 2
 - extendedWaitUntil:
-    visible: "Go to this month"
+    notVisible: ".* · left over"
     timeout: 15000
 - waitForAnimationToEnd
-- copyTextFrom: ".* · left over"
-- evalScript: ${output.jumpedMonth = maestro.copiedText.split(' · ')[0]}
-- assertTrue: ${maestro.copiedText != output.thisMonth}
+# Any selected month but this one (its label would read "(this month)")
+- copyTextFrom:
+    text: "[A-Za-z]+( [0-9]{4})?, \\$[^,]+ left"
+    selected: true
+- evalScript: ${output.jumpedMonth = maestro.copiedText.split(',')[0]}
 - assertVisible: "(?i)${output.jumpedMonth} paychecks"
 - takeScreenshot: pro-month-jumped
-- tapOn: "Go to this month"
+- repeat:
+    times: 4
+    commands:
+      - swipe:
+          start: 50%, 30%
+          end: 50%, 90%
+          duration: 200
 - extendedWaitUntil:
     visible: ${output.thisMonth}
     timeout: 15000

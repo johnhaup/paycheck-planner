@@ -22,7 +22,7 @@ name: expenses
     timeout: 60000
 - tapOn: "Try with sample data"
 - extendedWaitUntil:
-    visible: ".* · left over"
+    visible: ".* paychecks"
     timeout: 10000
 - tapOn: "Expenses"
 - extendedWaitUntil:
@@ -340,7 +340,7 @@ name: expenses
       "-EXDevMenuShowFloatingActionButton": "NO"
       "-EXDevMenuIsOnboardingFinished": "YES"
 - extendedWaitUntil:
-    visible: ".*left over.*"
+    visible: ".* paychecks"
     timeout: 60000
 - tapOn: "Expenses"
 - extendedWaitUntil:
@@ -419,7 +419,7 @@ name: expenses
             "-EXDevMenuIsOnboardingFinished": "YES"
             "-UIPreferredContentSizeCategoryName": "UICTContentSizeCategoryAccessibilityXXXL"
       - extendedWaitUntil:
-          visible: ".*left over.*"
+          visible: ".* paychecks"
           timeout: 60000
       - tapOn: "Expenses"
       - extendedWaitUntil:

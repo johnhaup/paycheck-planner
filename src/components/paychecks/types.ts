@@ -43,8 +43,6 @@ export interface PaycheckRow {
   monthIndex: number;
   /** The month's first paycheck: its row starts with the month's title */
   monthStart: boolean;
-  /** The list's last row */
-  last: boolean;
 }
 
 export type TogglePaidHandler = (

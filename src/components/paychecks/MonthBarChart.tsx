@@ -1,22 +1,15 @@
-import { useCallback, useEffect, useMemo, useRef } from "react";
-import {
-  I18nManager,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-  type NativeScrollEvent,
-  type NativeSyntheticEvent,
-  type ScrollViewInstance,
-} from "react-native";
+import { useCallback, useEffect, useMemo } from "react";
+import { I18nManager, Pressable, StyleSheet, View } from "react-native";
 import { useSafeAreaFrame } from "react-native-safe-area-context";
 import Animated, {
   interpolateColor,
+  scrollTo,
+  useAnimatedReaction,
+  useAnimatedRef,
   useAnimatedStyle,
   useDerivedValue,
   useSharedValue,
   withSpring,
-  withTiming,
   type SharedValue,
 } from "react-native-reanimated";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -28,7 +21,7 @@ import { AppText } from "@/components/AppText";
 import { useMoneyFormat } from "@/hooks/useMoneyFormat";
 import { useT } from "@/hooks/useLocale";
 import { hapticSelection } from "@/utils/haptics";
-import { SPRING, TIMING } from "@/constants/motion";
+import { SPRING } from "@/constants/motion";
 import type { MonthGroup } from "@/components/paychecks/types";
 
 const BAR_MAX_HEIGHT = 86;
@@ -59,12 +52,12 @@ const MONTH_LABEL_MAX_FONT_MULTIPLIER = 1.3;
 const LOCKED_MIN_FONT_SCALE = 0.7;
 /** Their boxes have a fixed height, so accessibility text sizes stop here instead of overflowing them */
 const LOCKED_MAX_FONT_MULTIPLIER = 1.5;
-/** The selected pill slides to a newly selected month and the bars change colour over this long */
 /** RN does not mirror a transform in RTL, where the first month sits at the right */
 const START_SIGN = I18nManager.isRTL ? -1 : 1;
 
 /** A month pill's start edge from the content's start edge: the pill is centred on its column and wider than it */
 function pillStart(index: number) {
+  "worklet";
   return MEASUREMENTS.spacing.gutter + index * (COLUMN_WIDTH + COLUMN_GAP) - (PILL_WIDTH - COLUMN_WIDTH) / 2;
 }
 
@@ -77,13 +70,19 @@ interface Props {
   onLockedPress?: () => void;
   /** 0 shows the bars; 1 leaves only a row of month pills */
   collapse: SharedValue<number>;
+  /** The month at the top of the list as a fractional index: the selected pill, the bar colours and the scroll follow it */
+  monthProgress: SharedValue<number>;
 }
 
-/** Each bar is a month's money left after bills; tapping one selects that month. */
-export function MonthBarChart({ months, selectedKey, currentKey, onSelect, onLockedPress, collapse }: Props) {
+/**
+ * Each bar is a month's money left after bills; tapping one selects that month. Everything that moves
+ * follows `monthProgress` on the UI thread, in the same frame as the list.
+ */
+export function MonthBarChart({ months, selectedKey, currentKey, onSelect, onLockedPress, collapse, monthProgress }: Props) {
   const colors = useColors();
-  const scrollRef = useRef<ScrollViewInstance>(null);
-  const scrollOffset = useRef(0);
+  const scrollRef = useAnimatedRef<Animated.ScrollView>();
+  // Bumped by a layout, so the scroll below is applied again once the chart can scroll
+  const laidOut = useSharedValue(0);
   // The chart runs one gutter past the screen's content on both sides: edge to edge, except where the
   // content keeps clear of iPhone Duo's status column, or keeps to the first column on its unfolded screen
   const { width: frameWidth } = useSafeAreaFrame();
@@ -92,7 +91,6 @@ export function MonthBarChart({ months, selectedKey, currentKey, onSelect, onLoc
   const viewportWidth = columns
     ? columns.startWidth + MEASUREMENTS.spacing.gutter
     : frameWidth - paddingLeft - paddingRight;
-  const selectedIndex = months.findIndex((m) => m.key === selectedKey);
 
   const maxMagnitude = useMemo(
     () => Math.max(1, ...months.map((m) => Math.abs(m.remaining))),
@@ -110,78 +108,52 @@ export function MonthBarChart({ months, selectedKey, currentKey, onSelect, onLoc
   const pillOpacity = useDerivedValue(() => Math.min(1, Math.max(0, collapse.value * 2 - 1)));
 
   // One tinted pill for the selected month, sliding from month to month under the labels
-  const selectedPillX = useSharedValue(pillStart(Math.max(0, selectedIndex)));
   const selectedPillMotion = useAnimatedStyle(() => ({
     opacity: pillOpacity.value,
-    transform: [{ translateX: START_SIGN * selectedPillX.value }],
+    transform: [{ translateX: START_SIGN * pillStart(monthProgress.value) }],
   }));
   const selectedPillStyle = useMemo(
     () => [styles.selectedPill, { backgroundColor: colors.primary + PILL_TINT_ALPHA }, selectedPillMotion],
     [colors, selectedPillMotion]
   );
-  useEffect(() => {
-    if (selectedIndex < 0) return;
-    selectedPillX.set(withTiming(pillStart(selectedIndex), TIMING.move));
-  }, [selectedIndex, selectedPillX]);
-
   const contentWidth =
     2 * MEASUREMENTS.spacing.gutter +
     months.length * (COLUMN_WIDTH + COLUMN_GAP) +
     (onLockedPress ? lockedWidth : -COLUMN_GAP);
 
-  // React Native counts a horizontal offset from the content's left edge, in RTL
-  // too, where the first month sits at the right. Keep ours from the start edge.
-  const handleScroll = useCallback((event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-    scrollOffset.current = I18nManager.isRTL
-      ? contentSize.width - layoutMeasurement.width - contentOffset.x
-      : contentOffset.x;
-  }, []);
-
-  // The selected month can sit off screen: Pro's chart starts months back and
-  // runs a year ahead, and the list, Today and the shortfall line select months
-  // too. The chart opens with it at the start; after that it scrolls just
-  // enough to show it.
-  const opened = useRef(false);
-  useEffect(() => {
-    if (selectedIndex < 0) return;
-    const left = MEASUREMENTS.spacing.gutter + selectedIndex * (COLUMN_WIDTH + COLUMN_GAP);
-    const right = left + COLUMN_WIDTH;
-    const offset = scrollOffset.current;
-    const animated = opened.current;
-    opened.current = true;
-    let target: number;
-    if (!animated) {
-      target = Math.max(0, Math.min(left - MEASUREMENTS.spacing.gutter, contentWidth - viewportWidth));
-      if (target === 0) return;
-    } else if (left < offset + MEASUREMENTS.spacing.gutter) {
-      target = left - MEASUREMENTS.spacing.gutter;
-    } else if (right > offset + viewportWidth - MEASUREMENTS.spacing.gutter) {
-      target = right + MEASUREMENTS.spacing.gutter - viewportWidth;
-    } else {
-      return;
+  // The selected month sits in the middle of the chart, as far as its ends allow. React Native counts a
+  // horizontal offset from the content's left edge in RTL too, where the first month sits at the right.
+  const maxOffset = Math.max(0, contentWidth - viewportWidth);
+  useAnimatedReaction(
+    () => {
+      const center = MEASUREMENTS.spacing.gutter + monthProgress.value * (COLUMN_WIDTH + COLUMN_GAP) + COLUMN_WIDTH / 2;
+      const fromStart = Math.min(maxOffset, Math.max(0, center - viewportWidth / 2));
+      return laidOut.value > 0 ? (I18nManager.isRTL ? maxOffset - fromStart : fromStart) : null;
+    },
+    (x, previous) => {
+      if (x !== null && x !== previous) scrollTo(scrollRef, x, 0, false);
     }
-    scrollRef.current?.scrollTo({
-      x: I18nManager.isRTL ? contentWidth - viewportWidth - target : target,
-      animated,
-    });
-  }, [selectedIndex, viewportWidth, contentWidth]);
+  );
+
+  const handleLayout = useCallback(() => laidOut.set((count) => count + 1), [laidOut]);
 
   return (
-    <ScrollView
+    <Animated.ScrollView
       ref={scrollRef}
       horizontal
       showsHorizontalScrollIndicator={false}
       contentContainerStyle={styles.content}
       style={styles.scroll}
-      onScroll={handleScroll}
-      scrollEventThrottle={16}
+      onLayout={handleLayout}
+      onContentSizeChange={handleLayout}
     >
-      {selectedIndex >= 0 ? <Animated.View style={selectedPillStyle} pointerEvents="none" /> : null}
-      {months.map((month) => (
+      {months.length > 0 ? <Animated.View style={selectedPillStyle} pointerEvents="none" /> : null}
+      {months.map((month, index) => (
         <MonthBar
           key={month.key}
           month={month}
+          index={index}
+          monthProgress={monthProgress}
           maxMagnitude={maxMagnitude}
           selected={month.key === selectedKey}
           isCurrent={month.key === currentKey}
@@ -198,12 +170,14 @@ export function MonthBarChart({ months, selectedKey, currentKey, onSelect, onLoc
           pillOpacity={pillOpacity}
         />
       ) : null}
-    </ScrollView>
+    </Animated.ScrollView>
   );
 }
 
 interface MonthBarProps {
   month: MonthGroup;
+  index: number;
+  monthProgress: SharedValue<number>;
   maxMagnitude: number;
   selected: boolean;
   isCurrent: boolean;
@@ -212,7 +186,17 @@ interface MonthBarProps {
   pillOpacity: SharedValue<number>;
 }
 
-function MonthBar({ month, maxMagnitude, selected, isCurrent, onSelect, barsOpacity, pillOpacity }: MonthBarProps) {
+function MonthBar({
+  month,
+  index,
+  monthProgress,
+  maxMagnitude,
+  selected,
+  isCurrent,
+  onSelect,
+  barsOpacity,
+  pillOpacity,
+}: MonthBarProps) {
   const colors = useColors();
   const { compact } = useMoneyFormat();
   const t = useT();
@@ -224,11 +208,8 @@ function MonthBar({ month, maxMagnitude, selected, isCurrent, onSelect, barsOpac
     onSelect(month.key);
   }, [onSelect, month.key, selected]);
 
-  // 1 while selected; eases between the two so the colour moves with the sliding pill
-  const selection = useSharedValue(selected ? 1 : 0);
-  useEffect(() => {
-    selection.set(withTiming(selected ? 1 : 0, TIMING.move));
-  }, [selected, selection]);
+  // 1 while this month is at the top of the list, easing to 0 as the sliding pill leaves it
+  const selection = useDerivedValue(() => Math.max(0, 1 - Math.abs(monthProgress.value - index)));
 
   const isShort = month.remaining < 0;
   const barsStyle = useAnimatedStyle(() => ({ opacity: barsOpacity.value }));

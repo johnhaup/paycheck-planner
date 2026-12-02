@@ -55,7 +55,7 @@ name: smoke
 # Sample budget
 - tapOn: "Try with sample data"
 - extendedWaitUntil:
-    visible: ".* · left over"
+    visible: ".* paychecks"
     timeout: 10000
 - assertVisible: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
 - takeScreenshot: paychecks
@@ -69,7 +69,7 @@ name: smoke
       "-EXDevMenuShowFloatingActionButton": "NO"
       "-EXDevMenuIsOnboardingFinished": "YES"
 - extendedWaitUntil:
-    visible: ".* · left over"
+    visible: ".* paychecks"
     timeout: 60000
 - assertVisible: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
 - takeScreenshot: relaunched
