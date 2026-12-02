@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Appearance, I18nManager, LogBox, Platform, Pressable, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider, useRouter } from "expo-router";
 import { SQLiteProvider } from "expo-sqlite";
-import { setOptions as setSplashOptions } from "expo-splash-screen";
 import { CloudSyncProvider } from "@johnhaup/expo-cloud-sync";
 import { requireOptionalNativeModule } from "expo";
 import { StatusBar } from "expo-status-bar";
@@ -23,6 +22,7 @@ import { FONT_FAMILY } from "@/constants/font";
 import { DIM_ON_PRESS } from "@/constants/press";
 import { initDatabase } from "@/db/init";
 import { SYNC_CONFIG } from "@/db/sync";
+import { LaunchAnimation } from "@/components/LaunchAnimation";
 import { SyncedStores } from "@/components/SyncedStores";
 
 // sonner-native 0.27.0 passes dependency arrays to useDerivedValue/useAnimatedStyle,
@@ -38,32 +38,35 @@ void requireOptionalNativeModule<{ setRTL: (rtl: boolean) => Promise<void> }>("L
   I18nManager.isRTL
 );
 
-// Held until the database has loaded the stores, so the first screen shows the saved budget and theme
+// Held until the database has loaded the stores, so the first screen shows the saved budget and theme.
+// LaunchAnimation hides it and plays from the same picture.
 SplashScreen.preventAutoHideAsync();
-// Cross-fade from the launch screen (dark background, app mark) into the first screen instead of a hard cut (#236). iOS only.
-setSplashOptions({ fade: true, duration: 250 });
 
 const TABS_OPTIONS = { headerShown: false };
 
 const ANDROID_TOOLBAR_HEIGHT = 56;
 
-/** Rendered once `initDatabase` has run. Waits a frame so the first screen is on screen before the splash goes, not a blank root view (#236). */
-function HideSplash() {
-  useEffect(() => {
-    requestAnimationFrame(() => SplashScreen.hideAsync());
-  }, []);
+/** Rendered once `initDatabase` has run */
+function DatabaseReady({ onReady }: { onReady: () => void }) {
+  useEffect(onReady, [onReady]);
   return null;
 }
 
 export default function RootLayout() {
+  const [ready, setReady] = useState(false);
+  const handleReady = useCallback(() => setReady(true), []);
+
   return (
-    <SQLiteProvider databaseName="paycheck-planner.db" onInit={initDatabase}>
-      <HideSplash />
-      <CloudSyncProvider config={SYNC_CONFIG}>
-        <SyncedStores />
-        <RootNavigator />
-      </CloudSyncProvider>
-    </SQLiteProvider>
+    <>
+      <SQLiteProvider databaseName="paycheck-planner.db" onInit={initDatabase}>
+        <DatabaseReady onReady={handleReady} />
+        <CloudSyncProvider config={SYNC_CONFIG}>
+          <SyncedStores />
+          <RootNavigator />
+        </CloudSyncProvider>
+      </SQLiteProvider>
+      <LaunchAnimation ready={ready} />
+    </>
   );
 }
 
