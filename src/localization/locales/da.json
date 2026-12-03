@@ -184,7 +184,8 @@
       "goal": "Opsparingsmål (valgfrit)",
       "goalPlaceholder": "f.eks. 1000",
       "goalHint": "Hver løn, hvor du markerer beløbet som afsat, tæller med i målet.",
-      "invalidGoal": "Indtast et gyldigt målbeløb."
+      "invalidGoal": "Indtast et gyldigt målbeløb.",
+      "invalidLink": "Indtast en webadresse, f.eks. example.com/pay."
     },
     "kind": {
       "bill": "Regning",

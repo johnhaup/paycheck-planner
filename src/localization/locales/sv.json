@@ -185,7 +185,8 @@
       "goal": "Sparmål (valfritt)",
       "goalPlaceholder": "t.ex. 1000",
       "goalHint": "Varje lön där du markerar avsättningen som avsatt räknas mot målet.",
-      "invalidGoal": "Ange ett giltigt målbelopp."
+      "invalidGoal": "Ange ett giltigt målbelopp.",
+      "invalidLink": "Ange en webbadress, till exempel example.com/pay."
     },
     "kind": {
       "bill": "Räkning",

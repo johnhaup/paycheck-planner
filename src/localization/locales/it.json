@@ -185,7 +185,8 @@
       "goal": "Obiettivo di risparmio (facoltativo)",
       "goalPlaceholder": "es. 1000",
       "goalHint": "Ogni stipendio in cui lo segni come accantonato conta per l'obiettivo.",
-      "invalidGoal": "Inserisci un obiettivo valido."
+      "invalidGoal": "Inserisci un obiettivo valido.",
+      "invalidLink": "Inserisci un indirizzo web, ad esempio example.com/pay."
     },
     "kind": {
       "bill": "Bolletta",

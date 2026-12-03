@@ -185,7 +185,8 @@
       "goal": "Cilj štednje (neobavezno)",
       "goalPlaceholder": "npr. 1000",
       "goalHint": "Svaka plaća na kojoj ga označite kao odvojeno računa se u cilj.",
-      "invalidGoal": "Unesite valjan iznos cilja."
+      "invalidGoal": "Unesite valjan iznos cilja.",
+      "invalidLink": "Unesite web-adresu, npr. example.com/pay."
     },
     "kind": {
       "bill": "Račun",

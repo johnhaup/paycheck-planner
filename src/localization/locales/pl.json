@@ -186,7 +186,8 @@
       "goal": "Cel oszczędności (opcjonalnie)",
       "goalPlaceholder": "np. 1000",
       "goalHint": "Każda wypłata, przy której oznaczysz ją jako odłożoną, liczy się do celu.",
-      "invalidGoal": "Wpisz prawidłową kwotę celu."
+      "invalidGoal": "Wpisz prawidłową kwotę celu.",
+      "invalidLink": "Wpisz adres strony, np. example.com/pay."
     },
     "kind": {
       "bill": "Rachunek",

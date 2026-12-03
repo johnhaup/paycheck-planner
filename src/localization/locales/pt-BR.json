@@ -184,7 +184,8 @@
       "goal": "Meta de economia (opcional)",
       "goalPlaceholder": "ex.: 1000",
       "goalHint": "Cada pagamento em que você marcar como reservada conta para a meta.",
-      "invalidGoal": "Digite uma meta válida."
+      "invalidGoal": "Digite uma meta válida.",
+      "invalidLink": "Digite um endereço da web, como example.com/pay."
     },
     "kind": {
       "bill": "Conta",

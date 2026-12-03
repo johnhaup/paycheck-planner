@@ -183,7 +183,8 @@
       "goal": "储蓄目标（可选）",
       "goalPlaceholder": "例如：1000",
       "goalHint": "每次将其标记为已预留的工资都会计入目标。",
-      "invalidGoal": "请输入有效的目标金额。"
+      "invalidGoal": "请输入有效的目标金额。",
+      "invalidLink": "请输入网址，例如 example.com/pay。"
     },
     "kind": {
       "bill": "账单",

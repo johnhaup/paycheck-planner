@@ -38,7 +38,7 @@ import { useProGate } from "@/hooks/useProGate";
 import { hapticSuccess, hapticWarning } from "@/utils/haptics";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 
-type Field = "payee" | "amount" | "goal" | "dueDay";
+type Field = "payee" | "amount" | "goal" | "link" | "dueDay";
 
 // A modal reads its own safe area: iPhone Duo centres it clear of the status column when unfolded
 export default function ExpenseFormScreen() {
@@ -209,6 +209,12 @@ function ExpenseForm() {
       return;
     }
 
+    const savedLink = isSetAside ? undefined : normalizeLink(link);
+    if (!isSetAside && link.trim() && !savedLink) {
+      refuse("link", t("expenses.form.invalidLink"));
+      return;
+    }
+
     const parsedDueDay = hasDueDay ? Number(dueDay.trim()) : undefined;
     if (parsedDueDay !== undefined && !(Number.isInteger(parsedDueDay) && parsedDueDay >= 1 && parsedDueDay <= 31)) {
       refuse("dueDay", t("expenses.form.dueDayRange"));
@@ -219,7 +225,7 @@ function ExpenseForm() {
       kind: isSetAside ? kind : undefined,
       payee: payee.trim(),
       amount: parsedAmount,
-      link: isSetAside ? undefined : normalizeLink(link),
+      link: savedLink,
       isRecurring: !isOneTime,
       incomeSourceId: selectedSourceId,
       // Every paycheck is written out under a due day: a due day with no schedule is a pre-HAU-417 bill
@@ -389,8 +395,10 @@ function ExpenseForm() {
           <AppFormSection key="link">
             <AppText variant="section" style={styles.label}>{t("expenses.form.link")}</AppText>
             <AppInput
+              ref={(el) => { inputRefs.current.link = el; }}
               value={link}
-              onChangeText={setLink}
+              onChangeText={editField("link", setLink)}
+              error={fieldError("link")}
               placeholder={t("expenses.form.linkPlaceholder")}
               keyboardType="url"
               autoCapitalize="none"

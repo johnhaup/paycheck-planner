@@ -186,7 +186,8 @@
       "goal": "Cilj varčevanja (neobvezno)",
       "goalPlaceholder": "npr. 1000",
       "goalHint": "Vsaka plača, pri kateri jo označite kot odloženo, šteje v cilj.",
-      "invalidGoal": "Vnesite veljaven znesek cilja."
+      "invalidGoal": "Vnesite veljaven znesek cilja.",
+      "invalidLink": "Vnesite spletni naslov, na primer example.com/pay."
     },
     "kind": {
       "bill": "Račun",

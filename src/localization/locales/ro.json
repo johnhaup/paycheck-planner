@@ -186,7 +186,8 @@
       "goal": "Obiectiv de economisire (opțional)",
       "goalPlaceholder": "ex. 1000",
       "goalHint": "Fiecare salariu la care o marchezi ca pusă deoparte contează pentru obiectiv.",
-      "invalidGoal": "Introdu o sumă validă pentru obiectiv."
+      "invalidGoal": "Introdu o sumă validă pentru obiectiv.",
+      "invalidLink": "Introdu o adresă web, de exemplu example.com/pay."
     },
     "kind": {
       "bill": "Factură",

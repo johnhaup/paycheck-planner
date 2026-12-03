@@ -183,7 +183,8 @@
       "goal": "儲蓄目標（選填）",
       "goalPlaceholder": "例如：1000",
       "goalHint": "每次將其標示為已預留的薪資都會計入目標。",
-      "invalidGoal": "請輸入有效的目標金額。"
+      "invalidGoal": "請輸入有效的目標金額。",
+      "invalidLink": "請輸入網址，例如 example.com/pay。"
     },
     "kind": {
       "bill": "帳單",

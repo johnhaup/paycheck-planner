@@ -183,7 +183,8 @@
       "goal": "Matlamat simpanan (pilihan)",
       "goalPlaceholder": "cth. 1000",
       "goalHint": "Setiap gaji yang anda tandakan telah disimpan dikira ke arah matlamat.",
-      "invalidGoal": "Masukkan jumlah matlamat yang sah."
+      "invalidGoal": "Masukkan jumlah matlamat yang sah.",
+      "invalidLink": "Masukkan alamat web, seperti example.com/pay."
     },
     "kind": {
       "bill": "Bil",

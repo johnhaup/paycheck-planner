@@ -183,7 +183,8 @@
       "goal": "貯金目標（任意）",
       "goalPlaceholder": "例：1000",
       "goalHint": "取り置き済みにした給料日ごとに目標へ加算されます。",
-      "invalidGoal": "有効な目標金額を入力してください。"
+      "invalidGoal": "有効な目標金額を入力してください。",
+      "invalidLink": "example.com/pay のようなウェブアドレスを入力してください。"
     },
     "kind": {
       "bill": "支払い",
