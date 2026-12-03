@@ -198,17 +198,19 @@ export function getDueDayInMonth(dueDay: number, date: Date): number {
 
 /**
  * The paycheck a bill due on `dueDay` lands on in the month of `date`: the source's last paycheck
- * on or before the due day, or the month's first paycheck when none is.
+ * on or before the due day, or the month's first paycheck when none is. In the source's first month
+ * a bill due before the first paycheck was due before the budget starts, so it lands on none.
  */
 export function getDueDayPaycheckDate(source: IncomeSource, dueDay: number, date: Date): Date | undefined {
   // Monthly and semi-monthly schedules would otherwise invent paychecks before the first one
   const firstPayDate = parseLocalDate(source.firstPayDate);
   const monthStart = startOfMonth(date);
-  const from = isAfter(firstPayDate, monthStart) ? firstPayDate : monthStart;
+  const isFirstMonth = isAfter(firstPayDate, monthStart);
+  const from = isFirstMonth ? firstPayDate : monthStart;
   const paychecks = getPaychecksThrough(source, from, endOfMonth(date));
   const due = getDueDayInMonth(dueDay, date);
   const onOrBefore = paychecks.filter((p) => p.date.getDate() <= due);
-  return (onOrBefore.at(-1) ?? paychecks[0])?.date;
+  return (onOrBefore.at(-1) ?? (isFirstMonth ? undefined : paychecks[0]))?.date;
 }
 
 /** "Due the 18th"; pass the paycheck's date to clamp 31 to that month's last day. */
