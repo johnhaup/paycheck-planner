@@ -185,7 +185,8 @@
       "goal": "Objectif d'épargne (facultatif)",
       "goalPlaceholder": "ex. : 1000",
       "goalHint": "Chaque paie où vous la marquez comme mise de côté compte pour l'objectif.",
-      "invalidGoal": "Saisissez un objectif valide."
+      "invalidGoal": "Saisissez un objectif valide.",
+      "invalidLink": "Saisissez une adresse web, par exemple example.com/pay."
     },
     "kind": {
       "bill": "Facture",

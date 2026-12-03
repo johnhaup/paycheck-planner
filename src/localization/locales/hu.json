@@ -185,7 +185,8 @@
       "goal": "Megtakarítási cél (nem kötelező)",
       "goalPlaceholder": "pl. 1000",
       "goalHint": "Minden fizetés, amelynél félretettként jelölöd, beleszámít a célba.",
-      "invalidGoal": "Adj meg érvényes célösszeget."
+      "invalidGoal": "Adj meg érvényes célösszeget.",
+      "invalidLink": "Adj meg egy webcímet, például example.com/pay."
     },
     "kind": {
       "bill": "Számla",

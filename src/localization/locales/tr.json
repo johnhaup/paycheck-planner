@@ -184,7 +184,8 @@
       "goal": "Birikim hedefi (isteğe bağlı)",
       "goalPlaceholder": "örn. 1000",
       "goalHint": "Ayrıldı olarak işaretlediğin her maaş hedefe sayılır.",
-      "invalidGoal": "Geçerli bir hedef tutarı gir."
+      "invalidGoal": "Geçerli bir hedef tutarı gir.",
+      "invalidLink": "example.com/pay gibi bir web adresi girin."
     },
     "kind": {
       "bill": "Fatura",

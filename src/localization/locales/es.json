@@ -184,7 +184,8 @@
       "goal": "Meta de ahorro (opcional)",
       "goalPlaceholder": "p. ej. 1000",
       "goalHint": "Cada cobro en el que lo marques como apartado suma a la meta.",
-      "invalidGoal": "Introduce una meta válida."
+      "invalidGoal": "Introduce una meta válida.",
+      "invalidLink": "Introduce una dirección web, como example.com/pay."
     },
     "kind": {
       "bill": "Factura",

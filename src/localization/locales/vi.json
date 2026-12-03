@@ -183,7 +183,8 @@
       "goal": "Mục tiêu tiết kiệm (tùy chọn)",
       "goalPlaceholder": "VD: 1000",
       "goalHint": "Mỗi kỳ lương bạn đánh dấu đã để dành sẽ được tính vào mục tiêu.",
-      "invalidGoal": "Nhập số tiền mục tiêu hợp lệ."
+      "invalidGoal": "Nhập số tiền mục tiêu hợp lệ.",
+      "invalidLink": "Nhập địa chỉ web, ví dụ example.com/pay."
     },
     "kind": {
       "bill": "Hóa đơn",

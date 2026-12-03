@@ -184,7 +184,8 @@
       "goal": "Sparziel (optional)",
       "goalPlaceholder": "z. B. 1000",
       "goalHint": "Jedes Gehalt, bei dem du die Rücklage als zurückgelegt markierst, zählt zum Ziel.",
-      "invalidGoal": "Gib einen gültigen Zielbetrag ein."
+      "invalidGoal": "Gib einen gültigen Zielbetrag ein.",
+      "invalidLink": "Gib eine Webadresse ein, z. B. example.com/pay."
     },
     "kind": {
       "bill": "Rechnung",

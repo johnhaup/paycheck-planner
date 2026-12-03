@@ -186,7 +186,8 @@
       "goal": "Cíl spoření (volitelné)",
       "goalPlaceholder": "např. 1000",
       "goalHint": "Každá výplata, kde ji označíte jako odloženou, se započítá do cíle.",
-      "invalidGoal": "Zadejte platnou cílovou částku."
+      "invalidGoal": "Zadejte platnou cílovou částku.",
+      "invalidLink": "Zadejte webovou adresu, například example.com/pay."
     },
     "kind": {
       "bill": "Účet",

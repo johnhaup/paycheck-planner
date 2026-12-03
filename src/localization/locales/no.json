@@ -184,7 +184,8 @@
       "goal": "Sparemål (valgfritt)",
       "goalPlaceholder": "f.eks. 1000",
       "goalHint": "Hver lønning der du merker avsetningen som satt av, teller mot målet.",
-      "invalidGoal": "Skriv inn et gyldig målbeløp."
+      "invalidGoal": "Skriv inn et gyldig målbeløp.",
+      "invalidLink": "Skriv inn en nettadresse, for eksempel example.com/pay."
     },
     "kind": {
       "bill": "Regning",

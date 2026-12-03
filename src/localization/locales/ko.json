@@ -183,7 +183,8 @@
       "goal": "저축 목표(선택)",
       "goalPlaceholder": "예: 1000",
       "goalHint": "따로 모음으로 표시한 급여마다 목표에 반영됩니다.",
-      "invalidGoal": "올바른 목표 금액을 입력하세요."
+      "invalidGoal": "올바른 목표 금액을 입력하세요.",
+      "invalidLink": "example.com/pay 같은 웹 주소를 입력하세요."
     },
     "kind": {
       "bill": "청구서",

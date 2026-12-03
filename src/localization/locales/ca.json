@@ -187,7 +187,8 @@
       "goal": "Objectiu d'estalvi (opcional)",
       "goalPlaceholder": "p. ex. 1000",
       "goalHint": "Cada cobrament on la marquis com a reservada compta per a l'objectiu.",
-      "invalidGoal": "Introdueix un objectiu vàlid."
+      "invalidGoal": "Introdueix un objectiu vàlid.",
+      "invalidLink": "Introdueix una adreça web, com ara example.com/pay."
     },
     "kind": {
       "bill": "Factura",

@@ -188,7 +188,8 @@
       "goal": "Savings goal (optional)",
       "goalPlaceholder": "e.g. 1000",
       "goalHint": "Each paycheck you mark as set aside counts toward the goal.",
-      "invalidGoal": "Enter a valid goal amount."
+      "invalidGoal": "Enter a valid goal amount.",
+      "invalidLink": "Enter a web address, like example.com/pay."
     },
     "kind": {
       "bill": "Bill",

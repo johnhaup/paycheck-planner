@@ -184,7 +184,8 @@
       "goal": "Spaardoel (optioneel)",
       "goalPlaceholder": "bijv. 1000",
       "goalHint": "Elk salaris waarop je de reservering als apart gezet markeert, telt mee voor het doel.",
-      "invalidGoal": "Voer een geldig doelbedrag in."
+      "invalidGoal": "Voer een geldig doelbedrag in.",
+      "invalidLink": "Voer een webadres in, zoals example.com/pay."
     },
     "kind": {
       "bill": "Rekening",

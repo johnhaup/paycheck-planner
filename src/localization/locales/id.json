@@ -183,7 +183,8 @@
       "goal": "Target tabungan (opsional)",
       "goalPlaceholder": "mis. 1000",
       "goalHint": "Setiap gaji yang Anda tandai sudah disisihkan dihitung ke target.",
-      "invalidGoal": "Masukkan jumlah target yang valid."
+      "invalidGoal": "Masukkan jumlah target yang valid.",
+      "invalidLink": "Masukkan alamat web, seperti example.com/pay."
     },
     "kind": {
       "bill": "Tagihan",
