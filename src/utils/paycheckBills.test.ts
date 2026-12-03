@@ -48,3 +48,31 @@ test("another source's paycheck or an unknown source has none of these bills", (
   expect(getPaycheckBills(budget, PAY_DATE, "other").assignedExpenses).toEqual([]);
   expect(getPaycheckBills(budget, "2026-12-11", "job").unpaidExpenseIds).toEqual(["rent"]);
 });
+
+// Bi-weekly from Fri 2026-12-26: Dec 26, Jan 9, Jan 23, Feb 6, Feb 20
+const firstOn26th: IncomeSource = { ...source, firstPayDate: "2026-12-26" };
+function dueDayBills(dueDay: number, payDate: string) {
+  const bill: Expense = { ...linked, dueDay };
+  return getPaycheckBills({ incomeSources: [firstOn26th], expenses: [bill], assignments: [] }, payDate, "job")
+    .assignedExpenses.map((e) => e.id);
+}
+
+test("in the income's first month a bill due before the first paycheck is on no paycheck", () => {
+  expect(dueDayBills(18, "2026-12-26")).toEqual([]);
+});
+
+test("from the next month the bill lands on the last paycheck on or before its due day", () => {
+  expect(dueDayBills(18, "2027-01-09")).toEqual(["rent"]);
+  expect(dueDayBills(18, "2027-01-23")).toEqual([]);
+  expect(dueDayBills(18, "2027-02-06")).toEqual(["rent"]);
+});
+
+test("a due day on or after the first pay date still lands on the first paycheck", () => {
+  expect(dueDayBills(26, "2026-12-26")).toEqual(["rent"]);
+  expect(dueDayBills(31, "2026-12-26")).toEqual(["rent"]);
+});
+
+test("after the first month, a due day before every paycheck still falls back to the month's first one", () => {
+  // Jan 9 and Jan 23; nothing on or before the 3rd
+  expect(dueDayBills(3, "2027-01-09")).toEqual(["rent"]);
+});
