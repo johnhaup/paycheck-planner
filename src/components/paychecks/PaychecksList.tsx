@@ -51,7 +51,7 @@ export function PaychecksList({
 }: Props) {
   const t = useT();
   const { isPro, openPaywall } = useProGate();
-  const { list, scrollHandler, handleScrollToTop, handleListLayout } = scroll;
+  const { list, scrollHandler, handleScrollToTop, handleListLayout, handleContentSizeChange } = scroll;
 
   // Each month's title scrolls with its first card
   const renderItem = useCallback(
@@ -127,6 +127,7 @@ export function PaychecksList({
         removeClippedSubviews={false}
         onScrollToTop={handleScrollToTop}
         onLayout={handleListLayout}
+        onContentSizeChange={handleContentSizeChange}
         contentInsetAdjustmentBehavior="automatic"
         // The top of a large-title list is a negative offset, which a scroll command would otherwise clamp to 0
         scrollToOverflowEnabled
