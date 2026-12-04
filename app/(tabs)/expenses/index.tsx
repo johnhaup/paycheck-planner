@@ -62,7 +62,7 @@ function keyExtractor(line: ExpenseLine) {
 
 function renderSectionHeader({ section }: { section: SectionListData<ExpenseLine, LineSection> }) {
   // The wide layout draws each header inside its column
-  return section.title ? <AppSectionHeader title={section.title} trailing={section.total} /> : null;
+  return section.title ? <AppSectionHeader title={section.title} trailing={section.total} inline /> : null;
 }
 
 /** Sections stay whole and in order; each goes to the column that is shorter so far */
