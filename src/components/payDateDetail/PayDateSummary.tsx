@@ -105,7 +105,7 @@ export function PayDateSummary({
             <AppCountUpText
               variant="meta"
               color="destructive"
-              style={stacked ? undefined : styles.shrink}
+              style={stacked ? undefined : styles.shortText}
               amounts={remainingAmounts}
               render={renderShort}
             />
@@ -149,8 +149,10 @@ const styles = StyleSheet.create({
   metaStacked: {
     alignItems: "flex-start",
   },
+  shortText: {
+    flex: 1,
+  },
   shortRow: {
-    alignSelf: "flex-start",
     flexDirection: "row",
     alignItems: "center",
     gap: MEASUREMENTS.spacing.md,
