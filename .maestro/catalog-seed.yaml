@@ -218,10 +218,7 @@ name: catalog-seed
     visible: "Delete"
     timeout: 15000
 - waitForAnimationToEnd
-# Add, by position: with the keyboard up the button's accessibility frame stays where it was
-# before the form moved, under the tab bar, and a tap by its text opens the Expenses tab.
-- tapOn:
-    point: 71%, 61%
+- tapOn: "Add"
 - extendedWaitUntil:
     visible: "Remove Car repair"
     timeout: 15000
