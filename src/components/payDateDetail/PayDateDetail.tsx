@@ -348,6 +348,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
           contentContainerStyle={contentStyle}
           renderScrollComponent={renderScrollComponent}
           keyboardShouldPersistTaps="handled"
+          contentInsetAdjustmentBehavior="automatic"
         />
       </LayoutAnimationConfig>
     </>
