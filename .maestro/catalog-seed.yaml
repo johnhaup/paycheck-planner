@@ -178,17 +178,23 @@ name: catalog-seed
     visible: "[A-Z]{3}, [0-9]+, Mesa Health.*"
     timeout: 10000
 
-# The next Brightline paycheck (the sample has two of its bills paid): the set-aside put away, and a one-time Car repair
+# The Brightline paycheck after that Mesa Health one: the set-aside put away, and a one-time Car repair
 # big enough to leave it short on any day ($1,980 pay, $620 or more already on it).
+# Rows scrolled under the pinned header stay in the accessibility tree (#257), so index 0 alone can be
+# one of them and the tap lands on a pill (#274). The pills' own bounds reach the top of the screen,
+# so `below:` them does not help either. The anchor is the bill just paid on the Mesa Health
+# paycheck: the only Rent or Phone row marked paid, on screen since Back.
 - scrollUntilVisible:
     element:
       text: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+      below: "Mark (Rent|Phone) unpaid"
       index: 0
     direction: DOWN
     centerElement: true
     timeout: 15000
 - tapOn:
     text: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+    below: "Mark (Rent|Phone) unpaid"
     index: 0
 - extendedWaitUntil:
     visible: "This paycheck"
