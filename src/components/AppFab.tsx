@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo } from "react";
 import { Platform, Pressable, StyleSheet } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSequence, withSpring, withTiming } from "react-native-reanimated";
 import { useIsFocused } from "expo-router";
+import { useKeyboardState } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useGutters } from "@/hooks/useGutters";
@@ -37,7 +38,9 @@ export function AppFab({ accessibilityLabel, onPress, pro }: Props) {
   // Native tabs keep every tab mounted, so the FAB follows its screen's focus: it bounces in when the
   // tab (or the screen under a closing sheet) comes to the front and bounces out when it leaves.
   // Reanimated skips to the end value when Reduce Motion is on.
-  const isFocused = useIsFocused();
+  // It also leaves while the keyboard is up: its glow would show through the translucent keys.
+  const keyboardVisible = useKeyboardState((state) => state.isVisible);
+  const isFocused = useIsFocused() && !keyboardVisible;
   const scale = useSharedValue(0);
   // Shrinks while held and pops back on release
   const pressScale = useSharedValue(1);
