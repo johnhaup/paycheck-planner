@@ -1,13 +1,20 @@
 appId: com.johnhaup.paycheckplanner
 name: catalog-04-paychecks-month-ahead
-# Another month picked in the chart: the list jumps there and Go to this month appears.
+# Another month picked in the chart: the list jumps there, its rows under the collapsed pills
+# with that month selected. Go to this month is not in the shot: it sits in the hero, which
+# shows only at the top of the list since #257.
 ---
 - runFlow: ../steps/catalog-open.yaml
 - tapOn:
     text: "[A-Za-z]+( [0-9]{4})?, -?\\$[^,]+ left"
     index: 2
 - extendedWaitUntil:
-    visible: "Go to this month"
+    visible:
+      text: "[A-Za-z]+( [0-9]{4})?, -?\\$[^,]+ left"
+      selected: true
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "(?i)[A-Za-z]+( [0-9]{4})? paychecks"
     timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: 04-paychecks-month-ahead
