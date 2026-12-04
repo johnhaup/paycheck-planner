@@ -3,16 +3,14 @@ name: catalog-16-move-bill
 # The Move a bill sheet, opened from the short paycheck.
 ---
 - runFlow: ../steps/catalog-open.yaml
-- scrollUntilVisible:
-    element:
-      text: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
-      index: 0
-    direction: DOWN
-    centerElement: true
+# The seed leaves the Dec 18 Brightline paycheck short, not the first one: the hero's short line
+# scrolls the list to it.
+- tapOn: ".*is short by.*"
+- extendedWaitUntil:
+    visible: "[A-Z]{3}, [0-9]+, Brightline Co\\..*-.* left"
     timeout: 15000
-- tapOn:
-    text: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
-    index: 0
+- waitForAnimationToEnd
+- tapOn: "[A-Z]{3}, [0-9]+, Brightline Co\\..*-.* left"
 - extendedWaitUntil:
     visible: "This paycheck"
     timeout: 10000
