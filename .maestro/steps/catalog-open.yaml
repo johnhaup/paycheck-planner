@@ -14,4 +14,9 @@ appId: com.johnhaup.paycheckplanner
 - extendedWaitUntil:
     visible: ".* · left over"
     timeout: 60000
+# The screen is in the accessibility tree under the launch animation's cover; wait for the cover
+- extendedWaitUntil:
+    notVisible:
+      id: launch-overlay
+    timeout: 15000
 - waitForAnimationToEnd
