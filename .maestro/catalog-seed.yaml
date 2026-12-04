@@ -18,6 +18,11 @@ name: catalog-seed
 - extendedWaitUntil:
     visible: "Try with sample data"
     timeout: 60000
+# The welcome screen is in the accessibility tree under the launch animation's cover
+- extendedWaitUntil:
+    notVisible:
+      id: launch-overlay
+    timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: 00-welcome
 - tapOn: "Income"

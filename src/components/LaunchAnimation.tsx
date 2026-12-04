@@ -155,11 +155,14 @@ export function LaunchAnimation({ ready }: { ready: boolean }) {
   return (
     <Animated.View
       style={[styles.cover, coverStyle]}
+      testID="launch-overlay"
       pointerEvents="none"
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
     >
-      <Animated.View style={[styles.mark, markStyle]}>
+      <Animated.View
+        style={[styles.mark, markStyle]}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      >
         <Svg width={MARK_SIZE} height={MARK_SIZE} viewBox={MARK_VIEW_BOX}>
           <G transform={STUB_TURN}>
             <Rect width={560} height={724} rx={56} fill={PAPER} />
