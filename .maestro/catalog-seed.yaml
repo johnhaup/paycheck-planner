@@ -173,8 +173,9 @@ name: catalog-seed
     visible: "Mark (Rent|Phone) unpaid"
     timeout: 15000
 - tapOn: "Back"
+# Back on the list where it was, scrolled under the pinned pills, so the hero is away (#257)
 - extendedWaitUntil:
-    visible: ".* · left over"
+    visible: "[A-Z]{3}, [0-9]+, Mesa Health.*"
     timeout: 10000
 
 # The next Brightline paycheck (the sample has two of its bills paid): the set-aside put away, and a one-time Car repair

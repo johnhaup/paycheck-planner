@@ -78,6 +78,27 @@ env:
           rightOf: "\\d{1,2}:\\d{2}.*"
           leftOf: "Settings"
           above: ".* · left over"
+      # The header lies over the list, not in it: a vertical drag that starts on the chart
+      # scrolls the list and collapses the title, and one on the pinned pills scrolls it back (#270)
+      - swipe:
+          start: 50%, 45%
+          end: 50%, 15%
+          duration: 400
+      - waitForAnimationToEnd
+      - assertNotVisible: ".* · left over"
+      - assertVisible:
+          text: "Paychecks"
+          rightOf: "\\d{1,2}:\\d{2}.*"
+          leftOf: "Settings"
+          selected: false
+      - swipe:
+          start: 50%, 17%
+          end: 50%, 80%
+      - swipe:
+          start: 50%, 17%
+          end: 50%, 80%
+      - waitForAnimationToEnd
+      - assertVisible: ".* · left over"
       - swipe:
           start: 50%, 65%
           end: 50%, 15%

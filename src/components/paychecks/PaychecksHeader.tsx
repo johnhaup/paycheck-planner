@@ -1,6 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, StyleSheet, View, type LayoutChangeEvent } from "react-native";
+import {
+  Pressable,
+  StyleSheet,
+  View,
+  type LayoutChangeEvent,
+} from "react-native";
 import Animated, { useAnimatedReaction } from "react-native-reanimated";
+import { GestureDetector } from "react-native-gesture-handler";
 import { scheduleOnRN } from "react-native-worklets";
 import { format } from "date-fns";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -39,7 +45,15 @@ interface Props {
  * UI thread; React state here holds only its text, the month it describes. That state lives in this
  * component so a month change re-renders the header, never the rows.
  */
-export function PaychecksHeader({ scroll, months, rows, homeIndex, homeTarget, paddingLeft, paddingRight }: Props) {
+export function PaychecksHeader({
+  scroll,
+  months,
+  rows,
+  homeIndex,
+  homeTarget,
+  paddingLeft,
+  paddingRight,
+}: Props) {
   const colors = useColors();
   const t = useT();
   const { format: formatMoney } = useMoneyFormat();
@@ -48,14 +62,18 @@ export function PaychecksHeader({ scroll, months, rows, homeIndex, homeTarget, p
   const [monthKey, setMonthKey] = useState<string | undefined>(undefined);
 
   const homeMonth = rows[homeIndex]?.month;
-  const selectedMonth = months.find((m) => m.key === monthKey) ?? homeMonth ?? months[0];
+  const selectedMonth =
+    months.find((m) => m.key === monthKey) ?? homeMonth ?? months[0];
   const isAwayFromToday = selectedMonth !== homeMonth;
 
   // The HAU-440 floor: the summary never shrinks while the data stays the same, at one width (HAU-625)
   const [floor, setFloor] = useState({ months, width: 0, height: 0 });
   if (floor.months !== months) setFloor({ months, width: 0, height: 0 });
 
-  const handleTopMonth = useCallback((index: number) => setMonthKey(months[index]?.key), [months]);
+  const handleTopMonth = useCallback(
+    (index: number) => setMonthKey(months[index]?.key),
+    [months],
+  );
 
   // A drag names the month at the top; a tapped scroll has named its month already and passes the rest
   useAnimatedReaction(
@@ -63,7 +81,7 @@ export function PaychecksHeader({ scroll, months, rows, homeIndex, homeTarget, p
     (index, previous) => {
       if (index >= 0 && index !== previous) scheduleOnRN(handleTopMonth, index);
     },
-    [handleTopMonth]
+    [handleTopMonth],
   );
 
   const scrollToRowIndex = useCallback(
@@ -73,12 +91,13 @@ export function PaychecksHeader({ scroll, months, rows, homeIndex, homeTarget, p
       setMonthKey(row.month.key);
       scrollToRow(row.paycheck.key, row.monthIndex);
     },
-    [rows, scrollToRow]
+    [rows, scrollToRow],
   );
 
   const handleSelectMonth = useCallback(
-    (key: string) => scrollToRowIndex(rows.findIndex((row) => row.month.key === key)),
-    [rows, scrollToRowIndex]
+    (key: string) =>
+      scrollToRowIndex(rows.findIndex((row) => row.month.key === key)),
+    [rows, scrollToRowIndex],
   );
 
   const handleTodayPress = useCallback(() => {
@@ -91,23 +110,34 @@ export function PaychecksHeader({ scroll, months, rows, homeIndex, homeTarget, p
   const handleSummaryLayout = useCallback((event: LayoutChangeEvent) => {
     const { width, height } = event.nativeEvent.layout;
     setFloor((current) => {
-      if (width === current.width) return height > current.height ? { ...current, height } : current;
+      if (width === current.width)
+        return height > current.height ? { ...current, height } : current;
       // A fold lays the header out at a passing narrow width on its way to the new one (iPhone Duo), where
       // its text wraps and it grows. At a new width a height no taller than the old floor may be the floor
       // itself: drop it and measure again (HAU-625).
-      return { ...current, width, height: height > current.height ? height : 0 };
+      return {
+        ...current,
+        width,
+        height: height > current.height ? height : 0,
+      };
     });
   }, []);
 
   // The first short paycheck still to come, outside the month on screen if there is one; the chart's
   // red bar is easy to miss. The line shows whichever month is on screen, so the header keeps its height.
   const shortIndex = useMemo(() => {
-    const isShortAhead = (row: PaycheckRow, index: number) => index >= homeIndex && row.paycheck.remaining < 0;
-    const elsewhere = rows.findIndex((row, index) => isShortAhead(row, index) && row.month !== selectedMonth);
+    const isShortAhead = (row: PaycheckRow, index: number) =>
+      index >= homeIndex && row.paycheck.remaining < 0;
+    const elsewhere = rows.findIndex(
+      (row, index) => isShortAhead(row, index) && row.month !== selectedMonth,
+    );
     return elsewhere >= 0 ? elsewhere : rows.findIndex(isShortAhead);
   }, [rows, homeIndex, selectedMonth]);
   const short = rows[shortIndex];
-  const handleShowShort = useCallback(() => scrollToRowIndex(shortIndex), [scrollToRowIndex, shortIndex]);
+  const handleShowShort = useCallback(
+    () => scrollToRowIndex(shortIndex),
+    [scrollToRowIndex, shortIndex],
+  );
   const shortLabel = short
     ? t("paychecks.shortAhead", {
         date: formatShortDate(short.paycheck.date),
@@ -118,23 +148,36 @@ export function PaychecksHeader({ scroll, months, rows, homeIndex, homeTarget, p
 
   const heroMetaAmounts = useMemo(
     () => [selectedMonth?.income ?? 0, selectedMonth?.assigned ?? 0],
-    [selectedMonth?.income, selectedMonth?.assigned]
+    [selectedMonth?.income, selectedMonth?.assigned],
   );
   const renderHeroMeta = useCallback(
     ([income, assigned]: readonly number[]) =>
-      t("paychecks.heroMeta", { income: formatMoney(income), assigned: formatMoney(assigned) }),
-    [t, formatMoney]
+      t("paychecks.heroMeta", {
+        income: formatMoney(income),
+        assigned: formatMoney(assigned),
+      }),
+    [t, formatMoney],
   );
 
   const containerStyle = useMemo(
     () => [styles.container, { paddingLeft, paddingRight }, scroll.headerStyle],
-    [paddingLeft, paddingRight, scroll.headerStyle]
+    [paddingLeft, paddingRight, scroll.headerStyle],
   );
-  const headerStyle = useMemo(() => [styles.header, { backgroundColor: colors.screenBackground }], [colors]);
-  const summaryFloorStyle = useMemo(() => ({ minHeight: floor.height }), [floor.height]);
+  const headerStyle = useMemo(
+    () => [styles.header, { backgroundColor: colors.screenBackground }],
+    [colors],
+  );
+  const summaryFloorStyle = useMemo(
+    () => ({ minHeight: floor.height }),
+    [floor.height],
+  );
   const dividerStyle = useMemo(
-    () => [styles.divider, { backgroundColor: colors.border }, scroll.dividerStyle],
-    [colors, scroll.dividerStyle]
+    () => [
+      styles.divider,
+      { backgroundColor: colors.border },
+      scroll.dividerStyle,
+    ],
+    [colors, scroll.dividerStyle],
   );
 
   // Without the header the list has no room to keep for it
@@ -142,48 +185,77 @@ export function PaychecksHeader({ scroll, months, rows, homeIndex, homeTarget, p
 
   if (!selectedMonth) return null;
 
-  // Only the controls take touches: a drag anywhere else on the header scrolls the list under it
+  // Only the controls take touches: a vertical drag on them scrolls the list through `headerPan`, and a drag
+  // anywhere else on the header falls through to the list under it
   return (
     <Animated.View style={containerStyle} pointerEvents="box-none">
-      <View style={headerStyle} pointerEvents="box-none" onLayout={scroll.handleHeaderLayout}>
-        <Animated.View style={scroll.summaryStyle} pointerEvents="box-none">
-          <View style={summaryFloorStyle} onLayout={handleSummaryLayout} pointerEvents="box-none">
-            <View style={styles.heroLabelRow} pointerEvents="box-none">
-              <View style={styles.heroLabel} pointerEvents="none">
-                <AppText variant="meta">{t("paychecks.leftAfterBills", { month: selectedMonth.longLabel })}</AppText>
+      <GestureDetector gesture={scroll.headerPan}>
+        <View
+          style={headerStyle}
+          pointerEvents="box-none"
+          onLayout={scroll.handleHeaderLayout}
+        >
+          <Animated.View style={scroll.summaryStyle} pointerEvents="box-none">
+            <View
+              style={summaryFloorStyle}
+              onLayout={handleSummaryLayout}
+              pointerEvents="box-none"
+            >
+              <View style={styles.heroLabelRow} pointerEvents="box-none">
+                <View style={styles.heroLabel} pointerEvents="none">
+                  <AppText variant="meta">
+                    {t("paychecks.leftAfterBills", {
+                      month: selectedMonth.longLabel,
+                    })}
+                  </AppText>
+                </View>
+                {isAwayFromToday ? (
+                  <Pressable
+                    style={DIM_ON_PRESS}
+                    onPress={handleTodayPress}
+                    hitSlop={MEASUREMENTS.hitSlop}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("paychecks.goToThisMonth")}
+                  >
+                    <Ionicons
+                      name="today-outline"
+                      size={TODAY_ICON_SIZE}
+                      color={colors.primaryText}
+                    />
+                  </Pressable>
+                ) : null}
               </View>
-              {isAwayFromToday ? (
-                <Pressable
-                  style={DIM_ON_PRESS}
-                  onPress={handleTodayPress}
-                  hitSlop={MEASUREMENTS.hitSlop}
-                  accessibilityRole="button"
-                  accessibilityLabel={t("paychecks.goToThisMonth")}
-                >
-                  <Ionicons name="today-outline" size={TODAY_ICON_SIZE} color={colors.primaryText} />
-                </Pressable>
-              ) : null}
+              <View pointerEvents="none">
+                <AppHeroAmount amount={selectedMonth.remaining} />
+                <AppCountUpText
+                  variant="meta"
+                  style={styles.heroMeta}
+                  amounts={heroMetaAmounts}
+                  render={renderHeroMeta}
+                />
+              </View>
             </View>
-            <View pointerEvents="none">
-              <AppHeroAmount amount={selectedMonth.remaining} />
-              <AppCountUpText variant="meta" style={styles.heroMeta} amounts={heroMetaAmounts} render={renderHeroMeta} />
-            </View>
+            <ShortfallLine
+              label={shortLabel}
+              onPress={handleShowShort}
+              collapse={scroll.collapse}
+              floorKey={months}
+            />
+          </Animated.View>
+          <View style={styles.chart} pointerEvents="box-none">
+            <MonthBarChart
+              months={months}
+              selectedKey={selectedMonth.key}
+              currentKey={format(new Date(), "yyyy-MM")}
+              onSelect={handleSelectMonth}
+              onLockedPress={isPro ? undefined : openPaywall}
+              collapse={scroll.collapse}
+              monthProgress={monthProgress}
+            />
           </View>
-          <ShortfallLine label={shortLabel} onPress={handleShowShort} collapse={scroll.collapse} floorKey={months} />
-        </Animated.View>
-        <View style={styles.chart} pointerEvents="box-none">
-          <MonthBarChart
-            months={months}
-            selectedKey={selectedMonth.key}
-            currentKey={format(new Date(), "yyyy-MM")}
-            onSelect={handleSelectMonth}
-            onLockedPress={isPro ? undefined : openPaywall}
-            collapse={scroll.collapse}
-            monthProgress={monthProgress}
-          />
+          <Animated.View style={dividerStyle} pointerEvents="none" />
         </View>
-        <Animated.View style={dividerStyle} pointerEvents="none" />
-      </View>
+      </GestureDetector>
     </Animated.View>
   );
 }

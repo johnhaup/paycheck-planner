@@ -127,7 +127,9 @@ export default function PaychecksScreen() {
   // screen without a large title (no top inset: iPhone Duo folded or on its side; regular width: Duo
   // unfolded), so there the header pins against the list's own top edge (HAU-357, HAU-568).
   const pinTop = Platform.OS === "ios" && insets.top > 0 && !columns ? insets.top + NAV_BAR_HEIGHT : 0;
-  const scroll = usePaycheckScroll({ rows, pinTop, homeMonthIndex: homeRow?.monthIndex ?? 0 });
+  const scroll = usePaycheckScroll({ rows, pinTop, homeMonthIndex: homeRow?.monthIndex ?? 0,
+    bottomInset: insets.bottom,
+  });
   const { open, swapFade } = scroll;
 
   const handleAddIncome = useCallback(() => {
