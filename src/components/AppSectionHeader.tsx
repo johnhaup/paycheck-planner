@@ -7,9 +7,11 @@ import { AppWordWrapText } from "@/components/AppWordWrapText";
 interface Props {
   title: string;
   trailing?: string;
+  /** The total follows the title instead of sitting at the far edge, clear of a floating button */
+  inline?: boolean;
 }
 
-export function AppSectionHeader({ title, trailing }: Props) {
+export function AppSectionHeader({ title, trailing, inline }: Props) {
   const stacked = useAccessibilityTextSize();
 
   // Android keeps a text view's old line breaks when new text is laid out wider than the old one
@@ -17,7 +19,7 @@ export function AppSectionHeader({ title, trailing }: Props) {
   // changes with the language, so a new title gets a new text view.
 
   return (
-    <View style={stacked ? [styles.header, styles.headerStacked] : styles.header}>
+    <View style={[styles.header, inline && styles.headerInline, stacked && styles.headerStacked]}>
       {stacked ? (
         <AppWordWrapText key={title} variant="section">{title}</AppWordWrapText>
       ) : (
@@ -37,6 +39,9 @@ const styles = StyleSheet.create({
     marginTop: MEASUREMENTS.spacing.xxl,
     marginBottom: MEASUREMENTS.spacing.md + 2,
     paddingHorizontal: MEASUREMENTS.spacing.xs,
+  },
+  headerInline: {
+    justifyContent: "flex-start",
   },
   headerStacked: {
     flexDirection: "column",
