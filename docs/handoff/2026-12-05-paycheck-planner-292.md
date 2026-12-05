@@ -22,7 +22,9 @@
   the bar with a clear gap. Before the change the same steps left the row cut by the bar.
 - After the close, Cancel closes the form and stays on the pay date; Add (payee T, 42) adds "T $42.00"
   under This paycheck and stays on the pay date. Number pad up: Add by label adds the expense.
-- `.maestro/qa/` and `bunx tsc --noEmit` / `bun run lint`: see the PR.
+- `bunx tsc --noEmit`, `bun run lint` clean. `.maestro/qa/`: 5/6 pass; `expenses` fails at its XXXL
+  text-size relaunch (`".* paychecks"` is below the fold on Paychecks). It fails the same with
+  `main`'s code; filed as its own ticket (Expenses flow text-size relaunch).
 
 ## Not verified
 - Android (the keyboard props are the same on Android; layout mode is what HAU-891 uses there too).
