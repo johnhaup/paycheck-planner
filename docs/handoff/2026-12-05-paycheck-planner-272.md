@@ -13,7 +13,9 @@
   tablet shots, no video.
 - Uploaded with a throwaway script modelled on expo-local-ship's `uploadPlayImages` (it only does phone shots):
   icon + feature graphic on en-US, and in every listing language the current 7 phone, 5 seven-inch and 5 ten-inch
-  framed shots (`LOCALES=all bun store:play frame` makes the non-en-US sets; they are gitignored).
+  framed shots (`LOCALES=all bun store:play frame` makes the non-en-US sets; they are gitignored). 49 languages;
+  `or-IN` has no Play listing. Read back: icon and phone shots match the repo files by sha256; Play stores the
+  feature graphic re-encoded (different hash, new icon).
 - Not uploaded: the promo video. Play takes only a YouTube URL; uploading to YouTube needs John's account (paycheck-planner-287).
 
 ## Launcher icon (emulator `runner`, API 35, Pixel launcher, store demo Release APK)
@@ -30,3 +32,4 @@
 
 ## Pitfalls
 - A Play edit is deleted when any other edit on the app commits ("This Edit has been deleted"); just retry.
+- About 1 min per locale sequentially for 17 images; 8 locales in parallel in one edit took ~10 min for all 50.
