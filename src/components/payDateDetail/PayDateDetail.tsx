@@ -23,8 +23,8 @@ import { MarkAllPaidButton, markAllPaidHeaderRight } from "@/components/payDateD
 import { usePaycheckBills } from "@/hooks/usePaycheckBills";
 import { billsFirst } from "@/utils/paycheckBills";
 import { getPayAmount } from "@/utils/paycheckMonths";
+import { askForReview, isAssignmentPaid } from "@/services/reviewPrompt";
 import { useProGate } from "@/hooks/useProGate";
-import { useReviewPrompt } from "@/hooks/useReviewPrompt";
 import type { Expense } from "@/types";
 import { LayoutAnimationConfig } from "react-native-reanimated";
 import { AppAnimatedListCell } from "@/components/AppAnimatedListCell";
@@ -76,7 +76,6 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   const autoMarkPaid = useThemeStore((s) => s.autoMarkPaidOnLinkTap);
   // Changing one paycheck's bill or pay amount is Pro
   const { gate } = useProGate();
-  useReviewPrompt(`${sourceId}|${payDate}`);
 
   const { incomeSource, assignedExpenseIds, linkedExpenseIds, assignedExpenses, unpaidExpenseIds } =
     usePaycheckBills(payDate, sourceId);
@@ -101,12 +100,9 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   const handleTogglePaid = useCallback(
     (expenseId: string) => {
       const entry = assignedExpenseIds.get(expenseId);
-      if (entry) {
-        togglePaid(entry.assignmentId);
-      } else {
-        const id = assignExpense(expenseId, payDate, sourceId);
-        togglePaid(id);
-      }
+      const id = entry?.assignmentId ?? assignExpense(expenseId, payDate, sourceId);
+      togglePaid(id);
+      if (!entry?.paid) askForReview("bill-paid", () => isAssignmentPaid(id));
     },
     [assignedExpenseIds, togglePaid, assignExpense, payDate, sourceId]
   );

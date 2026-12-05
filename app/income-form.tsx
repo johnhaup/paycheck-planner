@@ -21,6 +21,8 @@ import { formatPayDate, parseLocalDate } from "@/utils/payDates";
 import type { PayFrequency } from "@/types";
 import { hapticSuccess, hapticWarning } from "@/utils/haptics";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
+import { askForReview, isSetUp } from "@/services/reviewPrompt";
+import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
 
 type Field = "name" | "payAmount" | "semiDay1" | "semiDay2";
 
@@ -124,7 +126,9 @@ function IncomeForm() {
     if (existing) {
       updateIncomeSource(existing.id, data);
     } else {
+      const before = budgetSize(useStore.getState());
       addIncomeSource(data);
+      if (finishesSetup(before, budgetSize(useStore.getState()))) askForReview("setup-finished", isSetUp);
     }
     hapticSuccess();
     router.back();

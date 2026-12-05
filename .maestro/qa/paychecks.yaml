@@ -249,6 +249,8 @@ env:
 - extendedWaitUntil:
     visible: "Mark Internet unpaid"
     timeout: 15000
+# Marking a bill paid asks for a rating (#299)
+- runFlow: ../steps/rating-sheet.yaml
 - tapOn: "Mark Internet unpaid"
 - extendedWaitUntil:
     visible: "Mark Internet paid"
@@ -283,6 +285,8 @@ env:
           when:
             true: ${!output.undone}
           commands:
+            # Every bill stayed paid, so the rating sheet was asked for (#299)
+            - runFlow: ../steps/rating-sheet.yaml
             - tapOn:
                 text: "Mark .* unpaid"
                 index: 0

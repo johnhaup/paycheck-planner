@@ -27,10 +27,6 @@ export const SETTINGS_STORES = {
     legacyKey: "paycheck-planner-pro",
     fields: { isPro: "pro" },
   },
-  review: {
-    legacyKey: "paycheck-planner-review",
-    fields: { openDays: "review.openDays", askedVersion: "review.askedVersion", askedAt: "review.askedAt" },
-  },
 } as const satisfies Record<string, { legacyKey: string; fields: Record<string, string> }>;
 
 export type SettingsStoreName = keyof typeof SETTINGS_STORES;

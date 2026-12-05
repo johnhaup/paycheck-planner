@@ -11,7 +11,6 @@ import { useProStore } from "@/services/pro";
 import { useStore } from "@/store";
 import { syncLayoutDirection, useLocaleStore } from "@/stores/localeStore";
 import { useNotificationStore } from "@/stores/notificationStore";
-import { useReviewStore } from "@/stores/reviewStore";
 import { useThemeStore } from "@/stores/themeStore";
 
 const SETTINGS_STORE_APIS: Record<SettingsStoreName, StoreApi<object>> = {
@@ -19,7 +18,6 @@ const SETTINGS_STORE_APIS: Record<SettingsStoreName, StoreApi<object>> = {
   notifications: useNotificationStore,
   locale: useLocaleStore,
   pro: useProStore,
-  review: useReviewStore,
 };
 
 let unsubscribers: (() => void)[] = [];
