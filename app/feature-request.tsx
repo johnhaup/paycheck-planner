@@ -74,17 +74,23 @@ export default function FeatureRequestScreen() {
     setError(ERRORS[result]);
   }, [text, localeTag, t, router]);
 
+  // Android lifts the sheet itself by the keyboard minus the navigation bar, but its top stops at the
+  // status bar plus the navigation bar's height (react-native-screens' SheetAnimationCoordinator). So
+  // with the keyboard up the sheet may be at most window - keyboard - top inset tall, its bottom
+  // padding sliding behind the keyboard; taller (large text) it would leave Send under the keyboard.
+  const keyboardSpace =
+    isAndroid && keyboardHeight > 0 ? keyboardHeight - MEASUREMENTS.spacing.lg : keyboardHeight;
+
   const containerStyle = useMemo(
     () => [
       styles.container,
       {
         backgroundColor: colors.modalBackground,
-        // Android lifts the sheet itself, so the window is not shortened by the keyboard there
-        maxHeight: windowHeight - (isAndroid ? 0 : keyboardHeight) - topInset - MEASUREMENTS.spacing.lg,
+        maxHeight: windowHeight - keyboardSpace - topInset - MEASUREMENTS.spacing.lg,
       },
       isAndroid || keyboardHeight === 0 ? bottomPadding : undefined,
     ],
-    [colors, windowHeight, keyboardHeight, topInset, bottomPadding]
+    [colors, windowHeight, keyboardSpace, topInset, keyboardHeight, bottomPadding]
   );
 
   // A few lines at any text size; longer text scrolls inside the field
