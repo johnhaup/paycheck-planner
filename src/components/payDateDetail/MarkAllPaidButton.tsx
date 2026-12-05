@@ -6,7 +6,8 @@ import { usePaycheckBills } from "@/hooks/usePaycheckBills";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { dimOnPress } from "@/constants/press";
 import { AppText } from "@/components/AppText";
-import { withUndo } from "@/utils/undo";
+import { UNDO_TOAST_MS, withUndo } from "@/utils/undo";
+import { arePaidOnPaycheck, askForReview } from "@/services/reviewPrompt";
 
 // "Mark all paid" is 33 characters in Malayalam and took two-thirds of the
 // navigation bar, leaving no room for the title. The button gets at most this
@@ -40,6 +41,8 @@ export function MarkAllPaidButton({ payDate, sourceId, embedded }: Props) {
 
   const handlePress = useCallback(() => {
     withUndo(t("toasts.markedAllPaid"), () => markPaid(unpaidExpenseIds, payDate, sourceId));
+    // After the Undo toast is gone: the sheet would cover Undo, and an Undo cancels the ask
+    askForReview("paycheck-paid", () => arePaidOnPaycheck(unpaidExpenseIds, payDate, sourceId), UNDO_TOAST_MS + 500);
   }, [unpaidExpenseIds, markPaid, payDate, sourceId, t]);
 
   const textStyle = useMemo(

@@ -1,0 +1,15 @@
+appId: com.johnhaup.paycheckplanner
+# The store's rating sheet, asked for 1.5 s after a bill or a whole paycheck is marked paid or setup
+# finishes (#299): a simulator build shows it every time, TestFlight never, Play by its quota. Tap
+# Not now when it comes; when it does not, this passes after the wait.
+---
+- extendedWaitUntil:
+    visible: "Not [Nn]ow"
+    timeout: 4000
+    optional: true
+- tapOn:
+    text: "Not [Nn]ow"
+    optional: true
+- extendedWaitUntil:
+    notVisible: "Not [Nn]ow"
+    timeout: 5000

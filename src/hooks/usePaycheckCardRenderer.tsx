@@ -5,6 +5,7 @@ import { useThemeStore } from "@/stores/themeStore";
 import { PaycheckCard } from "@/components/paychecks/PaycheckCard";
 import { openPaymentLink } from "@/utils/links";
 import { useProGate } from "@/hooks/useProGate";
+import { askForReview, isAssignmentPaid } from "@/services/reviewPrompt";
 import type { PaycheckItem } from "@/components/paychecks/types";
 
 interface Selection {
@@ -27,6 +28,7 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
     (assignmentId: string, expenseId: string, payDate: string, sourceId: string) => {
       const id = assignmentId || assignExpense(expenseId, payDate, sourceId);
       togglePaid(id);
+      if (isAssignmentPaid(id)) askForReview("bill-paid", () => isAssignmentPaid(id));
     },
     [assignExpense, togglePaid]
   );

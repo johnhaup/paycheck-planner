@@ -37,6 +37,8 @@ import type { ExpenseKind, LinkSchedule, PaycheckSlot } from "@/types";
 import { useProGate } from "@/hooks/useProGate";
 import { hapticSuccess, hapticWarning } from "@/utils/haptics";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
+import { askForReview, isSetUp } from "@/services/reviewPrompt";
+import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
 
 type Field = "payee" | "amount" | "goal" | "link" | "dueDay";
 
@@ -244,7 +246,9 @@ function ExpenseForm() {
         rescheduleExpense(existing.id, paycheck.payDate, paycheck.sourceId);
       }
     } else {
+      const before = budgetSize(useStore.getState());
       addExpense(data);
+      if (finishesSetup(before, budgetSize(useStore.getState()))) askForReview("setup-finished", isSetUp);
     }
     hapticSuccess();
     router.back();

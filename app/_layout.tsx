@@ -17,6 +17,7 @@ import { useT } from "@/hooks/useLocale";
 import { usePaydayReminders } from "@/hooks/usePaydayReminders";
 import { useThemeStore } from "@/stores/themeStore";
 import { useProEntitlement } from "@/services/pro";
+import { useReviewPromptNavigation } from "@/services/reviewPrompt";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { FONT_FAMILY } from "@/constants/font";
 import { DIM_ON_PRESS } from "@/constants/press";
@@ -79,6 +80,7 @@ function RootNavigator() {
   const themeMode = useThemeStore((s) => s.themeMode);
   usePaydayReminders();
   useProEntitlement();
+  useReviewPromptNavigation();
 
   const handleCloseModal = useCallback(() => {
     router.back();
