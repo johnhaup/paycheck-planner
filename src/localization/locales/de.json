@@ -330,7 +330,9 @@
     },
     "unpaidReminder": "Erinnerung an offene Rechnungen",
     "unpaidReminderHint": "Am Tag nach dem Zahltag wirst du erinnert, falls Rechnungen dieses Gehalts noch nicht als bezahlt markiert sind.",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "rate": "Paycheck Planner bewerten",
+    "moreApps": "Weitere Apps"
   },
   "notifications": {
     "channelName": "Zahltag-Erinnerungen",
@@ -440,5 +442,11 @@
     "invalid": "Beschreibe die Funktion in ein paar Worten, nicht nur mit einem Link.",
     "rateLimited": "Zu viele Anfragen. Versuche es später erneut.",
     "failed": "Senden fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
+  },
+  "moreApps": {
+    "plateWeight": "Hantelscheiben-Rechner",
+    "apron": "Trinkgeldbuch für jede Schicht",
+    "knitWit": "Reihenzähler zum Stricken und Häkeln",
+    "gymNotebook": "Einfaches Trainingstagebuch"
   }
 }

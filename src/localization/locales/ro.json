@@ -332,7 +332,9 @@
     },
     "unpaidReminder": "Memento pentru facturi neplătite",
     "unpaidReminderHint": "A doua zi după salariu primești un memento dacă vreo factură din acel salariu nu e marcată ca plătită.",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "rate": "Evaluează Paycheck Planner",
+    "moreApps": "Mai multe aplicații"
   },
   "notifications": {
     "channelName": "Mementouri zi de salariu",
@@ -443,5 +445,11 @@
     "invalid": "Descrie funcția în câteva cuvinte, nu doar printr-un link.",
     "rateLimited": "Prea multe cereri. Încearcă mai târziu.",
     "failed": "Nu s-a putut trimite. Verifică conexiunea și încearcă din nou."
+  },
+  "moreApps": {
+    "plateWeight": "Calculator de discuri pentru bară",
+    "apron": "Jurnal de bacșișuri pe fiecare tură",
+    "knitWit": "Numărător de rânduri pentru tricotat și croșetat",
+    "gymNotebook": "Jurnal de antrenament simplu"
   }
 }

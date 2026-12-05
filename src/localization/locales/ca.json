@@ -333,7 +333,9 @@
     },
     "unpaidReminder": "Recordatori de factures pendents",
     "unpaidReminderHint": "L'endemà del cobrament, rep un avís si alguna factura d'aquell cobrament no està marcada com a pagada.",
-    "feedback": "Comentaris"
+    "feedback": "Comentaris",
+    "rate": "Valora Paycheck Planner",
+    "moreApps": "Més apps"
   },
   "notifications": {
     "channelName": "Recordatoris de cobrament",
@@ -443,5 +445,11 @@
     "invalid": "Descriu la funció amb unes quantes paraules, no només amb un enllaç.",
     "rateLimited": "Massa sol·licituds. Torna-ho a provar més tard.",
     "failed": "No s'ha pogut enviar. Comprova la connexió i torna-ho a provar."
+  },
+  "moreApps": {
+    "plateWeight": "Calculadora de discos per a la barra",
+    "apron": "Registre de propines per torn",
+    "knitWit": "Comptador de files per a punt i ganxet",
+    "gymNotebook": "Registre d'entrenaments senzill"
   }
 }

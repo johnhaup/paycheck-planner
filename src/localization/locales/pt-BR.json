@@ -330,7 +330,9 @@
     },
     "unpaidReminder": "Lembrete de contas não pagas",
     "unpaidReminderHint": "No dia seguinte ao pagamento, receba um aviso se alguma conta daquele pagamento não estiver marcada como paga.",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "rate": "Avaliar o Paycheck Planner",
+    "moreApps": "Mais apps"
   },
   "notifications": {
     "channelName": "Lembretes de pagamento",
@@ -440,5 +442,11 @@
     "invalid": "Descreva o recurso em poucas palavras, não só com um link.",
     "rateLimited": "Solicitações demais. Tente novamente mais tarde.",
     "failed": "Não foi possível enviar. Verifique sua conexão e tente novamente."
+  },
+  "moreApps": {
+    "plateWeight": "Calculadora de anilhas para a barra",
+    "apron": "Registro de gorjetas por turno",
+    "knitWit": "Contador de carreiras para tricô e crochê",
+    "gymNotebook": "Registro de treinos simples"
   }
 }

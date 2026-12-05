@@ -329,7 +329,9 @@
     },
     "unpaidReminder": "Nhắc hóa đơn chưa trả",
     "unpaidReminderHint": "Ngày sau khi nhận lương, bạn sẽ được nhắc nếu còn hóa đơn của kỳ lương đó chưa đánh dấu đã trả.",
-    "feedback": "Phản hồi"
+    "feedback": "Phản hồi",
+    "rate": "Đánh giá Paycheck Planner",
+    "moreApps": "Ứng dụng khác"
   },
   "notifications": {
     "channelName": "Nhắc ngày nhận lương",
@@ -438,5 +440,11 @@
     "invalid": "Hãy mô tả tính năng bằng vài từ, không chỉ một đường liên kết.",
     "rateLimited": "Quá nhiều yêu cầu. Hãy thử lại sau.",
     "failed": "Không gửi được. Hãy kiểm tra kết nối và thử lại."
+  },
+  "moreApps": {
+    "plateWeight": "Máy tính bánh tạ cho thanh đòn",
+    "apron": "Sổ ghi tiền tip mỗi ca",
+    "knitWit": "Bộ đếm hàng cho đan len và móc",
+    "gymNotebook": "Nhật ký tập luyện đơn giản"
   }
 }

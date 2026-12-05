@@ -330,7 +330,9 @@
     },
     "unpaidReminder": "Ödenmemiş fatura hatırlatıcısı",
     "unpaidReminderHint": "Maaş gününün ertesi günü, o maaşın faturalarından ödendi olarak işaretlenmeyen varsa hatırlatılır.",
-    "feedback": "Geri bildirim"
+    "feedback": "Geri bildirim",
+    "rate": "Paycheck Planner'ı değerlendir",
+    "moreApps": "Diğer uygulamalar"
   },
   "notifications": {
     "channelName": "Maaş günü hatırlatıcıları",
@@ -440,5 +442,11 @@
     "invalid": "Özelliği yalnızca bir bağlantıyla değil, birkaç kelimeyle anlat.",
     "rateLimited": "Çok fazla istek. Daha sonra tekrar dene.",
     "failed": "Gönderilemedi. Bağlantını kontrol edip tekrar dene."
+  },
+  "moreApps": {
+    "plateWeight": "Halter plakası hesaplayıcı",
+    "apron": "Her vardiya için bahşiş kaydı",
+    "knitWit": "Örgü ve tığ işi için sıra sayacı",
+    "gymNotebook": "Basit antrenman günlüğü"
   }
 }

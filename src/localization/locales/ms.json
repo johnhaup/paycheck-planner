@@ -329,7 +329,9 @@
     },
     "unpaidReminder": "Peringatan bil belum dibayar",
     "unpaidReminderHint": "Sehari selepas hari gaji, dapatkan peringatan jika ada bil daripada gaji itu yang belum ditandakan dibayar.",
-    "feedback": "Maklum balas"
+    "feedback": "Maklum balas",
+    "rate": "Nilai Paycheck Planner",
+    "moreApps": "Lagi aplikasi"
   },
   "notifications": {
     "channelName": "Peringatan hari gaji",
@@ -438,5 +440,11 @@
     "invalid": "Terangkan ciri itu dalam beberapa perkataan, bukan pautan sahaja.",
     "rateLimited": "Terlalu banyak permintaan. Cuba lagi nanti.",
     "failed": "Tidak dapat menghantar. Semak sambungan anda dan cuba lagi."
+  },
+  "moreApps": {
+    "plateWeight": "Kalkulator plat barbel",
+    "apron": "Log tip untuk setiap syif",
+    "knitWit": "Pembilang baris untuk mengait dan menyulam",
+    "gymNotebook": "Log senaman ringkas"
   }
 }

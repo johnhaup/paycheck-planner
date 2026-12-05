@@ -332,7 +332,9 @@
     },
     "unpaidReminder": "Připomenutí nezaplacených účtů",
     "unpaidReminderHint": "Den po výplatě vás upozorníme, pokud některý účet z této výplaty není označený jako zaplacený.",
-    "feedback": "Zpětná vazba"
+    "feedback": "Zpětná vazba",
+    "rate": "Ohodnoťte Paycheck Planner",
+    "moreApps": "Další aplikace"
   },
   "notifications": {
     "channelName": "Připomenutí výplaty",
@@ -444,5 +446,11 @@
     "invalid": "Popište funkci několika slovy, nejen odkazem.",
     "rateLimited": "Příliš mnoho požadavků. Zkuste to později.",
     "failed": "Nepodařilo se odeslat. Zkontrolujte připojení a zkuste to znovu."
+  },
+  "moreApps": {
+    "plateWeight": "Kalkulačka kotoučů na činku",
+    "apron": "Záznam spropitného za každou směnu",
+    "knitWit": "Počítadlo řad pro pletení a háčkování",
+    "gymNotebook": "Jednoduchý deník tréninků"
   }
 }

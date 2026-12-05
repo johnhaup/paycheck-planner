@@ -10,6 +10,7 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.johnhaup.paycheckplanner",
+      "appStoreUrl": "https://apps.apple.com/app/id6825905363",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
       }
@@ -22,7 +23,8 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.johnhaup.paycheckplanner"
+      "package": "com.johnhaup.paycheckplanner",
+      "playStoreUrl": "https://play.google.com/store/apps/details?id=com.johnhaup.paycheckplanner"
     },
     "web": {
       "favicon": "./assets/favicon.png"

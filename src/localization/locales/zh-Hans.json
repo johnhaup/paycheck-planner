@@ -329,7 +329,9 @@
     },
     "unpaidReminder": "未付账单提醒",
     "unpaidReminderHint": "发薪次日，如果该次工资中有账单未标记为已付，会提醒你。",
-    "feedback": "反馈"
+    "feedback": "反馈",
+    "rate": "为 Paycheck Planner 评分",
+    "moreApps": "更多应用"
   },
   "notifications": {
     "channelName": "发薪日提醒",
@@ -438,5 +440,11 @@
     "invalid": "请用几句话描述功能，不要只发链接。",
     "rateLimited": "请求过多，请稍后再试。",
     "failed": "无法发送。请检查网络连接后重试。"
+  },
+  "moreApps": {
+    "plateWeight": "杠铃片计算器",
+    "apron": "每个班次的小费记录",
+    "knitWit": "棒针和钩针的行数计数器",
+    "gymNotebook": "简单的训练日志"
   }
 }

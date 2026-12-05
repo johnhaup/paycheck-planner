@@ -329,7 +329,9 @@
     },
     "unpaidReminder": "未払いの支払いリマインダー",
     "unpaidReminderHint": "給料日の翌日、その給料の支払いに未払いがあればお知らせします。",
-    "feedback": "フィードバック"
+    "feedback": "フィードバック",
+    "rate": "Paycheck Plannerを評価",
+    "moreApps": "その他のアプリ"
   },
   "notifications": {
     "channelName": "給料日のリマインダー",
@@ -438,5 +440,11 @@
     "invalid": "リンクだけでなく、機能を短い言葉で説明してください。",
     "rateLimited": "リクエストが多すぎます。しばらくしてからお試しください。",
     "failed": "送信できませんでした。接続を確認して、もう一度お試しください。"
+  },
+  "moreApps": {
+    "plateWeight": "バーベルのプレート計算",
+    "apron": "シフトごとのチップ記録",
+    "knitWit": "編み物とかぎ針編みの段数カウンター",
+    "gymNotebook": "シンプルな筋トレ記録"
   }
 }

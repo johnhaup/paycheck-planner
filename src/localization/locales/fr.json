@@ -331,7 +331,9 @@
     },
     "unpaidReminder": "Rappel des factures impayées",
     "unpaidReminderHint": "Le lendemain de la paie, recevez un rappel si des factures de cette paie ne sont pas marquées comme payées.",
-    "feedback": "Commentaires"
+    "feedback": "Commentaires",
+    "rate": "Noter Paycheck Planner",
+    "moreApps": "Autres apps"
   },
   "notifications": {
     "channelName": "Rappels de paie",
@@ -441,5 +443,11 @@
     "invalid": "Décrivez la fonctionnalité en quelques mots, pas seulement par un lien.",
     "rateLimited": "Trop de demandes. Réessayez plus tard.",
     "failed": "Envoi impossible. Vérifiez votre connexion et réessayez."
+  },
+  "moreApps": {
+    "plateWeight": "Calculateur de disques pour la barre",
+    "apron": "Carnet de pourboires par service",
+    "knitWit": "Compteur de rangs pour tricot et crochet",
+    "gymNotebook": "Carnet d'entraînement simple"
   }
 }

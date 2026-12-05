@@ -19,6 +19,7 @@ import { LANGUAGES } from "@/localization/languages";
 import { requestReminderPermission } from "@/utils/paydayReminders";
 import { pickBackup, shareBackup, shareExpensesCsv } from "@/utils/backup";
 import { withUndo } from "@/utils/undo";
+import { openReviewPage } from "@/utils/links";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
 import { AppChip } from "@/components/AppChip";
@@ -28,6 +29,7 @@ import { AppSegmentedControl, type SegmentOption } from "@/components/AppSegment
 import { SettingsToggleRow } from "@/components/settings/SettingsToggleRow";
 import { SettingsLinkRow } from "@/components/settings/SettingsLinkRow";
 import { SettingsSyncSection } from "@/components/settings/SettingsSyncSection";
+import { SettingsMoreApps } from "@/components/settings/SettingsMoreApps";
 import { useProGate } from "@/hooks/useProGate";
 import { toastError } from "@/utils/toastError";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
@@ -319,6 +321,9 @@ function SettingsContent() {
 
           <AppSectionHeader title={t("settings.feedback")} />
           <SettingsLinkRow label={t("featureRequest.title")} onPress={handleRequestFeature} />
+          <SettingsLinkRow label={t("settings.rate")} onPress={openReviewPage} />
+
+          <SettingsMoreApps />
         </AppFormSection>
       </LayoutAnimationConfig>
     </ScrollView>

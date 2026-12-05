@@ -330,7 +330,9 @@
     },
     "unpaidReminder": "Lembrete de faturas por pagar",
     "unpaidReminderHint": "No dia a seguir ao ordenado, receba um aviso se alguma fatura desse ordenado não estiver marcada como paga.",
-    "feedback": "Comentários"
+    "feedback": "Comentários",
+    "rate": "Avaliar o Paycheck Planner",
+    "moreApps": "Mais apps"
   },
   "notifications": {
     "channelName": "Lembretes do dia de pagamento",
@@ -440,5 +442,11 @@
     "invalid": "Descreva a funcionalidade em poucas palavras, não apenas com uma ligação.",
     "rateLimited": "Demasiados pedidos. Tente mais tarde.",
     "failed": "Não foi possível enviar. Verifique a ligação e tente novamente."
+  },
+  "moreApps": {
+    "plateWeight": "Calculadora de discos para a barra",
+    "apron": "Registo de gorjetas por turno",
+    "knitWit": "Contador de carreiras para tricô e croché",
+    "gymNotebook": "Registo de treinos simples"
   }
 }

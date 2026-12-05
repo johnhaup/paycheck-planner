@@ -330,7 +330,9 @@
     },
     "unpaidReminder": "Herinnering voor onbetaalde rekeningen",
     "unpaidReminderHint": "De dag na betaaldag krijg je een seintje als rekeningen van dat salaris nog niet als betaald zijn gemarkeerd.",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "rate": "Beoordeel Paycheck Planner",
+    "moreApps": "Meer apps"
   },
   "notifications": {
     "channelName": "Betaaldagherinneringen",
@@ -440,5 +442,11 @@
     "invalid": "Beschrijf de functie in een paar woorden, niet alleen met een link.",
     "rateLimited": "Te veel verzoeken. Probeer het later opnieuw.",
     "failed": "Versturen mislukt. Controleer je verbinding en probeer het opnieuw."
+  },
+  "moreApps": {
+    "plateWeight": "Halterschijvencalculator",
+    "apron": "Fooienlog per dienst",
+    "knitWit": "Toerenteller voor breien en haken",
+    "gymNotebook": "Eenvoudig trainingslogboek"
   }
 }
