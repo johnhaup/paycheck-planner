@@ -331,7 +331,9 @@
     },
     "unpaidReminder": "Podsjetnik za neplaćene račune",
     "unpaidReminderHint": "Dan nakon plaće dobit ćete podsjetnik ako neki račun s te plaće nije označen kao plaćen.",
-    "feedback": "Povratne informacije"
+    "feedback": "Povratne informacije",
+    "rate": "Ocijenite Paycheck Planner",
+    "moreApps": "Više aplikacija"
   },
   "notifications": {
     "channelName": "Podsjetnici za plaću",
@@ -442,5 +444,11 @@
     "invalid": "Opišite značajku s nekoliko riječi, ne samo poveznicom.",
     "rateLimited": "Previše zahtjeva. Pokušajte kasnije.",
     "failed": "Slanje nije uspjelo. Provjerite vezu i pokušajte ponovno."
+  },
+  "moreApps": {
+    "plateWeight": "Kalkulator ploča za šipku",
+    "apron": "Evidencija napojnica po smjeni",
+    "knitWit": "Brojač redova za pletenje i kukičanje",
+    "gymNotebook": "Jednostavan dnevnik treninga"
   }
 }

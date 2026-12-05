@@ -331,7 +331,9 @@
     },
     "unpaidReminder": "Påminnelse om obetalda räkningar",
     "unpaidReminderHint": "Dagen efter lönedagen får du en påminnelse om någon av lönens räkningar inte är markerad som betald.",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "rate": "Betygsätt Paycheck Planner",
+    "moreApps": "Fler appar"
   },
   "notifications": {
     "channelName": "Lönedagspåminnelser",
@@ -441,5 +443,11 @@
     "invalid": "Beskriv funktionen med några ord, inte bara en länk.",
     "rateLimited": "För många förfrågningar. Försök igen senare.",
     "failed": "Det gick inte att skicka. Kontrollera anslutningen och försök igen."
+  },
+  "moreApps": {
+    "plateWeight": "Viktskivekalkylator för skivstång",
+    "apron": "Dricksjournal för varje pass",
+    "knitWit": "Varvräknare för stickning och virkning",
+    "gymNotebook": "Enkel träningslogg"
   }
 }

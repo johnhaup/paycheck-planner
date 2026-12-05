@@ -330,7 +330,9 @@
     },
     "unpaidReminder": "Recordatorio de facturas pendientes",
     "unpaidReminderHint": "El día después del cobro, recibe un aviso si alguna factura de ese cobro no está marcada como pagada.",
-    "feedback": "Comentarios"
+    "feedback": "Comentarios",
+    "rate": "Valorar Paycheck Planner",
+    "moreApps": "Más apps"
   },
   "notifications": {
     "channelName": "Recordatorios de cobro",
@@ -440,5 +442,11 @@
     "invalid": "Describe la función en unas palabras, no solo con un enlace.",
     "rateLimited": "Demasiadas solicitudes. Inténtalo más tarde.",
     "failed": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo."
+  },
+  "moreApps": {
+    "plateWeight": "Calculadora de discos para la barra",
+    "apron": "Registro de propinas por turno",
+    "knitWit": "Contador de vueltas para tejer y crochet",
+    "gymNotebook": "Registro de entrenamientos sencillo"
   }
 }

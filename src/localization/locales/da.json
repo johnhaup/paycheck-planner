@@ -330,7 +330,9 @@
     },
     "unpaidReminder": "Påmindelse om ubetalte regninger",
     "unpaidReminderHint": "Dagen efter lønningsdag får du en påmindelse, hvis nogen af lønnens regninger ikke er markeret som betalt.",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "rate": "Bedøm Paycheck Planner",
+    "moreApps": "Flere apps"
   },
   "notifications": {
     "channelName": "Lønningsdagspåmindelser",
@@ -440,5 +442,11 @@
     "invalid": "Beskriv funktionen med et par ord, ikke kun et link.",
     "rateLimited": "For mange forespørgsler. Prøv igen senere.",
     "failed": "Kunne ikke sende. Tjek din forbindelse, og prøv igen."
+  },
+  "moreApps": {
+    "plateWeight": "Skiveberegner til vægtstangen",
+    "apron": "Drikkepengelog for hver vagt",
+    "knitWit": "Rækketæller til strik og hækling",
+    "gymNotebook": "Enkel træningslog"
   }
 }

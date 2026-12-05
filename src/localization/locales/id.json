@@ -329,7 +329,9 @@
     },
     "unpaidReminder": "Pengingat tagihan belum dibayar",
     "unpaidReminderHint": "Sehari setelah gajian, dapatkan pengingat jika ada tagihan dari gaji itu yang belum ditandai dibayar.",
-    "feedback": "Masukan"
+    "feedback": "Masukan",
+    "rate": "Beri nilai Paycheck Planner",
+    "moreApps": "Aplikasi lain"
   },
   "notifications": {
     "channelName": "Pengingat gajian",
@@ -438,5 +440,11 @@
     "invalid": "Jelaskan fiturnya dengan beberapa kata, bukan hanya tautan.",
     "rateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
     "failed": "Gagal mengirim. Periksa koneksi Anda dan coba lagi."
+  },
+  "moreApps": {
+    "plateWeight": "Kalkulator piringan barbel",
+    "apron": "Catatan tip setiap shift",
+    "knitWit": "Penghitung baris untuk merajut dan merenda",
+    "gymNotebook": "Catatan latihan sederhana"
   }
 }

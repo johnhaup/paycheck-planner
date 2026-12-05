@@ -1,4 +1,5 @@
-import { Alert, Linking } from "react-native";
+import { Alert, Linking, Platform } from "react-native";
+import * as StoreReview from "expo-store-review";
 import * as WebBrowser from "expo-web-browser";
 import { t } from "@/localization/i18n";
 
@@ -47,4 +48,43 @@ export function openPaymentLink(link: string) {
     .finally(() => {
       browserOpen = false;
     });
+}
+
+/** Opens the first link the system can open, in order; an alert when none can. */
+async function openFirst(links: string[]) {
+  for (const link of links) {
+    try {
+      await Linking.openURL(link);
+      return;
+    } catch {
+      // try the next one
+    }
+  }
+  Alert.alert(t("links.openFailed"), links[links.length - 1]);
+}
+
+/** Another app's store page: the App Store or Play app, falling back to the web page. */
+export function openStorePage(app: { appStoreId?: string; playPackage: string }) {
+  if (Platform.OS === "ios") {
+    if (!app.appStoreId) return;
+    openFirst([`itms-apps://apps.apple.com/app/id${app.appStoreId}`, `https://apps.apple.com/app/id${app.appStoreId}`]);
+  } else {
+    openFirst([
+      `market://details?id=${app.playPackage}`,
+      `https://play.google.com/store/apps/details?id=${app.playPackage}`,
+    ]);
+  }
+}
+
+/** This app's review form on the App Store, or its Play listing (Play has no link to the review form). */
+export function openReviewPage() {
+  const url = StoreReview.storeUrl();
+  if (!url) return;
+  if (Platform.OS === "ios") {
+    const review = `${url}${url.includes("?") ? "&" : "?"}action=write-review`;
+    openFirst([review.replace(/^https:/, "itms-apps:"), review]);
+  } else {
+    const id = /[?&]id=([^&]+)/.exec(url)?.[1];
+    openFirst(id ? [`market://details?id=${id}`, url] : [url]);
+  }
 }

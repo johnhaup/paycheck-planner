@@ -329,7 +329,9 @@
     },
     "unpaidReminder": "未付帳單提醒",
     "unpaidReminderHint": "發薪隔天，如果該次薪資中有帳單未標示為已付，會提醒你。",
-    "feedback": "意見回饋"
+    "feedback": "意見回饋",
+    "rate": "為 Paycheck Planner 評分",
+    "moreApps": "更多 App"
   },
   "notifications": {
     "channelName": "發薪日提醒",
@@ -438,5 +440,11 @@
     "invalid": "請用幾句話描述功能，不要只貼連結。",
     "rateLimited": "請求過多，請稍後再試。",
     "failed": "無法傳送。請檢查網路連線後再試一次。"
+  },
+  "moreApps": {
+    "plateWeight": "槓鈴片計算機",
+    "apron": "每個班次的小費記錄",
+    "knitWit": "棒針與鉤針的行數計數器",
+    "gymNotebook": "簡單的訓練日誌"
   }
 }

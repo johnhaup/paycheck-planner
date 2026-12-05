@@ -332,7 +332,9 @@
     },
     "unpaidReminder": "Przypomnienie o nieopłaconych rachunkach",
     "unpaidReminderHint": "Dzień po wypłacie dostaniesz przypomnienie, jeśli któryś rachunek z tej wypłaty nie jest oznaczony jako opłacony.",
-    "feedback": "Opinie"
+    "feedback": "Opinie",
+    "rate": "Oceń Paycheck Planner",
+    "moreApps": "Więcej aplikacji"
   },
   "notifications": {
     "channelName": "Przypomnienia o wypłacie",
@@ -444,5 +446,11 @@
     "invalid": "Opisz funkcję kilkoma słowami, nie tylko linkiem.",
     "rateLimited": "Zbyt wiele próśb. Spróbuj ponownie później.",
     "failed": "Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie."
+  },
+  "moreApps": {
+    "plateWeight": "Kalkulator talerzy na sztangę",
+    "apron": "Rejestr napiwków z każdej zmiany",
+    "knitWit": "Licznik rzędów do dziergania i szydełkowania",
+    "gymNotebook": "Prosty dziennik treningów"
   }
 }

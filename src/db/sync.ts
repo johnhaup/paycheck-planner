@@ -5,7 +5,7 @@ import { SCHEMA_VERSION } from "@/db/migrations";
 /**
  * Settings that belong to this phone and never sync: Pro is re-asked from the store on every device,
  * reminders need this phone's notification permission, the language reloads into RTL, the theme
- * follows the phone, and the legacy import ran once on this install.
+ * follows the phone, the legacy import ran once on this install, and the rating sheet is asked per phone.
  */
 export const DEVICE_SETTINGS = [
   "pro",
@@ -17,6 +17,9 @@ export const DEVICE_SETTINGS = [
   "reminders.hour",
   "reminders.minute",
   "reminders.unpaidEnabled",
+  "review.openDays",
+  "review.askedVersion",
+  "review.askedAt",
 ];
 
 /** Settings that describe the budget and follow it to every device. */

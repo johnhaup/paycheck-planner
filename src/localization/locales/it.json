@@ -331,7 +331,9 @@
     },
     "unpaidReminder": "Promemoria bollette non pagate",
     "unpaidReminderHint": "Il giorno dopo la paga ricevi un promemoria se alcune bollette di quello stipendio non sono segnate come pagate.",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "rate": "Valuta Paycheck Planner",
+    "moreApps": "Altre app"
   },
   "notifications": {
     "channelName": "Promemoria giorno di paga",
@@ -441,5 +443,11 @@
     "invalid": "Descrivi la funzione in poche parole, non solo con un link.",
     "rateLimited": "Troppe richieste. Riprova più tardi.",
     "failed": "Invio non riuscito. Controlla la connessione e riprova."
+  },
+  "moreApps": {
+    "plateWeight": "Calcolatore di dischi per il bilanciere",
+    "apron": "Registro mance per ogni turno",
+    "knitWit": "Contagiri per maglia e uncinetto",
+    "gymNotebook": "Diario di allenamento semplice"
   }
 }

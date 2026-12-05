@@ -331,7 +331,9 @@
     },
     "unpaidReminder": "Kifizetetlen számlák emlékeztetője",
     "unpaidReminderHint": "A fizetésnap utáni napon emlékeztetőt kapsz, ha a fizetés valamelyik számlája nincs fizetettként jelölve.",
-    "feedback": "Visszajelzés"
+    "feedback": "Visszajelzés",
+    "rate": "Értékelje a Paycheck Plannert",
+    "moreApps": "További appok"
   },
   "notifications": {
     "channelName": "Fizetésnapi emlékeztetők",
@@ -441,5 +443,11 @@
     "invalid": "Írd le a funkciót néhány szóban, ne csak egy linkkel.",
     "rateLimited": "Túl sok kérés. Próbáld újra később.",
     "failed": "Nem sikerült elküldeni. Ellenőrizd a kapcsolatot, és próbáld újra."
+  },
+  "moreApps": {
+    "plateWeight": "Súlytárcsa-kalkulátor",
+    "apron": "Borravalónapló minden műszakra",
+    "knitWit": "Sorszámláló kötéshez és horgoláshoz",
+    "gymNotebook": "Egyszerű edzésnapló"
   }
 }

@@ -334,7 +334,9 @@
     },
     "unpaidReminder": "Unpaid bill reminder",
     "unpaidReminderHint": "The day after payday, get a nudge if any of that paycheck's bills aren't marked paid.",
-    "feedback": "Feedback"
+    "feedback": "Feedback",
+    "rate": "Rate Paycheck Planner",
+    "moreApps": "More apps"
   },
   "notifications": {
     "channelName": "Payday reminders",
@@ -444,5 +446,11 @@
     "invalid": "Describe the feature in a few words, not only a link.",
     "rateLimited": "Too many requests. Try again later.",
     "failed": "Couldn't send. Check your connection and try again."
+  },
+  "moreApps": {
+    "plateWeight": "Barbell plate calculator",
+    "apron": "Tip log for every shift",
+    "knitWit": "Row counter for knitting and crochet",
+    "gymNotebook": "Simple workout log"
   }
 }
