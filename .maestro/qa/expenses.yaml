@@ -419,7 +419,7 @@ name: expenses
             "-EXDevMenuIsOnboardingFinished": "YES"
             "-UIPreferredContentSizeCategoryName": "UICTContentSizeCategoryAccessibilityXXXL"
       - extendedWaitUntil:
-          visible: ".* paychecks"
+          visible: "Expenses"
           timeout: 60000
       - tapOn: "Expenses"
       - extendedWaitUntil:
