@@ -203,10 +203,18 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
 
   // The inline one-time expense form sits at the bottom of the list, so the list itself scrolls it
   // clear of the keyboard: the focused field with the rest of the card below it (next field, Add).
+  // When the keyboard closes the list stays put (#292): the default `insets` mode, or a scroll back to
+  // where it was before the keyboard, left Cancel and Add under the tab bar, because React Native's
+  // scroll limits do not count the tab bar inset that `contentInsetAdjustmentBehavior` adds.
   const [formKeyboardOffset, setFormKeyboardOffset] = useState<number>();
   const renderScrollComponent = useCallback(
     (props: ScrollViewProps) => (
-      <KeyboardAwareScrollView {...props} bottomOffset={formKeyboardOffset ?? MEASUREMENTS.keyboardOffset} />
+      <KeyboardAwareScrollView
+        {...props}
+        bottomOffset={formKeyboardOffset ?? MEASUREMENTS.keyboardOffset}
+        mode="layout"
+        disableScrollOnKeyboardHide
+      />
     ),
     [formKeyboardOffset]
   );
