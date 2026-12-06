@@ -334,6 +334,7 @@
     "contactSupport": "联系支持",
     "supportSubject": "Paycheck Planner 支持",
     "share": "分享 Paycheck Planner",
+    "showWhatsNew": "更新后显示新功能",
     "about": "关于",
     "privacy": "隐私政策",
     "terms": "使用条款",
@@ -455,6 +456,7 @@
     "gymNotebook": "简单的训练日志"
   },
   "whatsNew": {
-    "title": "新功能"
+    "title": "新功能",
+    "details": "详细信息"
   }
 }

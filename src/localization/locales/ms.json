@@ -334,6 +334,7 @@
     "contactSupport": "Hubungi sokongan",
     "supportSubject": "Sokongan Paycheck Planner",
     "share": "Kongsi Paycheck Planner",
+    "showWhatsNew": "Tunjukkan Apa Yang Baharu selepas kemas kini",
     "about": "Perihal",
     "privacy": "Dasar privasi",
     "terms": "Terma penggunaan",
@@ -455,6 +456,7 @@
     "gymNotebook": "Log senaman ringkas"
   },
   "whatsNew": {
-    "title": "Apa Yang Baharu"
+    "title": "Apa Yang Baharu",
+    "details": "Butiran"
   }
 }

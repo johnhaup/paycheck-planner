@@ -337,6 +337,7 @@
     "contactSupport": "Написати в підтримку",
     "supportSubject": "Підтримка Paycheck Planner",
     "share": "Поділитися Paycheck Planner",
+    "showWhatsNew": "Показувати нове після оновлень",
     "about": "Про застосунок",
     "privacy": "Політика конфіденційності",
     "terms": "Умови використання",
@@ -461,6 +462,7 @@
     "gymNotebook": "Простий щоденник тренувань"
   },
   "whatsNew": {
-    "title": "Що нового"
+    "title": "Що нового",
+    "details": "Докладніше"
   }
 }

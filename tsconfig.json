@@ -6,7 +6,7 @@
       "@/*": ["./src/*"],
       "@ship/*": ["./ship/*"]
     },
-    "types": ["bun"]
+    "types": ["bun", "expo/types/metro-require"]
   },
   "exclude": ["node_modules", "android", "ios", "scripts"]
 }

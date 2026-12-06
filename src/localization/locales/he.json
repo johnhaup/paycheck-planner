@@ -337,6 +337,7 @@
     "contactSupport": "פנייה לתמיכה",
     "supportSubject": "תמיכה ב-Paycheck Planner",
     "share": "שיתוף Paycheck Planner",
+    "showWhatsNew": "הצגת מה חדש אחרי עדכונים",
     "about": "אודות",
     "privacy": "מדיניות פרטיות",
     "terms": "תנאי שימוש",
@@ -461,6 +462,7 @@
     "gymNotebook": "יומן אימונים פשוט"
   },
   "whatsNew": {
-    "title": "מה חדש"
+    "title": "מה חדש",
+    "details": "פרטים"
   }
 }

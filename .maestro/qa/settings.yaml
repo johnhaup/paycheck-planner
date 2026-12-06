@@ -235,6 +235,9 @@ name: settings
 - extendedWaitUntil:
     notVisible: "What would make Paycheck Planner better for you\\?.*"
     timeout: 10000
+# Help & Feedback: the What's New switch (#309)
+- scrollUntilVisible:
+    element: "Show What's New after updates"
 - scrollUntilVisible:
     element: ".*Erase all data.*"
     direction: UP

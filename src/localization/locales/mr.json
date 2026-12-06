@@ -338,6 +338,7 @@
     "contactSupport": "सपोर्टशी संपर्क साधा",
     "supportSubject": "Paycheck Planner सपोर्ट",
     "share": "Paycheck Planner शेअर करा",
+    "showWhatsNew": "अपडेटनंतर नवीन काय आहे दाखवा",
     "about": "माहिती",
     "privacy": "गोपनीयता धोरण",
     "terms": "वापराच्या अटी",
@@ -460,6 +461,7 @@
     "gymNotebook": "सोपी व्यायाम नोंद"
   },
   "whatsNew": {
-    "title": "नवीन काय आहे"
+    "title": "नवीन काय आहे",
+    "details": "तपशील"
   }
 }

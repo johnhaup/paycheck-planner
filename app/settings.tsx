@@ -78,6 +78,8 @@ function SettingsContent() {
   const setAutoMarkPaid = useThemeStore((s) => s.setAutoMarkPaidOnLinkTap);
   const hideCents = useThemeStore((s) => s.hideCents);
   const setHideCents = useThemeStore((s) => s.setHideCents);
+  const showWhatsNew = useThemeStore((s) => s.showWhatsNew);
+  const setShowWhatsNew = useThemeStore((s) => s.setShowWhatsNew);
   const languageSetting = useLocaleStore((s) => s.language);
   const currencySetting = useLocaleStore((s) => s.currency);
   const remindersEnabled = useNotificationStore((s) => s.enabled);
@@ -367,6 +369,7 @@ function SettingsContent() {
           <SettingsLinkRow label={t("featureRequest.title")} onPress={handleRequestFeature} />
           <SettingsLinkRow label={t("settings.rate")} onPress={openReviewPage} />
           <SettingsLinkRow label={t("settings.share")} onPress={shareApp} />
+          <SettingsToggleRow label={t("settings.showWhatsNew")} value={showWhatsNew} onValueChange={setShowWhatsNew} />
 
           <AppSectionHeader title={t("settings.about")} />
           <SettingsLinkRow label={t("pro.restore")} onPress={handleRestorePurchases} />

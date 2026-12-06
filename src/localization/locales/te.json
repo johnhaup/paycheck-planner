@@ -335,6 +335,7 @@
     "contactSupport": "సపోర్ట్‌ను సంప్రదించండి",
     "supportSubject": "Paycheck Planner సపోర్ట్",
     "share": "Paycheck Planner షేర్ చేయండి",
+    "showWhatsNew": "అప్‌డేట్ తర్వాత కొత్తవి చూపించు",
     "about": "గురించి",
     "privacy": "గోప్యతా విధానం",
     "terms": "వినియోగ నిబంధనలు",
@@ -457,6 +458,7 @@
     "gymNotebook": "సరళమైన వ్యాయామ లాగ్"
   },
   "whatsNew": {
-    "title": "కొత్తవి"
+    "title": "కొత్తవి",
+    "details": "వివరాలు"
   }
 }

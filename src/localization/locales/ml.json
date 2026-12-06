@@ -335,6 +335,7 @@
     "contactSupport": "സപ്പോർട്ടുമായി ബന്ധപ്പെടുക",
     "supportSubject": "Paycheck Planner സപ്പോർട്ട്",
     "share": "Paycheck Planner പങ്കിടുക",
+    "showWhatsNew": "അപ്‌ഡേറ്റിന് ശേഷം പുതിയതെന്ത് കാണിക്കുക",
     "about": "വിവരം",
     "privacy": "സ്വകാര്യതാ നയം",
     "terms": "ഉപയോഗ നിബന്ധനകൾ",
@@ -457,6 +458,7 @@
     "gymNotebook": "ലളിതമായ വ്യായാമ രേഖ"
   },
   "whatsNew": {
-    "title": "പുതിയതെന്ത്"
+    "title": "പുതിയതെന്ത്",
+    "details": "വിശദാംശങ്ങൾ"
   }
 }

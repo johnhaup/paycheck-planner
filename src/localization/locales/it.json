@@ -336,6 +336,7 @@
     "contactSupport": "Contatta l'assistenza",
     "supportSubject": "Assistenza Paycheck Planner",
     "share": "Condividi Paycheck Planner",
+    "showWhatsNew": "Mostra le novità dopo gli aggiornamenti",
     "about": "Informazioni",
     "privacy": "Informativa sulla privacy",
     "terms": "Condizioni d'uso",
@@ -458,6 +459,7 @@
     "gymNotebook": "Diario di allenamento semplice"
   },
   "whatsNew": {
-    "title": "Novità"
+    "title": "Novità",
+    "details": "Dettagli"
   }
 }

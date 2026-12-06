@@ -339,6 +339,7 @@
     "contactSupport": "সহায়তায় যোগাযোগ",
     "supportSubject": "Paycheck Planner সহায়তা",
     "share": "Paycheck Planner শেয়ার করুন",
+    "showWhatsNew": "আপডেটের পরে নতুন কী আছে দেখান",
     "about": "সম্পর্কে",
     "privacy": "গোপনীয়তা নীতি",
     "terms": "ব্যবহারের শর্তাবলি",
@@ -461,6 +462,7 @@
     "gymNotebook": "সহজ ব্যায়ামের খাতা"
   },
   "whatsNew": {
-    "title": "নতুন কী আছে"
+    "title": "নতুন কী আছে",
+    "details": "বিস্তারিত"
   }
 }

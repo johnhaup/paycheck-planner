@@ -335,6 +335,7 @@
     "contactSupport": "Kontakt kundestøtte",
     "supportSubject": "Paycheck Planner-støtte",
     "share": "Del Paycheck Planner",
+    "showWhatsNew": "Vis nyheter etter oppdateringer",
     "about": "Om",
     "privacy": "Personvernerklæring",
     "terms": "Bruksvilkår",
@@ -457,6 +458,7 @@
     "gymNotebook": "Enkel treningslogg"
   },
   "whatsNew": {
-    "title": "Nyheter"
+    "title": "Nyheter",
+    "details": "Detaljer"
   }
 }

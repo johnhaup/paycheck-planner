@@ -336,6 +336,7 @@
     "contactSupport": "Kapcsolat az ügyfélszolgálattal",
     "supportSubject": "Paycheck Planner ügyfélszolgálat",
     "share": "Paycheck Planner megosztása",
+    "showWhatsNew": "Újdonságok megjelenítése frissítés után",
     "about": "Névjegy",
     "privacy": "Adatvédelmi irányelvek",
     "terms": "Felhasználási feltételek",
@@ -458,6 +459,7 @@
     "gymNotebook": "Egyszerű edzésnapló"
   },
   "whatsNew": {
-    "title": "Újdonságok"
+    "title": "Újdonságok",
+    "details": "Részletek"
   }
 }

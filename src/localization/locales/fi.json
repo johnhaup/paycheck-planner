@@ -335,6 +335,7 @@
     "contactSupport": "Ota yhteyttä tukeen",
     "supportSubject": "Paycheck Planner -tuki",
     "share": "Jaa Paycheck Planner",
+    "showWhatsNew": "Näytä uutuudet päivitysten jälkeen",
     "about": "Tietoja",
     "privacy": "Tietosuojakäytäntö",
     "terms": "Käyttöehdot",
@@ -457,6 +458,7 @@
     "gymNotebook": "Yksinkertainen treenipäiväkirja"
   },
   "whatsNew": {
-    "title": "Uutta"
+    "title": "Uutta",
+    "details": "Lisätiedot"
   }
 }

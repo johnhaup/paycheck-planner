@@ -335,6 +335,7 @@
     "contactSupport": "Destekle iletişime geç",
     "supportSubject": "Paycheck Planner desteği",
     "share": "Paycheck Planner'ı paylaş",
+    "showWhatsNew": "Güncellemelerden sonra yenilikleri göster",
     "about": "Hakkında",
     "privacy": "Gizlilik politikası",
     "terms": "Kullanım koşulları",
@@ -457,6 +458,7 @@
     "gymNotebook": "Basit antrenman günlüğü"
   },
   "whatsNew": {
-    "title": "Yenilikler"
+    "title": "Yenilikler",
+    "details": "Ayrıntılar"
   }
 }

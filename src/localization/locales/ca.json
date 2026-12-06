@@ -338,6 +338,7 @@
     "contactSupport": "Contacta amb el suport",
     "supportSubject": "Suport de Paycheck Planner",
     "share": "Comparteix Paycheck Planner",
+    "showWhatsNew": "Mostra les novetats després d'actualitzar",
     "about": "Informació",
     "privacy": "Política de privadesa",
     "terms": "Condicions d'ús",
@@ -460,6 +461,7 @@
     "gymNotebook": "Registre d'entrenaments senzill"
   },
   "whatsNew": {
-    "title": "Novetats"
+    "title": "Novetats",
+    "details": "Detalls"
   }
 }

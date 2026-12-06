@@ -7,7 +7,12 @@ import type { SQLiteDatabase } from "expo-sqlite";
 export const SETTINGS_STORES = {
   theme: {
     legacyKey: "paycheck-planner-theme",
-    fields: { themeMode: "themeMode", autoMarkPaidOnLinkTap: "autoMarkPaidOnLinkTap", hideCents: "hideCents" },
+    fields: {
+      themeMode: "themeMode",
+      autoMarkPaidOnLinkTap: "autoMarkPaidOnLinkTap",
+      hideCents: "hideCents",
+      showWhatsNew: "whatsNew.enabled",
+    },
   },
   notifications: {
     legacyKey: "paycheck-planner-notifications",
