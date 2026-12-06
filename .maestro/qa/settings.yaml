@@ -63,12 +63,6 @@ name: settings
                 enabled: false
                 rightOf: "iCloud sync"
             - assertNotVisible: "Turn off and delete iCloud copy.*"
-      # Language, the top row of Region: scrolling up only to Currency can stop with
-      # Language still under the header, and the Language steps below tap it (#240).
-      - scrollUntilVisible:
-          element: "Language, .*"
-          direction: UP
-          centerElement: true
 
 # Android: Google Drive sync, signed out in the app (HAU-838). The gate never signs in
 # within the app, so the section asks for a Google sign-in and offers no Sign out.
@@ -84,15 +78,16 @@ name: settings
       - assertVisible: "Sign in with Google.*"
       - assertNotVisible: "Sign out of Google.*"
       - assertNotVisible: ".*iCloud.*"
-      # Language, the top row of Region: scrolling up only to Currency can stop with
-      # Language still under the header, and the Language steps below tap it (#240).
-      - scrollUntilVisible:
-          element: "Language, .*"
-          direction: UP
-          centerElement: true
 
 # The Language and Currency sheets have their own X, which goes back to Settings
 # without changing the choice (HAU-617).
+# Currency sits above Appearance and Language since #302: scroll it clear of the
+# Settings header and let the scroll settle before tapping (#306).
+- scrollUntilVisible:
+    element: "Currency, .*"
+    direction: UP
+    centerElement: true
+- waitForAnimationToEnd
 - tapOn: "Currency, .*"
 - extendedWaitUntil:
     visible: "EUR.*"
@@ -114,6 +109,10 @@ name: settings
 
 # Language: pick Spanish. Settings and the gear's label on Paychecks follow it
 # ("Ajustes", HAU-61); "Close" has English only. Then back to English.
+- scrollUntilVisible:
+    element: "Language, .*"
+    centerElement: true
+- waitForAnimationToEnd
 - tapOn: "Language, .*"
 - extendedWaitUntil:
     visible: "Español"
@@ -153,6 +152,7 @@ name: settings
 - scrollUntilVisible:
     element: "Idioma, .*"
     centerElement: true
+- waitForAnimationToEnd
 - tapOn: "Idioma, .*"
 - extendedWaitUntil:
     visible: "Deutsch"
@@ -179,6 +179,7 @@ name: settings
 - scrollUntilVisible:
     element: "Sprache, .*"
     centerElement: true
+- waitForAnimationToEnd
 - tapOn: "Sprache, .*"
 - extendedWaitUntil:
     visible: "English"
@@ -340,6 +341,7 @@ name: settings
           element: "Turn off and delete iCloud copy.*"
           direction: DOWN
           centerElement: true
+      - waitForAnimationToEnd
       - extendedWaitUntil:
           visible: "Last synced .*|Your budget syncs with iCloud across your devices\\."
           timeout: 15000
