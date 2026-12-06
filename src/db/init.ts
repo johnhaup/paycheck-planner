@@ -8,6 +8,7 @@ import { migrate } from "@/db/migrations";
 import { readSettings, SETTINGS_STORES, storeSettings, writeSetting, type SettingsStoreName } from "@/db/settings";
 import { SYNC_CONFIG } from "@/db/sync";
 import { useProStore } from "@/services/pro";
+import { checkWhatsNew } from "@/services/whatsNew";
 import { useStore } from "@/store";
 import { syncLayoutDirection, useLocaleStore } from "@/stores/localeStore";
 import { useNotificationStore } from "@/stores/notificationStore";
@@ -43,6 +44,7 @@ export async function initDatabase(db: SQLiteDatabase) {
   await importLegacyStore(db, readLegacyValue);
 
   loadStores(db);
+  guarded(() => checkWhatsNew(db));
 
   unsubscribers.forEach((unsubscribe) => unsubscribe());
   unsubscribers = [

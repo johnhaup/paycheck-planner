@@ -255,7 +255,6 @@
     "behavior": "動作",
     "autoMarkPaid": "リンクをタップで支払い済みにする",
     "autoMarkPaidHint": "支払いリンクをタップすると、その支払いも支払い済みになります。",
-    "region": "言語と通貨",
     "language": "言語",
     "currency": "通貨",
     "notifications": "通知",
@@ -272,7 +271,6 @@
     "permissionDeniedTitle": "通知がオフです",
     "permissionDeniedBody": "給料日のリマインダーを受け取るには、端末の設定でPaycheck Plannerの通知を許可してください。",
     "sync": {
-      "title": "同期",
       "icloud": "iCloud同期",
       "on": "予算はiCloudを使ってすべてのデバイスで同期されます。",
       "lastSynced": "最終同期：{{time}}",
@@ -324,14 +322,22 @@
       "restoreBody": "アプリ内のすべてがバックアップの内容に置き換わります。",
       "restoreConfirm": "置き換える",
       "eraseTitle": "すべてのデータを消去しますか？",
-      "eraseBody": "すべての収入源、支払い、給料の変更が削除されます。",
+      "eraseBody": "すべての収入源、支払い、給料の変更が削除されます。設定は初期状態に戻ります。同期がオンの場合、予算は%{cloud}とほかのデバイスからも消去されます。",
       "invalidBackup": "このファイルはPaycheck Plannerのバックアップではありません。"
     },
     "unpaidReminder": "未払いの支払いリマインダー",
     "unpaidReminderHint": "給料日の翌日、その給料の支払いに未払いがあればお知らせします。",
-    "feedback": "フィードバック",
     "rate": "Paycheck Plannerを評価",
-    "moreApps": "その他のアプリ"
+    "moreApps": "その他のアプリ",
+    "notificationSettings": "通知設定",
+    "helpFeedback": "ヘルプとフィードバック",
+    "contactSupport": "サポートに問い合わせる",
+    "supportSubject": "Paycheck Plannerサポート",
+    "share": "Paycheck Plannerを共有",
+    "about": "情報",
+    "privacy": "プライバシーポリシー",
+    "terms": "利用規約",
+    "version": "バージョン %{version} (%{build})"
   },
   "notifications": {
     "channelName": "給料日のリマインダー",
@@ -376,7 +382,8 @@
     "restored": "バックアップを復元しました",
     "erased": "すべてのデータを消去しました",
     "sampleLoaded": "サンプルデータを読み込みました。設定からいつでも消去できます。",
-    "unpaidOn": "未払いの支払いリマインダーをオンにしました"
+    "unpaidOn": "未払いの支払いリマインダーをオンにしました",
+    "versionCopied": "バージョンをコピーしました"
   },
   "demo": {
     "rent": "家賃",
@@ -446,5 +453,8 @@
     "apron": "シフトごとのチップ記録",
     "knitWit": "編み物とかぎ針編みの段数カウンター",
     "gymNotebook": "シンプルな筋トレ記録"
+  },
+  "whatsNew": {
+    "title": "新機能"
   }
 }

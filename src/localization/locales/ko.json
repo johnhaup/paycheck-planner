@@ -255,7 +255,6 @@
     "behavior": "동작",
     "autoMarkPaid": "링크 탭 시 납부 완료 처리",
     "autoMarkPaidHint": "결제 링크를 탭하면 해당 청구서도 납부 완료로 표시됩니다.",
-    "region": "언어 및 통화",
     "language": "언어",
     "currency": "통화",
     "notifications": "알림",
@@ -272,7 +271,6 @@
     "permissionDeniedTitle": "알림이 꺼져 있습니다",
     "permissionDeniedBody": "급여일 알림을 받으려면 기기 설정에서 Paycheck Planner의 알림을 허용하세요.",
     "sync": {
-      "title": "동기화",
       "icloud": "iCloud 동기화",
       "on": "예산이 iCloud를 통해 모든 기기에서 동기화됩니다.",
       "lastSynced": "마지막 동기화: {{time}}",
@@ -324,14 +322,22 @@
       "restoreBody": "앱의 모든 내용이 백업으로 바뀝니다.",
       "restoreConfirm": "바꾸기",
       "eraseTitle": "모든 데이터를 지울까요?",
-      "eraseBody": "모든 수입원, 청구서, 급여 변경 내용이 삭제됩니다.",
+      "eraseBody": "모든 수입원, 청구서, 급여 변경 내용이 삭제됩니다. 설정이 기본값으로 돌아갑니다. 동기화가 켜져 있으면 예산이 %{cloud}와 다른 기기에서도 지워집니다.",
       "invalidBackup": "이 파일은 Paycheck Planner 백업이 아닙니다."
     },
     "unpaidReminder": "미납 청구서 알림",
     "unpaidReminderHint": "급여일 다음 날, 그 급여의 청구서 중 납부 완료로 표시되지 않은 것이 있으면 알려드립니다.",
-    "feedback": "피드백",
     "rate": "Paycheck Planner 평가하기",
-    "moreApps": "다른 앱"
+    "moreApps": "다른 앱",
+    "notificationSettings": "알림 설정",
+    "helpFeedback": "도움말 및 피드백",
+    "contactSupport": "지원팀에 문의",
+    "supportSubject": "Paycheck Planner 지원",
+    "share": "Paycheck Planner 공유",
+    "about": "정보",
+    "privacy": "개인정보 처리방침",
+    "terms": "이용 약관",
+    "version": "버전 %{version} (%{build})"
   },
   "notifications": {
     "channelName": "급여일 알림",
@@ -376,7 +382,8 @@
     "restored": "백업을 복원함",
     "erased": "모든 데이터를 지움",
     "sampleLoaded": "샘플 데이터를 불러왔습니다. 설정에서 언제든 지울 수 있습니다.",
-    "unpaidOn": "미납 청구서 알림 켜짐"
+    "unpaidOn": "미납 청구서 알림 켜짐",
+    "versionCopied": "버전을 복사했습니다"
   },
   "demo": {
     "rent": "월세",
@@ -446,5 +453,8 @@
     "apron": "근무별 팁 기록",
     "knitWit": "뜨개질과 코바늘 단수 카운터",
     "gymNotebook": "간단한 운동 기록"
+  },
+  "whatsNew": {
+    "title": "새로운 기능"
   }
 }

@@ -256,7 +256,6 @@
     "behavior": "Comportamento",
     "autoMarkPaid": "Marcar como paga ao abrir o link",
     "autoMarkPaidHint": "Tocar em um link de pagamento também marca a conta como paga.",
-    "region": "Idioma e moeda",
     "language": "Idioma",
     "currency": "Moeda",
     "notifications": "Notificações",
@@ -273,7 +272,6 @@
     "permissionDeniedTitle": "As notificações estão desativadas",
     "permissionDeniedBody": "Permita as notificações do Paycheck Planner nas configurações do dispositivo para receber lembretes de pagamento.",
     "sync": {
-      "title": "Sincronização",
       "icloud": "Sincronização do iCloud",
       "on": "Seu orçamento é sincronizado com o iCloud em todos os seus dispositivos.",
       "lastSynced": "Última sincronização: {{time}}",
@@ -325,14 +323,22 @@
       "restoreBody": "Tudo no app será substituído pelo backup.",
       "restoreConfirm": "Substituir",
       "eraseTitle": "Apagar todos os dados?",
-      "eraseBody": "Remove todas as fontes de renda, contas e alterações de pagamento.",
+      "eraseBody": "Remove todas as fontes de renda, contas e alterações de pagamento. Seus ajustes voltam ao padrão. Se a sincronização estiver ativada, o orçamento também é apagado do %{cloud} e dos seus outros dispositivos.",
       "invalidBackup": "Este arquivo não é um backup do Paycheck Planner."
     },
     "unpaidReminder": "Lembrete de contas não pagas",
     "unpaidReminderHint": "No dia seguinte ao pagamento, receba um aviso se alguma conta daquele pagamento não estiver marcada como paga.",
-    "feedback": "Feedback",
     "rate": "Avaliar o Paycheck Planner",
-    "moreApps": "Mais apps"
+    "moreApps": "Mais apps",
+    "notificationSettings": "Ajustes de notificações",
+    "helpFeedback": "Ajuda e feedback",
+    "contactSupport": "Falar com o suporte",
+    "supportSubject": "Suporte do Paycheck Planner",
+    "share": "Compartilhar o Paycheck Planner",
+    "about": "Sobre",
+    "privacy": "Política de privacidade",
+    "terms": "Termos de uso",
+    "version": "Versão %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Lembretes de pagamento",
@@ -378,7 +384,8 @@
     "restored": "Backup restaurado",
     "erased": "Todos os dados apagados",
     "sampleLoaded": "Dados de exemplo carregados. Apague quando quiser em Ajustes.",
-    "unpaidOn": "Lembrete de contas não pagas ativado"
+    "unpaidOn": "Lembrete de contas não pagas ativado",
+    "versionCopied": "Versão copiada"
   },
   "demo": {
     "rent": "Aluguel",
@@ -448,5 +455,8 @@
     "apron": "Registro de gorjetas por turno",
     "knitWit": "Contador de carreiras para tricô e crochê",
     "gymNotebook": "Registro de treinos simples"
+  },
+  "whatsNew": {
+    "title": "Novidades"
   }
 }

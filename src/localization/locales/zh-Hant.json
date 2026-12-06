@@ -255,7 +255,6 @@
     "behavior": "行為",
     "autoMarkPaid": "點連結時自動標示為已付",
     "autoMarkPaidHint": "點一下付款連結時，同時將該帳單標示為已付。",
-    "region": "語言與幣別",
     "language": "語言",
     "currency": "幣別",
     "notifications": "通知",
@@ -272,7 +271,6 @@
     "permissionDeniedTitle": "通知已關閉",
     "permissionDeniedBody": "請在裝置設定中允許 Paycheck Planner 傳送通知，才能收到發薪日提醒。",
     "sync": {
-      "title": "同步",
       "icloud": "iCloud 同步",
       "on": "你的預算會透過 iCloud 在你的所有裝置間同步。",
       "lastSynced": "上次同步：{{time}}",
@@ -324,14 +322,22 @@
       "restoreBody": "App 中的所有內容都會被備份取代。",
       "restoreConfirm": "取代",
       "eraseTitle": "要清除所有資料嗎？",
-      "eraseBody": "將移除所有收入來源、帳單和薪資變更。",
+      "eraseBody": "將移除所有收入來源、帳單和薪資變更。設定會回復為預設值。如果開啟了同步，預算也會從 %{cloud} 和你的其他裝置中清除。",
       "invalidBackup": "此檔案不是 Paycheck Planner 備份。"
     },
     "unpaidReminder": "未付帳單提醒",
     "unpaidReminderHint": "發薪隔天，如果該次薪資中有帳單未標示為已付，會提醒你。",
-    "feedback": "意見回饋",
     "rate": "為 Paycheck Planner 評分",
-    "moreApps": "更多 App"
+    "moreApps": "更多 App",
+    "notificationSettings": "通知設定",
+    "helpFeedback": "說明與意見回饋",
+    "contactSupport": "聯絡支援",
+    "supportSubject": "Paycheck Planner 支援",
+    "share": "分享 Paycheck Planner",
+    "about": "關於",
+    "privacy": "隱私權政策",
+    "terms": "使用條款",
+    "version": "版本 %{version} (%{build})"
   },
   "notifications": {
     "channelName": "發薪日提醒",
@@ -376,7 +382,8 @@
     "restored": "已回復備份",
     "erased": "已清除所有資料",
     "sampleLoaded": "已載入範例資料。可隨時在設定中清除。",
-    "unpaidOn": "已開啟未付帳單提醒"
+    "unpaidOn": "已開啟未付帳單提醒",
+    "versionCopied": "已拷貝版本"
   },
   "demo": {
     "rent": "房租",
@@ -446,5 +453,8 @@
     "apron": "每個班次的小費記錄",
     "knitWit": "棒針與鉤針的行數計數器",
     "gymNotebook": "簡單的訓練日誌"
+  },
+  "whatsNew": {
+    "title": "新功能"
   }
 }

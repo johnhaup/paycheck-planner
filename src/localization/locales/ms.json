@@ -255,7 +255,6 @@
     "behavior": "Tingkah laku",
     "autoMarkPaid": "Tanda dibayar apabila pautan diketik",
     "autoMarkPaidHint": "Mengetik pautan pembayaran turut menandakan bil itu telah dibayar.",
-    "region": "Bahasa & mata wang",
     "language": "Bahasa",
     "currency": "Mata wang",
     "notifications": "Pemberitahuan",
@@ -272,7 +271,6 @@
     "permissionDeniedTitle": "Pemberitahuan dimatikan",
     "permissionDeniedBody": "Benarkan pemberitahuan untuk Paycheck Planner dalam tetapan peranti anda untuk menerima peringatan hari gaji.",
     "sync": {
-      "title": "Penyegerakan",
       "icloud": "Penyegerakan iCloud",
       "on": "Bajet anda disegerakkan dengan iCloud merentas peranti anda.",
       "lastSynced": "Kali terakhir disegerakkan {{time}}",
@@ -324,14 +322,22 @@
       "restoreBody": "Semua kandungan apl akan digantikan dengan sandaran.",
       "restoreConfirm": "Gantikan",
       "eraseTitle": "Padam semua data?",
-      "eraseBody": "Membuang semua sumber pendapatan, bil dan perubahan gaji.",
+      "eraseBody": "Membuang semua sumber pendapatan, bil dan perubahan gaji. Tetapan anda kembali kepada lalai. Jika penyegerakan dihidupkan, belanjawan juga dipadam daripada %{cloud} dan peranti anda yang lain.",
       "invalidBackup": "Fail ini bukan sandaran Paycheck Planner."
     },
     "unpaidReminder": "Peringatan bil belum dibayar",
     "unpaidReminderHint": "Sehari selepas hari gaji, dapatkan peringatan jika ada bil daripada gaji itu yang belum ditandakan dibayar.",
-    "feedback": "Maklum balas",
     "rate": "Nilai Paycheck Planner",
-    "moreApps": "Lagi aplikasi"
+    "moreApps": "Lagi aplikasi",
+    "notificationSettings": "Tetapan pemberitahuan",
+    "helpFeedback": "Bantuan & Maklum Balas",
+    "contactSupport": "Hubungi sokongan",
+    "supportSubject": "Sokongan Paycheck Planner",
+    "share": "Kongsi Paycheck Planner",
+    "about": "Perihal",
+    "privacy": "Dasar privasi",
+    "terms": "Terma penggunaan",
+    "version": "Versi %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Peringatan hari gaji",
@@ -376,7 +382,8 @@
     "restored": "Sandaran dipulihkan",
     "erased": "Semua data dipadam",
     "sampleLoaded": "Data contoh dimuatkan. Padamkannya bila-bila masa dalam Tetapan.",
-    "unpaidOn": "Peringatan bil belum dibayar dihidupkan"
+    "unpaidOn": "Peringatan bil belum dibayar dihidupkan",
+    "versionCopied": "Versi disalin"
   },
   "demo": {
     "rent": "Sewa",
@@ -446,5 +453,8 @@
     "apron": "Log tip untuk setiap syif",
     "knitWit": "Pembilang baris untuk mengait dan menyulam",
     "gymNotebook": "Log senaman ringkas"
+  },
+  "whatsNew": {
+    "title": "Apa Yang Baharu"
   }
 }

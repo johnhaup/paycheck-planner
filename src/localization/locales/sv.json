@@ -257,7 +257,6 @@
     "behavior": "Beteende",
     "autoMarkPaid": "Markera som betald vid tryck på länk",
     "autoMarkPaidHint": "När du trycker på en betalningslänk markeras räkningen också som betald.",
-    "region": "Språk och valuta",
     "language": "Språk",
     "currency": "Valuta",
     "notifications": "Notiser",
@@ -274,7 +273,6 @@
     "permissionDeniedTitle": "Notiser är avstängda",
     "permissionDeniedBody": "Tillåt notiser för Paycheck Planner i enhetens inställningar för att få lönedagspåminnelser.",
     "sync": {
-      "title": "Synkronisering",
       "icloud": "iCloud-synkronisering",
       "on": "Din budget synkroniseras med iCloud mellan dina enheter.",
       "lastSynced": "Senast synkroniserad: {{time}}",
@@ -326,14 +324,22 @@
       "restoreBody": "Allt i appen ersätts med säkerhetskopian.",
       "restoreConfirm": "Ersätt",
       "eraseTitle": "Radera all data?",
-      "eraseBody": "Tar bort alla inkomstkällor, räkningar och ändringar av löner.",
+      "eraseBody": "Tar bort alla inkomstkällor, räkningar och ändringar av löner. Dina inställningar återställs. Om synkronisering är på raderas budgeten även från %{cloud} och dina andra enheter.",
       "invalidBackup": "Filen är ingen säkerhetskopia från Paycheck Planner."
     },
     "unpaidReminder": "Påminnelse om obetalda räkningar",
     "unpaidReminderHint": "Dagen efter lönedagen får du en påminnelse om någon av lönens räkningar inte är markerad som betald.",
-    "feedback": "Feedback",
     "rate": "Betygsätt Paycheck Planner",
-    "moreApps": "Fler appar"
+    "moreApps": "Fler appar",
+    "notificationSettings": "Notisinställningar",
+    "helpFeedback": "Hjälp och feedback",
+    "contactSupport": "Kontakta support",
+    "supportSubject": "Paycheck Planner-support",
+    "share": "Dela Paycheck Planner",
+    "about": "Om",
+    "privacy": "Integritetspolicy",
+    "terms": "Användarvillkor",
+    "version": "Version %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Lönedagspåminnelser",
@@ -379,7 +385,8 @@
     "restored": "Säkerhetskopia återställd",
     "erased": "All data raderad",
     "sampleLoaded": "Exempeldata inläst. Radera den när du vill under Inställningar.",
-    "unpaidOn": "Påminnelse om obetalda räkningar på"
+    "unpaidOn": "Påminnelse om obetalda räkningar på",
+    "versionCopied": "Version kopierad"
   },
   "demo": {
     "rent": "Hyra",
@@ -449,5 +456,8 @@
     "apron": "Dricksjournal för varje pass",
     "knitWit": "Varvräknare för stickning och virkning",
     "gymNotebook": "Enkel träningslogg"
+  },
+  "whatsNew": {
+    "title": "Nyheter"
   }
 }

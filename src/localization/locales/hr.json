@@ -257,7 +257,6 @@
     "behavior": "Ponašanje",
     "autoMarkPaid": "Označi kao plaćeno pri dodiru poveznice",
     "autoMarkPaidHint": "Dodir poveznice za plaćanje ujedno označava račun kao plaćen.",
-    "region": "Jezik i valuta",
     "language": "Jezik",
     "currency": "Valuta",
     "notifications": "Obavijesti",
@@ -274,7 +273,6 @@
     "permissionDeniedTitle": "Obavijesti su isključene",
     "permissionDeniedBody": "Dopustite obavijesti za Paycheck Planner u postavkama uređaja da biste primali podsjetnike za plaću.",
     "sync": {
-      "title": "Sinkronizacija",
       "icloud": "iCloud sinkronizacija",
       "on": "Vaš proračun sinkronizira se putem iClouda na svim vašim uređajima.",
       "lastSynced": "Zadnja sinkronizacija: {{time}}",
@@ -326,14 +324,22 @@
       "restoreBody": "Sve u aplikaciji bit će zamijenjeno sigurnosnom kopijom.",
       "restoreConfirm": "Zamijeni",
       "eraseTitle": "Izbrisati sve podatke?",
-      "eraseBody": "Uklanja sve izvore prihoda, račune i promjene plaća.",
+      "eraseBody": "Uklanja sve izvore prihoda, račune i promjene plaća. Postavke se vraćaju na zadane. Ako je sinkronizacija uključena, proračun se briše i s usluge %{cloud} i s tvojih drugih uređaja.",
       "invalidBackup": "Ova datoteka nije sigurnosna kopija aplikacije Paycheck Planner."
     },
     "unpaidReminder": "Podsjetnik za neplaćene račune",
     "unpaidReminderHint": "Dan nakon plaće dobit ćete podsjetnik ako neki račun s te plaće nije označen kao plaćen.",
-    "feedback": "Povratne informacije",
     "rate": "Ocijenite Paycheck Planner",
-    "moreApps": "Više aplikacija"
+    "moreApps": "Više aplikacija",
+    "notificationSettings": "Postavke obavijesti",
+    "helpFeedback": "Pomoć i povratne informacije",
+    "contactSupport": "Kontaktiraj podršku",
+    "supportSubject": "Podrška za Paycheck Planner",
+    "share": "Podijeli Paycheck Planner",
+    "about": "O aplikaciji",
+    "privacy": "Pravila privatnosti",
+    "terms": "Uvjeti korištenja",
+    "version": "Verzija %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Podsjetnici za plaću",
@@ -380,7 +386,8 @@
     "restored": "Sigurnosna kopija vraćena",
     "erased": "Svi podaci izbrisani",
     "sampleLoaded": "Učitani su primjeri podataka. Izbrišite ih bilo kad u Postavkama.",
-    "unpaidOn": "Podsjetnik za neplaćene račune uključen"
+    "unpaidOn": "Podsjetnik za neplaćene račune uključen",
+    "versionCopied": "Verzija kopirana"
   },
   "demo": {
     "rent": "Najam",
@@ -450,5 +457,8 @@
     "apron": "Evidencija napojnica po smjeni",
     "knitWit": "Brojač redova za pletenje i kukičanje",
     "gymNotebook": "Jednostavan dnevnik treninga"
+  },
+  "whatsNew": {
+    "title": "Što je novo"
   }
 }

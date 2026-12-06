@@ -260,7 +260,6 @@
     "behavior": "व्यवहार",
     "autoMarkPaid": "लिंक टैप पर अपने आप भरा हुआ मार्क करें",
     "autoMarkPaidHint": "पेमेंट लिंक टैप करने पर वह बिल भरा हुआ भी मार्क हो जाता है।",
-    "region": "भाषा और मुद्रा",
     "language": "भाषा",
     "currency": "मुद्रा",
     "notifications": "नोटिफ़िकेशन",
@@ -277,7 +276,6 @@
     "permissionDeniedTitle": "नोटिफ़िकेशन बंद हैं",
     "permissionDeniedBody": "सैलरी रिमाइंडर पाने के लिए डिवाइस सेटिंग में Paycheck Planner के नोटिफ़िकेशन चालू करें।",
     "sync": {
-      "title": "सिंक",
       "icloud": "iCloud सिंक",
       "on": "आपका बजट iCloud के ज़रिए आपके सभी डिवाइस पर सिंक होता है।",
       "lastSynced": "पिछला सिंक {{time}}",
@@ -329,14 +327,22 @@
       "restoreBody": "ऐप का सब कुछ बैकअप से बदल जाएगा।",
       "restoreConfirm": "बदलें",
       "eraseTitle": "सारा डेटा हटाएं?",
-      "eraseBody": "सभी आय स्रोत, बिल और सैलरी के बदलाव हट जाएंगे।",
+      "eraseBody": "सभी आय स्रोत, बिल और सैलरी के बदलाव हट जाएंगे। आपकी सेटिंग्स डिफ़ॉल्ट पर लौट जाएंगी। सिंक चालू होने पर बजट %{cloud} और आपके दूसरे डिवाइस से भी मिट जाएगा।",
       "invalidBackup": "यह फ़ाइल Paycheck Planner का बैकअप नहीं है।"
     },
     "unpaidReminder": "बकाया बिल रिमाइंडर",
     "unpaidReminderHint": "सैलरी के अगले दिन, अगर उस सैलरी का कोई बिल भरा हुआ मार्क नहीं है तो याद दिलाएंगे।",
-    "feedback": "फ़ीडबैक",
     "rate": "Paycheck Planner को रेट करें",
-    "moreApps": "और ऐप्स"
+    "moreApps": "और ऐप्स",
+    "notificationSettings": "सूचना सेटिंग्स",
+    "helpFeedback": "सहायता और फ़ीडबैक",
+    "contactSupport": "सपोर्ट से संपर्क करें",
+    "supportSubject": "Paycheck Planner सपोर्ट",
+    "share": "Paycheck Planner शेयर करें",
+    "about": "परिचय",
+    "privacy": "गोपनीयता नीति",
+    "terms": "उपयोग की शर्तें",
+    "version": "वर्शन %{version} (%{build})"
   },
   "notifications": {
     "channelName": "सैलरी रिमाइंडर",
@@ -382,7 +388,8 @@
     "restored": "बैकअप वापस लाया गया",
     "erased": "सारा डेटा हटा दिया गया",
     "sampleLoaded": "सैंपल डेटा लोड हुआ। सेटिंग्स से कभी भी हटा सकते हैं।",
-    "unpaidOn": "बकाया बिल रिमाइंडर चालू"
+    "unpaidOn": "बकाया बिल रिमाइंडर चालू",
+    "versionCopied": "वर्शन कॉपी हुआ"
   },
   "demo": {
     "rent": "किराया",
@@ -452,5 +459,8 @@
     "apron": "हर शिफ़्ट की टिप्स का लॉग",
     "knitWit": "बुनाई और क्रोशिया के लिए पंक्ति गिनने वाला",
     "gymNotebook": "आसान वर्कआउट लॉग"
+  },
+  "whatsNew": {
+    "title": "नया क्या है"
   }
 }

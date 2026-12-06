@@ -29,6 +29,9 @@ export const SETTINGS_STORES = {
   },
 } as const satisfies Record<string, { legacyKey: string; fields: Record<string, string> }>;
 
+/** This device's last seen app version, for What's New. Never synced. */
+export const WHATS_NEW_SETTING = "whatsNew.seenVersion";
+
 export type SettingsStoreName = keyof typeof SETTINGS_STORES;
 
 export function readSettings(db: SQLiteDatabase): Record<string, unknown> {

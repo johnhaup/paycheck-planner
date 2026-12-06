@@ -256,7 +256,6 @@
     "behavior": "Verhalten",
     "autoMarkPaid": "Bei Link-Tipp als bezahlt markieren",
     "autoMarkPaidHint": "Beim Antippen eines Zahlungslinks wird die Rechnung auch als bezahlt markiert.",
-    "region": "Sprache & Währung",
     "language": "Sprache",
     "currency": "Währung",
     "notifications": "Mitteilungen",
@@ -273,7 +272,6 @@
     "permissionDeniedTitle": "Mitteilungen sind aus",
     "permissionDeniedBody": "Erlaube Mitteilungen für Paycheck Planner in den Geräteeinstellungen, um Zahltag-Erinnerungen zu erhalten.",
     "sync": {
-      "title": "Synchronisierung",
       "icloud": "iCloud-Synchronisierung",
       "on": "Dein Budget wird über iCloud auf all deinen Geräten synchronisiert.",
       "lastSynced": "Zuletzt synchronisiert: {{time}}",
@@ -325,14 +323,22 @@
       "restoreBody": "Alles in der App wird durch die Sicherung ersetzt.",
       "restoreConfirm": "Ersetzen",
       "eraseTitle": "Alle Daten löschen?",
-      "eraseBody": "Entfernt alle Einkommensquellen, Rechnungen und Gehaltsänderungen.",
+      "eraseBody": "Entfernt alle Einkommensquellen, Rechnungen und Gehaltsänderungen. Deine Einstellungen werden zurückgesetzt. Ist die Synchronisierung an, wird das Budget auch aus %{cloud} und von deinen anderen Geräten gelöscht.",
       "invalidBackup": "Diese Datei ist keine Paycheck-Planner-Sicherung."
     },
     "unpaidReminder": "Erinnerung an offene Rechnungen",
     "unpaidReminderHint": "Am Tag nach dem Zahltag wirst du erinnert, falls Rechnungen dieses Gehalts noch nicht als bezahlt markiert sind.",
-    "feedback": "Feedback",
     "rate": "Paycheck Planner bewerten",
-    "moreApps": "Weitere Apps"
+    "moreApps": "Weitere Apps",
+    "notificationSettings": "Mitteilungseinstellungen",
+    "helpFeedback": "Hilfe & Feedback",
+    "contactSupport": "Support kontaktieren",
+    "supportSubject": "Paycheck Planner Support",
+    "share": "Paycheck Planner teilen",
+    "about": "Info",
+    "privacy": "Datenschutzerklärung",
+    "terms": "Nutzungsbedingungen",
+    "version": "Version %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Zahltag-Erinnerungen",
@@ -378,7 +384,8 @@
     "restored": "Sicherung wiederhergestellt",
     "erased": "Alle Daten gelöscht",
     "sampleLoaded": "Beispieldaten geladen. Du kannst sie jederzeit in den Einstellungen löschen.",
-    "unpaidOn": "Erinnerung an offene Rechnungen aktiviert"
+    "unpaidOn": "Erinnerung an offene Rechnungen aktiviert",
+    "versionCopied": "Version kopiert"
   },
   "demo": {
     "rent": "Miete",
@@ -448,5 +455,8 @@
     "apron": "Trinkgeldbuch für jede Schicht",
     "knitWit": "Reihenzähler zum Stricken und Häkeln",
     "gymNotebook": "Einfaches Trainingstagebuch"
+  },
+  "whatsNew": {
+    "title": "Neuigkeiten"
   }
 }

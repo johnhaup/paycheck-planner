@@ -255,7 +255,6 @@
     "behavior": "Perilaku",
     "autoMarkPaid": "Tandai dibayar saat tautan diketuk",
     "autoMarkPaidHint": "Mengetuk tautan pembayaran juga menandai tagihan itu sudah dibayar.",
-    "region": "Bahasa & mata uang",
     "language": "Bahasa",
     "currency": "Mata uang",
     "notifications": "Notifikasi",
@@ -272,7 +271,6 @@
     "permissionDeniedTitle": "Notifikasi nonaktif",
     "permissionDeniedBody": "Izinkan notifikasi untuk Paycheck Planner di pengaturan perangkat untuk menerima pengingat gajian.",
     "sync": {
-      "title": "Sinkronisasi",
       "icloud": "Sinkronisasi iCloud",
       "on": "Anggaran Anda disinkronkan dengan iCloud di semua perangkat Anda.",
       "lastSynced": "Terakhir disinkronkan {{time}}",
@@ -324,14 +322,22 @@
       "restoreBody": "Semua isi aplikasi akan diganti dengan cadangan.",
       "restoreConfirm": "Ganti",
       "eraseTitle": "Hapus semua data?",
-      "eraseBody": "Menghapus semua sumber pendapatan, tagihan, dan perubahan gaji.",
+      "eraseBody": "Menghapus semua sumber pendapatan, tagihan, dan perubahan gaji. Pengaturan Anda kembali ke default. Jika sinkronisasi aktif, anggaran juga dihapus dari %{cloud} dan perangkat Anda yang lain.",
       "invalidBackup": "File ini bukan cadangan Paycheck Planner."
     },
     "unpaidReminder": "Pengingat tagihan belum dibayar",
     "unpaidReminderHint": "Sehari setelah gajian, dapatkan pengingat jika ada tagihan dari gaji itu yang belum ditandai dibayar.",
-    "feedback": "Masukan",
     "rate": "Beri nilai Paycheck Planner",
-    "moreApps": "Aplikasi lain"
+    "moreApps": "Aplikasi lain",
+    "notificationSettings": "Pengaturan notifikasi",
+    "helpFeedback": "Bantuan & Masukan",
+    "contactSupport": "Hubungi dukungan",
+    "supportSubject": "Dukungan Paycheck Planner",
+    "share": "Bagikan Paycheck Planner",
+    "about": "Tentang",
+    "privacy": "Kebijakan privasi",
+    "terms": "Ketentuan penggunaan",
+    "version": "Versi %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Pengingat gajian",
@@ -376,7 +382,8 @@
     "restored": "Cadangan dipulihkan",
     "erased": "Semua data dihapus",
     "sampleLoaded": "Data contoh dimuat. Hapus kapan saja di Pengaturan.",
-    "unpaidOn": "Pengingat tagihan belum dibayar aktif"
+    "unpaidOn": "Pengingat tagihan belum dibayar aktif",
+    "versionCopied": "Versi disalin"
   },
   "demo": {
     "rent": "Sewa",
@@ -446,5 +453,8 @@
     "apron": "Catatan tip setiap shift",
     "knitWit": "Penghitung baris untuk merajut dan merenda",
     "gymNotebook": "Catatan latihan sederhana"
+  },
+  "whatsNew": {
+    "title": "Yang Baru"
   }
 }

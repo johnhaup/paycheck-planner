@@ -259,7 +259,6 @@
     "behavior": "Comportament",
     "autoMarkPaid": "Marca com a pagada al tocar l'enllaç",
     "autoMarkPaidHint": "Quan toques un enllaç de pagament, la factura també es marca com a pagada.",
-    "region": "Idioma i moneda",
     "language": "Idioma",
     "currency": "Moneda",
     "notifications": "Notificacions",
@@ -276,7 +275,6 @@
     "permissionDeniedTitle": "Les notificacions estan desactivades",
     "permissionDeniedBody": "Permet les notificacions de Paycheck Planner a la configuració del dispositiu per rebre recordatoris de cobrament.",
     "sync": {
-      "title": "Sincronització",
       "icloud": "Sincronització amb l'iCloud",
       "on": "El teu pressupost se sincronitza amb l'iCloud a tots els teus dispositius.",
       "lastSynced": "Última sincronització: {{time}}",
@@ -328,14 +326,22 @@
       "restoreBody": "Tot el que hi ha a l'app se substituirà per la còpia.",
       "restoreConfirm": "Substitueix",
       "eraseTitle": "Vols esborrar totes les dades?",
-      "eraseBody": "S'eliminen totes les fonts d'ingressos, factures i canvis als cobraments.",
+      "eraseBody": "S'eliminen totes les fonts d'ingressos, factures i canvis als cobraments. La configuració torna als valors per defecte. Si la sincronització està activada, el pressupost també s'esborra de %{cloud} i dels teus altres dispositius.",
       "invalidBackup": "Aquest fitxer no és una còpia de Paycheck Planner."
     },
     "unpaidReminder": "Recordatori de factures pendents",
     "unpaidReminderHint": "L'endemà del cobrament, rep un avís si alguna factura d'aquell cobrament no està marcada com a pagada.",
-    "feedback": "Comentaris",
     "rate": "Valora Paycheck Planner",
-    "moreApps": "Més apps"
+    "moreApps": "Més apps",
+    "notificationSettings": "Configuració de notificacions",
+    "helpFeedback": "Ajuda i comentaris",
+    "contactSupport": "Contacta amb el suport",
+    "supportSubject": "Suport de Paycheck Planner",
+    "share": "Comparteix Paycheck Planner",
+    "about": "Informació",
+    "privacy": "Política de privadesa",
+    "terms": "Condicions d'ús",
+    "version": "Versió %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Recordatoris de cobrament",
@@ -381,7 +387,8 @@
     "restored": "Còpia restaurada",
     "erased": "Totes les dades esborrades",
     "sampleLoaded": "S'han carregat dades de mostra. Pots esborrar-les a Configuració quan vulguis.",
-    "unpaidOn": "Recordatori de factures pendents activat"
+    "unpaidOn": "Recordatori de factures pendents activat",
+    "versionCopied": "Versió copiada"
   },
   "demo": {
     "rent": "Lloguer",
@@ -451,5 +458,8 @@
     "apron": "Registre de propines per torn",
     "knitWit": "Comptador de files per a punt i ganxet",
     "gymNotebook": "Registre d'entrenaments senzill"
+  },
+  "whatsNew": {
+    "title": "Novetats"
   }
 }

@@ -149,6 +149,10 @@ name: settings
     timeout: 10000
 # German formats amounts in German: Hermes on Android silently fell back to
 # en-US for de-US ("$1,270.15", HAU-785). The amount check is Android-only.
+# Language sits under Appearance, below the first screen (#302)
+- scrollUntilVisible:
+    element: "Idioma, .*"
+    centerElement: true
 - tapOn: "Idioma, .*"
 - extendedWaitUntil:
     visible: "Deutsch"
@@ -171,6 +175,10 @@ name: settings
 - extendedWaitUntil:
     visible: "Cent ausblenden"
     timeout: 10000
+# Language sits under Appearance, below the first screen (#302)
+- scrollUntilVisible:
+    element: "Sprache, .*"
+    centerElement: true
 - tapOn: "Sprache, .*"
 - extendedWaitUntil:
     visible: "English"
@@ -180,13 +188,10 @@ name: settings
     visible: "Language, English.*"
     timeout: 10000
 
-# The Data rows are last: swipe to the bottom, then wait (HAU-106).
-- swipe:
-    start: 50%, 80%
-    end: 50%, 20%
-- swipe:
-    start: 50%, 80%
-    end: 50%, 20%
+# The Data rows are in the middle since #302: scroll to them, then wait (HAU-106).
+- scrollUntilVisible:
+    element: ".*Erase all data.*"
+    centerElement: true
 - extendedWaitUntil:
     visible: ".*Erase all data.*"
     timeout: 15000
@@ -275,12 +280,9 @@ name: settings
             - extendedWaitUntil:
                 visible: "Appearance"
                 timeout: 15000
-            - swipe:
-                start: 50%, 80%
-                end: 50%, 20%
-            - swipe:
-                start: 50%, 80%
-                end: 50%, 20%
+            - scrollUntilVisible:
+                element: ".*Erase all data.*"
+                centerElement: true
             - extendedWaitUntil:
                 visible: ".*Erase all data.*"
                 timeout: 15000
@@ -292,12 +294,9 @@ name: settings
 - extendedWaitUntil:
     visible: "Appearance"
     timeout: 10000
-- swipe:
-    start: 50%, 80%
-    end: 50%, 20%
-- swipe:
-    start: 50%, 80%
-    end: 50%, 20%
+- scrollUntilVisible:
+    element: ".*Erase all data.*"
+    centerElement: true
 - extendedWaitUntil:
     visible: ".*Erase all data.*"
     timeout: 15000
@@ -377,8 +376,12 @@ name: settings
           timeout: 60000
       - tapOn: "Settings"
       - extendedWaitUntil:
-          visible: "Light"
+          visible: "Settings"
           timeout: 15000
+      # Appearance comes after Notifications and Behavior (#302): scroll to the segments
+      - scrollUntilVisible:
+          element: "Light"
+          centerElement: true
       - assertVisible:
           text: "Dark"
           below: "Light"

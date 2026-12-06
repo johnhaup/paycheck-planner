@@ -257,7 +257,6 @@
     "behavior": "Comportement",
     "autoMarkPaid": "Marquer payée à l'ouverture du lien",
     "autoMarkPaidHint": "Toucher un lien de paiement marque aussi la facture comme payée.",
-    "region": "Langue et devise",
     "language": "Langue",
     "currency": "Devise",
     "notifications": "Notifications",
@@ -274,7 +273,6 @@
     "permissionDeniedTitle": "Les notifications sont désactivées",
     "permissionDeniedBody": "Autorisez les notifications pour Paycheck Planner dans les réglages de votre appareil pour recevoir les rappels de paie.",
     "sync": {
-      "title": "Synchronisation",
       "icloud": "Synchronisation iCloud",
       "on": "Votre budget est synchronisé avec iCloud sur tous vos appareils.",
       "lastSynced": "Dernière synchronisation : {{time}}",
@@ -326,14 +324,22 @@
       "restoreBody": "Tout le contenu de l'app sera remplacé par la sauvegarde.",
       "restoreConfirm": "Remplacer",
       "eraseTitle": "Effacer toutes les données ?",
-      "eraseBody": "Supprime toutes les sources de revenus, factures et modifications de paie.",
+      "eraseBody": "Supprime toutes les sources de revenus, factures et modifications de paie. Vos réglages reviennent à leurs valeurs par défaut. Si la synchronisation est activée, le budget est aussi effacé de %{cloud} et de vos autres appareils.",
       "invalidBackup": "Ce fichier n'est pas une sauvegarde Paycheck Planner."
     },
     "unpaidReminder": "Rappel des factures impayées",
     "unpaidReminderHint": "Le lendemain de la paie, recevez un rappel si des factures de cette paie ne sont pas marquées comme payées.",
-    "feedback": "Commentaires",
     "rate": "Noter Paycheck Planner",
-    "moreApps": "Autres apps"
+    "moreApps": "Autres apps",
+    "notificationSettings": "Réglages des notifications",
+    "helpFeedback": "Aide et commentaires",
+    "contactSupport": "Contacter l'assistance",
+    "supportSubject": "Assistance Paycheck Planner",
+    "share": "Partager Paycheck Planner",
+    "about": "À propos",
+    "privacy": "Politique de confidentialité",
+    "terms": "Conditions d'utilisation",
+    "version": "Version %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Rappels de paie",
@@ -379,7 +385,8 @@
     "restored": "Sauvegarde restaurée",
     "erased": "Toutes les données effacées",
     "sampleLoaded": "Données d'exemple chargées. Effacez-les quand vous voulez dans Réglages.",
-    "unpaidOn": "Rappel des factures impayées activé"
+    "unpaidOn": "Rappel des factures impayées activé",
+    "versionCopied": "Version copiée"
   },
   "demo": {
     "rent": "Loyer",
@@ -449,5 +456,8 @@
     "apron": "Carnet de pourboires par service",
     "knitWit": "Compteur de rangs pour tricot et crochet",
     "gymNotebook": "Carnet d'entraînement simple"
+  },
+  "whatsNew": {
+    "title": "Nouveautés"
   }
 }

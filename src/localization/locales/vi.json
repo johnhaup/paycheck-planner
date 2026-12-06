@@ -255,7 +255,6 @@
     "behavior": "Hành vi",
     "autoMarkPaid": "Tự đánh dấu đã trả khi chạm liên kết",
     "autoMarkPaidHint": "Chạm vào liên kết thanh toán cũng đánh dấu hóa đơn đó đã trả.",
-    "region": "Ngôn ngữ & tiền tệ",
     "language": "Ngôn ngữ",
     "currency": "Tiền tệ",
     "notifications": "Thông báo",
@@ -272,7 +271,6 @@
     "permissionDeniedTitle": "Thông báo đang tắt",
     "permissionDeniedBody": "Cho phép thông báo cho Paycheck Planner trong cài đặt thiết bị để nhận nhắc ngày nhận lương.",
     "sync": {
-      "title": "Đồng bộ",
       "icloud": "Đồng bộ iCloud",
       "on": "Ngân sách của bạn được đồng bộ qua iCloud trên các thiết bị của bạn.",
       "lastSynced": "Đồng bộ lần cuối {{time}}",
@@ -324,14 +322,22 @@
       "restoreBody": "Mọi thứ trong ứng dụng sẽ được thay bằng bản sao lưu.",
       "restoreConfirm": "Thay thế",
       "eraseTitle": "Xóa toàn bộ dữ liệu?",
-      "eraseBody": "Xóa mọi nguồn thu nhập, hóa đơn và thay đổi kỳ lương.",
+      "eraseBody": "Xóa mọi nguồn thu nhập, hóa đơn và thay đổi kỳ lương. Cài đặt của bạn trở về mặc định. Nếu đồng bộ đang bật, ngân sách cũng bị xóa khỏi %{cloud} và các thiết bị khác của bạn.",
       "invalidBackup": "Tệp này không phải bản sao lưu của Paycheck Planner."
     },
     "unpaidReminder": "Nhắc hóa đơn chưa trả",
     "unpaidReminderHint": "Ngày sau khi nhận lương, bạn sẽ được nhắc nếu còn hóa đơn của kỳ lương đó chưa đánh dấu đã trả.",
-    "feedback": "Phản hồi",
     "rate": "Đánh giá Paycheck Planner",
-    "moreApps": "Ứng dụng khác"
+    "moreApps": "Ứng dụng khác",
+    "notificationSettings": "Cài đặt thông báo",
+    "helpFeedback": "Trợ giúp & Phản hồi",
+    "contactSupport": "Liên hệ hỗ trợ",
+    "supportSubject": "Hỗ trợ Paycheck Planner",
+    "share": "Chia sẻ Paycheck Planner",
+    "about": "Giới thiệu",
+    "privacy": "Chính sách quyền riêng tư",
+    "terms": "Điều khoản sử dụng",
+    "version": "Phiên bản %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Nhắc ngày nhận lương",
@@ -376,7 +382,8 @@
     "restored": "Đã khôi phục bản sao lưu",
     "erased": "Đã xóa toàn bộ dữ liệu",
     "sampleLoaded": "Đã tải dữ liệu mẫu. Bạn có thể xóa bất cứ lúc nào trong Cài đặt.",
-    "unpaidOn": "Đã bật nhắc hóa đơn chưa trả"
+    "unpaidOn": "Đã bật nhắc hóa đơn chưa trả",
+    "versionCopied": "Đã sao chép phiên bản"
   },
   "demo": {
     "rent": "Tiền nhà",
@@ -446,5 +453,8 @@
     "apron": "Sổ ghi tiền tip mỗi ca",
     "knitWit": "Bộ đếm hàng cho đan len và móc",
     "gymNotebook": "Nhật ký tập luyện đơn giản"
+  },
+  "whatsNew": {
+    "title": "Có gì mới"
   }
 }

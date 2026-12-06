@@ -1,15 +1,17 @@
 import type { SyncConfig } from "@johnhaup/expo-cloud-sync";
 import { IMPORTED_SETTING } from "@/db/legacyImport";
 import { SCHEMA_VERSION } from "@/db/migrations";
+import { WHATS_NEW_SETTING } from "@/db/settings";
 
 /**
  * Settings that belong to this phone and never sync: Pro is re-asked from the store on every device,
  * reminders need this phone's notification permission, the language reloads into RTL, the theme
- * follows the phone and the legacy import ran once on this install.
+ * follows the phone, the legacy import ran once on this install and What's New is shown once per device.
  */
 export const DEVICE_SETTINGS = [
   "pro",
   IMPORTED_SETTING,
+  WHATS_NEW_SETTING,
   "language",
   "themeMode",
   "reminders.enabled",
