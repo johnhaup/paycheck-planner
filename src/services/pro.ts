@@ -4,6 +4,7 @@ import {
   finishTransaction,
   getAvailablePurchases,
   isUserCancelledError,
+  restorePurchases,
   useIAP,
   type Purchase,
 } from "expo-iap";
@@ -65,6 +66,12 @@ export async function refreshProEntitlement(): Promise<boolean> {
   const isPro = hasProEntitlement(purchases);
   useProStore.getState().setIsPro(isPro);
   return isPro;
+}
+
+/** Settings › Restore purchases: asks the store to restore (App Store sync on iOS), then re-reads the entitlement. */
+export async function restoreProPurchases(): Promise<boolean> {
+  if (!isProStoreMock) await restorePurchases();
+  return refreshProEntitlement();
 }
 
 async function handlePurchase(purchase: Purchase) {

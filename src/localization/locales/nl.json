@@ -256,7 +256,6 @@
     "behavior": "Gedrag",
     "autoMarkPaid": "Automatisch betaald bij tikken op link",
     "autoMarkPaidHint": "Bij tikken op een betaallink wordt de rekening ook als betaald gemarkeerd.",
-    "region": "Taal en valuta",
     "language": "Taal",
     "currency": "Valuta",
     "notifications": "Meldingen",
@@ -273,7 +272,6 @@
     "permissionDeniedTitle": "Meldingen staan uit",
     "permissionDeniedBody": "Sta meldingen toe voor Paycheck Planner in de instellingen van je apparaat om betaaldagherinneringen te ontvangen.",
     "sync": {
-      "title": "Synchronisatie",
       "icloud": "iCloud-synchronisatie",
       "on": "Je budget wordt via iCloud gesynchroniseerd op al je apparaten.",
       "lastSynced": "Laatst gesynchroniseerd: {{time}}",
@@ -325,14 +323,22 @@
       "restoreBody": "Alles in de app wordt vervangen door de back-up.",
       "restoreConfirm": "Vervang",
       "eraseTitle": "Alle gegevens wissen?",
-      "eraseBody": "Verwijdert alle inkomstenbronnen, rekeningen en salariswijzigingen.",
+      "eraseBody": "Verwijdert alle inkomstenbronnen, rekeningen en salariswijzigingen. Je instellingen gaan terug naar de standaardwaarden. Als synchronisatie aan staat, wordt het budget ook gewist uit %{cloud} en van je andere apparaten.",
       "invalidBackup": "Dit bestand is geen back-up van Paycheck Planner."
     },
     "unpaidReminder": "Herinnering voor onbetaalde rekeningen",
     "unpaidReminderHint": "De dag na betaaldag krijg je een seintje als rekeningen van dat salaris nog niet als betaald zijn gemarkeerd.",
-    "feedback": "Feedback",
     "rate": "Beoordeel Paycheck Planner",
-    "moreApps": "Meer apps"
+    "moreApps": "Meer apps",
+    "notificationSettings": "Meldingsinstellingen",
+    "helpFeedback": "Help en feedback",
+    "contactSupport": "Contact met support",
+    "supportSubject": "Paycheck Planner-support",
+    "share": "Deel Paycheck Planner",
+    "about": "Over",
+    "privacy": "Privacybeleid",
+    "terms": "Gebruiksvoorwaarden",
+    "version": "Versie %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Betaaldagherinneringen",
@@ -378,7 +384,8 @@
     "restored": "Back-up hersteld",
     "erased": "Alle gegevens gewist",
     "sampleLoaded": "Voorbeeldgegevens geladen. Wis ze wanneer je wilt in Instellingen.",
-    "unpaidOn": "Herinnering voor onbetaalde rekeningen aan"
+    "unpaidOn": "Herinnering voor onbetaalde rekeningen aan",
+    "versionCopied": "Versie gekopieerd"
   },
   "demo": {
     "rent": "Huur",
@@ -448,5 +455,8 @@
     "apron": "Fooienlog per dienst",
     "knitWit": "Toerenteller voor breien en haken",
     "gymNotebook": "Eenvoudig trainingslogboek"
+  },
+  "whatsNew": {
+    "title": "Wat is er nieuw"
   }
 }

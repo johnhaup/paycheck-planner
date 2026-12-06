@@ -257,7 +257,6 @@
     "behavior": "Comportamento",
     "autoMarkPaid": "Segna pagata al tocco del link",
     "autoMarkPaidHint": "Toccando un link di pagamento, la bolletta viene segnata come pagata.",
-    "region": "Lingua e valuta",
     "language": "Lingua",
     "currency": "Valuta",
     "notifications": "Notifiche",
@@ -274,7 +273,6 @@
     "permissionDeniedTitle": "Le notifiche sono disattivate",
     "permissionDeniedBody": "Consenti le notifiche di Paycheck Planner nelle impostazioni del dispositivo per ricevere i promemoria del giorno di paga.",
     "sync": {
-      "title": "Sincronizzazione",
       "icloud": "Sincronizzazione iCloud",
       "on": "Il tuo budget si sincronizza con iCloud su tutti i tuoi dispositivi.",
       "lastSynced": "Ultima sincronizzazione: {{time}}",
@@ -326,14 +324,22 @@
       "restoreBody": "Tutto nell'app verrà sostituito dal backup.",
       "restoreConfirm": "Sostituisci",
       "eraseTitle": "Cancellare tutti i dati?",
-      "eraseBody": "Rimuove tutte le fonti di reddito, le bollette e le modifiche agli stipendi.",
+      "eraseBody": "Rimuove tutte le fonti di reddito, le bollette e le modifiche agli stipendi. Le impostazioni tornano ai valori predefiniti. Se la sincronizzazione è attiva, il budget viene cancellato anche da %{cloud} e dagli altri dispositivi.",
       "invalidBackup": "Questo file non è un backup di Paycheck Planner."
     },
     "unpaidReminder": "Promemoria bollette non pagate",
     "unpaidReminderHint": "Il giorno dopo la paga ricevi un promemoria se alcune bollette di quello stipendio non sono segnate come pagate.",
-    "feedback": "Feedback",
     "rate": "Valuta Paycheck Planner",
-    "moreApps": "Altre app"
+    "moreApps": "Altre app",
+    "notificationSettings": "Impostazioni notifiche",
+    "helpFeedback": "Aiuto e feedback",
+    "contactSupport": "Contatta l'assistenza",
+    "supportSubject": "Assistenza Paycheck Planner",
+    "share": "Condividi Paycheck Planner",
+    "about": "Informazioni",
+    "privacy": "Informativa sulla privacy",
+    "terms": "Condizioni d'uso",
+    "version": "Versione %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Promemoria giorno di paga",
@@ -379,7 +385,8 @@
     "restored": "Backup ripristinato",
     "erased": "Tutti i dati cancellati",
     "sampleLoaded": "Dati di esempio caricati. Puoi cancellarli quando vuoi da Impostazioni.",
-    "unpaidOn": "Promemoria bollette non pagate attivo"
+    "unpaidOn": "Promemoria bollette non pagate attivo",
+    "versionCopied": "Versione copiata"
   },
   "demo": {
     "rent": "Affitto",
@@ -449,5 +456,8 @@
     "apron": "Registro mance per ogni turno",
     "knitWit": "Contagiri per maglia e uncinetto",
     "gymNotebook": "Diario di allenamento semplice"
+  },
+  "whatsNew": {
+    "title": "Novità"
   }
 }

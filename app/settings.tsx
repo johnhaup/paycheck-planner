@@ -1,10 +1,12 @@
 import { useCallback, useMemo, useRef } from "react";
-import { Alert, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
+import { Alert, Platform, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
+import * as Clipboard from "expo-clipboard";
 import { useRouter } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { toast } from "sonner-native";
 import { useStore } from "@/store";
 import { stampBudget } from "@/db/budget";
+import { restoreProPurchases } from "@/services/pro";
 import { useGutters } from "@/hooks/useGutters";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
 import { SafeAreaProvider } from "react-native-safe-area-context";
@@ -19,7 +21,19 @@ import { LANGUAGES } from "@/localization/languages";
 import { requestReminderPermission } from "@/utils/paydayReminders";
 import { pickBackup, shareBackup, shareExpensesCsv } from "@/utils/backup";
 import { withUndo } from "@/utils/undo";
-import { openReviewPage } from "@/utils/links";
+import { eraseAllData } from "@/utils/erase";
+import {
+  APP_BUILD,
+  APP_VERSION,
+  openNotificationSettings,
+  openReviewPage,
+  openSupportMail,
+  openWebPage,
+  shareApp,
+} from "@/utils/links";
+import { PRIVACY_URL, TERMS_URL, versionName } from "@/utils/appInfo";
+import { useNotificationsDenied } from "@/hooks/useNotificationsDenied";
+import { DIM_ON_PRESS } from "@/constants/press";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
 import { AppChip } from "@/components/AppChip";
@@ -33,7 +47,7 @@ import { SettingsMoreApps } from "@/components/settings/SettingsMoreApps";
 import { useProGate } from "@/hooks/useProGate";
 import { toastError } from "@/utils/toastError";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
-import { hapticWarning } from "@/utils/haptics";
+import { hapticSuccess, hapticWarning } from "@/utils/haptics";
 
 // A modal reads its own safe area: iPhone Duo centres it clear of the status column when unfolded
 export default function SettingsScreen() {
@@ -77,6 +91,7 @@ function SettingsContent() {
   const setTime = useNotificationStore((s) => s.setTime);
   // Reminders and CSV export are Pro; a reminder already switched on keeps working and can be turned off
   const { isPro, locked, gate, openPaywall } = useProGate();
+  const { denied: notificationsDenied, refresh: refreshNotificationsDenied } = useNotificationsDenied();
 
   const handleOpenLanguage = useCallback(() => {
     router.push("/language");
@@ -101,6 +116,7 @@ function SettingsContent() {
         return;
       }
       const granted = await requestReminderPermission();
+      refreshNotificationsDenied();
       if (granted) {
         setRemindersEnabled(true);
         toast.success(t("toasts.remindersOn"));
@@ -109,7 +125,7 @@ function SettingsContent() {
         Alert.alert(t("settings.permissionDeniedTitle"), t("settings.permissionDeniedBody"));
       }
     },
-    [setRemindersEnabled, locked, openPaywall, t]
+    [setRemindersEnabled, locked, openPaywall, t, refreshNotificationsDenied]
   );
 
   const handleToggleUnpaid = useCallback(
@@ -123,6 +139,7 @@ function SettingsContent() {
         return;
       }
       const granted = await requestReminderPermission();
+      refreshNotificationsDenied();
       if (granted) {
         setUnpaidEnabled(true);
         toast.success(t("toasts.unpaidOn"));
@@ -131,7 +148,7 @@ function SettingsContent() {
         Alert.alert(t("settings.permissionDeniedTitle"), t("settings.permissionDeniedBody"));
       }
     },
-    [setUnpaidEnabled, locked, openPaywall, t]
+    [setUnpaidEnabled, locked, openPaywall, t, refreshNotificationsDenied]
   );
 
   const handleBackup = useCallback(() => {
@@ -171,17 +188,38 @@ function SettingsContent() {
   }, [db, t]);
 
   const handleErase = useCallback(() => {
-    Alert.alert(t("settings.data.eraseTitle"), t("settings.data.eraseBody"), [
-      { text: t("common.cancel"), style: "cancel" },
-      {
-        text: t("common.delete"),
-        style: "destructive",
-        onPress: () =>
-          withUndo(t("toasts.erased"), () =>
-            useStore.setState({ incomeSources: [], expenses: [], assignments: [], paycheckOverrides: [] })
-          ),
-      },
-    ]);
+    Alert.alert(
+      t("settings.data.eraseTitle"),
+      t("settings.data.eraseBody", { cloud: Platform.OS === "ios" ? "iCloud" : "Google Drive" }),
+      [
+        { text: t("common.cancel"), style: "cancel" },
+        { text: t("common.delete"), style: "destructive", onPress: eraseAllData },
+      ]
+    );
+  }, [t]);
+
+  const handleRestorePurchases = useCallback(async () => {
+    try {
+      if (await restoreProPurchases()) {
+        hapticSuccess();
+        toast.success(t("pro.restored"));
+      } else {
+        hapticWarning();
+        toast(t("pro.nothingToRestore"));
+      }
+    } catch {
+      toastError(t("pro.priceUnavailable"));
+    }
+  }, [t]);
+
+  const handlePrivacy = useCallback(() => openWebPage(PRIVACY_URL), []);
+  const handleTerms = useCallback(() => openWebPage(TERMS_URL), []);
+
+  const handleCopyVersion = useCallback(() => {
+    Clipboard.setStringAsync(versionName(APP_VERSION, APP_BUILD)).then(() => {
+      hapticSuccess();
+      toast.success(t("toasts.versionCopied"));
+    }, () => {});
   }, [t]);
 
   const handleTimeChange = useCallback(
@@ -245,19 +283,6 @@ function SettingsContent() {
           onPress={openPaywall}
         />
 
-        <AppSectionHeader title={t("settings.appearance")} />
-        <AppSegmentedControl options={themeOptions} value={themeMode} onChange={setThemeMode} />
-        <SettingsToggleRow
-          label={t("settings.hideCents")}
-          hint={t("settings.hideCentsHint")}
-          value={hideCents}
-          onValueChange={setHideCents}
-        />
-
-        <AppSectionHeader title={t("settings.region")} />
-        <SettingsLinkRow label={t("settings.language")} value={languageValue} onPress={handleOpenLanguage} />
-        <SettingsLinkRow label={t("settings.currency")} value={currencyValue} onPress={handleOpenCurrency} />
-
         <AppSectionHeader title={t("settings.notifications")} />
         <SettingsToggleRow
           label={t("settings.paydayReminder")}
@@ -298,6 +323,14 @@ function SettingsContent() {
             <AppDatePicker mode="time" value={reminderTime} onChange={handleTimeChange} />
           </AppFormSection>
         ) : null}
+        {notificationsDenied ? (
+          <AppFormSection>
+            <SettingsLinkRow label={t("settings.notificationSettings")} onPress={openNotificationSettings} />
+            <AppText variant="caption" style={styles.hint}>
+              {t("settings.permissionDeniedBody")}
+            </AppText>
+          </AppFormSection>
+        ) : null}
 
         <AppFormSection>
           <AppSectionHeader title={t("settings.behavior")} />
@@ -307,10 +340,20 @@ function SettingsContent() {
             value={autoMarkPaid}
             onValueChange={setAutoMarkPaid}
           />
+          <SettingsLinkRow label={t("settings.currency")} value={currencyValue} onPress={handleOpenCurrency} />
 
-          <SettingsSyncSection />
+          <AppSectionHeader title={t("settings.appearance")} />
+          <AppSegmentedControl options={themeOptions} value={themeMode} onChange={setThemeMode} />
+          <SettingsToggleRow
+            label={t("settings.hideCents")}
+            hint={t("settings.hideCentsHint")}
+            value={hideCents}
+            onValueChange={setHideCents}
+          />
+          <SettingsLinkRow label={t("settings.language")} value={languageValue} onPress={handleOpenLanguage} />
 
           <AppSectionHeader title={t("settings.data.title")} />
+          <SettingsSyncSection />
           <SettingsLinkRow label={t("settings.data.backup")} onPress={handleBackup} />
           <SettingsLinkRow label={t("settings.data.restore")} onPress={handleRestore} />
           <SettingsLinkRow label={t("settings.data.exportCsv")} onPress={handleExportCsv} pro={locked} />
@@ -319,11 +362,23 @@ function SettingsContent() {
             {t("settings.data.hint")}
           </AppText>
 
-          <AppSectionHeader title={t("settings.feedback")} />
+          <AppSectionHeader title={t("settings.helpFeedback")} />
+          <SettingsLinkRow label={t("settings.contactSupport")} onPress={openSupportMail} />
           <SettingsLinkRow label={t("featureRequest.title")} onPress={handleRequestFeature} />
           <SettingsLinkRow label={t("settings.rate")} onPress={openReviewPage} />
+          <SettingsLinkRow label={t("settings.share")} onPress={shareApp} />
 
+          <AppSectionHeader title={t("settings.about")} />
+          <SettingsLinkRow label={t("pro.restore")} onPress={handleRestorePurchases} />
+          <SettingsLinkRow label={t("settings.privacy")} onPress={handlePrivacy} />
+          {Platform.OS === "ios" ? <SettingsLinkRow label={t("settings.terms")} onPress={handleTerms} /> : null}
           <SettingsMoreApps />
+
+          <Pressable style={DIM_ON_PRESS} onPress={handleCopyVersion} accessibilityRole="button">
+            <AppText variant="caption" center style={styles.version}>
+              {t("settings.version", { version: APP_VERSION, build: APP_BUILD })}
+            </AppText>
+          </Pressable>
         </AppFormSection>
       </LayoutAnimationConfig>
     </ScrollView>
@@ -341,6 +396,10 @@ const styles = StyleSheet.create({
   hint: {
     marginTop: MEASUREMENTS.spacing.md,
     paddingHorizontal: MEASUREMENTS.spacing.xs,
+  },
+  version: {
+    marginTop: MEASUREMENTS.spacing.section,
+    paddingVertical: MEASUREMENTS.spacing.md,
   },
   chipRow: {
     flexDirection: "row",

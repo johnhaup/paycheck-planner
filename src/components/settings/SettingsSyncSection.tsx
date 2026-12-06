@@ -4,7 +4,6 @@ import { useCloudSync, type SyncState } from "@johnhaup/expo-cloud-sync";
 import { useT } from "@/hooks/useLocale";
 import { formatDateTime } from "@/utils/dates";
 import { toastError } from "@/utils/toastError";
-import { AppSectionHeader } from "@/components/AppSectionHeader";
 import { SettingsLinkRow } from "@/components/settings/SettingsLinkRow";
 import { SettingsToggleRow } from "@/components/settings/SettingsToggleRow";
 import { hapticSuccess } from "@/utils/haptics";
@@ -23,6 +22,7 @@ const ANDROID = Platform.OS === "android";
 /**
  * Cloud sync, free for everyone: iCloud on iOS (on by default), Google Drive's hidden app folder on
  * Android (after Sign in with Google). Same switch and states on both; Android adds Sign in / Sign out.
+ * The first rows of Settings' Data section, so no header of its own.
  */
 export function SettingsSyncSection() {
   const t = useT();
@@ -90,7 +90,6 @@ export function SettingsSyncSection() {
 
   return (
     <>
-      <AppSectionHeader title={t("settings.sync.title")} />
       <SettingsToggleRow
         label={p("label")}
         hint={hint}

@@ -260,7 +260,6 @@
     "behavior": "Behavior",
     "autoMarkPaid": "Auto-mark paid on link tap",
     "autoMarkPaidHint": "Tapping a payment link also marks that bill paid.",
-    "region": "Language & currency",
     "language": "Language",
     "currency": "Currency",
     "notifications": "Notifications",
@@ -277,7 +276,6 @@
     "permissionDeniedTitle": "Notifications are off",
     "permissionDeniedBody": "Allow notifications for Paycheck Planner in your device settings to get payday reminders.",
     "sync": {
-      "title": "Sync",
       "icloud": "iCloud sync",
       "on": "Your budget syncs with iCloud across your devices.",
       "lastSynced": "Last synced {{time}}",
@@ -329,14 +327,22 @@
       "restoreBody": "Everything in the app is replaced with the backup.",
       "restoreConfirm": "Replace",
       "eraseTitle": "Erase all data?",
-      "eraseBody": "Removes every income source, bill and paycheck change.",
+      "eraseBody": "Removes every income source, bill and paycheck change. Your settings go back to their defaults. If sync is on, the budget is also erased from %{cloud} and your other devices.",
       "invalidBackup": "That file isn't a Paycheck Planner backup."
     },
     "unpaidReminder": "Unpaid bill reminder",
     "unpaidReminderHint": "The day after payday, get a nudge if any of that paycheck's bills aren't marked paid.",
-    "feedback": "Feedback",
     "rate": "Rate Paycheck Planner",
-    "moreApps": "More apps"
+    "moreApps": "More apps",
+    "notificationSettings": "Notification settings",
+    "helpFeedback": "Help & Feedback",
+    "contactSupport": "Contact support",
+    "supportSubject": "Paycheck Planner support",
+    "share": "Share Paycheck Planner",
+    "about": "About",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "version": "Version %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Payday reminders",
@@ -382,7 +388,8 @@
     "restored": "Backup restored",
     "erased": "All data erased",
     "unpaidOn": "Unpaid bill reminder on",
-    "sampleLoaded": "Sample data loaded. Erase it anytime in Settings."
+    "sampleLoaded": "Sample data loaded. Erase it anytime in Settings.",
+    "versionCopied": "Version copied"
   },
   "demo": {
     "rent": "Rent",
@@ -452,5 +459,8 @@
     "apron": "Tip log for every shift",
     "knitWit": "Row counter for knitting and crochet",
     "gymNotebook": "Simple workout log"
+  },
+  "whatsNew": {
+    "title": "What's New"
   }
 }

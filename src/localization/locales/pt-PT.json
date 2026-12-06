@@ -256,7 +256,6 @@
     "behavior": "Comportamento",
     "autoMarkPaid": "Marcar como paga ao abrir a ligação",
     "autoMarkPaidHint": "Ao tocar numa ligação de pagamento, a fatura é também marcada como paga.",
-    "region": "Idioma e moeda",
     "language": "Idioma",
     "currency": "Moeda",
     "notifications": "Notificações",
@@ -273,7 +272,6 @@
     "permissionDeniedTitle": "As notificações estão desativadas",
     "permissionDeniedBody": "Permita as notificações do Paycheck Planner nas definições do dispositivo para receber lembretes do dia de pagamento.",
     "sync": {
-      "title": "Sincronização",
       "icloud": "Sincronização com iCloud",
       "on": "O seu orçamento é sincronizado com o iCloud em todos os seus dispositivos.",
       "lastSynced": "Última sincronização: {{time}}",
@@ -325,14 +323,22 @@
       "restoreBody": "Tudo na app será substituído pela cópia de segurança.",
       "restoreConfirm": "Substituir",
       "eraseTitle": "Apagar todos os dados?",
-      "eraseBody": "Remove todas as fontes de rendimento, faturas e alterações aos ordenados.",
+      "eraseBody": "Remove todas as fontes de rendimento, faturas e alterações aos ordenados. As suas definições voltam aos valores predefinidos. Se a sincronização estiver ativa, o orçamento também é apagado do %{cloud} e dos seus outros dispositivos.",
       "invalidBackup": "Este ficheiro não é uma cópia de segurança do Paycheck Planner."
     },
     "unpaidReminder": "Lembrete de faturas por pagar",
     "unpaidReminderHint": "No dia a seguir ao ordenado, receba um aviso se alguma fatura desse ordenado não estiver marcada como paga.",
-    "feedback": "Comentários",
     "rate": "Avaliar o Paycheck Planner",
-    "moreApps": "Mais apps"
+    "moreApps": "Mais apps",
+    "notificationSettings": "Definições de notificações",
+    "helpFeedback": "Ajuda e comentários",
+    "contactSupport": "Contactar o suporte",
+    "supportSubject": "Suporte do Paycheck Planner",
+    "share": "Partilhar o Paycheck Planner",
+    "about": "Acerca de",
+    "privacy": "Política de privacidade",
+    "terms": "Termos de utilização",
+    "version": "Versão %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Lembretes do dia de pagamento",
@@ -378,7 +384,8 @@
     "restored": "Cópia de segurança restaurada",
     "erased": "Todos os dados apagados",
     "sampleLoaded": "Dados de exemplo carregados. Apague-os quando quiser nas Definições.",
-    "unpaidOn": "Lembrete de faturas por pagar ativado"
+    "unpaidOn": "Lembrete de faturas por pagar ativado",
+    "versionCopied": "Versão copiada"
   },
   "demo": {
     "rent": "Renda",
@@ -448,5 +455,8 @@
     "apron": "Registo de gorjetas por turno",
     "knitWit": "Contador de carreiras para tricô e croché",
     "gymNotebook": "Registo de treinos simples"
+  },
+  "whatsNew": {
+    "title": "Novidades"
   }
 }

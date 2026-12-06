@@ -8,7 +8,7 @@ import { createMemoryCloud, memoryTransport, type MemoryCloud } from "@johnhaup/
 import { loadBudget, saveBudgetChanges, stampBudget } from "@/db/budget";
 import { IMPORTED_SETTING } from "@/db/legacyImport";
 import { migrate } from "@/db/migrations";
-import { readSettings, SETTINGS_STORES, writeSetting } from "@/db/settings";
+import { readSettings, SETTINGS_STORES, WHATS_NEW_SETTING, writeSetting } from "@/db/settings";
 import { DEVICE_SETTINGS, SYNC_CONFIG, SYNCED_SETTINGS } from "@/db/sync";
 import { openTestDatabase } from "@/db/testDatabase";
 import type { BudgetData } from "@/utils/backup";
@@ -49,7 +49,7 @@ test("every table of the schema is synced", () => {
 });
 
 test("every settings key is either synced or kept on the device, never both", () => {
-  const keys = [...Object.values(SETTINGS_STORES).flatMap((store) => Object.values(store.fields)), IMPORTED_SETTING];
+  const keys = [...Object.values(SETTINGS_STORES).flatMap((store) => Object.values(store.fields)), IMPORTED_SETTING, WHATS_NEW_SETTING];
   expect([...DEVICE_SETTINGS, ...SYNCED_SETTINGS].sort()).toEqual(keys.sort());
 });
 

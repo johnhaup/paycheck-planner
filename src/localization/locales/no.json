@@ -256,7 +256,6 @@
     "behavior": "Atferd",
     "autoMarkPaid": "Merk som betalt ved trykk på lenke",
     "autoMarkPaidHint": "Når du trykker på en betalingslenke, merkes regningen også som betalt.",
-    "region": "Språk og valuta",
     "language": "Språk",
     "currency": "Valuta",
     "notifications": "Varslinger",
@@ -273,7 +272,6 @@
     "permissionDeniedTitle": "Varslinger er av",
     "permissionDeniedBody": "Tillat varslinger for Paycheck Planner i enhetsinnstillingene for å få lønningsdagsvarsler.",
     "sync": {
-      "title": "Synkronisering",
       "icloud": "iCloud-synkronisering",
       "on": "Budsjettet ditt synkroniseres med iCloud på tvers av enhetene dine.",
       "lastSynced": "Sist synkronisert: {{time}}",
@@ -325,14 +323,22 @@
       "restoreBody": "Alt i appen erstattes med sikkerhetskopien.",
       "restoreConfirm": "Erstatt",
       "eraseTitle": "Slette alle data?",
-      "eraseBody": "Fjerner alle inntektskilder, regninger og lønnsendringer.",
+      "eraseBody": "Fjerner alle inntektskilder, regninger og lønnsendringer. Innstillingene går tilbake til standard. Hvis synkronisering er på, slettes budsjettet også fra %{cloud} og de andre enhetene dine.",
       "invalidBackup": "Denne filen er ikke en sikkerhetskopi fra Paycheck Planner."
     },
     "unpaidReminder": "Påminnelse om ubetalte regninger",
     "unpaidReminderHint": "Dagen etter lønningsdag får du en påminnelse hvis noen av lønnens regninger ikke er merket som betalt.",
-    "feedback": "Tilbakemelding",
     "rate": "Vurder Paycheck Planner",
-    "moreApps": "Flere apper"
+    "moreApps": "Flere apper",
+    "notificationSettings": "Varslingsinnstillinger",
+    "helpFeedback": "Hjelp og tilbakemelding",
+    "contactSupport": "Kontakt kundestøtte",
+    "supportSubject": "Paycheck Planner-støtte",
+    "share": "Del Paycheck Planner",
+    "about": "Om",
+    "privacy": "Personvernerklæring",
+    "terms": "Bruksvilkår",
+    "version": "Versjon %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Lønningsdagsvarsler",
@@ -378,7 +384,8 @@
     "restored": "Sikkerhetskopi gjenopprettet",
     "erased": "Alle data slettet",
     "sampleLoaded": "Eksempeldata lastet inn. Slett dem når som helst i Innstillinger.",
-    "unpaidOn": "Påminnelse om ubetalte regninger er på"
+    "unpaidOn": "Påminnelse om ubetalte regninger er på",
+    "versionCopied": "Versjon kopiert"
   },
   "demo": {
     "rent": "Husleie",
@@ -448,5 +455,8 @@
     "apron": "Tipslogg for hvert skift",
     "knitWit": "Omgangsteller for strikking og hekling",
     "gymNotebook": "Enkel treningslogg"
+  },
+  "whatsNew": {
+    "title": "Nyheter"
   }
 }

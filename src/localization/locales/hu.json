@@ -257,7 +257,6 @@
     "behavior": "Működés",
     "autoMarkPaid": "Fizetett a link megnyitásakor",
     "autoMarkPaidHint": "A fizetési linkre koppintva a számla fizetettként is megjelölődik.",
-    "region": "Nyelv és pénznem",
     "language": "Nyelv",
     "currency": "Pénznem",
     "notifications": "Értesítések",
@@ -274,7 +273,6 @@
     "permissionDeniedTitle": "Az értesítések ki vannak kapcsolva",
     "permissionDeniedBody": "Engedélyezd a Paycheck Planner értesítéseit a készülék beállításaiban, hogy fizetésnapi emlékeztetőket kapj.",
     "sync": {
-      "title": "Szinkronizálás",
       "icloud": "iCloud-szinkronizálás",
       "on": "A költségvetésed az iCloudon keresztül szinkronizálódik az eszközeid között.",
       "lastSynced": "Utolsó szinkronizálás: {{time}}",
@@ -326,14 +324,22 @@
       "restoreBody": "Az appban minden a mentés tartalmára cserélődik.",
       "restoreConfirm": "Csere",
       "eraseTitle": "Törlöd az összes adatot?",
-      "eraseBody": "Minden bevételi forrást, számlát és fizetésmódosítást eltávolít.",
+      "eraseBody": "Minden bevételi forrást, számlát és fizetésmódosítást eltávolít. A beállítások visszaállnak az alapértékekre. Ha a szinkronizálás be van kapcsolva, a költségvetés a(z) %{cloud} szolgáltatásból és a többi eszközödről is törlődik.",
       "invalidBackup": "Ez a fájl nem Paycheck Planner-mentés."
     },
     "unpaidReminder": "Kifizetetlen számlák emlékeztetője",
     "unpaidReminderHint": "A fizetésnap utáni napon emlékeztetőt kapsz, ha a fizetés valamelyik számlája nincs fizetettként jelölve.",
-    "feedback": "Visszajelzés",
     "rate": "Értékelje a Paycheck Plannert",
-    "moreApps": "További appok"
+    "moreApps": "További appok",
+    "notificationSettings": "Értesítési beállítások",
+    "helpFeedback": "Súgó és visszajelzés",
+    "contactSupport": "Kapcsolat az ügyfélszolgálattal",
+    "supportSubject": "Paycheck Planner ügyfélszolgálat",
+    "share": "Paycheck Planner megosztása",
+    "about": "Névjegy",
+    "privacy": "Adatvédelmi irányelvek",
+    "terms": "Felhasználási feltételek",
+    "version": "Verzió: %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Fizetésnapi emlékeztetők",
@@ -379,7 +385,8 @@
     "restored": "Mentés visszaállítva",
     "erased": "Minden adat törölve",
     "sampleLoaded": "Mintaadatok betöltve. A Beállításokban bármikor törölheted.",
-    "unpaidOn": "Kifizetetlen számlák emlékeztetője bekapcsolva"
+    "unpaidOn": "Kifizetetlen számlák emlékeztetője bekapcsolva",
+    "versionCopied": "Verzió másolva"
   },
   "demo": {
     "rent": "Lakbér",
@@ -449,5 +456,8 @@
     "apron": "Borravalónapló minden műszakra",
     "knitWit": "Sorszámláló kötéshez és horgoláshoz",
     "gymNotebook": "Egyszerű edzésnapló"
+  },
+  "whatsNew": {
+    "title": "Újdonságok"
   }
 }

@@ -256,7 +256,6 @@
     "behavior": "Toiminta",
     "autoMarkPaid": "Merkitse maksetuksi linkkiä napautettaessa",
     "autoMarkPaidHint": "Maksulinkin napautus merkitsee laskun myös maksetuksi.",
-    "region": "Kieli ja valuutta",
     "language": "Kieli",
     "currency": "Valuutta",
     "notifications": "Ilmoitukset",
@@ -273,7 +272,6 @@
     "permissionDeniedTitle": "Ilmoitukset ovat pois",
     "permissionDeniedBody": "Salli ilmoitukset Paycheck Planner -sovellukselle laitteen asetuksissa saadaksesi palkkapäivämuistutuksia.",
     "sync": {
-      "title": "Synkronointi",
       "icloud": "iCloud-synkronointi",
       "on": "Budjettisi synkronoituu iCloudin kautta kaikille laitteillesi.",
       "lastSynced": "Viimeksi synkronoitu: {{time}}",
@@ -325,14 +323,22 @@
       "restoreBody": "Kaikki sovelluksessa korvataan varmuuskopiolla.",
       "restoreConfirm": "Korvaa",
       "eraseTitle": "Poistetaanko kaikki tiedot?",
-      "eraseBody": "Poistaa kaikki tulonlähteet, laskut ja palkkojen muutokset.",
+      "eraseBody": "Poistaa kaikki tulonlähteet, laskut ja palkkojen muutokset. Asetukset palautuvat oletuksiin. Jos synkronointi on päällä, budjetti poistetaan myös palvelusta %{cloud} ja muista laitteistasi.",
       "invalidBackup": "Tiedosto ei ole Paycheck Plannerin varmuuskopio."
     },
     "unpaidReminder": "Maksamattomien laskujen muistutus",
     "unpaidReminderHint": "Palkkapäivää seuraavana päivänä saat muistutuksen, jos jokin palkan laskuista ei ole merkitty maksetuksi.",
-    "feedback": "Palaute",
     "rate": "Arvioi Paycheck Planner",
-    "moreApps": "Lisää sovelluksia"
+    "moreApps": "Lisää sovelluksia",
+    "notificationSettings": "Ilmoitusasetukset",
+    "helpFeedback": "Ohjeet ja palaute",
+    "contactSupport": "Ota yhteyttä tukeen",
+    "supportSubject": "Paycheck Planner -tuki",
+    "share": "Jaa Paycheck Planner",
+    "about": "Tietoja",
+    "privacy": "Tietosuojakäytäntö",
+    "terms": "Käyttöehdot",
+    "version": "Versio %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Palkkapäivämuistutukset",
@@ -378,7 +384,8 @@
     "restored": "Varmuuskopio palautettu",
     "erased": "Kaikki tiedot poistettu",
     "sampleLoaded": "Esimerkkitiedot ladattu. Voit poistaa ne milloin tahansa asetuksista.",
-    "unpaidOn": "Maksamattomien laskujen muistutus päällä"
+    "unpaidOn": "Maksamattomien laskujen muistutus päällä",
+    "versionCopied": "Versio kopioitu"
   },
   "demo": {
     "rent": "Vuokra",
@@ -448,5 +455,8 @@
     "apron": "Juomarahakirjanpito joka vuoroon",
     "knitWit": "Kerroslaskuri neulomiseen ja virkkaukseen",
     "gymNotebook": "Yksinkertainen treenipäiväkirja"
+  },
+  "whatsNew": {
+    "title": "Uutta"
   }
 }

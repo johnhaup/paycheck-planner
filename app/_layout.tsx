@@ -17,6 +17,7 @@ import { useT } from "@/hooks/useLocale";
 import { usePaydayReminders } from "@/hooks/usePaydayReminders";
 import { useThemeStore } from "@/stores/themeStore";
 import { useProEntitlement } from "@/services/pro";
+import { useWhatsNewStore } from "@/services/whatsNew";
 import { useReviewPromptNavigation } from "@/services/reviewPrompt";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { FONT_FAMILY } from "@/constants/font";
@@ -55,7 +56,9 @@ function DatabaseReady({ onReady }: { onReady: () => void }) {
 
 export default function RootLayout() {
   const [ready, setReady] = useState(false);
+  const [launched, setLaunched] = useState(false);
   const handleReady = useCallback(() => setReady(true), []);
+  const handleLaunched = useCallback(() => setLaunched(true), []);
 
   return (
     <>
@@ -63,21 +66,22 @@ export default function RootLayout() {
         <DatabaseReady onReady={handleReady} />
         <CloudSyncProvider config={SYNC_CONFIG}>
           <SyncedStores />
-          <RootNavigator />
+          <RootNavigator launched={launched} />
         </CloudSyncProvider>
       </SQLiteProvider>
-      <LaunchAnimation ready={ready} />
+      <LaunchAnimation ready={ready} onDone={handleLaunched} />
     </>
   );
 }
 
-function RootNavigator() {
+function RootNavigator({ launched }: { launched: boolean }) {
   const colors = useColors();
   const isDark = useIsDark();
   const router = useRouter();
   const screenOptions = useStackScreenOptions();
   const t = useT();
   const themeMode = useThemeStore((s) => s.themeMode);
+  const whatsNewDue = useWhatsNewStore((s) => s.due);
   usePaydayReminders();
   useProEntitlement();
   useReviewPromptNavigation();
@@ -171,6 +175,11 @@ function RootNavigator() {
     [modalOptions, renderCloseButton, t]
   );
 
+  const whatsNewOptions = useMemo(
+    () => ({ ...modalOptions, title: t("whatsNew.title"), headerRight: renderCloseButton }),
+    [modalOptions, renderCloseButton, t]
+  );
+
   const paywallOptions = useMemo(
     () => ({ ...modalOptions, title: t("screens.pro"), headerRight: renderCloseButton }),
     [modalOptions, renderCloseButton, t]
@@ -209,6 +218,13 @@ function RootNavigator() {
     Appearance.setColorScheme(themeMode === "system" ? "unspecified" : themeMode);
   }, [themeMode]);
 
+  // After the launch animation, so the sheet never comes up over the cover
+  useEffect(() => {
+    if (!launched || !whatsNewDue) return;
+    useWhatsNewStore.setState({ due: false });
+    router.push("/whats-new");
+  }, [launched, whatsNewDue, router]);
+
   return (
     <GestureHandlerRootView style={styles.root}>
       <KeyboardProvider>
@@ -228,6 +244,7 @@ function RootNavigator() {
           <Stack.Screen name="move-bill" options={sheetOptions} />
           <Stack.Screen name="date-picker" options={sheetOptions} />
           <Stack.Screen name="feature-request" options={sheetOptions} />
+          <Stack.Screen name="whats-new" options={whatsNewOptions} />
         </Stack>
         <Toaster theme={isDark ? "dark" : "light"} toastOptions={toastOptions} {...toasterProps} />
       </ThemeProvider>

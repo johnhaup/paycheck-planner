@@ -258,7 +258,6 @@
     "behavior": "Comportament",
     "autoMarkPaid": "Marchează plătit la deschiderea linkului",
     "autoMarkPaidHint": "Atingerea unui link de plată marchează factura și ca plătită.",
-    "region": "Limbă și monedă",
     "language": "Limbă",
     "currency": "Monedă",
     "notifications": "Notificări",
@@ -275,7 +274,6 @@
     "permissionDeniedTitle": "Notificările sunt oprite",
     "permissionDeniedBody": "Permite notificările pentru Paycheck Planner în setările dispozitivului pentru a primi mementouri de salariu.",
     "sync": {
-      "title": "Sincronizare",
       "icloud": "Sincronizare iCloud",
       "on": "Bugetul tău se sincronizează prin iCloud pe toate dispozitivele tale.",
       "lastSynced": "Ultima sincronizare: {{time}}",
@@ -327,14 +325,22 @@
       "restoreBody": "Tot din aplicație va fi înlocuit cu backupul.",
       "restoreConfirm": "Înlocuiește",
       "eraseTitle": "Ștergi toate datele?",
-      "eraseBody": "Elimină toate sursele de venit, facturile și modificările de salariu.",
+      "eraseBody": "Elimină toate sursele de venit, facturile și modificările de salariu. Setările revin la valorile implicite. Dacă sincronizarea este activă, bugetul este șters și din %{cloud} și de pe celelalte dispozitive.",
       "invalidBackup": "Acest fișier nu e un backup Paycheck Planner."
     },
     "unpaidReminder": "Memento pentru facturi neplătite",
     "unpaidReminderHint": "A doua zi după salariu primești un memento dacă vreo factură din acel salariu nu e marcată ca plătită.",
-    "feedback": "Feedback",
     "rate": "Evaluează Paycheck Planner",
-    "moreApps": "Mai multe aplicații"
+    "moreApps": "Mai multe aplicații",
+    "notificationSettings": "Setări notificări",
+    "helpFeedback": "Ajutor și feedback",
+    "contactSupport": "Contactează asistența",
+    "supportSubject": "Asistență Paycheck Planner",
+    "share": "Distribuie Paycheck Planner",
+    "about": "Despre",
+    "privacy": "Politica de confidențialitate",
+    "terms": "Condiții de utilizare",
+    "version": "Versiunea %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Mementouri zi de salariu",
@@ -381,7 +387,8 @@
     "restored": "Backup restaurat",
     "erased": "Toate datele au fost șterse",
     "sampleLoaded": "Date exemplu încărcate. Le poți șterge oricând din Setări.",
-    "unpaidOn": "Mementoul pentru facturi neplătite e activat"
+    "unpaidOn": "Mementoul pentru facturi neplătite e activat",
+    "versionCopied": "Versiune copiată"
   },
   "demo": {
     "rent": "Chirie",
@@ -451,5 +458,8 @@
     "apron": "Jurnal de bacșișuri pe fiecare tură",
     "knitWit": "Numărător de rânduri pentru tricotat și croșetat",
     "gymNotebook": "Jurnal de antrenament simplu"
+  },
+  "whatsNew": {
+    "title": "Noutăți"
   }
 }

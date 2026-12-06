@@ -256,7 +256,6 @@
     "behavior": "ਵਿਹਾਰ",
     "autoMarkPaid": "ਲਿੰਕ ਟੈਪ 'ਤੇ ਆਪਣੇ ਆਪ ਭਰਿਆ ਮਾਰਕ ਕਰੋ",
     "autoMarkPaidHint": "ਪੇਮੈਂਟ ਲਿੰਕ ਟੈਪ ਕਰਨ 'ਤੇ ਉਹ ਬਿੱਲ ਭਰਿਆ ਵੀ ਮਾਰਕ ਹੋ ਜਾਂਦਾ ਹੈ।",
-    "region": "ਭਾਸ਼ਾ ਅਤੇ ਮੁਦਰਾ",
     "language": "ਭਾਸ਼ਾ",
     "currency": "ਮੁਦਰਾ",
     "notifications": "ਸੂਚਨਾਵਾਂ",
@@ -273,7 +272,6 @@
     "permissionDeniedTitle": "ਸੂਚਨਾਵਾਂ ਬੰਦ ਹਨ",
     "permissionDeniedBody": "ਤਨਖ਼ਾਹ ਰਿਮਾਈਂਡਰ ਪਾਉਣ ਲਈ ਡਿਵਾਈਸ ਸੈਟਿੰਗਾਂ ਵਿੱਚ Paycheck Planner ਲਈ ਸੂਚਨਾਵਾਂ ਚਾਲੂ ਕਰੋ।",
     "sync": {
-      "title": "ਸਿੰਕ",
       "icloud": "iCloud ਸਿੰਕ",
       "on": "ਤੁਹਾਡਾ ਬਜਟ iCloud ਰਾਹੀਂ ਤੁਹਾਡੇ ਸਾਰੇ ਡਿਵਾਈਸਾਂ 'ਤੇ ਸਿੰਕ ਹੁੰਦਾ ਹੈ।",
       "lastSynced": "ਆਖਰੀ ਸਿੰਕ {{time}}",
@@ -325,14 +323,22 @@
       "restoreBody": "ਐਪ ਦਾ ਸਭ ਕੁਝ ਬੈਕਅੱਪ ਨਾਲ ਬਦਲ ਜਾਵੇਗਾ।",
       "restoreConfirm": "ਬਦਲੋ",
       "eraseTitle": "ਸਾਰਾ ਡਾਟਾ ਮਿਟਾਉਣਾ ਹੈ?",
-      "eraseBody": "ਸਾਰੇ ਆਮਦਨ ਸਰੋਤ, ਬਿੱਲ ਅਤੇ ਤਨਖ਼ਾਹ ਦੇ ਬਦਲਾਅ ਹਟ ਜਾਣਗੇ।",
+      "eraseBody": "ਸਾਰੇ ਆਮਦਨ ਸਰੋਤ, ਬਿੱਲ ਅਤੇ ਤਨਖ਼ਾਹ ਦੇ ਬਦਲਾਅ ਹਟ ਜਾਣਗੇ। ਤੁਹਾਡੀਆਂ ਸੈਟਿੰਗਾਂ ਡਿਫਾਲਟ 'ਤੇ ਵਾਪਸ ਚਲੀਆਂ ਜਾਣਗੀਆਂ। ਸਿੰਕ ਚਾਲੂ ਹੋਣ 'ਤੇ ਬਜਟ %{cloud} ਅਤੇ ਤੁਹਾਡੇ ਹੋਰ ਡਿਵਾਈਸਾਂ ਤੋਂ ਵੀ ਮਿਟ ਜਾਵੇਗਾ।",
       "invalidBackup": "ਇਹ ਫ਼ਾਈਲ Paycheck Planner ਦਾ ਬੈਕਅੱਪ ਨਹੀਂ ਹੈ।"
     },
     "unpaidReminder": "ਬਕਾਇਆ ਬਿੱਲ ਰਿਮਾਈਂਡਰ",
     "unpaidReminderHint": "ਤਨਖ਼ਾਹ ਤੋਂ ਅਗਲੇ ਦਿਨ, ਜੇ ਉਸ ਤਨਖ਼ਾਹ ਦਾ ਕੋਈ ਬਿੱਲ ਭਰਿਆ ਮਾਰਕ ਨਹੀਂ ਹੈ ਤਾਂ ਯਾਦ ਕਰਵਾਵਾਂਗੇ।",
-    "feedback": "ਫੀਡਬੈਕ",
     "rate": "Paycheck Planner ਨੂੰ ਰੇਟ ਕਰੋ",
-    "moreApps": "ਹੋਰ ਐਪਸ"
+    "moreApps": "ਹੋਰ ਐਪਸ",
+    "notificationSettings": "ਸੂਚਨਾ ਸੈਟਿੰਗਾਂ",
+    "helpFeedback": "ਮਦਦ ਅਤੇ ਫੀਡਬੈਕ",
+    "contactSupport": "ਸਪੋਰਟ ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
+    "supportSubject": "Paycheck Planner ਸਪੋਰਟ",
+    "share": "Paycheck Planner ਸਾਂਝਾ ਕਰੋ",
+    "about": "ਬਾਰੇ",
+    "privacy": "ਪਰਦੇਦਾਰੀ ਨੀਤੀ",
+    "terms": "ਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ",
+    "version": "ਵਰਜਨ %{version} (%{build})"
   },
   "notifications": {
     "channelName": "ਤਨਖ਼ਾਹ ਰਿਮਾਈਂਡਰ",
@@ -378,7 +384,8 @@
     "restored": "ਬੈਕਅੱਪ ਵਾਪਸ ਲਿਆਂਦਾ",
     "erased": "ਸਾਰਾ ਡਾਟਾ ਮਿਟਾਇਆ ਗਿਆ",
     "sampleLoaded": "ਨਮੂਨਾ ਡਾਟਾ ਲੋਡ ਹੋਇਆ। ਸੈਟਿੰਗਾਂ ਤੋਂ ਕਦੇ ਵੀ ਮਿਟਾਓ।",
-    "unpaidOn": "ਬਕਾਇਆ ਬਿੱਲ ਰਿਮਾਈਂਡਰ ਚਾਲੂ"
+    "unpaidOn": "ਬਕਾਇਆ ਬਿੱਲ ਰਿਮਾਈਂਡਰ ਚਾਲੂ",
+    "versionCopied": "ਵਰਜਨ ਕਾਪੀ ਹੋਇਆ"
   },
   "demo": {
     "rent": "ਕਿਰਾਇਆ",
@@ -448,5 +455,8 @@
     "apron": "ਹਰ ਸ਼ਿਫਟ ਦੀਆਂ ਟਿੱਪਾਂ ਦਾ ਲੇਖਾ",
     "knitWit": "ਬੁਣਾਈ ਅਤੇ ਕ੍ਰੋਸ਼ੀਏ ਲਈ ਕਤਾਰ ਗਿਣਤੀ",
     "gymNotebook": "ਸੌਖਾ ਕਸਰਤ ਲੇਖਾ"
+  },
+  "whatsNew": {
+    "title": "ਨਵਾਂ ਕੀ ਹੈ"
   }
 }

@@ -91,9 +91,9 @@ function Amount({ index, clock }: { index: number; clock: SharedValue<number> })
  * Covers the app with a copy of the launch screen, lets the native one go, then pays the stub:
  * each amount swells and turns green, the total last, and the dollar sign gives one bump. It
  * starts when `ready` is true (the first screen can be drawn), always plays to its end, holds,
- * and only then fades into the first screen. Under Reduce Motion it only fades.
+ * and only then fades into the first screen. Under Reduce Motion it only fades. `onDone` runs once it is gone.
  */
-export function LaunchAnimation({ ready }: { ready: boolean }) {
+export function LaunchAnimation({ ready, onDone }: { ready: boolean; onDone: () => void }) {
   const reduceMotion = useReducedMotion();
   const clock = useSharedValue(0);
   const fade = useSharedValue(0);
@@ -149,6 +149,10 @@ export function LaunchAnimation({ ready }: { ready: boolean }) {
       },
     ],
   }));
+
+  useEffect(() => {
+    if (done) onDone();
+  }, [done, onDone]);
 
   if (done) return null;
 

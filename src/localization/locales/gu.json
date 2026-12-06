@@ -260,7 +260,6 @@
     "behavior": "વર્તન",
     "autoMarkPaid": "લિંક ટૅપ પર આપમેળે ચૂકવેલ માર્ક કરો",
     "autoMarkPaidHint": "પેમેન્ટ લિંક ટૅપ કરવાથી તે બિલ ચૂકવેલ પણ માર્ક થાય છે.",
-    "region": "ભાષા અને ચલણ",
     "language": "ભાષા",
     "currency": "ચલણ",
     "notifications": "નોટિફિકેશન",
@@ -277,7 +276,6 @@
     "permissionDeniedTitle": "નોટિફિકેશન બંધ છે",
     "permissionDeniedBody": "પગાર રિમાઇન્ડર મેળવવા ડિવાઇસ સેટિંગ્સમાં Paycheck Planner માટે નોટિફિકેશન ચાલુ કરો.",
     "sync": {
-      "title": "સિંક",
       "icloud": "iCloud સિંક",
       "on": "તમારું બજેટ iCloud દ્વારા તમારા બધા ડિવાઇસ પર સિંક થાય છે.",
       "lastSynced": "છેલ્લે સિંક થયું {{time}}",
@@ -329,14 +327,22 @@
       "restoreBody": "ઍપમાંનું બધું બેકઅપથી બદલાઈ જશે.",
       "restoreConfirm": "બદલો",
       "eraseTitle": "બધો ડેટા ડિલીટ કરવો છે?",
-      "eraseBody": "બધા આવકના સ્ત્રોત, બિલ અને પગારના ફેરફારો દૂર થશે.",
+      "eraseBody": "બધા આવકના સ્ત્રોત, બિલ અને પગારના ફેરફારો દૂર થશે. તમારી સેટિંગ્સ ડિફૉલ્ટ પર પાછી જશે. સિંક ચાલુ હોય તો બજેટ %{cloud} અને તમારાં અન્ય ઉપકરણોમાંથી પણ ભૂંસાઈ જશે.",
       "invalidBackup": "આ ફાઇલ Paycheck Planner નો બેકઅપ નથી."
     },
     "unpaidReminder": "ન ચૂકવેલ બિલ રિમાઇન્ડર",
     "unpaidReminderHint": "પગારના બીજા દિવસે, તે પગારનું કોઈ બિલ ચૂકવેલ માર્ક ન હોય તો યાદ અપાવીશું.",
-    "feedback": "પ્રતિસાદ",
     "rate": "Paycheck Planner ને રેટ કરો",
-    "moreApps": "વધુ એપ્સ"
+    "moreApps": "વધુ એપ્સ",
+    "notificationSettings": "સૂચના સેટિંગ્સ",
+    "helpFeedback": "મદદ અને પ્રતિસાદ",
+    "contactSupport": "સપોર્ટનો સંપર્ક કરો",
+    "supportSubject": "Paycheck Planner સપોર્ટ",
+    "share": "Paycheck Planner શેર કરો",
+    "about": "વિશે",
+    "privacy": "ગોપનીયતા નીતિ",
+    "terms": "ઉપયોગની શરતો",
+    "version": "સંસ્કરણ %{version} (%{build})"
   },
   "notifications": {
     "channelName": "પગાર રિમાઇન્ડર",
@@ -382,7 +388,8 @@
     "restored": "બેકઅપ પાછું લાવ્યું",
     "erased": "બધો ડેટા ડિલીટ થયો",
     "sampleLoaded": "નમૂના ડેટા લોડ થયો. સેટિંગ્સમાંથી ગમે ત્યારે ડિલીટ કરો.",
-    "unpaidOn": "ન ચૂકવેલ બિલ રિમાઇન્ડર ચાલુ"
+    "unpaidOn": "ન ચૂકવેલ બિલ રિમાઇન્ડર ચાલુ",
+    "versionCopied": "સંસ્કરણ કૉપિ થયું"
   },
   "demo": {
     "rent": "ભાડું",
@@ -452,5 +459,8 @@
     "apron": "દરેક શિફ્ટની ટિપ્સની નોંધ",
     "knitWit": "ગૂંથણ અને ક્રોશે માટે હરોળ ગણક",
     "gymNotebook": "સરળ વર્કઆઉટ નોંધ"
+  },
+  "whatsNew": {
+    "title": "નવું શું છે"
   }
 }

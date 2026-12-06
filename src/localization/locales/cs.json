@@ -258,7 +258,6 @@
     "behavior": "Chování",
     "autoMarkPaid": "Po klepnutí na odkaz označit jako zaplacené",
     "autoMarkPaidHint": "Klepnutí na platební odkaz zároveň označí účet jako zaplacený.",
-    "region": "Jazyk a měna",
     "language": "Jazyk",
     "currency": "Měna",
     "notifications": "Oznámení",
@@ -275,7 +274,6 @@
     "permissionDeniedTitle": "Oznámení jsou vypnutá",
     "permissionDeniedBody": "Povolte aplikaci Paycheck Planner oznámení v nastavení zařízení, abyste dostávali připomenutí výplaty.",
     "sync": {
-      "title": "Synchronizace",
       "icloud": "Synchronizace s iCloudem",
       "on": "Váš rozpočet se synchronizuje přes iCloud na všech vašich zařízeních.",
       "lastSynced": "Naposledy synchronizováno: {{time}}",
@@ -327,14 +325,22 @@
       "restoreBody": "Vše v aplikaci se nahradí zálohou.",
       "restoreConfirm": "Nahradit",
       "eraseTitle": "Smazat všechna data?",
-      "eraseBody": "Odstraní všechny zdroje příjmů, účty i úpravy výplat.",
+      "eraseBody": "Odstraní všechny zdroje příjmů, účty i úpravy výplat. Nastavení se vrátí na výchozí hodnoty. Pokud je zapnutá synchronizace, rozpočet se smaže také z %{cloud} a z vašich dalších zařízení.",
       "invalidBackup": "Tento soubor není záloha Paycheck Planneru."
     },
     "unpaidReminder": "Připomenutí nezaplacených účtů",
     "unpaidReminderHint": "Den po výplatě vás upozorníme, pokud některý účet z této výplaty není označený jako zaplacený.",
-    "feedback": "Zpětná vazba",
     "rate": "Ohodnoťte Paycheck Planner",
-    "moreApps": "Další aplikace"
+    "moreApps": "Další aplikace",
+    "notificationSettings": "Nastavení oznámení",
+    "helpFeedback": "Nápověda a zpětná vazba",
+    "contactSupport": "Kontaktovat podporu",
+    "supportSubject": "Podpora Paycheck Planner",
+    "share": "Sdílet Paycheck Planner",
+    "about": "O aplikaci",
+    "privacy": "Zásady ochrany soukromí",
+    "terms": "Podmínky použití",
+    "version": "Verze %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Připomenutí výplaty",
@@ -382,7 +388,8 @@
     "restored": "Záloha obnovena",
     "erased": "Všechna data smazána",
     "sampleLoaded": "Ukázková data načtena. Smazat je můžete kdykoli v Nastavení.",
-    "unpaidOn": "Připomenutí nezaplacených účtů zapnuto"
+    "unpaidOn": "Připomenutí nezaplacených účtů zapnuto",
+    "versionCopied": "Verze zkopírována"
   },
   "demo": {
     "rent": "Nájem",
@@ -452,5 +459,8 @@
     "apron": "Záznam spropitného za každou směnu",
     "knitWit": "Počítadlo řad pro pletení a háčkování",
     "gymNotebook": "Jednoduchý deník tréninků"
+  },
+  "whatsNew": {
+    "title": "Co je nového"
   }
 }

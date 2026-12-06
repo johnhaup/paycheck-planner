@@ -256,7 +256,6 @@
     "behavior": "Comportamiento",
     "autoMarkPaid": "Marcar como pagada al abrir el enlace",
     "autoMarkPaidHint": "Al tocar un enlace de pago, la factura también se marca como pagada.",
-    "region": "Idioma y moneda",
     "language": "Idioma",
     "currency": "Moneda",
     "notifications": "Notificaciones",
@@ -273,7 +272,6 @@
     "permissionDeniedTitle": "Las notificaciones están desactivadas",
     "permissionDeniedBody": "Permite las notificaciones de Paycheck Planner en los ajustes del dispositivo para recibir recordatorios de cobro.",
     "sync": {
-      "title": "Sincronización",
       "icloud": "Sincronización con iCloud",
       "on": "Tu presupuesto se sincroniza con iCloud en todos tus dispositivos.",
       "lastSynced": "Última sincronización: {{time}}",
@@ -325,14 +323,22 @@
       "restoreBody": "Todo lo que hay en la app se reemplazará por la copia.",
       "restoreConfirm": "Reemplazar",
       "eraseTitle": "¿Borrar todos los datos?",
-      "eraseBody": "Elimina todas las fuentes de ingresos, facturas y cambios en los cobros.",
+      "eraseBody": "Elimina todas las fuentes de ingresos, facturas y cambios en los cobros. Tus ajustes vuelven a los valores predeterminados. Si la sincronización está activada, el presupuesto también se borra de %{cloud} y de tus otros dispositivos.",
       "invalidBackup": "Este archivo no es una copia de Paycheck Planner."
     },
     "unpaidReminder": "Recordatorio de facturas pendientes",
     "unpaidReminderHint": "El día después del cobro, recibe un aviso si alguna factura de ese cobro no está marcada como pagada.",
-    "feedback": "Comentarios",
     "rate": "Valorar Paycheck Planner",
-    "moreApps": "Más apps"
+    "moreApps": "Más apps",
+    "notificationSettings": "Ajustes de notificaciones",
+    "helpFeedback": "Ayuda y comentarios",
+    "contactSupport": "Contactar con soporte",
+    "supportSubject": "Soporte de Paycheck Planner",
+    "share": "Compartir Paycheck Planner",
+    "about": "Acerca de",
+    "privacy": "Política de privacidad",
+    "terms": "Condiciones de uso",
+    "version": "Versión %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Recordatorios de cobro",
@@ -378,7 +384,8 @@
     "restored": "Copia restaurada",
     "erased": "Todos los datos borrados",
     "sampleLoaded": "Datos de ejemplo cargados. Bórralos cuando quieras en Ajustes.",
-    "unpaidOn": "Recordatorio de facturas pendientes activado"
+    "unpaidOn": "Recordatorio de facturas pendientes activado",
+    "versionCopied": "Versión copiada"
   },
   "demo": {
     "rent": "Alquiler",
@@ -448,5 +455,8 @@
     "apron": "Registro de propinas por turno",
     "knitWit": "Contador de vueltas para tejer y crochet",
     "gymNotebook": "Registro de entrenamientos sencillo"
+  },
+  "whatsNew": {
+    "title": "Novedades"
   }
 }

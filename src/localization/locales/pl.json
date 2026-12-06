@@ -258,7 +258,6 @@
     "behavior": "Działanie",
     "autoMarkPaid": "Oznaczaj jako opłacone po otwarciu linku",
     "autoMarkPaidHint": "Dotknięcie linku do płatności oznacza też ten rachunek jako opłacony.",
-    "region": "Język i waluta",
     "language": "Język",
     "currency": "Waluta",
     "notifications": "Powiadomienia",
@@ -275,7 +274,6 @@
     "permissionDeniedTitle": "Powiadomienia są wyłączone",
     "permissionDeniedBody": "Zezwól na powiadomienia dla Paycheck Planner w ustawieniach urządzenia, aby otrzymywać przypomnienia o wypłacie.",
     "sync": {
-      "title": "Synchronizacja",
       "icloud": "Synchronizacja z iCloud",
       "on": "Twój budżet synchronizuje się przez iCloud na wszystkich Twoich urządzeniach.",
       "lastSynced": "Ostatnia synchronizacja: {{time}}",
@@ -327,14 +325,22 @@
       "restoreBody": "Wszystko w aplikacji zostanie zastąpione kopią.",
       "restoreConfirm": "Zastąp",
       "eraseTitle": "Usunąć wszystkie dane?",
-      "eraseBody": "Usuwa wszystkie źródła dochodu, rachunki i zmiany wypłat.",
+      "eraseBody": "Usuwa wszystkie źródła dochodu, rachunki i zmiany wypłat. Ustawienia wrócą do domyślnych. Jeśli synchronizacja jest włączona, budżet zostanie też usunięty z %{cloud} i z Twoich innych urządzeń.",
       "invalidBackup": "Ten plik nie jest kopią zapasową Paycheck Planner."
     },
     "unpaidReminder": "Przypomnienie o nieopłaconych rachunkach",
     "unpaidReminderHint": "Dzień po wypłacie dostaniesz przypomnienie, jeśli któryś rachunek z tej wypłaty nie jest oznaczony jako opłacony.",
-    "feedback": "Opinie",
     "rate": "Oceń Paycheck Planner",
-    "moreApps": "Więcej aplikacji"
+    "moreApps": "Więcej aplikacji",
+    "notificationSettings": "Ustawienia powiadomień",
+    "helpFeedback": "Pomoc i opinie",
+    "contactSupport": "Skontaktuj się z pomocą",
+    "supportSubject": "Pomoc Paycheck Planner",
+    "share": "Udostępnij Paycheck Planner",
+    "about": "Informacje",
+    "privacy": "Polityka prywatności",
+    "terms": "Warunki korzystania",
+    "version": "Wersja %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Przypomnienia o wypłacie",
@@ -382,7 +388,8 @@
     "restored": "Kopia przywrócona",
     "erased": "Wszystkie dane usunięte",
     "sampleLoaded": "Wczytano przykładowe dane. Usuń je w dowolnej chwili w Ustawieniach.",
-    "unpaidOn": "Przypomnienie o nieopłaconych rachunkach włączone"
+    "unpaidOn": "Przypomnienie o nieopłaconych rachunkach włączone",
+    "versionCopied": "Skopiowano wersję"
   },
   "demo": {
     "rent": "Czynsz",
@@ -452,5 +459,8 @@
     "apron": "Rejestr napiwków z każdej zmiany",
     "knitWit": "Licznik rzędów do dziergania i szydełkowania",
     "gymNotebook": "Prosty dziennik treningów"
+  },
+  "whatsNew": {
+    "title": "Co nowego"
   }
 }

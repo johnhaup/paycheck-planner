@@ -258,7 +258,6 @@
     "behavior": "התנהגות",
     "autoMarkPaid": "סימון כשולם בלחיצה על קישור",
     "autoMarkPaidHint": "הקשה על קישור תשלום מסמנת גם את החשבון כשולם.",
-    "region": "שפה ומטבע",
     "language": "שפה",
     "currency": "מטבע",
     "notifications": "התראות",
@@ -275,7 +274,6 @@
     "permissionDeniedTitle": "ההתראות כבויות",
     "permissionDeniedBody": "אפשרו התראות ל-Paycheck Planner בהגדרות המכשיר כדי לקבל תזכורות ליום המשכורת.",
     "sync": {
-      "title": "סנכרון",
       "icloud": "סנכרון iCloud",
       "on": "התקציב שלכם מסונכרן עם iCloud בכל המכשירים שלכם.",
       "lastSynced": "סונכרן לאחרונה: {{time}}",
@@ -327,14 +325,22 @@
       "restoreBody": "כל מה שיש באפליקציה יוחלף בגיבוי.",
       "restoreConfirm": "החלפה",
       "eraseTitle": "למחוק את כל הנתונים?",
-      "eraseBody": "מוחק את כל מקורות ההכנסה, החשבונות והשינויים במשכורות.",
+      "eraseBody": "מוחק את כל מקורות ההכנסה, החשבונות והשינויים במשכורות. ההגדרות שלך יחזרו לברירת המחדל. אם הסנכרון פועל, התקציב יימחק גם מ-%{cloud} ומהמכשירים האחרים שלך.",
       "invalidBackup": "הקובץ הזה אינו גיבוי של Paycheck Planner."
     },
     "unpaidReminder": "תזכורת לחשבונות שלא שולמו",
     "unpaidReminderHint": "יום אחרי המשכורת תקבלו תזכורת אם יש חשבונות מאותה משכורת שלא סומנו כשולמו.",
-    "feedback": "משוב",
     "rate": "דרגו את Paycheck Planner",
-    "moreApps": "אפליקציות נוספות"
+    "moreApps": "אפליקציות נוספות",
+    "notificationSettings": "הגדרות התראות",
+    "helpFeedback": "עזרה ומשוב",
+    "contactSupport": "פנייה לתמיכה",
+    "supportSubject": "תמיכה ב-Paycheck Planner",
+    "share": "שיתוף Paycheck Planner",
+    "about": "אודות",
+    "privacy": "מדיניות פרטיות",
+    "terms": "תנאי שימוש",
+    "version": "גרסה %{version} (%{build})"
   },
   "notifications": {
     "channelName": "תזכורות ליום המשכורת",
@@ -382,7 +388,8 @@
     "restored": "הגיבוי שוחזר",
     "erased": "כל הנתונים נמחקו",
     "sampleLoaded": "נטענו נתוני דוגמה. אפשר למחוק אותם בכל עת בהגדרות.",
-    "unpaidOn": "תזכורת לחשבונות שלא שולמו הופעלה"
+    "unpaidOn": "תזכורת לחשבונות שלא שולמו הופעלה",
+    "versionCopied": "הגרסה הועתקה"
   },
   "demo": {
     "rent": "שכירות",
@@ -452,5 +459,8 @@
     "apron": "יומן טיפים לכל משמרת",
     "knitWit": "מונה שורות לסריגה ולסריגת קרושה",
     "gymNotebook": "יומן אימונים פשוט"
+  },
+  "whatsNew": {
+    "title": "מה חדש"
   }
 }

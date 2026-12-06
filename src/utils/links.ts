@@ -1,7 +1,9 @@
-import { Alert, Linking, Platform } from "react-native";
+import { Alert, Linking, Platform, Share } from "react-native";
+import * as Application from "expo-application";
 import * as StoreReview from "expo-store-review";
 import * as WebBrowser from "expo-web-browser";
 import { t } from "@/localization/i18n";
+import { SUPPORT_EMAIL, supportMailUrl } from "@/utils/appInfo";
 
 // A host with a dot and a letters-only top-level domain, optional port, then a path, query or fragment
 const WEB_ADDRESS = /^[^\s/?#:@]+\.[a-z]{2,}\.?(:\d+)?([/?#]\S*)?$/i;
@@ -34,11 +36,16 @@ let browserOpen = false;
  */
 export function openPaymentLink(link: string) {
   const url = normalizeLink(link) ?? link;
-  const fail = () => Alert.alert(t("links.openFailed"), link);
   if (!/^https?:\/\//i.test(url)) {
-    Linking.openURL(url).catch(fail);
+    Linking.openURL(url).catch(() => Alert.alert(t("links.openFailed"), link));
     return;
   }
+  openWebPage(url, link);
+}
+
+/** A web page in a browser sheet over the app; an alert showing `shown` when it cannot open. */
+export function openWebPage(url: string, shown = url) {
+  const fail = () => Alert.alert(t("links.openFailed"), shown);
   if (browserOpen) return;
   browserOpen = true;
   WebBrowser.openBrowserAsync(url, {
@@ -87,4 +94,34 @@ export function openReviewPage() {
     const id = /[?&]id=([^&]+)/.exec(url)?.[1];
     openFirst(id ? [`market://details?id=${id}`, url] : [url]);
   }
+}
+
+/** The app's version and build as the stores know them ("" in a test). */
+export const APP_VERSION = Application.nativeApplicationVersion ?? "";
+export const APP_BUILD = Application.nativeBuildVersion ?? "";
+
+/** Settings › Contact support: a mail with the version, build and OS; an alert with the address when no mail app can send it. */
+export function openSupportMail() {
+  const os = `${Platform.OS === "ios" ? "iOS" : "Android"} ${Platform.Version}`;
+  Linking.openURL(supportMailUrl(t("settings.supportSubject"), APP_VERSION, APP_BUILD, os)).catch(() =>
+    Alert.alert(t("links.openFailed"), SUPPORT_EMAIL)
+  );
+}
+
+/** Settings › Share: the share sheet with this app's store link. */
+export function shareApp() {
+  const url = StoreReview.storeUrl();
+  if (!url) return;
+  Share.share(Platform.OS === "ios" ? { url } : { message: url }).catch(() => {});
+}
+
+/** The system's notification settings for this app (Android), or its page in Settings (iOS, which lists Notifications). */
+export function openNotificationSettings() {
+  if (Platform.OS === "android" && Application.applicationId) {
+    Linking.sendIntent("android.settings.APP_NOTIFICATION_SETTINGS", [
+      { key: "android.provider.extra.APP_PACKAGE", value: Application.applicationId },
+    ]).catch(() => Linking.openSettings());
+    return;
+  }
+  Linking.openSettings().catch(() => {});
 }

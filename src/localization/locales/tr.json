@@ -256,7 +256,6 @@
     "behavior": "Davranış",
     "autoMarkPaid": "Bağlantıya dokununca ödendi işaretle",
     "autoMarkPaidHint": "Ödeme bağlantısına dokunmak o faturayı ödendi olarak da işaretler.",
-    "region": "Dil ve para birimi",
     "language": "Dil",
     "currency": "Para birimi",
     "notifications": "Bildirimler",
@@ -273,7 +272,6 @@
     "permissionDeniedTitle": "Bildirimler kapalı",
     "permissionDeniedBody": "Maaş günü hatırlatıcıları almak için cihaz ayarlarından Paycheck Planner bildirimlerine izin ver.",
     "sync": {
-      "title": "Eşzamanlama",
       "icloud": "iCloud eşzamanlama",
       "on": "Bütçen iCloud ile tüm cihazlarında eşzamanlanır.",
       "lastSynced": "Son eşzamanlama: {{time}}",
@@ -325,14 +323,22 @@
       "restoreBody": "Uygulamadaki her şey yedekle değiştirilecek.",
       "restoreConfirm": "Değiştir",
       "eraseTitle": "Tüm veriler silinsin mi?",
-      "eraseBody": "Tüm gelir kaynaklarını, faturaları ve maaş değişikliklerini kaldırır.",
+      "eraseBody": "Tüm gelir kaynaklarını, faturaları ve maaş değişikliklerini kaldırır. Ayarların varsayılana döner. Eşzamanlama açıksa bütçe %{cloud} ve diğer cihazlarından da silinir.",
       "invalidBackup": "Bu dosya bir Paycheck Planner yedeği değil."
     },
     "unpaidReminder": "Ödenmemiş fatura hatırlatıcısı",
     "unpaidReminderHint": "Maaş gününün ertesi günü, o maaşın faturalarından ödendi olarak işaretlenmeyen varsa hatırlatılır.",
-    "feedback": "Geri bildirim",
     "rate": "Paycheck Planner'ı değerlendir",
-    "moreApps": "Diğer uygulamalar"
+    "moreApps": "Diğer uygulamalar",
+    "notificationSettings": "Bildirim ayarları",
+    "helpFeedback": "Yardım ve Geri Bildirim",
+    "contactSupport": "Destekle iletişime geç",
+    "supportSubject": "Paycheck Planner desteği",
+    "share": "Paycheck Planner'ı paylaş",
+    "about": "Hakkında",
+    "privacy": "Gizlilik politikası",
+    "terms": "Kullanım koşulları",
+    "version": "Sürüm %{version} (%{build})"
   },
   "notifications": {
     "channelName": "Maaş günü hatırlatıcıları",
@@ -378,7 +384,8 @@
     "restored": "Yedek geri yüklendi",
     "erased": "Tüm veriler silindi",
     "sampleLoaded": "Örnek veriler yüklendi. İstediğin zaman Ayarlar'dan silebilirsin.",
-    "unpaidOn": "Ödenmemiş fatura hatırlatıcısı açık"
+    "unpaidOn": "Ödenmemiş fatura hatırlatıcısı açık",
+    "versionCopied": "Sürüm kopyalandı"
   },
   "demo": {
     "rent": "Kira",
@@ -448,5 +455,8 @@
     "apron": "Her vardiya için bahşiş kaydı",
     "knitWit": "Örgü ve tığ işi için sıra sayacı",
     "gymNotebook": "Basit antrenman günlüğü"
+  },
+  "whatsNew": {
+    "title": "Yenilikler"
   }
 }
