@@ -6,12 +6,14 @@ import { WHATS_NEW_SETTING } from "@/db/settings";
 /**
  * Settings that belong to this phone and never sync: Pro is re-asked from the store on every device,
  * reminders need this phone's notification permission, the language reloads into RTL, the theme
- * follows the phone, the legacy import ran once on this install and What's New is shown once per device.
+ * follows the phone, the legacy import ran once on this install and What's New (shown once, and whether
+ * it shows at all) is per device.
  */
 export const DEVICE_SETTINGS = [
   "pro",
   IMPORTED_SETTING,
   WHATS_NEW_SETTING,
+  "whatsNew.enabled",
   "language",
   "themeMode",
   "reminders.enabled",

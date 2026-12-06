@@ -334,6 +334,7 @@
     "contactSupport": "지원팀에 문의",
     "supportSubject": "Paycheck Planner 지원",
     "share": "Paycheck Planner 공유",
+    "showWhatsNew": "업데이트 후 새로운 기능 표시",
     "about": "정보",
     "privacy": "개인정보 처리방침",
     "terms": "이용 약관",
@@ -455,6 +456,7 @@
     "gymNotebook": "간단한 운동 기록"
   },
   "whatsNew": {
-    "title": "새로운 기능"
+    "title": "새로운 기능",
+    "details": "세부 정보"
   }
 }

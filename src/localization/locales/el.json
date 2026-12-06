@@ -335,6 +335,7 @@
     "contactSupport": "Επικοινωνία με την υποστήριξη",
     "supportSubject": "Υποστήριξη Paycheck Planner",
     "share": "Κοινοποίηση του Paycheck Planner",
+    "showWhatsNew": "Εμφάνιση των νέων μετά από ενημερώσεις",
     "about": "Σχετικά",
     "privacy": "Πολιτική απορρήτου",
     "terms": "Όροι χρήσης",
@@ -457,6 +458,7 @@
     "gymNotebook": "Απλό ημερολόγιο προπόνησης"
   },
   "whatsNew": {
-    "title": "Τι νέο υπάρχει"
+    "title": "Τι νέο υπάρχει",
+    "details": "Λεπτομέρειες"
   }
 }

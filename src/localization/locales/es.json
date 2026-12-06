@@ -335,6 +335,7 @@
     "contactSupport": "Contactar con soporte",
     "supportSubject": "Soporte de Paycheck Planner",
     "share": "Compartir Paycheck Planner",
+    "showWhatsNew": "Mostrar novedades tras actualizar",
     "about": "Acerca de",
     "privacy": "Política de privacidad",
     "terms": "Condiciones de uso",
@@ -457,6 +458,7 @@
     "gymNotebook": "Registro de entrenamientos sencillo"
   },
   "whatsNew": {
-    "title": "Novedades"
+    "title": "Novedades",
+    "details": "Detalles"
   }
 }

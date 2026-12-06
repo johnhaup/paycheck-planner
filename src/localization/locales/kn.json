@@ -335,6 +335,7 @@
     "contactSupport": "ಬೆಂಬಲವನ್ನು ಸಂಪರ್ಕಿಸಿ",
     "supportSubject": "Paycheck Planner ಬೆಂಬಲ",
     "share": "Paycheck Planner ಹಂಚಿಕೊಳ್ಳಿ",
+    "showWhatsNew": "ಅಪ್‌ಡೇಟ್ ನಂತರ ಹೊಸದೇನು ತೋರಿಸಿ",
     "about": "ಕುರಿತು",
     "privacy": "ಗೌಪ್ಯತಾ ನೀತಿ",
     "terms": "ಬಳಕೆಯ ನಿಯಮಗಳು",
@@ -457,6 +458,7 @@
     "gymNotebook": "ಸರಳ ವ್ಯಾಯಾಮ ದಾಖಲೆ"
   },
   "whatsNew": {
-    "title": "ಹೊಸದೇನು"
+    "title": "ಹೊಸದೇನು",
+    "details": "ವಿವರಗಳು"
   }
 }

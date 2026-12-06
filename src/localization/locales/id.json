@@ -334,6 +334,7 @@
     "contactSupport": "Hubungi dukungan",
     "supportSubject": "Dukungan Paycheck Planner",
     "share": "Bagikan Paycheck Planner",
+    "showWhatsNew": "Tampilkan Yang Baru setelah pembaruan",
     "about": "Tentang",
     "privacy": "Kebijakan privasi",
     "terms": "Ketentuan penggunaan",
@@ -455,6 +456,7 @@
     "gymNotebook": "Catatan latihan sederhana"
   },
   "whatsNew": {
-    "title": "Yang Baru"
+    "title": "Yang Baru",
+    "details": "Detail"
   }
 }

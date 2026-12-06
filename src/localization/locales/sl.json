@@ -337,6 +337,7 @@
     "contactSupport": "Obrni se na podporo",
     "supportSubject": "Podpora za Paycheck Planner",
     "share": "Deli Paycheck Planner",
+    "showWhatsNew": "Pokaži novosti po posodobitvah",
     "about": "O aplikaciji",
     "privacy": "Pravilnik o zasebnosti",
     "terms": "Pogoji uporabe",
@@ -461,6 +462,7 @@
     "gymNotebook": "Preprost dnevnik vadbe"
   },
   "whatsNew": {
-    "title": "Novosti"
+    "title": "Novosti",
+    "details": "Podrobnosti"
   }
 }

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { notesFor, shouldShowWhatsNew } from "@/utils/whatsNew";
+import { notesByVersion, notesFor, shouldShowWhatsNew } from "@/utils/whatsNew";
 import { supportMailUrl } from "@/utils/appInfo";
 
 const NOTES = {
@@ -24,10 +24,43 @@ test("the app's language matches the store locale, else en-US", () => {
 });
 
 test("shown once after an update, never on a fresh install", () => {
-  expect(shouldShowWhatsNew(undefined, "1.2.0", ["x"])).toBe(false);
-  expect(shouldShowWhatsNew("1.2.0", "1.2.0", ["x"])).toBe(false);
-  expect(shouldShowWhatsNew("1.1.0", "1.2.0", ["x"])).toBe(true);
-  expect(shouldShowWhatsNew("1.1.0", "1.2.0", [])).toBe(false);
+  expect(shouldShowWhatsNew(undefined, "1.2.0", ["x"], true)).toBe(false);
+  expect(shouldShowWhatsNew("1.2.0", "1.2.0", ["x"], true)).toBe(false);
+  expect(shouldShowWhatsNew("1.1.0", "1.2.0", ["x"], true)).toBe(true);
+  expect(shouldShowWhatsNew("1.1.0", "1.2.0", [], true)).toBe(false);
+});
+
+test("never shown with Show What's New after updates off", () => {
+  expect(shouldShowWhatsNew("1.1.0", "1.2.0", ["x"], false)).toBe(false);
+});
+
+const FILES: Record<string, Record<string, string>> = {
+  "./1.2.0.json": { "en-US": "- Highlight" },
+  "./1.3.0.json": { "en-US": "- Next" },
+  "./details/1.2.0.json": { "en-US": "- A detail" },
+  "./README.md": { "en-US": "-" },
+};
+const load = (key: string) => FILES[key];
+
+test("each notes file is a version, a file in details/ never is", () => {
+  expect(notesByVersion(Object.keys(FILES), load)).toEqual({
+    "1.2.0": { "en-US": "- Highlight" },
+    "1.3.0": { "en-US": "- Next" },
+  });
+});
+
+test("details: a version with no file, or none for this platform, has no lines", () => {
+  const files: Record<string, Record<string, string>> = {
+    "./1.2.0.json": { "en-US": "- Faster search\n- Android: Material sheet", "de-DE": "- Schnellere Suche" },
+    "./1.3.0.json": { "en-US": "- iOS: Glass tabs" },
+  };
+  const details = notesByVersion(Object.keys(files), (key) => files[key]);
+  expect(notesFor(details["1.2.0"], "en", "ios")).toEqual(["Faster search"]);
+  expect(notesFor(details["1.2.0"], "en", "android")).toEqual(["Faster search", "Material sheet"]);
+  expect(notesFor(details["1.2.0"], "de", "ios")).toEqual(["Schnellere Suche"]);
+  expect(notesFor(details["1.2.0"], "ja", "ios")).toEqual(["Faster search"]);
+  expect(notesFor(details["1.3.0"], "en", "android")).toEqual([]);
+  expect(notesFor(details["1.4.0"], "en", "ios")).toEqual([]);
 });
 
 test("the support email carries version, build and OS", () => {

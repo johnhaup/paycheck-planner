@@ -337,6 +337,7 @@
     "contactSupport": "Kontaktovať podporu",
     "supportSubject": "Podpora Paycheck Planner",
     "share": "Zdieľať Paycheck Planner",
+    "showWhatsNew": "Zobraziť novinky po aktualizácii",
     "about": "O aplikácii",
     "privacy": "Zásady ochrany súkromia",
     "terms": "Podmienky používania",
@@ -461,6 +462,7 @@
     "gymNotebook": "Jednoduchý denník tréningov"
   },
   "whatsNew": {
-    "title": "Čo je nové"
+    "title": "Čo je nové",
+    "details": "Podrobnosti"
   }
 }

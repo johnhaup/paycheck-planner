@@ -339,6 +339,7 @@
     "contactSupport": "Contact support",
     "supportSubject": "Paycheck Planner support",
     "share": "Share Paycheck Planner",
+    "showWhatsNew": "Show What's New after updates",
     "about": "About",
     "privacy": "Privacy policy",
     "terms": "Terms of use",
@@ -461,6 +462,7 @@
     "gymNotebook": "Simple workout log"
   },
   "whatsNew": {
-    "title": "What's New"
+    "title": "What's New",
+    "details": "Details"
   }
 }

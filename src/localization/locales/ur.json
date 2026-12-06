@@ -335,6 +335,7 @@
     "contactSupport": "سپورٹ سے رابطہ کریں",
     "supportSubject": "Paycheck Planner سپورٹ",
     "share": "Paycheck Planner شیئر کریں",
+    "showWhatsNew": "اپ ڈیٹ کے بعد نیا کیا ہے دکھائیں",
     "about": "تعارف",
     "privacy": "رازداری کی پالیسی",
     "terms": "استعمال کی شرائط",
@@ -457,6 +458,7 @@
     "gymNotebook": "آسان ورزش ریکارڈ"
   },
   "whatsNew": {
-    "title": "نیا کیا ہے"
+    "title": "نیا کیا ہے",
+    "details": "تفصیلات"
   }
 }

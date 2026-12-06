@@ -337,6 +337,7 @@
     "contactSupport": "Contactează asistența",
     "supportSubject": "Asistență Paycheck Planner",
     "share": "Distribuie Paycheck Planner",
+    "showWhatsNew": "Arată noutățile după actualizări",
     "about": "Despre",
     "privacy": "Politica de confidențialitate",
     "terms": "Condiții de utilizare",
@@ -460,6 +461,7 @@
     "gymNotebook": "Jurnal de antrenament simplu"
   },
   "whatsNew": {
-    "title": "Noutăți"
+    "title": "Noutăți",
+    "details": "Detalii"
   }
 }

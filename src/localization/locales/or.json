@@ -335,6 +335,7 @@
     "contactSupport": "ସପୋର୍ଟ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ",
     "supportSubject": "Paycheck Planner ସପୋର୍ଟ",
     "share": "Paycheck Planner ସେୟାର କରନ୍ତୁ",
+    "showWhatsNew": "ଅପଡେଟ୍ ପରେ ନୂଆ କଣ ଦେଖାନ୍ତୁ",
     "about": "ବିଷୟରେ",
     "privacy": "ଗୋପନୀୟତା ନୀତି",
     "terms": "ବ୍ୟବହାର ସର୍ତ୍ତାବଳୀ",
@@ -457,6 +458,7 @@
     "gymNotebook": "ସରଳ ବ୍ୟାୟାମ ଖାତା"
   },
   "whatsNew": {
-    "title": "ନୂଆ କଣ"
+    "title": "ନୂଆ କଣ",
+    "details": "ବିବରଣୀ"
   }
 }

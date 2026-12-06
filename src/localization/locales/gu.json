@@ -339,6 +339,7 @@
     "contactSupport": "સપોર્ટનો સંપર્ક કરો",
     "supportSubject": "Paycheck Planner સપોર્ટ",
     "share": "Paycheck Planner શેર કરો",
+    "showWhatsNew": "અપડેટ પછી નવું શું છે બતાવો",
     "about": "વિશે",
     "privacy": "ગોપનીયતા નીતિ",
     "terms": "ઉપયોગની શરતો",
@@ -461,6 +462,7 @@
     "gymNotebook": "સરળ વર્કઆઉટ નોંધ"
   },
   "whatsNew": {
-    "title": "નવું શું છે"
+    "title": "નવું શું છે",
+    "details": "વિગતો"
   }
 }

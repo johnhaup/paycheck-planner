@@ -336,6 +336,7 @@
     "contactSupport": "Kontakta support",
     "supportSubject": "Paycheck Planner-support",
     "share": "Dela Paycheck Planner",
+    "showWhatsNew": "Visa nyheter efter uppdateringar",
     "about": "Om",
     "privacy": "Integritetspolicy",
     "terms": "Användarvillkor",
@@ -458,6 +459,7 @@
     "gymNotebook": "Enkel träningslogg"
   },
   "whatsNew": {
-    "title": "Nyheter"
+    "title": "Nyheter",
+    "details": "Detaljer"
   }
 }

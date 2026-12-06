@@ -334,6 +334,7 @@
     "contactSupport": "Liên hệ hỗ trợ",
     "supportSubject": "Hỗ trợ Paycheck Planner",
     "share": "Chia sẻ Paycheck Planner",
+    "showWhatsNew": "Hiện Có gì mới sau khi cập nhật",
     "about": "Giới thiệu",
     "privacy": "Chính sách quyền riêng tư",
     "terms": "Điều khoản sử dụng",
@@ -455,6 +456,7 @@
     "gymNotebook": "Nhật ký tập luyện đơn giản"
   },
   "whatsNew": {
-    "title": "Có gì mới"
+    "title": "Có gì mới",
+    "details": "Chi tiết"
   }
 }

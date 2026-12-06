@@ -335,6 +335,7 @@
     "contactSupport": "Contact met support",
     "supportSubject": "Paycheck Planner-support",
     "share": "Deel Paycheck Planner",
+    "showWhatsNew": "Toon wat er nieuw is na updates",
     "about": "Over",
     "privacy": "Privacybeleid",
     "terms": "Gebruiksvoorwaarden",
@@ -457,6 +458,7 @@
     "gymNotebook": "Eenvoudig trainingslogboek"
   },
   "whatsNew": {
-    "title": "Wat is er nieuw"
+    "title": "Wat is er nieuw",
+    "details": "Details"
   }
 }

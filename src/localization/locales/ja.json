@@ -334,6 +334,7 @@
     "contactSupport": "サポートに問い合わせる",
     "supportSubject": "Paycheck Plannerサポート",
     "share": "Paycheck Plannerを共有",
+    "showWhatsNew": "アップデート後に新機能を表示",
     "about": "情報",
     "privacy": "プライバシーポリシー",
     "terms": "利用規約",
@@ -455,6 +456,7 @@
     "gymNotebook": "シンプルな筋トレ記録"
   },
   "whatsNew": {
-    "title": "新機能"
+    "title": "新機能",
+    "details": "詳細"
   }
 }
