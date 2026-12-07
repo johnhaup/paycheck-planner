@@ -22,7 +22,8 @@ name: catalog-seed
 - extendedWaitUntil:
     notVisible:
       id: launch-overlay
-    timeout: 15000
+    # About 5 s on an idle Mac's Debug build (2026-12-07, #321); a loaded one once took over 15
+    timeout: 30000
 - waitForAnimationToEnd
 - takeScreenshot: 00-welcome
 - tapOn: "Income"
