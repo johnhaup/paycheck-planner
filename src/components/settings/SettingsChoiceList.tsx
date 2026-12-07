@@ -1,5 +1,7 @@
 import { useCallback, useMemo, useRef } from "react";
-import { FlatList, Pressable, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
+import { useColumns } from "@/hooks/useColumns";
+import { AppColumns } from "@/components/AppColumns";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useGutters } from "@/hooks/useGutters";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
@@ -23,46 +25,48 @@ interface Props {
   onSelect: (key: string) => void;
 }
 
-function keyExtractor(choice: Choice) {
-  return choice.key;
-}
-
-/** Single-select list with a checkmark, for the language and currency screens. */
+/**
+ * Single-select list with a checkmark, for the language and currency screens. On a regular-width
+ * window (a foldable unfolded, tablets) the choices run down the first column, then the second, so
+ * no row crosses the fold.
+ */
 export function SettingsChoiceList({ choices, selectedKey, onSelect }: Props) {
   const colors = useColors();
-  const scrollRef = useRef<FlatList<Choice>>(null);
+  const scrollRef = useRef<ScrollViewInstance>(null);
   const keptScroll = useScrollKeptOnResize(scrollRef);
   const gutters = useGutters();
   const bottomPadding = useBottomPadding();
+  const columns = useColumns();
   const contentStyle = useMemo(() => [styles.content, gutters, bottomPadding], [gutters, bottomPadding]);
-
-  const renderItem = useCallback(
-    ({ item, index }: { item: Choice; index: number }) => (
-      <ChoiceRow
-        choice={item}
-        selected={item.key === selectedKey}
-        isFirst={index === 0}
-        isLast={index === choices.length - 1}
-        onSelect={onSelect}
-      />
-    ),
-    [selectedKey, choices.length, onSelect]
-  );
-
   const listStyle = useMemo(() => ({ backgroundColor: colors.modalBackground }), [colors]);
 
+  const split = columns ? Math.ceil(choices.length / 2) : choices.length;
+  const renderGroup = (group: Choice[]) =>
+    group.map((choice, index) => (
+      <ChoiceRow
+        key={choice.key}
+        choice={choice}
+        selected={choice.key === selectedKey}
+        isFirst={index === 0}
+        isLast={index === group.length - 1}
+        onSelect={onSelect}
+      />
+    ));
+
   return (
-    <FlatList
+    <ScrollView
       ref={scrollRef}
       {...keptScroll}
-      data={choices}
-      keyExtractor={keyExtractor}
-      renderItem={renderItem}
-      extraData={selectedKey}
       style={listStyle}
       contentContainerStyle={contentStyle}
       contentInsetAdjustmentBehavior="automatic"
-    />
+    >
+      <AppColumns
+        inner={MEASUREMENTS.spacing.gutter}
+        first={renderGroup(choices.slice(0, split))}
+        second={renderGroup(choices.slice(split))}
+      />
+    </ScrollView>
   );
 }
 

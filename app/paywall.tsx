@@ -6,6 +6,7 @@ import { toast } from "sonner-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import Animated, { LayoutAnimationConfig } from "react-native-reanimated";
 import { useGutters } from "@/hooks/useGutters";
+import { useColumns } from "@/hooks/useColumns";
 import { useColors } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
 import { MEASUREMENTS } from "@/constants/measurements";
@@ -164,11 +165,22 @@ function Paywall() {
     () => [styles.container, { backgroundColor: colors.modalBackground }],
     [colors]
   );
+  // Regular width (a foldable unfolded, tablets): what Pro adds in the first column, the purchase
+  // controls pinned at the bottom of the second, so neither runs across the fold
+  const columns = useColumns();
   const contentStyle = useMemo(
-    () => [styles.content, gutters, { paddingBottom: footerHeight }],
-    [gutters, footerHeight]
+    () => [
+      styles.content,
+      gutters,
+      columns ? { paddingRight: columns.pastMiddle } : { paddingBottom: footerHeight },
+    ],
+    [gutters, footerHeight, columns]
   );
-  const scrollIndicatorInsets = useMemo(() => ({ bottom: footerHeight }), [footerHeight]);
+  const footerStyle = useMemo(
+    () => (columns ? [styles.footer, { left: undefined, start: columns.pastMiddle }] : styles.footer),
+    [columns]
+  );
+  const scrollIndicatorInsets = useMemo(() => ({ bottom: columns ? 0 : footerHeight }), [footerHeight, columns]);
   const fadeStyle = useMemo(
     () => [
       styles.fade,
@@ -181,13 +193,14 @@ function Paywall() {
   const footerBodyStyle = useMemo(
     () => [
       gutters,
+      columns ? { paddingLeft: 0 } : undefined,
       {
         backgroundColor: colors.modalBackground,
         // Android: clear of the navigation bar by as much as every other modal's last button
         paddingBottom: insets.bottom + (Platform.OS === "android" ? MEASUREMENTS.spacing.lg : MEASUREMENTS.spacing.md),
       },
     ],
-    [colors, gutters, insets.bottom]
+    [colors, gutters, insets.bottom, columns]
   );
 
   useEffect(() => {
@@ -232,7 +245,7 @@ function Paywall() {
 
       {/* Pinned over the list: the fade lets the rows scroll out behind the purchase controls */}
       {/* The footer springs with its height (it grows upward from the bottom) while its parts fade */}
-      <Animated.View style={styles.footer} onLayout={handleFooterLayout} pointerEvents="box-none" layout={LAYOUT_SPRING}>
+      <Animated.View style={footerStyle} onLayout={handleFooterLayout} pointerEvents="box-none" layout={LAYOUT_SPRING}>
         <View style={fadeStyle} pointerEvents="none" />
         <View style={footerBodyStyle}>
           {isPro ? (

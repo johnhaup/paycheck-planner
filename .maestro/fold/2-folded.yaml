@@ -1,0 +1,34 @@
+appId: com.johnhaup.paycheckplanner
+name: fold-2-folded
+# Fold case, part 2 of 3: folded with the expense form open and the number pad up. The typed payee and
+# amount are still there and the form saves. Then Settings, and the Request a feature sheet left open
+# with text typed for the unfold. Never tap Send.
+---
+- extendedWaitUntil:
+    visible: "Fold Water"
+    timeout: 10000
+- assertVisible: "42"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      text: "Add expense"
+      index: 0
+- tapOn: "Add expense"
+- extendedWaitUntil:
+    visible: ".*across 9 bills.*"
+    timeout: 10000
+- scrollUntilVisible:
+    element: ".*Fold Water.*"
+- tapOn: "Paychecks"
+- extendedWaitUntil:
+    visible: "Settings"
+    timeout: 10000
+- tapOn: "Settings"
+- scrollUntilVisible:
+    element: ".*Request a feature.*"
+- tapOn: ".*Request a feature.*"
+- extendedWaitUntil:
+    visible: "What would make Paycheck Planner better for you\\?.*"
+    timeout: 10000
+- inputText: "Fold case"
+- waitForAnimationToEnd

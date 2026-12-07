@@ -13,6 +13,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import { useColors } from "@/hooks/useColors";
 import { LayoutAnimationConfig } from "react-native-reanimated";
 import { AppFormSection } from "@/components/AppFormSection";
+import { AppColumns } from "@/components/AppColumns";
 import { useLocale, useT } from "@/hooks/useLocale";
 import { useThemeStore, ThemeMode } from "@/stores/themeStore";
 import { useLocaleStore, SYSTEM } from "@/stores/localeStore";
@@ -279,110 +280,119 @@ function SettingsContent() {
       contentInsetAdjustmentBehavior="automatic"
     >
       <LayoutAnimationConfig skipEntering>
-        <SettingsLinkRow
-          label={t("pro.title")}
-          value={t(isPro ? "pro.unlocked" : "pro.oneTime")}
-          onPress={openPaywall}
-        />
+        <AppColumns
+          first={
+            <>
+              <SettingsLinkRow
+                label={t("pro.title")}
+                value={t(isPro ? "pro.unlocked" : "pro.oneTime")}
+                onPress={openPaywall}
+              />
 
-        <AppSectionHeader title={t("settings.notifications")} />
-        <SettingsToggleRow
-          label={t("settings.paydayReminder")}
-          hint={t("settings.paydayReminderHint")}
-          value={remindersEnabled}
-          onValueChange={handleToggleReminders}
-          pro={locked && !remindersEnabled}
-        />
-        {remindersEnabled ? (
-          <AppFormSection>
-            <AppText variant="section" style={styles.label}>{t("settings.remindWhen")}</AppText>
-            <View style={styles.chipRow}>
-              {offsetLabels.map((option) => (
-                <AppChip<ReminderOffset>
-                  key={option.value}
-                  label={option.label}
-                  value={option.value}
-                  selected={daysBefore === option.value}
-                  onSelect={setDaysBefore}
+              <AppSectionHeader title={t("settings.notifications")} />
+              <SettingsToggleRow
+                label={t("settings.paydayReminder")}
+                hint={t("settings.paydayReminderHint")}
+                value={remindersEnabled}
+                onValueChange={handleToggleReminders}
+                pro={locked && !remindersEnabled}
+              />
+              {remindersEnabled ? (
+                <AppFormSection>
+                  <AppText variant="section" style={styles.label}>{t("settings.remindWhen")}</AppText>
+                  <View style={styles.chipRow}>
+                    {offsetLabels.map((option) => (
+                      <AppChip<ReminderOffset>
+                        key={option.value}
+                        label={option.label}
+                        value={option.value}
+                        selected={daysBefore === option.value}
+                        onSelect={setDaysBefore}
+                      />
+                    ))}
+                  </View>
+                </AppFormSection>
+              ) : null}
+              {/* The rows under a reminder's options spring to their new place as the options come and go */}
+              <AppFormSection>
+                <SettingsToggleRow
+                  label={t("settings.unpaidReminder")}
+                  hint={t("settings.unpaidReminderHint")}
+                  value={unpaidEnabled}
+                  onValueChange={handleToggleUnpaid}
+                  pro={locked && !unpaidEnabled}
                 />
-              ))}
-            </View>
-          </AppFormSection>
-        ) : null}
-        {/* The rows under a reminder's options spring to their new place as the options come and go */}
-        <AppFormSection>
-          <SettingsToggleRow
-            label={t("settings.unpaidReminder")}
-            hint={t("settings.unpaidReminderHint")}
-            value={unpaidEnabled}
-            onValueChange={handleToggleUnpaid}
-            pro={locked && !unpaidEnabled}
-          />
-        </AppFormSection>
-        {remindersEnabled || unpaidEnabled ? (
-          <AppFormSection>
-            <AppText variant="section" style={styles.label}>{t("settings.remindTime")}</AppText>
-            <AppDatePicker mode="time" value={reminderTime} onChange={handleTimeChange} />
-          </AppFormSection>
-        ) : null}
-        {notificationsDenied ? (
-          <AppFormSection>
-            <SettingsLinkRow label={t("settings.notificationSettings")} onPress={openNotificationSettings} />
-            <AppText variant="caption" style={styles.hint}>
-              {t("settings.permissionDeniedBody")}
-            </AppText>
-          </AppFormSection>
-        ) : null}
+              </AppFormSection>
+              {remindersEnabled || unpaidEnabled ? (
+                <AppFormSection>
+                  <AppText variant="section" style={styles.label}>{t("settings.remindTime")}</AppText>
+                  <AppDatePicker mode="time" value={reminderTime} onChange={handleTimeChange} />
+                </AppFormSection>
+              ) : null}
+              {notificationsDenied ? (
+                <AppFormSection>
+                  <SettingsLinkRow label={t("settings.notificationSettings")} onPress={openNotificationSettings} />
+                  <AppText variant="caption" style={styles.hint}>
+                    {t("settings.permissionDeniedBody")}
+                  </AppText>
+                </AppFormSection>
+              ) : null}
 
-        <AppFormSection>
-          <AppSectionHeader title={t("settings.behavior")} />
-          <SettingsToggleRow
-            label={t("settings.autoMarkPaid")}
-            hint={t("settings.autoMarkPaidHint")}
-            value={autoMarkPaid}
-            onValueChange={setAutoMarkPaid}
-          />
-          <SettingsLinkRow label={t("settings.currency")} value={currencyValue} onPress={handleOpenCurrency} />
+              <AppFormSection>
+                <AppSectionHeader title={t("settings.behavior")} />
+                <SettingsToggleRow
+                  label={t("settings.autoMarkPaid")}
+                  hint={t("settings.autoMarkPaidHint")}
+                  value={autoMarkPaid}
+                  onValueChange={setAutoMarkPaid}
+                />
+                <SettingsLinkRow label={t("settings.currency")} value={currencyValue} onPress={handleOpenCurrency} />
 
-          <AppSectionHeader title={t("settings.appearance")} />
-          <AppSegmentedControl options={themeOptions} value={themeMode} onChange={setThemeMode} />
-          <SettingsToggleRow
-            label={t("settings.hideCents")}
-            hint={t("settings.hideCentsHint")}
-            value={hideCents}
-            onValueChange={setHideCents}
-          />
-          <SettingsLinkRow label={t("settings.language")} value={languageValue} onPress={handleOpenLanguage} />
+                <AppSectionHeader title={t("settings.appearance")} />
+                <AppSegmentedControl options={themeOptions} value={themeMode} onChange={setThemeMode} />
+                <SettingsToggleRow
+                  label={t("settings.hideCents")}
+                  hint={t("settings.hideCentsHint")}
+                  value={hideCents}
+                  onValueChange={setHideCents}
+                />
+                <SettingsLinkRow label={t("settings.language")} value={languageValue} onPress={handleOpenLanguage} />
+              </AppFormSection>
+            </>
+          }
+          second={
+            <AppFormSection>
+              <AppSectionHeader title={t("settings.data.title")} />
+              <SettingsSyncSection />
+              <SettingsLinkRow label={t("settings.data.backup")} onPress={handleBackup} />
+              <SettingsLinkRow label={t("settings.data.restore")} onPress={handleRestore} />
+              <SettingsLinkRow label={t("settings.data.exportCsv")} onPress={handleExportCsv} pro={locked} />
+              <SettingsLinkRow label={t("settings.data.erase")} destructive onPress={handleErase} />
+              <AppText variant="caption" style={styles.hint}>
+                {t("settings.data.hint")}
+              </AppText>
 
-          <AppSectionHeader title={t("settings.data.title")} />
-          <SettingsSyncSection />
-          <SettingsLinkRow label={t("settings.data.backup")} onPress={handleBackup} />
-          <SettingsLinkRow label={t("settings.data.restore")} onPress={handleRestore} />
-          <SettingsLinkRow label={t("settings.data.exportCsv")} onPress={handleExportCsv} pro={locked} />
-          <SettingsLinkRow label={t("settings.data.erase")} destructive onPress={handleErase} />
-          <AppText variant="caption" style={styles.hint}>
-            {t("settings.data.hint")}
-          </AppText>
+              <AppSectionHeader title={t("settings.helpFeedback")} />
+              <SettingsLinkRow label={t("settings.contactSupport")} onPress={openSupportMail} />
+              <SettingsLinkRow label={t("featureRequest.title")} onPress={handleRequestFeature} />
+              <SettingsLinkRow label={t("settings.rate")} onPress={openReviewPage} />
+              <SettingsLinkRow label={t("settings.share")} onPress={shareApp} />
+              <SettingsToggleRow label={t("settings.showWhatsNew")} value={showWhatsNew} onValueChange={setShowWhatsNew} />
 
-          <AppSectionHeader title={t("settings.helpFeedback")} />
-          <SettingsLinkRow label={t("settings.contactSupport")} onPress={openSupportMail} />
-          <SettingsLinkRow label={t("featureRequest.title")} onPress={handleRequestFeature} />
-          <SettingsLinkRow label={t("settings.rate")} onPress={openReviewPage} />
-          <SettingsLinkRow label={t("settings.share")} onPress={shareApp} />
-          <SettingsToggleRow label={t("settings.showWhatsNew")} value={showWhatsNew} onValueChange={setShowWhatsNew} />
+              <AppSectionHeader title={t("settings.about")} />
+              <SettingsLinkRow label={t("pro.restore")} onPress={handleRestorePurchases} />
+              <SettingsLinkRow label={t("settings.privacy")} onPress={handlePrivacy} />
+              {Platform.OS === "ios" ? <SettingsLinkRow label={t("settings.terms")} onPress={handleTerms} /> : null}
+              <SettingsMoreApps />
 
-          <AppSectionHeader title={t("settings.about")} />
-          <SettingsLinkRow label={t("pro.restore")} onPress={handleRestorePurchases} />
-          <SettingsLinkRow label={t("settings.privacy")} onPress={handlePrivacy} />
-          {Platform.OS === "ios" ? <SettingsLinkRow label={t("settings.terms")} onPress={handleTerms} /> : null}
-          <SettingsMoreApps />
-
-          <Pressable style={DIM_ON_PRESS} onPress={handleCopyVersion} accessibilityRole="button">
-            <AppText variant="caption" center style={styles.version}>
-              {t("settings.version", { version: APP_VERSION, build: APP_BUILD })}
-            </AppText>
-          </Pressable>
-        </AppFormSection>
+              <Pressable style={DIM_ON_PRESS} onPress={handleCopyVersion} accessibilityRole="button">
+                <AppText variant="caption" center style={styles.version}>
+                  {t("settings.version", { version: APP_VERSION, build: APP_BUILD })}
+                </AppText>
+              </Pressable>
+            </AppFormSection>
+          }
+        />
       </LayoutAnimationConfig>
     </ScrollView>
   );
