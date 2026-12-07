@@ -58,7 +58,7 @@ export function PaychecksHeader({
   const t = useT();
   const { format: formatMoney } = useMoneyFormat();
   const { isPro, openPaywall } = useProGate();
-  const { monthProgress, glideMonth, scrollToRow, headerHeight } = scroll;
+  const { topMonth, monthProgress, glideMonth, scrollToRow, headerHeight } = scroll;
   const [monthKey, setMonthKey] = useState<string | undefined>(undefined);
 
   const homeMonth = rows[homeIndex]?.month;
@@ -77,7 +77,7 @@ export function PaychecksHeader({
 
   // A drag names the month at the top; a tapped scroll has named its month already and passes the rest
   useAnimatedReaction(
-    () => (glideMonth.value >= 0 ? -1 : Math.floor(monthProgress.value)),
+    () => (glideMonth.value >= 0 ? -1 : topMonth.value),
     (index, previous) => {
       if (index >= 0 && index !== previous) scheduleOnRN(handleTopMonth, index);
     },
