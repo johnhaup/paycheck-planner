@@ -19,7 +19,7 @@ import { scheduleOnRN, scheduleOnUI } from "react-native-worklets";
 import { closeOpenSwipeRow } from "@/components/AppSwipeActions";
 import { CHART_STRIP_HEIGHT } from "@/components/paychecks/MonthBarChart";
 import { MEASUREMENTS } from "@/constants/measurements";
-import { FADE } from "@/constants/motion";
+import { FADE, TIMING } from "@/constants/motion";
 import type { PaycheckRow } from "@/components/paychecks/types";
 
 /** Once collapsed, the header shows the month pills with room above them (clear of the bar's edge blur) and below */
@@ -34,8 +34,6 @@ export type RowLayouts = Record<string, readonly [number, number]>;
 const SLACK = 0.5;
 // A month counts as on top once its title is within this of the header's bottom edge
 const MONTH_TOP_SLACK = 2;
-// The selected pill slides to the next month as its title (about this tall) passes under the pills
-const MONTH_SLIDE = 48;
 // Points of rows under the pinned header over which its divider fades in
 const DIVIDER_FADE = 8;
 // A tapped scroll takes longer the farther it goes, up to the max
@@ -68,8 +66,8 @@ interface Options {
 
 /**
  * The Paychecks scroll model. Everything that moves with the list is derived on the UI thread from its
- * offset and the measured rows: the header's collapse and position, `monthProgress` (the fractional month
- * at the top, which the chart follows) and the hairline under the pinned pills. Scrolls the app starts
+ * offset and the measured rows: the header's collapse and position, `topMonth` (the month
+ * at the top; the chart's pill moves to it) and the hairline under the pinned pills. Scrolls the app starts
  * (a tapped month, Today, the opening position, the settle out of a half-collapsed header) are run from
  * a worklet too, so a drag takes over at once and the header follows them in the same frame.
  */
@@ -147,9 +145,8 @@ export function usePaycheckScroll({
     monthFirstKeys.map((key) => rowLayouts.value[key]?.[0]),
   );
 
-  // The month at the top as a fractional index: the last month whose title has reached the header's bottom
-  // edge, plus how far the next one has come over its last MONTH_SLIDE points
-  const monthProgress = useDerivedValue(() => {
+  // The month at the top: the last one whose title has reached the header's bottom edge
+  const topMonth = useDerivedValue(() => {
     const y = resolveY(scrollY.value, pinTop);
     const tops = monthTops.value;
     if (y === null || tops.length === 0) return homeMonthIndex;
@@ -159,12 +156,11 @@ export function usePaycheckScroll({
     let index = 0;
     while (index + 1 < tops.length && (tops[index + 1] ?? Infinity) <= line)
       index++;
-    const own = tops[index];
-    const next = tops[index + 1];
-    if (own === undefined || next === undefined) return index;
-    const slide = Math.min(MONTH_SLIDE, next - own);
-    return index + Math.min(1, Math.max(0, (line - (next - slide)) / slide));
+    return index;
   });
+  // Where the chart's selected pill is, as a fractional month: it only ever moves to a whole month, straight
+  // from where it is, so it never rests between two or steps through the months a tapped scroll passes (#318)
+  const monthProgress = useSharedValue(homeMonthIndex);
 
   // The worklets that run the list's scrolls, made once
   const motion = useMemo(() => {
@@ -227,6 +223,15 @@ export function usePaycheckScroll({
         GLIDE_MAX_MS,
         GLIDE_MIN_MS + Math.abs(to - from) * GLIDE_MS_PER_PT,
       );
+      // The pill goes to the tapped month alongside the list, landing with it
+      if (month >= 0)
+        monthProgress.set(
+          withTiming(month, {
+            duration,
+            easing: GLIDE_EASING,
+            reduceMotion: ReduceMotion.System,
+          }),
+        );
       glideY.set(
         withTiming(
           to,
@@ -367,6 +372,7 @@ export function usePaycheckScroll({
     gliding,
     glideY,
     glideMonth,
+    monthProgress,
     contentHeight,
     listHeight,
     bottom,
@@ -416,6 +422,20 @@ export function usePaycheckScroll({
     () => (gliding.value ? glideY.value : null),
     (y) => {
       if (y !== null) scrollTo(list, 0, y, false);
+    },
+  );
+
+  // Outside a tapped scroll the pill moves to the month at the top; while the list is unseen or held at
+  // its opening row it is put there
+  useAnimatedReaction(
+    () => (glideMonth.value >= 0 ? null : topMonth.value),
+    (month, previous) => {
+      if (month === null || month === previous) return;
+      if (hidden.value || anchor.value !== undefined) monthProgress.set(month);
+      else
+        monthProgress.set(
+          withTiming(month, { ...TIMING.move, reduceMotion: ReduceMotion.System }),
+        );
     },
   );
 
@@ -522,6 +542,7 @@ export function usePaycheckScroll({
     rowLayouts,
     headerHeight,
     collapse,
+    topMonth,
     monthProgress,
     glideMonth,
     swapFade,

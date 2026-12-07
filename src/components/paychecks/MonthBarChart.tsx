@@ -70,7 +70,7 @@ interface Props {
   onLockedPress?: () => void;
   /** 0 shows the bars; 1 leaves only a row of month pills */
   collapse: SharedValue<number>;
-  /** The month at the top of the list as a fractional index: the selected pill, the bar colours and the scroll follow it */
+  /** The selected pill's place as a fractional month index, moving between whole months: the bar colours and the scroll follow it */
   monthProgress: SharedValue<number>;
 }
 
