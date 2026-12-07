@@ -1,0 +1,30 @@
+appId: com.johnhaup.paycheckplanner
+# Brings the Settings row ROW fully clear of the modal header before a tap (#311). A centred
+# scrollUntilVisible can stop with the row under the header, which Maestro still calls visible,
+# and the tap lands on the header. Maestro's `below` compares tops, so check ABOVE instead: a
+# label 74 pt above ROW (the toggle label or "iCloud sync" just over it). Once its top is under
+# the header's top, ROW's top is under the header's bottom (y 132 on an iPhone 17 Pro).
+# The scroll is DOWN: to reach a row above, scroll UP to it first.
+---
+- scrollUntilVisible:
+    element: ${ROW}
+    centerElement: true
+- waitForAnimationToEnd
+- repeat:
+    times: 5
+    while:
+      notVisible:
+        text: ${ABOVE}
+        below:
+          id: "Settings|Ajustes|Einstellungen"
+    commands:
+      - swipe:
+          start: 50%, 45%
+          end: 50%, 65%
+          duration: 800
+      - waitForAnimationToEnd
+- assertVisible:
+    text: ${ABOVE}
+    below:
+      id: "Settings|Ajustes|Einstellungen"
+- assertVisible: ${ROW}

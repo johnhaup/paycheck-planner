@@ -81,13 +81,16 @@ name: settings
 
 # The Language and Currency sheets have their own X, which goes back to Settings
 # without changing the choice (HAU-617).
-# Currency sits above Appearance and Language since #302: scroll it clear of the
-# Settings header and let the scroll settle before tapping (#306).
+# Currency sits above Appearance and Language since #302. Every row tapped below is
+# first brought fully clear of the Settings header (#306, #311).
 - scrollUntilVisible:
     element: "Currency, .*"
     direction: UP
-    centerElement: true
-- waitForAnimationToEnd
+- runFlow:
+    file: ../steps/settings-row.yaml
+    env:
+      ROW: "Currency, .*"
+      ABOVE: "Auto-mark paid on link tap"
 - tapOn: "Currency, .*"
 - extendedWaitUntil:
     visible: "EUR.*"
@@ -109,10 +112,11 @@ name: settings
 
 # Language: pick Spanish. Settings and the gear's label on Paychecks follow it
 # ("Ajustes", HAU-61); "Close" has English only. Then back to English.
-- scrollUntilVisible:
-    element: "Language, .*"
-    centerElement: true
-- waitForAnimationToEnd
+- runFlow:
+    file: ../steps/settings-row.yaml
+    env:
+      ROW: "Language, .*"
+      ABOVE: "Hide cents"
 - tapOn: "Language, .*"
 - extendedWaitUntil:
     visible: "Español"
@@ -149,10 +153,11 @@ name: settings
 # German formats amounts in German: Hermes on Android silently fell back to
 # en-US for de-US ("$1,270.15", HAU-785). The amount check is Android-only.
 # Language sits under Appearance, below the first screen (#302)
-- scrollUntilVisible:
-    element: "Idioma, .*"
-    centerElement: true
-- waitForAnimationToEnd
+- runFlow:
+    file: ../steps/settings-row.yaml
+    env:
+      ROW: "Idioma, .*"
+      ABOVE: "Ocultar decimales"
 - tapOn: "Idioma, .*"
 - extendedWaitUntil:
     visible: "Deutsch"
@@ -176,10 +181,11 @@ name: settings
     visible: "Cent ausblenden"
     timeout: 10000
 # Language sits under Appearance, below the first screen (#302)
-- scrollUntilVisible:
-    element: "Sprache, .*"
-    centerElement: true
-- waitForAnimationToEnd
+- runFlow:
+    file: ../steps/settings-row.yaml
+    env:
+      ROW: "Sprache, .*"
+      ABOVE: "Cent ausblenden"
 - tapOn: "Sprache, .*"
 - extendedWaitUntil:
     visible: "English"
@@ -340,15 +346,15 @@ name: settings
       - extendedWaitUntil:
           visible: "Hide cents"
           timeout: 15000
-      - scrollUntilVisible:
-          element: "Turn off and delete iCloud copy.*"
-          direction: DOWN
-          centerElement: true
-      - waitForAnimationToEnd
+      - runFlow:
+          file: ../steps/settings-row.yaml
+          env:
+            ROW: "Turn off and delete iCloud copy.*"
+            ABOVE: "iCloud sync"
       - extendedWaitUntil:
           visible: "Last synced .*|Your budget syncs with iCloud across your devices\\."
           timeout: 15000
-      - assertVisible: "iCloud sync"
+      - takeScreenshot: settings-sync-delete-row
       - tapOn: "Turn off and delete iCloud copy.*"
       - extendedWaitUntil:
           visible: "Delete the iCloud copy?"
