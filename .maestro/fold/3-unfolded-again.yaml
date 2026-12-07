@@ -1,0 +1,22 @@
+appId: com.johnhaup.paycheckplanner
+name: fold-3-unfolded-again
+# Fold case, part 3 of 3: unfolded again, the Request a feature sheet is still open with its text and
+# Send enabled. Close it (back drops the keyboard, then the sheet) and land on Settings, which
+# fold-check.sh then checks for its two columns.
+---
+- extendedWaitUntil:
+    visible: "Fold case"
+    timeout: 10000
+- assertVisible:
+    text: "Send"
+    enabled: true
+- back
+- back
+- extendedWaitUntil:
+    notVisible: "What would make Paycheck Planner better for you\\?.*"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Back up data"
+    direction: UP
+- assertVisible: ".*Paycheck Planner Pro.*"
+- waitForAnimationToEnd

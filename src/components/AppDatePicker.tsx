@@ -1,5 +1,5 @@
-import { useCallback, useMemo } from "react";
-import { Keyboard, Pressable, StyleSheet, Platform } from "react-native";
+import { useCallback, useEffect, useMemo, useRef } from "react";
+import { Keyboard, Pressable, StyleSheet, Platform, useWindowDimensions } from "react-native";
 import { useRouter } from "expo-router";
 import {
   DateTimePickerAndroid,
@@ -25,26 +25,48 @@ export function AppDatePicker({ value, mode = "date", onChange }: Props) {
   const { localeTag } = useLocale();
   const setRequest = useDatePickerStore((s) => s.setRequest);
 
-  const handleAndroidChange = useCallback(
-    (event: DateTimePickerEvent, selectedDate?: Date) => {
-      if (event.type === "set" && selectedDate) {
-        onChange(selectedDate);
-      }
-    },
-    [onChange]
-  );
+  // Android's date and time dialogs are laid out once: folding a foldable left the date dialog at its
+  // unfolded size, its last weekday cut off. While one is open, a new window size reopens it (#298).
+  const openDialog = useRef<number | null>(null);
+  const dialogCount = useRef(0);
+  const { width, height } = useWindowDimensions();
+
+  const openAndroid = useCallback(() => {
+    const dialog = ++dialogCount.current;
+    openDialog.current = dialog;
+    DateTimePickerAndroid.open({
+      value,
+      mode,
+      onChange: (event: DateTimePickerEvent, selectedDate?: Date) => {
+        // A dialog closed for a reopen answers "dismissed" too; only the open one counts
+        if (openDialog.current !== dialog) return;
+        openDialog.current = null;
+        if (event.type === "set" && selectedDate) onChange(selectedDate);
+      },
+    });
+  }, [value, mode, onChange]);
+  const reopenAndroid = useRef(openAndroid);
+  useEffect(() => {
+    reopenAndroid.current = openAndroid;
+  }, [openAndroid]);
+
+  useEffect(() => {
+    if (Platform.OS !== "android" || openDialog.current === null) return;
+    openDialog.current = null;
+    DateTimePickerAndroid.dismiss(mode).then(() => reopenAndroid.current());
+  }, [width, height, mode]);
 
   const handlePress = useCallback(() => {
     // Blur the focused field before the sheet opens: iOS otherwise hands focus back to it when the
     // sheet closes and the keyboard springs up over the form's button.
     Keyboard.dismiss();
     if (Platform.OS === "android") {
-      DateTimePickerAndroid.open({ value, mode, onChange: handleAndroidChange });
+      openAndroid();
       return;
     }
     setRequest({ value, mode, onChange });
     router.push("/date-picker");
-  }, [value, mode, onChange, handleAndroidChange, setRequest, router]);
+  }, [value, mode, onChange, openAndroid, setRequest, router]);
 
   const displayValue = useMemo(
     () =>

@@ -6,6 +6,7 @@ import { LayoutAnimationConfig } from "react-native-reanimated";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
 import { useColors } from "@/hooks/useColors";
 import { useGutters } from "@/hooks/useGutters";
+import { useColumns } from "@/hooks/useColumns";
 import { useLocale, useT } from "@/hooks/useLocale";
 import { whatsNewDetails, whatsNewLines } from "@/services/whatsNew";
 import { MEASUREMENTS } from "@/constants/measurements";
@@ -14,6 +15,7 @@ import type { PaletteColor } from "@/constants/palette";
 import { AppText } from "@/components/AppText";
 import { AppButton } from "@/components/AppButton";
 import { AppFormSection } from "@/components/AppFormSection";
+import { AppColumns } from "@/components/AppColumns";
 
 /**
  * Opened once by the root layout on the first launch after an update: this version's highlights, then
@@ -38,6 +40,10 @@ export default function WhatsNewScreen() {
   }, []);
 
   const lines = useMemo(() => whatsNewLines(language), [language]);
+  // Regular width (a foldable unfolded, tablets): the lines run down the first column, then the
+  // second, with Details and Done under them, so no line crosses the fold
+  const columns = useColumns();
+  const split = columns ? Math.ceil(lines.length / 2) : lines.length;
   const details = useMemo(() => whatsNewDetails(language), [language]);
   const containerStyle = useMemo(() => ({ backgroundColor: colors.modalBackground }), [colors]);
   const contentStyle = useMemo(() => [styles.content, gutters, bottomPadding], [gutters, bottomPadding]);
@@ -50,33 +56,40 @@ export default function WhatsNewScreen() {
       contentInsetAdjustmentBehavior="automatic"
     >
       <LayoutAnimationConfig skipEntering>
-        <Bullets lines={lines} />
-        {details.length > 0 ? (
-          <>
-            <Pressable
-              style={DIM_ON_PRESS}
-              onPress={handleToggleDetails}
-              accessibilityRole="button"
-              accessibilityState={detailsState}
-              hitSlop={MEASUREMENTS.hitSlop}
-            >
-              <View style={styles.detailsRow}>
-                <AppText variant="bodyStrong" color="primary">
-                  {t("whatsNew.details")}
-                </AppText>
-                <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={CHEVRON_SIZE * fontScale} color={colors.primary} />
-              </View>
-            </Pressable>
-            {expanded ? (
+        <AppColumns
+          first={<Bullets lines={lines.slice(0, split)} />}
+          second={
+            <>
+              {split < lines.length ? <Bullets lines={lines.slice(split)} /> : null}
+              {details.length > 0 ? (
+                <>
+                  <Pressable
+                    style={DIM_ON_PRESS}
+                    onPress={handleToggleDetails}
+                    accessibilityRole="button"
+                    accessibilityState={detailsState}
+                    hitSlop={MEASUREMENTS.hitSlop}
+                  >
+                    <View style={styles.detailsRow}>
+                      <AppText variant="bodyStrong" color="primary">
+                        {t("whatsNew.details")}
+                      </AppText>
+                      <Ionicons name={expanded ? "chevron-up" : "chevron-down"} size={CHEVRON_SIZE * fontScale} color={colors.primary} />
+                    </View>
+                  </Pressable>
+                  {expanded ? (
+                    <AppFormSection>
+                      <Bullets lines={details} color="textSecondary" />
+                    </AppFormSection>
+                  ) : null}
+                </>
+              ) : null}
               <AppFormSection>
-                <Bullets lines={details} color="textSecondary" />
+                <AppButton title={t("common.done")} onPress={handleDone} style={styles.done} />
               </AppFormSection>
-            ) : null}
-          </>
-        ) : null}
-        <AppFormSection>
-          <AppButton title={t("common.done")} onPress={handleDone} style={styles.done} />
-        </AppFormSection>
+            </>
+          }
+        />
       </LayoutAnimationConfig>
     </ScrollView>
   );

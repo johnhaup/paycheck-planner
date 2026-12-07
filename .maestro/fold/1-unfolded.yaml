@@ -1,0 +1,44 @@
+appId: com.johnhaup.paycheckplanner
+name: fold-1-unfolded
+# Fold case, part 1 of 3 (paycheck-planner-298; run by scripts/fold-check.sh, which folds and unfolds
+# between the parts and checks the hinge, the two columns and the process). Not part of the gate's
+# core suite: Maestro cannot fold a device.
+# Unfolded: a clean install, the sample budget (list beside the picked paycheck), Settings in two
+# columns, then the expense form with a payee and an amount typed and the number pad up for the fold.
+---
+- launchApp:
+    clearState: true
+    arguments:
+      "--initialUrl": ${METRO_URL}
+      "-EXDevMenuShowsAtLaunch": "NO"
+      "-EXDevMenuShowFloatingActionButton": "NO"
+      "-EXDevMenuIsOnboardingFinished": "YES"
+- extendedWaitUntil:
+    visible: "Try with sample data"
+    timeout: 60000
+- tapOn: "Try with sample data"
+- extendedWaitUntil:
+    visible: "Mark all paid"
+    timeout: 15000
+- runFlow: ../steps/rating-sheet.yaml
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Back up data"
+    timeout: 10000
+- assertVisible: ".*Paycheck Planner Pro.*"
+- waitForAnimationToEnd
+- takeScreenshot: fold-1-settings
+- tapOn: "Close"
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: "Add expense"
+    timeout: 10000
+- tapOn: "Add expense"
+- extendedWaitUntil:
+    visible: "e.g. Electric Company"
+    timeout: 10000
+- tapOn: "e.g. Electric Company"
+- inputText: "Fold Water"
+- tapOn: "e.g. 150.00"
+- inputText: "42"
+- waitForAnimationToEnd
