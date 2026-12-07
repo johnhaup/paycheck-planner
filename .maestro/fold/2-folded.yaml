@@ -15,8 +15,10 @@ name: fold-2-folded
       index: 0
 - tapOn: "Add expense"
 - extendedWaitUntil:
-    visible: ".*Fold Water.*"
+    visible: ".*across 9 bills.*"
     timeout: 10000
+- scrollUntilVisible:
+    element: ".*Fold Water.*"
 - tapOn: "Paychecks"
 - extendedWaitUntil:
     visible: "Settings"

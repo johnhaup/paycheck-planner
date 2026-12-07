@@ -1,22 +1,25 @@
 appId: com.johnhaup.paycheckplanner
 name: fold-3-unfolded-again
 # Fold case, part 3 of 3: unfolded again, the Request a feature sheet is still open with its text and
-# Send enabled. Close it (back drops the keyboard, then the sheet) and land on Settings, which
+# Send enabled. Close it and land on Settings, which
 # fold-check.sh then checks for its two columns.
 ---
 - extendedWaitUntil:
     visible: "Fold case"
     timeout: 10000
+# Unfolding with the keyboard up sometimes leaves the sheet lifted for the folded keyboard, Send under
+# the unfolded one until the keyboard closes (react-native-screens, same on main; its own ticket).
+# Close the keyboard first, then the sheet.
+- hideKeyboard
 - assertVisible:
     text: "Send"
     enabled: true
-- back
 - back
 - extendedWaitUntil:
     notVisible: "What would make Paycheck Planner better for you\\?.*"
     timeout: 10000
 - scrollUntilVisible:
-    element: "Back up data"
+    element: ".*Paycheck Planner Pro.*"
     direction: UP
-- assertVisible: ".*Paycheck Planner Pro.*"
+- assertVisible: "Back up data"
 - waitForAnimationToEnd
