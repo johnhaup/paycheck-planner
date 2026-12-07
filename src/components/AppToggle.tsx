@@ -18,6 +18,7 @@ interface Props {
   onValueChange: (value: boolean) => void;
   /** Dimmed and ignores taps */
   disabled?: boolean;
+  testID?: string;
 }
 
 const TRACK_WIDTH = 48;
@@ -28,7 +29,7 @@ const THUMB_SIZE = 22;
 /** Transforms do not mirror in RTL, so the thumb travels the other way there */
 const THUMB_TRAVEL = (TRACK_WIDTH - THUMB_SIZE - 6) * (I18nManager.isRTL ? -1 : 1);
 
-export function AppToggle({ value, onValueChange, disabled }: Props) {
+export function AppToggle({ value, onValueChange, disabled, testID }: Props) {
   const colors = useColors();
 
   const handlePress = useCallback(() => {
@@ -61,6 +62,7 @@ export function AppToggle({ value, onValueChange, disabled }: Props) {
       style={disabled ? styles.disabled : DIM_ON_PRESS}
       onPress={handlePress}
       disabled={disabled}
+      testID={testID}
       hitSlop={MEASUREMENTS.hitSlop}
     >
       <Animated.View style={trackStyle}>
