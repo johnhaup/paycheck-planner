@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   FlatList,
   StyleSheet,
@@ -19,7 +19,7 @@ import { AppSectionHeader } from "@/components/AppSectionHeader";
 import { PayDateSummary } from "@/components/payDateDetail/PayDateSummary";
 import { PayDateExpenseRow } from "@/components/payDateDetail/PayDateExpenseRow";
 import { OneTimeExpenseForm } from "@/components/payDateDetail/OneTimeExpenseForm";
-import { MarkAllPaidButton, markAllPaidHeaderRight } from "@/components/payDateDetail/MarkAllPaidButton";
+import { MarkAllPaidButton, markAllPaidHeaderOptions } from "@/components/payDateDetail/MarkAllPaidButton";
 import { usePaycheckBills } from "@/hooks/usePaycheckBills";
 import { billsFirst } from "@/utils/paycheckBills";
 import { getPayAmount } from "@/utils/paycheckMonths";
@@ -45,7 +45,7 @@ function keyExtractor(item: ListItem) {
 }
 
 type Navigation = {
-  setOptions(options: { headerRight: (() => ReactNode) | undefined }): void;
+  setOptions(options: ReturnType<typeof markAllPaidHeaderOptions>): void;
 };
 
 interface Props {
@@ -194,8 +194,8 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   const canMoveBill = unpaidExpenseIds.length > 0;
 
   // The route's options (app/(tabs)/(paychecks)/_layout.tsx) put "Mark all paid" in the bar at push time,
-  // so this only follows a later change (#191).
-  const buttonInBar = useRef(canMoveBill);
+  // so this only follows a later change (#191), or a theme change, which recolours the native item.
+  const buttonInBar = useRef(`${canMoveBill}${colors.primaryText}`);
 
   // The inline one-time expense form sits at the bottom of the list, so the list itself scrolls it
   // clear of the keyboard: the focused field with the rest of the card below it (next field, Add).
@@ -337,10 +337,11 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   );
 
   useEffect(() => {
-    if (embedded || buttonInBar.current === canMoveBill) return;
-    buttonInBar.current = canMoveBill;
-    navigation.setOptions({ headerRight: canMoveBill ? markAllPaidHeaderRight(payDate, sourceId) : undefined });
-  }, [embedded, canMoveBill, navigation, payDate, sourceId]);
+    const inBar = `${canMoveBill}${colors.primaryText}`;
+    if (embedded || buttonInBar.current === inBar) return;
+    buttonInBar.current = inBar;
+    navigation.setOptions(markAllPaidHeaderOptions(payDate, sourceId, canMoveBill, colors.primaryText));
+  }, [embedded, canMoveBill, colors.primaryText, navigation, payDate, sourceId]);
 
   return (
     <>

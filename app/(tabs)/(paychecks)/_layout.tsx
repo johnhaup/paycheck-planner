@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from "react";
-import { Pressable, StyleSheet } from "react-native";
+import { Platform, Pressable, StyleSheet } from "react-native";
 import { Stack, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -10,7 +10,7 @@ import { useT } from "@/hooks/useLocale";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { DIM_ON_PRESS } from "@/constants/press";
 import { AppText } from "@/components/AppText";
-import { markAllPaidHeaderRight } from "@/components/payDateDetail/MarkAllPaidButton";
+import { markAllPaidHeaderOptions } from "@/components/payDateDetail/MarkAllPaidButton";
 import { useStore } from "@/store";
 import { getPaycheckBills } from "@/utils/paycheckBills";
 
@@ -53,6 +53,22 @@ export default function PaychecksLayout() {
     [handleOpenSettings, colors, t]
   );
 
+  // iOS 27 turns a tap anywhere on the navigation bar into scroll to top, and a React view in
+  // headerRight does not stop it (HAU-868, #313): the gear ran the list back to the top. A native
+  // UIBarButtonItem does, so on iOS the gear is one.
+  const renderSettingsItems = useCallback(
+    () => [
+      {
+        type: "button" as const,
+        label: t("screens.settings"),
+        icon: { type: "sfSymbol" as const, name: "gearshape" as const },
+        tintColor: colors.textDefault,
+        onPress: handleOpenSettings,
+      },
+    ],
+    [handleOpenSettings, colors, t]
+  );
+
   const renderTitle = useCallback(
     () => (
       <AppText variant="bodyStrong" style={styles.title} accessibilityRole="header" numberOfLines={1} maxFontSizeMultiplier={1}>
@@ -65,10 +81,10 @@ export default function PaychecksLayout() {
   const indexOptions = useMemo(
     () => ({
       title: t("tabs.paychecks"),
-      headerRight: renderSettingsButton,
+      ...(Platform.OS === "ios" ? { unstable_headerRightItems: renderSettingsItems } : { headerRight: renderSettingsButton }),
       ...(wide ? { headerTitle: renderTitle } : {}),
     }),
-    [renderSettingsButton, renderTitle, wide, t]
+    [renderSettingsItems, renderSettingsButton, renderTitle, wide, t]
   );
 
   // Pay date is pushed in this tab's stack, not the root one: the root stack hides its bar for the
@@ -83,10 +99,10 @@ export default function PaychecksLayout() {
       return {
         title: t("screens.payDate"),
         headerLargeTitle: false,
-        headerRight: hasUnpaid ? markAllPaidHeaderRight(payDate, sourceId) : undefined,
+        ...markAllPaidHeaderOptions(payDate, sourceId, hasUnpaid, colors.primaryText),
       };
     },
-    [t]
+    [t, colors.primaryText]
   );
 
   return (
