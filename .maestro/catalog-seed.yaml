@@ -90,13 +90,14 @@ name: catalog-seed
     visible: "Hide cents"
     timeout: 10000
 
-# Payday reminder on. The switch has no label of its own and "Payday reminder" is the row's text,
-# so it is tapped by position (Settings opens at its top, so the row is always there). A wiped app
-# asks for the notification permission. Settings has to be still first: while the paywall slides
-# away the rows sit lower and the tap lands on Language.
+# Payday reminder on. The switch has no label of its own, so it is tapped by its testID,
+# wherever the Settings order puts the row (never by position: the Settings reorder moved it and a
+# point tap landed on Appearance). A wiped app asks for the
+# notification permission. Settings has to be still first: while the paywall slides away the rows
+# sit lower.
 - waitForAnimationToEnd
 - tapOn:
-    point: 85%, 79%
+    id: "payday-reminder-switch"
 - tapOn:
     text: "Allow"
     optional: true
@@ -216,6 +217,7 @@ name: catalog-seed
       - swipe:
           start: 50%, 80%
           end: 50%, 20%
+- runFlow: steps/rating-sheet.yaml
 - extendedWaitUntil:
     visible: "Add one-time expense"
     timeout: 10000

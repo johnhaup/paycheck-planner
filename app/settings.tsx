@@ -296,6 +296,7 @@ function SettingsContent() {
                 value={remindersEnabled}
                 onValueChange={handleToggleReminders}
                 pro={locked && !remindersEnabled}
+                testID="payday-reminder-switch"
               />
               {remindersEnabled ? (
                 <AppFormSection>

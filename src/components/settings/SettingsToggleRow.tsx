@@ -17,9 +17,11 @@ interface Props {
   /** Pro-only toggle: shows the badge; the caller routes the change to the paywall */
   pro?: boolean;
   disabled?: boolean;
+  /** Id for UI tests: the switch has no text of its own */
+  testID?: string;
 }
 
-export function SettingsToggleRow({ label, hint, value, onValueChange, pro, disabled }: Props) {
+export function SettingsToggleRow({ label, hint, value, onValueChange, pro, disabled, testID }: Props) {
   const colors = useColors();
   const stacked = useAccessibilityTextSize();
 
@@ -40,14 +42,14 @@ export function SettingsToggleRow({ label, hint, value, onValueChange, pro, disa
           <AppWordWrapText variant="body">{label}</AppWordWrapText>
           <View style={styles.controls}>
             {pro ? <ProBadge /> : <View />}
-            <AppToggle value={value} onValueChange={onValueChange} disabled={disabled} />
+            <AppToggle value={value} onValueChange={onValueChange} disabled={disabled} testID={testID} />
           </View>
         </AppCard>
       ) : (
         <AppCard style={cardStyle}>
           <AppText variant="body" style={styles.label}>{label}</AppText>
           {pro ? <ProBadge /> : null}
-          <AppToggle value={value} onValueChange={onValueChange} disabled={disabled} />
+          <AppToggle value={value} onValueChange={onValueChange} disabled={disabled} testID={testID} />
         </AppCard>
       )}
       {hint ? (
