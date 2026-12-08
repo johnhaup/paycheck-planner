@@ -1,3 +1,98 @@
+diff --git a/android/src/main/java/com/swmansion/rnscreens/ScreenStackFragment.kt b/android/src/main/java/com/swmansion/rnscreens/ScreenStackFragment.kt
+index 10b64cfb1d78eab77198d8e6e9abfcacf9c04464..4fb09c55e66ba84a41fa272c4ba32e3ff4b50a60 100644
+--- a/android/src/main/java/com/swmansion/rnscreens/ScreenStackFragment.kt
++++ b/android/src/main/java/com/swmansion/rnscreens/ScreenStackFragment.kt
+@@ -11,6 +11,7 @@ import android.view.Menu
+ import android.view.MenuInflater
+ import android.view.MenuItem
+ import android.view.View
++import android.view.ViewTreeObserver
+ import android.view.ViewGroup
+ import android.view.animation.Animation
+ import android.widget.LinearLayout
+@@ -308,6 +309,9 @@ class ScreenStackFragment :
+ 
+                         if ((animation.typeMask and WindowInsetsCompat.Type.ime()) != 0) {
+                             sheetDelegate.notifyKeyboardAnimationEnd()
++                        } else {
++                            // paycheck-planner#316: a window resize animates other insets with a stale keyboard height
++                            screen.sheetAnimationCoordinator.requestKeyboardTranslationSettle()
+                         }
+ 
+                         screen.onSheetYTranslationChanged()
+@@ -315,6 +319,25 @@ class ScreenStackFragment :
+                 }
+ 
+             ViewCompat.setWindowInsetsAnimationCallback(screen, insetsAnimationCallback)
++
++            // paycheck-planner#316: the keyboard's final height after a window resize comes with no IME animation
++            val settleOnLayout = ViewTreeObserver.OnGlobalLayoutListener {
++                screen.sheetAnimationCoordinator.requestKeyboardTranslationSettle()
++            }
++            screen.addOnAttachStateChangeListener(
++                object : View.OnAttachStateChangeListener {
++                    override fun onViewAttachedToWindow(view: View) {
++                        view.viewTreeObserver.addOnGlobalLayoutListener(settleOnLayout)
++                    }
++
++                    override fun onViewDetachedFromWindow(view: View) {
++                        view.viewTreeObserver.removeOnGlobalLayoutListener(settleOnLayout)
++                    }
++                },
++            )
++            if (screen.isAttachedToWindow) {
++                screen.viewTreeObserver.addOnGlobalLayoutListener(settleOnLayout)
++            }
+         }
+ 
+         return coordinatorLayout
+diff --git a/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt b/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt
+index 337436ed618c9a526bb8a886441acbf88bc17d6e..1333183412fe9175b7a0231b70af71e78132f78e 100644
+--- a/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt
++++ b/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt
+@@ -5,6 +5,7 @@ import android.animation.AnimatorListenerAdapter
+ import android.animation.AnimatorSet
+ import android.animation.ValueAnimator
+ import androidx.coordinatorlayout.widget.CoordinatorLayout
++import androidx.core.view.ViewCompat
+ import androidx.core.view.WindowInsetsCompat
+ import com.google.android.material.bottomsheet.BottomSheetBehavior
+ import com.swmansion.rnscreens.Screen
+@@ -222,6 +223,34 @@ internal class SheetAnimationCoordinator(
+ 
+     internal fun notifyKeyboardAnimationEnd() {
+         activeKeyboardAnimationsCount = maxOf(0, activeKeyboardAnimationsCount - 1)
++        requestKeyboardTranslationSettle()
++    }
++
++    /**
++     * paycheck-planner#316: the keyboard lift was only computed inside IME animation callbacks. When the window
++     * resizes with the keyboard up (an Android foldable unfolding), the last frame the sheet sees carries the
++     * keyboard's in-between height, and the final one arrives with no IME animation (and the decor view's
++     * insets listener may belong to another library), so the sheet kept a stale lift and its bottom sat under
++     * the keyboard. After any insets animation and on every global layout, recompute the lift from the
++     * screen's current window insets, unless an animation owns translationY right now.
++     */
++    internal fun requestKeyboardTranslationSettle() {
++        screenRef.get()?.post { settleKeyboardTranslation() }
++    }
++
++    private fun settleKeyboardTranslation() {
++        val screen = screenRef.get() ?: return
++        if (isSheetAnimationInProgress || isKeyboardAnimationInProgress || currentContentAnimator != null) return
++        if (!screen.isAttachedToWindow || screen.fragment?.asScreenStackFragment()?.sheetDelegate == null) return
++        val insets = ViewCompat.getRootWindowInsets(screen) ?: return
++        lastKeyboardBottomOffset = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
++        lastBottomSystemBarInset = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom
++        updateScreenContainerBottomOffset()
++        val before = screen.translationY
++        updateSheetTranslationY(0f)
++        if (screen.translationY != before) {
++            screen.onSheetYTranslationChanged()
++        }
+     }
+ 
+     internal fun handleKeyboardInsetsProgress(insets: WindowInsetsCompat) {
 diff --git a/ios/tabs/host/RNSTabBarController.mm b/ios/tabs/host/RNSTabBarController.mm
 index 4e0e1118e1aca72354dbb92d6b1bef43c3605510..60637c5cc974e3f68fa9b32a12232b51eee4625b 100644
 --- a/ios/tabs/host/RNSTabBarController.mm
