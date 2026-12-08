@@ -48,6 +48,7 @@ ship/screenshots/framed/*
 !ship/screenshots/framed/en-US/
 ship/screenshots/framed-6.5/*
 !ship/screenshots/framed-6.5/en-US/
+ship/screenshots/duo/*/raw-locales/
 ship/screenshots/duo/*/framed/*
 !ship/screenshots/duo/*/framed/en-US/
 

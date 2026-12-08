@@ -1,11 +1,13 @@
 /**
  * Uploads App Store screenshots and App Previews one listing locale at a time (`bun store:asc-media
- * shots|previews [locale…]`), replacing that locale's set on the App Store version that can still be edited
+ * shots|duo|previews [locale…]`), replacing that locale's set on the App Store version that can still be edited
  * (`expo-local-ship screenshots upload` syncs every locale at once and has no previews).
  *
  *   shots     ship/screenshots/framed/<locale> as the 6.9" set (APP_IPHONE_67) and ship/screenshots/framed-6.5/<locale>
  *             as the 6.5" set (APP_IPHONE_65). Make them with `bun store:screenshots:locales`, then
  *             `bun store:screenshots:sizes`.
+ *   duo       the iPhone Duo set (APP_IPHONE_DUO): the first five of ship/screenshots/duo/folded/framed/<locale>, then
+ *             the first five of duo/unfolded/framed/<locale> (a set holds ten). Make them with `bun store:screenshots:duo`.
  *   previews  ship/previews/<name>.mp4 for en-US, ship/previews/<locale>/<name>.mp4 for the rest (`bun store:previews`),
  *             as the 6.9" preview set. Locales with no preview files are skipped.
  *
@@ -24,7 +26,9 @@ const PREVIEWS = ["paychecks.mp4", "bills.mp4"];
 
 const config = loadShipConfig(process.cwd());
 const [mode, ...args] = process.argv.slice(2);
-if (!["shots", "previews"].includes(mode)) throw new Error("Usage: bun store:asc-media shots|previews [locale…]");
+if (!["shots", "duo", "previews"].includes(mode)) throw new Error("Usage: bun store:asc-media shots|duo|previews [locale…]");
+/** Scenes per Duo screen: App Store Connect takes ten screenshots per set, and the Duo's two screens share one */
+const DUO_SCENES = 5;
 const locales = args.length ? args : [config.locale, ...Object.keys(config.localizations).sort()];
 
 function token() {
@@ -131,6 +135,12 @@ for (const locale of locales) {
     await replaceSet(localization, "shot", "APP_IPHONE_67", big);
     await replaceSet(localization, "shot", "APP_IPHONE_65", small);
     console.log(`  ✓ ${locale}: ${big.length} + ${small.length} screenshots`);
+  } else if (mode === "duo") {
+    const duo = (screen) => pngs(path.join(process.cwd(), "ship", "screenshots", "duo", screen, "framed", locale)).slice(0, DUO_SCENES);
+    const files = [...duo("folded"), ...duo("unfolded")];
+    if (files.length !== 2 * DUO_SCENES) throw new Error(`${locale}: ${files.length} Duo screenshots, want ${DUO_SCENES} per screen`);
+    await replaceSet(localization, "shot", "APP_IPHONE_DUO", files);
+    console.log(`  ✓ ${locale}: ${files.length} Duo screenshots`);
   } else {
     const dir = path.join(process.cwd(), "ship", "previews", locale === config.locale ? "" : locale);
     const files = PREVIEWS.map((name) => path.join(dir, name)).filter((file) => fs.existsSync(file));
