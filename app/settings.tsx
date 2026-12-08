@@ -221,6 +221,8 @@ function SettingsContent() {
   const handleCopyVersion = useCallback(() => {
     Clipboard.setStringAsync(versionName(APP_VERSION, APP_BUILD)).then(() => {
       hapticSuccess();
+      // Android 13+ confirms a copy itself with the copied text; a toast of ours would say it twice
+      if (Platform.OS === "android" && Number(Platform.Version) >= 33) return;
       toast.success(t("toasts.versionCopied"));
     }, () => {});
   }, [t]);
