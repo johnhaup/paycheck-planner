@@ -97,11 +97,15 @@ async function capture(locales) {
   /**
    * Upright the tabs are in iOS's sidebar (HAU-695), behind the button at the top left of the navigation bar.
    * Right to left it trades places with the gear, which leaves it at 511 pt, not at the mirror of 44.
+   * The toggle's tap is sometimes dropped (ja, after the paycheck detail opens): tap it again rather than scroll the list.
    */
   const openTab = async (name) => {
-    duoctl("tap", rtl ? "511" : "44", "48");
-    await sleep(2000);
-    await tap(name, "GenericElement");
+    for (let attempt = 0; attempt < 3; attempt++) {
+      duoctl("tap", rtl ? "511" : "44", "48");
+      await sleep(2000);
+      if (await find(name, "GenericElement")) return tap(name, "GenericElement");
+    }
+    throw new Error(`The sidebar did not show ${name}`);
   };
   const press = async (key) => {
     duoctl("tap", ...PAD[key].map(String));
@@ -144,7 +148,18 @@ async function capture(locales) {
 
   /** The cover screen is an iPhone to Maestro: the iPhone set's own flow, at the cover's size */
   const captureFolded = async (locale, apple, strings) => {
-    duoctl("close");
+    try {
+      duoctl("close");
+    } catch {
+      // Now and then the cover never takes over again (hinge at 0°, inner screen still active) until a reboot (#337)
+      console.log(`  ↻ ${locale}: the cover screen did not come back; rebooting the Duo`);
+      simctl("shutdown", udid);
+      simctl("boot", udid);
+      simctl("bootstatus", udid, "-b");
+      simctl("status_bar", udid, "override", "--time", "9:41");
+      await sleep(5000);
+      duoctl("close");
+    }
     await rotate("portrait");
     const out = fs.mkdtempSync(path.join(os.tmpdir(), "duo-folded-"));
     try {

@@ -168,6 +168,8 @@ env:
 - scrollUntilVisible:
     element: ${T_MOVE_BILL}
     direction: DOWN
+# A tap while the scroll still settles only stops it, and the move sheet never opens (#337)
+- waitForAnimationToEnd
 - tapOn: ${T_MOVE_BILL}
 - extendedWaitUntil:
     visible: ${T_TO_PAYCHECK}
