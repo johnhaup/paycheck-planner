@@ -76,6 +76,7 @@
     "store:screenshots:duo": "bun scripts/duo-screenshots.mjs",
     "store:previews": "bun scripts/store-previews.mjs",
     "store:asc-media": "bun scripts/store-asc-media.mjs",
+    "store:audit": "bun scripts/store-audit.mjs",
     "store:play": "bun scripts/play-assets.mjs",
     "store:play-listing": "bun scripts/play-listing.mjs",
     "store:review": "expo-local-ship review --auto-release",
