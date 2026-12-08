@@ -165,9 +165,17 @@ env:
 - tapOn: ${T_SHORT}
 - waitForAnimationToEnd
 # On the iPhone Duo's cover the card's Move a bill row is below the fold after the scroll
-- scrollUntilVisible:
-    element: ${T_MOVE_BILL}
-    direction: DOWN
+# Short swipes: scrollUntilVisible's one long swipe leaves the row at the cover's top edge, under the navigation
+# bar, where the tap only scrolls the list back to the top (ar-SA every run, en-CA and he often; #337)
+- repeat:
+    while:
+      notVisible: ${T_MOVE_BILL}
+    times: 8
+    commands:
+      - swipe:
+          start: 50%, 60%
+          end: 50%, 40%
+          duration: 400
 # A tap while the scroll still settles only stops it, and the move sheet never opens (#337)
 - waitForAnimationToEnd
 - tapOn: ${T_MOVE_BILL}

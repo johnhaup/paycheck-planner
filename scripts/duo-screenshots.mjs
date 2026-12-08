@@ -92,7 +92,9 @@ async function capture(locales) {
       duoctl("swipe", x(200), "480", x(200), "280", "--duration", "0.5");
       await sleep(1500);
     }
-    throw new Error(`Nothing on screen is labelled ${label}`);
+    const shot = path.join(os.tmpdir(), `duo-failed-${Date.now()}.png`);
+    duoctl("screenshot", shot);
+    throw new Error(`Nothing on screen is labelled ${label} (screen: ${shot})`);
   };
   /**
    * Upright the tabs are in iOS's sidebar (HAU-695), behind the button at the top left of the navigation bar.
@@ -196,11 +198,14 @@ async function capture(locales) {
     const text = (key) => new RegExp(`^${strings[key]}$`);
     rtl = RTL.has(appLanguage(locale).split("-")[0]);
     fs.rmSync(rawDir("unfolded", locale), { recursive: true, force: true });
-    simctl("terminate", udid, config.bundleId);
-    simctl("launch", udid, config.bundleId, ...DEV_ARGS, "-AppleLanguages", apple.languages, "-AppleLocale", apple.locale);
-    await sleep(8000);
-    duoctl("open");
-    await rotate("portrait");
+    const launch = async () => {
+      simctl("terminate", udid, config.bundleId);
+      simctl("launch", udid, config.bundleId, ...DEV_ARGS, "-AppleLanguages", apple.languages, "-AppleLocale", apple.locale);
+      await sleep(8000);
+      duoctl("open");
+      await rotate("portrait");
+    };
+    await launch();
     // The sample budget again: the cover run left a paycheck short
     await openLink("paycheck-planner://demo");
     await shoot(locale, "paychecks");
@@ -224,6 +229,8 @@ async function capture(locales) {
     await shoot(locale, "income");
     await tap(text("T_CLOSE"), "Button");
 
+    // In ar-SA the accessibility tree comes back empty for good when this link opens from the Income tab (#337)
+    await launch();
     await openLink("paycheck-planner://demo?short=1");
     await tap(text("T_SHORT"));
     await tap(text("T_MOVE_BILL"));
