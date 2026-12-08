@@ -401,7 +401,10 @@
     "phone": "Telefon",
     "savings": "Spoření",
     "streaming": "Streaming",
-    "carRegistration": "Registrace auta"
+    "carRegistration": "Registrace auta",
+    "emergencyFund": "Rezerva na horší časy",
+    "vacation": "Dovolená",
+    "carRepair": "Oprava auta"
   },
   "welcome": {
     "title": "Naplánujte každou výplatu",

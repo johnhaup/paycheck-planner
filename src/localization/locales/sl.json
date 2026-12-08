@@ -401,7 +401,10 @@
     "phone": "Telefon",
     "savings": "Varčevanje",
     "streaming": "Pretakanje",
-    "carRegistration": "Registracija avta"
+    "carRegistration": "Registracija avta",
+    "emergencyFund": "Rezerva za nujne primere",
+    "vacation": "Dopust",
+    "carRepair": "Popravilo avta"
   },
   "welcome": {
     "title": "Načrtujte vsako plačo",

@@ -5,6 +5,8 @@ env:
   APP_ID: ${APP_ID || "com.johnhaup.paycheckplanner"}
   METRO_URL: ${METRO_URL || ""}
   DEMO_LINK: ${DEMO_LINK || "paycheck-planner://demo"}
+  # Texts in the app's language (scripts/store-strings.mjs); these are English
+  T_TRY_SAMPLE: ${T_TRY_SAMPLE || "Try with sample data"}
 ---
 - launchApp:
     appId: ${APP_ID}
@@ -16,7 +18,7 @@ env:
       "-EXDevMenuIsOnboardingFinished": "YES"
 # Android drops a link that arrives before the first screen is up
 - extendedWaitUntil:
-    visible: "Try with sample data"
+    visible: ${T_TRY_SAMPLE}
     timeout: 120000
 - openLink: ${DEMO_LINK}
 - extendedWaitUntil:

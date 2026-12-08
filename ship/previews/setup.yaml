@@ -3,6 +3,10 @@
 appId: com.johnhaup.paycheckplanner
 env:
   METRO_URL: ${METRO_URL || ""}
+  # Language, region and texts in that language: scripts/store-previews.mjs sets them per locale (see ship/screenshots.yaml)
+  APPLE_LANGUAGES: ${APPLE_LANGUAGES || "(en)"}
+  APPLE_LOCALE: ${APPLE_LOCALE || "en_US"}
+  T_TRY_SAMPLE: ${T_TRY_SAMPLE || "Try with sample data"}
 ---
 - launchApp:
     clearState: true
@@ -11,8 +15,10 @@ env:
       "-EXDevMenuShowsAtLaunch": "NO"
       "-EXDevMenuShowFloatingActionButton": "NO"
       "-EXDevMenuIsOnboardingFinished": "YES"
+      "-AppleLanguages": ${APPLE_LANGUAGES}
+      "-AppleLocale": ${APPLE_LOCALE}
 - extendedWaitUntil:
-    visible: "Try with sample data"
+    visible: ${T_TRY_SAMPLE}
     timeout: 120000
 - openLink: ${DEMO_LINK}
 # iOS asks before a link opens the app

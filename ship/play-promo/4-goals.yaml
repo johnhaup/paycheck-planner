@@ -2,10 +2,13 @@
 appId: ${APP_ID}
 env:
   APP_ID: ${APP_ID || "com.johnhaup.paycheckplanner"}
+  # Texts in the app's language (scripts/store-strings.mjs); these are English
+  T_TAB_EXPENSES: ${T_TAB_EXPENSES || "Expenses"}
+  T_EMERGENCY_FUND: ${T_EMERGENCY_FUND || "Emergency fund"}
 ---
-- tapOn: "Expenses"
+- tapOn: ${T_TAB_EXPENSES}
 - extendedWaitUntil:
-    visible: ".*Emergency fund.*"
+    visible: ${".*" + T_EMERGENCY_FUND + ".*"}
     timeout: 5000
 - swipe:
     start: 50%, 70%

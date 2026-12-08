@@ -6,6 +6,23 @@ appId: ${APP_ID}
 env:
   APP_ID: ${APP_ID || "com.johnhaup.paycheckplanner"}
   METRO_URL: ${METRO_URL || ""}
+  # Texts in the app's language (scripts/store-strings.mjs); these are English
+  T_TRY_SAMPLE: ${T_TRY_SAMPLE || "Try with sample data"}
+  T_THIS_PAYCHECK: ${T_THIS_PAYCHECK || "This paycheck"}
+  T_MARK_INTERNET_PAID: ${T_MARK_INTERNET_PAID || "Mark Internet paid"}
+  T_MARK_INTERNET_UNPAID: ${T_MARK_INTERNET_UNPAID || "Mark Internet unpaid"}
+  T_MARK_REGISTRATION_PAID: ${T_MARK_REGISTRATION_PAID || "Mark Car Registration paid"}
+  T_MARK_REGISTRATION_UNPAID: ${T_MARK_REGISTRATION_UNPAID || "Mark Car Registration unpaid"}
+  T_TAB_EXPENSES: ${T_TAB_EXPENSES || "Expenses"}
+  T_TAB_INCOME: ${T_TAB_INCOME || "Income"}
+  T_TAB_PAYCHECKS: ${T_TAB_PAYCHECKS || "Paychecks"}
+  T_EMERGENCY_FUND: ${T_EMERGENCY_FUND || "Emergency fund"}
+  T_ADJUST_TO_WORKDAY: ${T_ADJUST_TO_WORKDAY || "Adjust to workday"}
+  T_CLOSE: ${T_CLOSE || "Close"}
+  T_SHORT: ${T_SHORT || ".*.* \u00b7 Mesa Health is short by .*.*"}
+  T_MOVE_BILL: ${T_MOVE_BILL || "Move a bill"}
+  T_TO_PAYCHECK: ${T_TO_PAYCHECK || "To paycheck"}
+  T_CAR_REPAIR: ${T_CAR_REPAIR || "Car repair"}
 ---
 - launchApp:
     appId: ${APP_ID}
@@ -14,35 +31,35 @@ env:
       "--initialUrl": ${METRO_URL}
 # Android drops a link that arrives before the first screen is up
 - extendedWaitUntil:
-    visible: "Try with sample data"
+    visible: ${T_TRY_SAMPLE}
     timeout: 120000
 - openLink: paycheck-planner://demo
 - extendedWaitUntil:
-    visible: "This paycheck"
+    visible: ${T_THIS_PAYCHECK}
     timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: paychecks
 
 # Check bills off on the picked paycheck, in the second column
-- tapOn: "Mark Internet paid"
+- tapOn: ${T_MARK_INTERNET_PAID}
 - extendedWaitUntil:
-    visible: "Mark Internet unpaid"
+    visible: ${T_MARK_INTERNET_UNPAID}
     timeout: 15000
-- tapOn: "Mark Car Registration paid"
+- tapOn: ${T_MARK_REGISTRATION_PAID}
 - extendedWaitUntil:
-    visible: "Mark Car Registration unpaid"
+    visible: ${T_MARK_REGISTRATION_UNPAID}
     timeout: 15000
 - waitForAnimationToEnd
 - takeScreenshot: detail
 
-- tapOn: "Expenses"
+- tapOn: ${T_TAB_EXPENSES}
 - extendedWaitUntil:
-    visible: ".*Emergency fund.*"
+    visible: ${".*" + T_EMERGENCY_FUND + ".*"}
     timeout: 5000
 - waitForAnimationToEnd
 - takeScreenshot: expenses
 
-- tapOn: "Income"
+- tapOn: ${T_TAB_INCOME}
 # The totals tiles are placed outside their list row, and Android leaves them out of the accessibility tree
 - extendedWaitUntil:
     visible: "Mesa Health"
@@ -51,28 +68,28 @@ env:
 # One tap: a retry lands on the opened form's amount field and brings up the keyboard
 - tapOn: "Mesa Health"
 - extendedWaitUntil:
-    visible: "Adjust to workday"
+    visible: ${T_ADJUST_TO_WORKDAY}
     timeout: 5000
 - waitForAnimationToEnd
 - takeScreenshot: income
-- tapOn: "Close"
+- tapOn: ${T_CLOSE}
 
 # A surprise car repair leaves the next Mesa Health paycheck short
-- tapOn: "Paychecks"
+- tapOn: ${T_TAB_PAYCHECKS}
 - openLink: paycheck-planner://demo?short=1
 - extendedWaitUntil:
-    visible: ".*is short by.*"
+    visible: ${T_SHORT}
     timeout: 15000
-- tapOn: ".*is short by.*"
+- tapOn: ${T_SHORT}
 - waitForAnimationToEnd
 - scrollUntilVisible:
-    element: "Move a bill"
+    element: ${T_MOVE_BILL}
     direction: DOWN
-- tapOn: "Move a bill"
+- tapOn: ${T_MOVE_BILL}
 - extendedWaitUntil:
-    visible: "To paycheck"
+    visible: ${T_TO_PAYCHECK}
     timeout: 5000
-- tapOn: "Car repair · .*"
+- tapOn: ${T_CAR_REPAIR + " · .*"}
 # The Brightline paycheck after the next one
 - tapOn:
     text: ".* · Brightline Co\\."
