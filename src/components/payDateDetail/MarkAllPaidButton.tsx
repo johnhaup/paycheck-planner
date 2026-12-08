@@ -16,6 +16,8 @@ import { arePaidOnPaycheck, askForReview } from "@/services/reviewPrompt";
 // navigation bar, leaving no room for the title. The button gets at most this
 // share of the bar; a longer translation shrinks to fit, then truncates.
 const HEADER_BUTTON_MAX_WIDTH_RATIO = 0.4;
+// Share of the summary row, so a long translation (German, Malayalam) cannot squeeze the payee and date
+const EMBEDDED_BUTTON_MAX_WIDTH = "40%";
 const HEADER_BUTTON_MIN_FONT_SCALE = 0.7;
 // The navigation bar's button pill has a fixed height and shares the bar with
 // Back and the title, neither of which scales, so its text does not either
@@ -94,7 +96,7 @@ export function MarkAllPaidButton({ payDate, sourceId, embedded }: Props) {
       <AppText
         variant="bodyStrong"
         color="primaryText"
-        numberOfLines={1}
+        numberOfLines={embedded ? 2 : 1}
         adjustsFontSizeToFit
         minimumFontScale={HEADER_BUTTON_MIN_FONT_SCALE}
         maxFontSizeMultiplier={HEADER_MAX_FONT_MULTIPLIER}
@@ -114,9 +116,11 @@ const styles = StyleSheet.create({
   },
   embeddedButton: {
     flexShrink: 1,
+    maxWidth: EMBEDDED_BUTTON_MAX_WIDTH,
   },
   embeddedButtonText: {
     flexShrink: 1,
+    textAlign: "center",
   },
 });
 
