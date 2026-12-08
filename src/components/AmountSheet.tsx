@@ -111,20 +111,25 @@ export function AmountSheet({
     [showInput]
   );
 
+  // Android lifts the sheet itself by the keyboard minus the navigation bar, but its top stops at the
+  // status bar plus the navigation bar's height (react-native-screens). So with the keyboard up the
+  // sheet may be at most window - keyboard - top inset tall, as in app/feature-request.tsx; taller
+  // (large text) it would leave Save under the keyboard.
+  const keyboardSpace =
+    isAndroid && keyboardHeight > 0 ? keyboardHeight - MEASUREMENTS.spacing.lg : keyboardHeight;
+
   const containerStyle = useMemo(
     () => [
       styles.container,
       {
         backgroundColor: colors.modalBackground,
-        // Android lifts the sheet itself, so the window is not shortened by the keyboard there
-        maxHeight:
-          windowHeight - (isAndroid ? 0 : keyboardHeight) - topInset - MEASUREMENTS.spacing.lg,
+        maxHeight: windowHeight - keyboardSpace - topInset - MEASUREMENTS.spacing.lg,
       },
       // Android keeps the padding with the keyboard up: the sheet lifts itself by the keyboard minus the
       // navigation bar, so the padding is what slides behind the keyboard (react-native-screens)
       isAndroid || keyboardHeight === 0 ? bottomPadding : undefined,
     ],
-    [colors, windowHeight, keyboardHeight, topInset, bottomPadding]
+    [colors, windowHeight, keyboardSpace, topInset, keyboardHeight, bottomPadding]
   );
 
   return (
