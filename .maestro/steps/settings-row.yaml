@@ -5,26 +5,53 @@ appId: com.johnhaup.paycheckplanner
 # label 74 pt above ROW (the toggle label or "iCloud sync" just over it). Once its top is under
 # the header's top, ROW's top is under the header's bottom (y 132 on an iPhone 17 Pro).
 # The scroll is DOWN: to reach a row above, scroll UP to it first.
+# The header's id is the title on iOS only. Android's header title is a plain text node with no
+# resource id (#324), so there the guard matches the title by text.
 ---
 - scrollUntilVisible:
     element: ${ROW}
     centerElement: true
 - waitForAnimationToEnd
-- repeat:
-    times: 5
-    while:
-      notVisible:
-        text: ${ABOVE}
-        below:
-          id: "Settings|Ajustes|Einstellungen"
+- runFlow:
+    when:
+      platform: iOS
     commands:
-      - swipe:
-          start: 50%, 45%
-          end: 50%, 65%
-          duration: 800
-      - waitForAnimationToEnd
-- assertVisible:
-    text: ${ABOVE}
-    below:
-      id: "Settings|Ajustes|Einstellungen"
+      - repeat:
+          times: 5
+          while:
+            notVisible:
+              text: ${ABOVE}
+              below:
+                id: "Settings|Ajustes|Einstellungen"
+          commands:
+            - swipe:
+                start: 50%, 45%
+                end: 50%, 65%
+                duration: 800
+            - waitForAnimationToEnd
+      - assertVisible:
+          text: ${ABOVE}
+          below:
+            id: "Settings|Ajustes|Einstellungen"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - repeat:
+          times: 5
+          while:
+            notVisible:
+              text: ${ABOVE}
+              below:
+                text: "Settings|Ajustes|Einstellungen"
+          commands:
+            - swipe:
+                start: 50%, 45%
+                end: 50%, 65%
+                duration: 800
+            - waitForAnimationToEnd
+      - assertVisible:
+          text: ${ABOVE}
+          below:
+            text: "Settings|Ajustes|Einstellungen"
 - assertVisible: ${ROW}
