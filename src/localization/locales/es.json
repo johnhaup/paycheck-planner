@@ -239,7 +239,7 @@
       "payee": "Beneficiario",
       "amount": "Importe"
     },
-    "markAllPaid": "Marcar todo como pagado"
+    "markAllPaid": "Marcar todo pagado"
   },
   "amountSheet": {
     "subtitle": "Solo el sueldo del %{date}",

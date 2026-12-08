@@ -240,7 +240,7 @@
       "payee": "Bénéficiaire",
       "amount": "Montant"
     },
-    "markAllPaid": "Tout marquer comme payé"
+    "markAllPaid": "Tout marquer payé"
   },
   "amountSheet": {
     "subtitle": "Salaire du %{date} uniquement",
