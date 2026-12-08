@@ -8,8 +8,10 @@ set -euo pipefail
 #                     check: no control crosses the hinge
 #   (fold)
 #   2-folded          the typed payee and amount survived and save; Settings, Request a feature with text typed
+#                     check: the keyboard is up and Send is above it
 #   (unfold)
-#   3-unfolded-again  the sheet is still open with its text; close it, back on Settings
+#                     check: the keyboard is still up and Send is above the unfolded keyboard (#316)
+#   3-unfolded-again  the sheet is still open with its text and Send enabled; close it, back on Settings
 #                     check: the app process is the one part 1 started (a fold never restarts the Activity)
 #                     check: Settings is split at the hinge (Pro row left of it, Back up data right of it)
 #                     check: no control crosses the hinge
@@ -57,6 +59,17 @@ nodes() {
   a exec-out cat /sdcard/fold-check.xml | tr '>' '\n' | grep '<node ' |
     sed -E 's/.* text="([^"]*)".*content-desc="([^"]*)".* clickable="([^"]*)".*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\4 \5 \6 \7 \3 \1|\2/'
 }
+# above_keyboard <where>: the keyboard is up and Send's bottom edge is above its top edge. A Maestro assertion
+# cannot see this: the keyboard is another window, so a button under it still counts as visible.
+above_keyboard() {
+  local ime=$(a shell dumpsys window | grep -m1 -oE 'type=ime frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\] visibleFrame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\] visible=true')
+  local top=$(sed -E 's/.*visibleFrame=\[[0-9]+,([0-9]+)\].*/\1/' <<<"$ime")
+  local send=($(nodes | grep -E ' Send\|' | head -1))
+  if [[ -z "$ime" ]]; then echo "  $1: the keyboard is not up"; failed+=("keyboard $1")
+  elif (( ${#send[@]} < 4 )); then echo "  $1: Send not found"; failed+=("send $1")
+  elif (( send[3] > top )); then echo "  $1: Send ends at ${send[3]}, under the keyboard at $top"; failed+=("send $1")
+  fi
+}
 pid() { a shell pidof "$APP_ID" | tr -d '\r'; }
 width() { a shell wm size | awk '/Physical/{print $3}' | cut -dx -f1 | tr -d '\r'; }
 hinge() {
@@ -94,9 +107,11 @@ posture fold
 shoot 2-folded-expense-form
 flow 2-folded
 shoot 2-folded-request-sheet
+above_keyboard "the folded sheet"
 
 posture unfold
 shoot 3-unfolded-request-sheet
+above_keyboard "the unfolded sheet"
 flow 3-unfolded-again
 shoot 3-unfolded-settings
 [[ "$(pid)" == "$started" ]] || { echo "  the app restarted across the folds ($started -> $(pid))"; failed+=("restart"); }
