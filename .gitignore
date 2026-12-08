@@ -43,6 +43,7 @@ yarn-error.*
 # App Store screenshot debugging
 ship/screenshots/maestro-debug/
 ship/screenshots/android/maestro-debug/
+ship/screenshots/raw-locales/
 ship/screenshots/framed/*
 !ship/screenshots/framed/en-US/
 ship/screenshots/framed-6.5/*

@@ -401,7 +401,10 @@
     "phone": "ફોન",
     "savings": "બચત",
     "streaming": "સ્ટ્રીમિંગ",
-    "carRegistration": "કાર રજિસ્ટ્રેશન"
+    "carRegistration": "કાર રજિસ્ટ્રેશન",
+    "emergencyFund": "ઇમરજન્સી ફંડ",
+    "vacation": "વેકેશન",
+    "carRepair": "કાર રિપેર"
   },
   "welcome": {
     "title": "દરેક પગારનું આયોજન કરો",

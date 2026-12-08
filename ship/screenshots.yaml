@@ -11,6 +11,28 @@ appId: ${APP_ID}
 env:
   APP_ID: ${APP_ID || "com.johnhaup.paycheckplanner"}
   METRO_URL: ${METRO_URL || ""}
+  # The app's language and region on iOS (scripts/store-screenshots-locales.mjs sets them per locale; Android takes
+  # the emulator's). The T_* texts below are matched in that language (scripts/store-strings.mjs); these are English.
+  APPLE_LANGUAGES: ${APPLE_LANGUAGES || "(en)"}
+  APPLE_LOCALE: ${APPLE_LOCALE || "en_US"}
+  # The new Internet amount, with the locale's decimal separator
+  AMOUNT_TEXT: ${AMOUNT_TEXT || "84.99"}
+  T_TRY_SAMPLE: ${T_TRY_SAMPLE || "Try with sample data"}
+  T_THIS_PAYCHECK: ${T_THIS_PAYCHECK || "This paycheck"}
+  T_CHANGE_INTERNET: ${T_CHANGE_INTERNET || "Change Internet amount for this paycheck"}
+  T_AMOUNT_SUBTITLE: ${T_AMOUNT_SUBTITLE || ".* paycheck only"}
+  T_SAVE: ${T_SAVE || "Save"}
+  T_CLOSE: ${T_CLOSE || "Close"}
+  T_TAB_INCOME: ${T_TAB_INCOME || "Income"}
+  T_TAB_EXPENSES: ${T_TAB_EXPENSES || "Expenses"}
+  T_EMERGENCY_FUND: ${T_EMERGENCY_FUND || "Emergency fund"}
+  T_NEXT_PAYDAY: ${T_NEXT_PAYDAY || "Next payday"}
+  T_PER_CHECK: ${T_PER_CHECK || "per check"}
+  T_ADJUST_TO_WORKDAY: ${T_ADJUST_TO_WORKDAY || "Adjust to workday"}
+  T_SHORT: ${T_SHORT || ".*.* · Mesa Health is short by .*.*"}
+  T_MOVE_BILL: ${T_MOVE_BILL || "Move a bill"}
+  T_TO_PAYCHECK: ${T_TO_PAYCHECK || "To paycheck"}
+  T_CAR_REPAIR: ${T_CAR_REPAIR || "Car repair"}
 ---
 - launchApp:
     appId: ${APP_ID}
@@ -20,9 +42,11 @@ env:
       "-EXDevMenuShowsAtLaunch": "NO"
       "-EXDevMenuShowFloatingActionButton": "NO"
       "-EXDevMenuIsOnboardingFinished": "YES"
+      "-AppleLanguages": ${APPLE_LANGUAGES}
+      "-AppleLocale": ${APPLE_LOCALE}
 # Android drops a link that arrives before the first screen is up
 - extendedWaitUntil:
-    visible: "Try with sample data"
+    visible: ${T_TRY_SAMPLE}
     timeout: 120000
 - openLink: paycheck-planner://demo
 # iOS asks before a link opens the app
@@ -37,35 +61,37 @@ env:
 
 # The card's own label; the pay amount inside it is a second button (per-paycheck amount)
 - tapOn:
-    text: "[A-Z]{3}, [0-9]+, Brightline Co.*"
+    text: ".*, Brightline Co\\..*"
     index: 0
 - extendedWaitUntil:
-    visible: "This paycheck"
+    visible: ${T_THIS_PAYCHECK}
     timeout: 5000
 - waitForAnimationToEnd
 - takeScreenshot: detail
 
-- tapOn: "Change Internet amount for this paycheck"
+- tapOn: ${T_CHANGE_INTERNET}
 - extendedWaitUntil:
-    visible: ".*paycheck only"
+    visible: ${T_AMOUNT_SUBTITLE}
     timeout: 5000
 - eraseText
-- inputText: "84.99"
+- inputText: ${AMOUNT_TEXT}
 - waitForAnimationToEnd
 - takeScreenshot: amount
-- tapOn: "Save"
+- tapOn: ${T_SAVE}
 - runFlow:
     when:
       platform: iOS
     commands:
-      - tapOn: "Back"
+      # The navigation bar's back button, by its id in every language
+      - tapOn:
+          id: "BackButton"
 - runFlow:
     when:
       platform: Android
     commands:
       # A system back straight after Save only closes the keyboard, and a tap while the sheet closes is dropped
       - extendedWaitUntil:
-          notVisible: ".*paycheck only"
+          notVisible: ${T_AMOUNT_SUBTITLE}
           timeout: 5000
       - waitForAnimationToEnd
       - tapOn:
@@ -73,9 +99,9 @@ env:
           retryTapIfNoChange: true
 
 # Set-asides lead the list, each with its savings goal
-- tapOn: "Expenses"
+- tapOn: ${T_TAB_EXPENSES}
 - extendedWaitUntil:
-    visible: ".*Emergency fund.*"
+    visible: ${".*" + T_EMERGENCY_FUND + ".*"}
     timeout: 5000
 - waitForAnimationToEnd
 - takeScreenshot: goals
@@ -104,10 +130,10 @@ env:
     timeout: 3000
 - takeScreenshot: expenses
 
-- tapOn: "Income"
+- tapOn: ${T_TAB_INCOME}
 # On the iPhone Duo's cover a tap straight after the tab change is dropped: let the tab settle first
 - extendedWaitUntil:
-    visible: "Next payday"
+    visible: ${T_NEXT_PAYDAY}
     timeout: 5000
 - waitForAnimationToEnd
 # The form shows every pay schedule; the row is one element (tile letter, name, schedule, amount)
@@ -116,7 +142,7 @@ env:
       platform: iOS
     commands:
       - tapOn:
-          text: ".*Mesa Health.*per check"
+          text: ${".*Mesa Health.*" + T_PER_CHECK + ".*"}
           retryTapIfNoChange: true
 # Android reads each text of the row on its own
 - runFlow:
@@ -125,28 +151,28 @@ env:
     commands:
       - tapOn: "Mesa Health"
 - extendedWaitUntil:
-    visible: "Adjust to workday"
+    visible: ${T_ADJUST_TO_WORKDAY}
     timeout: 5000
 - waitForAnimationToEnd
 - takeScreenshot: income
-- tapOn: "Close"
+- tapOn: ${T_CLOSE}
 
 # A surprise car repair leaves the next Mesa Health paycheck short
 - openLink: paycheck-planner://demo?short=1
 - extendedWaitUntil:
-    visible: ".*is short by.*"
+    visible: ${T_SHORT}
     timeout: 15000
-- tapOn: ".*is short by.*"
+- tapOn: ${T_SHORT}
 - waitForAnimationToEnd
 # On the iPhone Duo's cover the card's Move a bill row is below the fold after the scroll
 - scrollUntilVisible:
-    element: "Move a bill"
+    element: ${T_MOVE_BILL}
     direction: DOWN
-- tapOn: "Move a bill"
+- tapOn: ${T_MOVE_BILL}
 - extendedWaitUntil:
-    visible: "To paycheck"
+    visible: ${T_TO_PAYCHECK}
     timeout: 5000
-- tapOn: "Car repair · .*"
+- tapOn: ${T_CAR_REPAIR + " · .*"}
 # The Brightline paycheck after the next one
 - tapOn:
     text: ".* · Brightline Co\\."

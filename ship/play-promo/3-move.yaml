@@ -2,18 +2,24 @@
 appId: ${APP_ID}
 env:
   APP_ID: ${APP_ID || "com.johnhaup.paycheckplanner"}
+  # Texts in the app's language (scripts/store-strings.mjs); these are English
+  T_SHORT: ${T_SHORT || ".*.* \u00b7 Mesa Health is short by .*.*"}
+  T_MOVE_BILL: ${T_MOVE_BILL || "Move a bill"}
+  T_TO_PAYCHECK: ${T_TO_PAYCHECK || "To paycheck"}
+  T_CAR_REPAIR: ${T_CAR_REPAIR || "Car repair"}
+  T_MOVE: ${T_MOVE || "Move"}
 ---
-- tapOn: ".*is short by.*"
+- tapOn: ${T_SHORT}
 - scrollUntilVisible:
-    element: "Move a bill"
+    element: ${T_MOVE_BILL}
     direction: DOWN
-- tapOn: "Move a bill"
+- tapOn: ${T_MOVE_BILL}
 - extendedWaitUntil:
-    visible: "To paycheck"
+    visible: ${T_TO_PAYCHECK}
     timeout: 5000
-- tapOn: "Car repair · .*"
+- tapOn: ${T_CAR_REPAIR + " · .*"}
 # The Brightline paycheck after the next one
 - tapOn:
     text: ".* · Brightline Co\\."
     index: 1
-- tapOn: "Move"
+- tapOn: ${T_MOVE}

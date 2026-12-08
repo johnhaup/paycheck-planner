@@ -4,15 +4,19 @@
  * encoded to Apple's spec: 886 × 1920, H.264, 30 fps, silent stereo AAC, 15 to 30 seconds. The captions are
  * the screenshot captions of ship.config.json, faded in over the bottom of the clean screen recording.
  *
+ * LOCALE (an App Store listing locale, default en-US) records with the app in that language and region and the
+ * captions of that listing; en-US goes to ship/previews/<name>.mp4, any other to ship/previews/<locale>/<name>.mp4.
+ *
  * Needs a booted simulator running a build made with EXPO_PUBLIC_STORE_DEMO=1 (or the dev build on a Metro
  * started with that flag: pass its address in METRO_URL), plus maestro, ffmpeg and rsvg-convert.
- *   UDID=<simulator> METRO_URL=http://127.0.0.1:8096 bun store:previews
+ *   UDID=<simulator> METRO_URL=http://127.0.0.1:8096 [LOCALE=de-DE] bun store:previews
  */
 import { execFileSync, spawn } from "child_process";
 import fs from "fs";
 import os from "os";
 import path from "path";
 import { loadShipConfig, requireScreenshots } from "@johnhaup/expo-local-ship/src/store/config";
+import { appLanguage, appleLanguage, storeStrings } from "./store-strings.mjs";
 
 const [WIDTH, HEIGHT] = [886, 1920];
 /** Seconds of the still first screen kept before the first movement; that frame is the poster */
@@ -47,6 +51,11 @@ const PREVIEWS = {
 const config = loadShipConfig(process.cwd());
 const screenshots = requireScreenshots(config);
 const dir = path.join(process.cwd(), "ship", "previews");
+const locale = process.env.LOCALE ?? config.locale;
+if (locale !== config.locale && !config.localizations[locale]) throw new Error(`No listing for ${locale} in ship/listing`);
+const outDir = locale === config.locale ? dir : path.join(dir, locale);
+const apple = appleLanguage(locale);
+const captions = config.localizations[locale]?.captions ?? {};
 const udid = process.env.UDID;
 if (!udid) throw new Error("Set UDID to the booted simulator to record on");
 
@@ -55,7 +64,13 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const escapeXml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 function maestro(flow, env = {}) {
-  const vars = { METRO_URL: process.env.METRO_URL ?? "", ...env };
+  const vars = {
+    METRO_URL: process.env.METRO_URL ?? "",
+    APPLE_LANGUAGES: apple.languages,
+    APPLE_LOCALE: apple.locale,
+    ...storeStrings(appLanguage(locale)),
+    ...env,
+  };
   const args = ["--udid", udid, "test", ...Object.entries(vars).flatMap(([key, value]) => ["-e", `${key}=${value}`]), flow];
   execFileSync("maestro", args, { stdio: "inherit" });
 }
@@ -114,7 +129,7 @@ function waits(raw) {
 /** The caption over a fade to the screenshots' background colour, as a full-frame transparent image */
 function captionImage(shot, file) {
   const { theme } = screenshots;
-  const [first, second] = shot.title;
+  const [first, second] = captions[shot.raw]?.title ?? shot.title;
   const svg = file.replace(/\.png$/, ".svg");
   fs.writeFileSync(
     svg,
@@ -150,7 +165,8 @@ function encode(name, raw, { cuts, duration: uncut }, tmp) {
     );
   });
   const silence = PREVIEWS[name].captions.length + 1;
-  const out = path.join(dir, `${name}.mp4`);
+  fs.mkdirSync(outDir, { recursive: true });
+  const out = path.join(outDir, `${name}.mp4`);
   ffmpegReport([
     "-y", ...inputs,
     "-f", "lavfi", "-t", duration.toFixed(3), "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
@@ -168,7 +184,7 @@ sh("xcrun", ["simctl", "status_bar", udid, "override", "--time", "9:41", "--data
 try {
   for (const name of names) {
     if (!PREVIEWS[name]) throw new Error(`No preview named "${name}" (${Object.keys(PREVIEWS).join(", ")})`);
-    console.log(`\n🎬 ${name}`);
+    console.log(`\n🎬 ${name} (${locale})`);
     const raw = path.join(tmp, `${name}.mov`);
     maestro(path.join(dir, "setup.yaml"), { DEMO_LINK: PREVIEWS[name].link });
     await sleep(1500);

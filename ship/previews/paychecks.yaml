@@ -3,7 +3,17 @@
 # No pauses here: the script cuts every still stretch between two steps to the same short hold.
 appId: com.johnhaup.paycheckplanner
 env:
-  NEXT_MONTH: ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][(new Date().getMonth() + 1) % 12]}
+  # Texts in the app's language (scripts/store-strings.mjs); these are English
+  T_THIS_PAYCHECK: ${T_THIS_PAYCHECK || "This paycheck"}
+  T_MARK_INTERNET_PAID: ${T_MARK_INTERNET_PAID || "Mark Internet paid"}
+  T_MARK_INTERNET_UNPAID: ${T_MARK_INTERNET_UNPAID || "Mark Internet unpaid"}
+  T_MARK_REGISTRATION_PAID: ${T_MARK_REGISTRATION_PAID || "Mark Car Registration paid"}
+  T_MARK_REGISTRATION_UNPAID: ${T_MARK_REGISTRATION_UNPAID || "Mark Car Registration unpaid"}
+  T_MARK_EMERGENCY_SET_ASIDE: ${T_MARK_EMERGENCY_SET_ASIDE || "Mark Emergency fund set aside"}
+  T_MARK_EMERGENCY_UNPAID: ${T_MARK_EMERGENCY_UNPAID || "Mark Emergency fund unpaid"}
+  # A chart column's label; the first match that is not this month's is next month
+  T_MONTH_BAR: ${T_MONTH_BAR || ".*, .* left"}
+  T_NEXT_MONTH_INDEX: ${T_NEXT_MONTH_INDEX || "1"}
 ---
 # Down the month's paychecks and back
 - swipe:
@@ -17,31 +27,31 @@ env:
 
 # Check bills off on today's paycheck
 - tapOn:
-    text: "[A-Z]{3}, [0-9]+, Brightline Co.*"
+    text: ".*, Brightline Co\\..*"
     index: 0
 - extendedWaitUntil:
-    visible: "This paycheck"
+    visible: ${T_THIS_PAYCHECK}
     timeout: 5000
 # Each check is waited for, so it is on screen before the next tap
-- tapOn: "Mark Internet paid"
+- tapOn: ${T_MARK_INTERNET_PAID}
 - extendedWaitUntil:
-    visible: "Mark Internet unpaid"
+    visible: ${T_MARK_INTERNET_UNPAID}
     timeout: 15000
-- tapOn: "Mark Car Registration paid"
+- tapOn: ${T_MARK_REGISTRATION_PAID}
 - extendedWaitUntil:
-    visible: "Mark Car Registration unpaid"
+    visible: ${T_MARK_REGISTRATION_UNPAID}
     timeout: 15000
-- tapOn: "Mark Emergency fund set aside"
+- tapOn: ${T_MARK_EMERGENCY_SET_ASIDE}
 - extendedWaitUntil:
-    visible: "Mark Emergency fund unpaid"
+    visible: ${T_MARK_EMERGENCY_UNPAID}
     timeout: 15000
-- tapOn: "Back"
+- tapOn:
+    id: "BackButton"
 
 # The month ahead: the chart's next column. The list follows it, so wait for that before scrolling on.
-- tapOn: ${NEXT_MONTH.slice(0, 3) + ".*"}
-- extendedWaitUntil:
-    visible: ${NEXT_MONTH + " · left over"}
-    timeout: 15000
+- tapOn:
+    text: ${T_MONTH_BAR}
+    index: ${T_NEXT_MONTH_INDEX}
 - waitForAnimationToEnd
 - swipe:
     start: 50%, 72%
