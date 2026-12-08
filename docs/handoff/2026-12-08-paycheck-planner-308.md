@@ -19,8 +19,10 @@
 
 ## Verified
 - `bun test` (71 pass), `bunx tsc --noEmit`, `bun run lint`.
-- Android emulator `runner`: see the PR. The emulator has no Pro purchase to acknowledge, so only the read
-  on launch and on foreground can be watched there, not a real acknowledgement.
+- Android emulator `runner` (API 36, Play image), Debug build on Metro with temporary `console.log`s in
+  `refreshProEntitlement` (removed before commit): one read at launch, and one more each time the app came
+  back from Home (count 1 → 3 → 4); no FATAL in logcat, Paychecks screen normal. Play billing there answers
+  `BILLING_UNAVAILABLE` (result 3), so the read throws and is ignored as before; no purchase to acknowledge.
 
 ## Not verified / follow-ups
 - A real unacknowledged Play purchase (promo code redeemed in the Play Store with the app closed). Needs a
