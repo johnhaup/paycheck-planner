@@ -214,6 +214,8 @@ async function capture(locales) {
     for (const key of ["delete", "delete", "delete", "delete", "delete", "8", "5"]) await press(key);
     await shoot(locale, "amount");
     await tap(text("T_SAVE"));
+    // A refused amount keeps the sheet open, and the next taps would land on its number pad (ar-SA in #346)
+    if (await find(text("T_SAVE"))) throw new Error("Save did not close the amount sheet");
 
     // The card reads "<month>, <day>, Mesa Health, …"
     await tap(/^[^,]+, [^,]+, Mesa Health, /);

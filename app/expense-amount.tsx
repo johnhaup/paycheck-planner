@@ -9,6 +9,7 @@ import { formatShortDate } from "@/utils/dates";
 import { toastError } from "@/utils/toastError";
 import { hapticSuccess } from "@/utils/haptics";
 import { useWriteOnClose } from "@/hooks/useWriteOnClose";
+import { parseAmount } from "@/utils/parseAmount";
 
 export default function ExpenseAmountScreen() {
   const router = useRouter();
@@ -33,7 +34,7 @@ export default function ExpenseAmountScreen() {
   );
 
   const handleSave = useCallback(() => {
-    const parsed = parseFloat(amount);
+    const parsed = parseAmount(amount);
     if (isNaN(parsed) || parsed < 0) {
       toastError(t("expenses.form.invalidAmount"));
       return;
