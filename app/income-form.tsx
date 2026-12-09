@@ -24,6 +24,7 @@ import { hapticSuccess, hapticWarning } from "@/utils/haptics";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 import { askForReview, isSetUp } from "@/services/reviewPrompt";
 import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
+import { parseAmount } from "@/utils/parseAmount";
 
 type Field = "name" | "payAmount" | "semiDay1" | "semiDay2";
 
@@ -98,7 +99,7 @@ function IncomeForm() {
       refuse("name", t("income.form.nameRequired"));
       return;
     }
-    const amount = parseFloat(payAmount);
+    const amount = parseAmount(payAmount);
     if (isNaN(amount) || amount <= 0) {
       refuse("payAmount", t("income.form.invalidAmount"));
       return;

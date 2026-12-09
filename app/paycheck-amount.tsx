@@ -9,6 +9,7 @@ import { formatShortDate } from "@/utils/dates";
 import { toastError } from "@/utils/toastError";
 import { hapticSuccess } from "@/utils/haptics";
 import { useWriteOnClose } from "@/hooks/useWriteOnClose";
+import { parseAmount } from "@/utils/parseAmount";
 
 export default function PaycheckAmountScreen() {
   const router = useRouter();
@@ -26,7 +27,7 @@ export default function PaycheckAmountScreen() {
   );
 
   const handleSave = useCallback(() => {
-    const parsed = parseFloat(amount);
+    const parsed = parseAmount(amount);
     if (isNaN(parsed) || parsed < 0) {
       toastError(t("payAmountSheet.invalidAmount"));
       return;

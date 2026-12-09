@@ -40,6 +40,7 @@ import { hapticSuccess, hapticWarning } from "@/utils/haptics";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 import { askForReview, isSetUp } from "@/services/reviewPrompt";
 import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
+import { parseAmount } from "@/utils/parseAmount";
 
 type Field = "payee" | "amount" | "goal" | "link" | "dueDay";
 
@@ -201,12 +202,12 @@ function ExpenseForm() {
       refuse("payee", t(isSetAside ? "expenses.form.nameRequired" : "expenses.form.payeeRequired"));
       return;
     }
-    const parsedAmount = parseFloat(amount);
+    const parsedAmount = parseAmount(amount);
     if (isNaN(parsedAmount) || parsedAmount <= 0) {
       refuse("amount", t("expenses.form.invalidAmount"));
       return;
     }
-    const parsedGoal = goal.trim() ? parseFloat(goal) : undefined;
+    const parsedGoal = goal.trim() ? parseAmount(goal) : undefined;
     if (isSetAside && parsedGoal !== undefined && (isNaN(parsedGoal) || parsedGoal <= 0)) {
       refuse("goal", t("expenses.form.invalidGoal"));
       return;

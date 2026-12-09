@@ -10,6 +10,7 @@ import { AppInput } from "@/components/AppInput";
 import { AppFormSection } from "@/components/AppFormSection";
 import { toastError } from "@/utils/toastError";
 import { hapticSuccess } from "@/utils/haptics";
+import { parseAmount } from "@/utils/parseAmount";
 
 interface Props {
   payDate: string;
@@ -86,7 +87,7 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
       toastError(t("expenses.form.payeeRequired"));
       return;
     }
-    const parsed = parseFloat(amount);
+    const parsed = parseAmount(amount);
     if (isNaN(parsed) || parsed <= 0) {
       toastError(t("expenses.form.invalidAmount"));
       return;
