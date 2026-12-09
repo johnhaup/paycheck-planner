@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState, useRef } from "react";
 import {
   ActionSheetIOS,
   Alert,
+  BackHandler,
   Platform,
   View,
   Pressable,
@@ -10,7 +11,8 @@ import {
   type SectionListData,
   type NativeSyntheticEvent,
 } from "react-native";
-import { Stack, useRouter } from "expo-router";
+import { Stack, useFocusEffect, useRouter } from "expo-router";
+import type { SearchBarCommands } from "react-native-screens";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useStore } from "@/store";
 import { useColors } from "@/hooks/useColors";
@@ -93,6 +95,14 @@ export default function ExpensesScreen() {
   const [filter, setFilter] = useState<ExpenseFilter>("all");
   const [sort, setSort] = useState<ExpenseSort>("default");
   const [query, setQuery] = useState("");
+  const searchBarRef = useRef<SearchBarCommands>(null);
+  // Android only: onOpen and onClose come from the Android search bar
+  const [searchOpen, setSearchOpen] = useState(false);
+  // Deleting the last bill removes the search bar without onClose
+  if (!hasExpenses && searchOpen) {
+    setSearchOpen(false);
+    setQuery("");
+  }
   // Filter, sort and search swap the rows; only adds and deletes animate them
   const { animated, swap: swapRows } = useListSwap();
   // A row left swiped open would come back open in the new results
@@ -186,6 +196,27 @@ export default function ExpensesScreen() {
     [swap]
   );
 
+  const handleSearchOpen = useCallback(() => setSearchOpen(true), []);
+
+  const handleSearchClose = useCallback(() => {
+    setSearchOpen(false);
+    swap(() => setQuery(""));
+  }, [swap]);
+
+  // Android: Back closes an open search (clears it, full list back) before it leaves the tab.
+  // The search bar's own native Back override does not catch it under the native tabs (#361).
+  useFocusEffect(
+    useCallback(() => {
+      if (Platform.OS !== "android" || !searchOpen) return;
+      const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+        searchBarRef.current?.cancelSearch();
+        handleSearchClose();
+        return true;
+      });
+      return () => subscription.remove();
+    }, [searchOpen, handleSearchClose])
+  );
+
   const handleFilterChange = useCallback(
     (next: ExpenseFilter) => {
       swap(() => setFilter(next));
@@ -277,8 +308,11 @@ export default function ExpensesScreen() {
         : { headerRight: hasExpenses ? renderSortButton : undefined }),
       headerSearchBarOptions: hasExpenses
         ? {
+            ref: searchBarRef,
             placeholder: t("expenses.searchPlaceholder"),
             onChangeText: handleSearch,
+            onOpen: handleSearchOpen,
+            onClose: handleSearchClose,
             // Android: the magnifier shares the sort icon's colour in both themes
             headerIconColor: colors.textDefault,
             textColor: colors.textDefault,
@@ -288,7 +322,17 @@ export default function ExpensesScreen() {
           }
         : undefined,
     }),
-    [hasExpenses, renderSortItems, renderSortButton, handleSearch, t, colors.textDefault, colors.textSecondary]
+    [
+      hasExpenses,
+      renderSortItems,
+      renderSortButton,
+      handleSearch,
+      handleSearchOpen,
+      handleSearchClose,
+      t,
+      colors.textDefault,
+      colors.textSecondary,
+    ]
   );
 
   const visibleExpenses = useMemo(() => {
