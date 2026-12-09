@@ -1,13 +1,14 @@
 # #357: the remaining locales' 6.9" + 6.5" App Store shots uploaded to 1.3.0 (2026-12-09)
 
 ## What changed
-- No app code. App Store Connect, version 1.3.0 (`DEVELOPER_REJECTED`, editable): re-captured, framed, cropped
+- `src/localization/i18n.ts`: `getDeviceLanguage` maps iOS's Norwegian (`nb` Bokmål, `nn` Nynorsk) to our `no`
+  file. Before, a Norwegian device fell through to English; the `no` capture failed at "Prøv med eksempeldata"
+  because the app came up in English. Found in run 4.
+- No other app code. App Store Connect, version 1.3.0 (`DEVELOPER_REJECTED`, editable): re-captured, framed, cropped
   to 6.5" and uploaded, one locale at a time, every locale whose audit lacked `APP_IPHONE_65:8`.
-- Loop used (Runner 1 dev build, store-demo Metro `EXPO_PUBLIC_STORE_DEMO=1 bunx expo start --dev-client
-  --port 8150`), per locale `l`: `UDID=… METRO_URL=http://127.0.0.1:8150 bun store:screenshots:locales l`,
-  check `framed/l` has 8 pngs, the magick line of `scripts/store-screenshot-sizes.mjs` on `framed/l` only into
-  `framed-6.5/l`, then `bun store:asc-media shots l` (one retry). The to-do list comes from the audit, so a
-  re-run picks up where the last one stopped.
+- Loop: store-demo Metro (`EXPO_PUBLIC_STORE_DEMO=1 bunx expo start --dev-client --port <p>`); per locale the
+  issue's three steps (capture, magick crop of `framed/l` into `framed-6.5/l`, `store:asc-media shots l` with one
+  retry). The to-do list comes from the audit, so a re-run picks up where the last one stopped.
 
 ## Progress
 - Run 1-2: 46 to do (all but en-US, ar-SA, bn-BD, ca); cs..kn-IN uploaded. Run 3 started at ko (25 left).
@@ -15,20 +16,25 @@
   stale ones `replaceSet` never listed, so never deleted (probably hidden while the agreement had lapsed). The
   current ones have ids like `xxxxxxxx-6db0-8cd3-…` (en-US's checksum matched the local framed file); the stale
   ones plain UUIDs. Deleted the stale ones with a one-off script; every set is now 8 (Duo 10).
+- Run 4 (Runner 2, Metro 8151, loop `/tmp/pp357b/run.sh`): no uploaded with Norwegian UI; 18 left (pa-IN..zh-Hant).
+  Run 3's loop got to or-IN; its pa-IN framed files went into the deleted worktree (see Pitfalls).
 
 ## Verified
-- cs framed 01-paychecks, 05-amount and 6.5" 02-detail read: Czech captions and UI, Kč amounts, 9:41 status
-  bar, demo data; 6.5" is 1284×2778, 6.9" 1320×2868.
+- no framed 01-paychecks read: Norwegian caption and UI ("Lønn", kr amounts), 9:41, demo data.
+- `bunx tsc --noEmit`, `bun run lint`.
+- cs framed 01/05 and 6.5" 02 read: Czech UI, Kč, 9:41, demo data; 6.5" 1284×2778, 6.9" 1320×2868.
 - `bun store:audit ios` (see Progress).
 
 ## Not done
 - The version was not submitted for review; only images were uploaded.
 
 ## Pitfalls
+- Run 4: four minutes after the job started, the late cleanup of the job before it (a "transport failure" requeue)
+  deleted this worktree. `git worktree add <same path> runner/paycheck-planner-357` + `bun install` restored it;
+  restart the store-demo Metro after, as the old one serves a deleted directory.
 - The audit's per-set counts are the check: a set over 8 (Duo 10) means stale shots survived a replace.
 - The loop script lives outside the worktree (`/tmp/pp357/run.sh`); when the runner recreated the worktree
   mid-loop every later locale failed with `Script not found`. Re-run the loop at the start of each run.
-- Capture prints "7 shots": seven raw scenes plus the generated `00-poster` make the 8 framed images.
-- Framing prints dozens of `magick: ParseError missing >` warnings; harmless, the images are fine.
+- "7 shots" = 7 raw scenes + generated `00-poster` = 8 framed. `magick: ParseError missing >` warnings are harmless.
 - The pay date detail title truncates in Czech ("Den výp…") next to the Mark all paid pill, as fr/es did
   before #340. Shots were taken as the app is; a fix would be its own ticket.
