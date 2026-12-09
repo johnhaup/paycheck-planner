@@ -15,6 +15,7 @@ import { useColors } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
+import { useSheetColumn } from "@/hooks/useSheetColumn";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
 import { AppWordWrapText } from "@/components/AppWordWrapText";
@@ -118,6 +119,7 @@ export function AmountSheet({
   const keyboardSpace =
     isAndroid && keyboardHeight > 0 ? keyboardHeight - MEASUREMENTS.spacing.lg : keyboardHeight;
 
+  const sheetColumn = useSheetColumn();
   const containerStyle = useMemo(
     () => [
       styles.container,
@@ -128,8 +130,9 @@ export function AmountSheet({
       // Android keeps the padding with the keyboard up: the sheet lifts itself by the keyboard minus the
       // navigation bar, so the padding is what slides behind the keyboard (react-native-screens)
       isAndroid || keyboardHeight === 0 ? bottomPadding : undefined,
+      sheetColumn,
     ],
-    [colors, windowHeight, keyboardSpace, topInset, keyboardHeight, bottomPadding]
+    [colors, windowHeight, keyboardSpace, topInset, keyboardHeight, bottomPadding, sheetColumn]
   );
 
   return (

@@ -7,6 +7,7 @@ import { toast } from "sonner-native";
 import { useColors } from "@/hooks/useColors";
 import { useLocale, useT } from "@/hooks/useLocale";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
+import { useSheetColumn } from "@/hooks/useSheetColumn";
 import { sendFeatureRequest } from "@/services/featureRequest";
 import {
   canSendFeatureRequest,
@@ -81,6 +82,7 @@ export default function FeatureRequestScreen() {
   const keyboardSpace =
     isAndroid && keyboardHeight > 0 ? keyboardHeight - MEASUREMENTS.spacing.lg : keyboardHeight;
 
+  const sheetColumn = useSheetColumn();
   const containerStyle = useMemo(
     () => [
       styles.container,
@@ -89,8 +91,9 @@ export default function FeatureRequestScreen() {
         maxHeight: windowHeight - keyboardSpace - topInset - MEASUREMENTS.spacing.lg,
       },
       isAndroid || keyboardHeight === 0 ? bottomPadding : undefined,
+      sheetColumn,
     ],
-    [colors, windowHeight, keyboardSpace, topInset, keyboardHeight, bottomPadding]
+    [colors, windowHeight, keyboardSpace, topInset, keyboardHeight, bottomPadding, sheetColumn]
   );
 
   // A few lines at any text size; longer text scrolls inside the field
