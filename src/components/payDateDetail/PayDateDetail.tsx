@@ -1,12 +1,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   FlatList,
+  Platform,
   StyleSheet,
   type ScrollViewProps,
   type StyleProp,
   type ViewStyle,
 } from "react-native";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import {
+  KeyboardAwareScrollView,
+  KeyboardEvents,
+  type KeyboardAwareScrollViewRef,
+} from "react-native-keyboard-controller";
 import { useNavigation, useRouter } from "expo-router";
 import { useStore } from "@/store";
 import { openPaymentLink } from "@/utils/links";
@@ -203,6 +208,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   // where it was before the keyboard, left Cancel and Add under the tab bar, because React Native's
   // scroll limits do not count the tab bar inset that `contentInsetAdjustmentBehavior` adds.
   const [formKeyboardOffset, setFormKeyboardOffset] = useState<number>();
+  const listRef = useRef<FlatList<ListItem>>(null);
   const renderScrollComponent = useCallback(
     (props: ScrollViewProps) => (
       <KeyboardAwareScrollView
@@ -214,6 +220,23 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
     ),
     [formKeyboardOffset]
   );
+
+  // Android: Payee is focused as the form mounts, and the scroll view does not follow it while the
+  // keyboard opens; only the first keystroke brought the form up (#360). Once the keyboard is up,
+  // scroll the focused field (and the rest of the card, through `bottomOffset`) above it.
+  const formFocused = formKeyboardOffset !== undefined;
+  useEffect(() => {
+    if (Platform.OS !== "android" || !formFocused) return;
+    const subscription = KeyboardEvents.addListener("keyboardDidShow", () => {
+      // FlatList puts its own ref on the scroll component; through it we reach the keyboard-aware one
+      const scrollView = listRef.current?.getNativeScrollRef() as unknown as
+        | KeyboardAwareScrollViewRef
+        | null
+        | undefined;
+      scrollView?.assureFocusedInputVisible?.();
+    });
+    return () => subscription.remove();
+  }, [formFocused]);
 
   const listData = useMemo(() => {
     const items: ListItem[] = [
@@ -347,6 +370,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
     <>
       <LayoutAnimationConfig skipEntering skipExiting={embedded}>
         <FlatList
+          ref={listRef}
           data={listData}
           keyExtractor={keyExtractor}
           renderItem={renderItem}
