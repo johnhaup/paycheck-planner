@@ -1,4 +1,4 @@
-import { createContext, use, useCallback, useMemo } from "react";
+import { createContext, use, useCallback, useEffect, useMemo } from "react";
 import type { ReactNode } from "react";
 import { type LayoutChangeEvent, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { type AnimatedStyle, type SharedValue } from "react-native-reanimated";
@@ -45,6 +45,18 @@ export function PaycheckCell({ item, onLayout, onFocusCapture, style, children }
       });
     },
     [onLayout, layouts, key]
+  );
+
+  // A row that leaves the list leaves the record too: Erase all data then the sample data again must not
+  // find the old rows measured (#363)
+  useEffect(
+    () => () =>
+      layouts?.rowLayouts.modify((rows) => {
+        "worklet";
+        delete rows[key];
+        return rows;
+      }),
+    [layouts, key]
   );
 
   const cellStyle = useMemo(() => [style, layouts?.fade], [style, layouts?.fade]);

@@ -1,6 +1,6 @@
-import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { type ComponentRef, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { View, Platform, StyleSheet } from "react-native";
-import { withTiming } from "react-native-reanimated";
+import Animated, { useAnimatedReaction, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter, useSegments } from "expo-router";
@@ -22,6 +22,7 @@ import { LARGE_TITLE_LIST_CONTENT } from "@/constants/direction";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { PaychecksHeader } from "@/components/paychecks/PaychecksHeader";
 import { PaychecksList } from "@/components/paychecks/PaychecksList";
+import { Welcome } from "@/components/paychecks/Welcome";
 import { buildMonthGroups, createPaycheckReuse, FULL_MONTHS_AHEAD, hasEarlierMonths, PAST_MONTHS } from "@/utils/paycheckMonths";
 import { useProGate } from "@/hooks/useProGate";
 import { buildDemoData } from "@/utils/demoData";
@@ -33,6 +34,8 @@ const NAV_BAR_HEIGHT = 44;
 // Welcome fades out quickly so the tap answers at once
 const SWAP_FADE_OUT = { duration: DURATION.press, reduceMotion: FADE.reduceMotion } as const;
 const PAYCHECKS_TAB = "(paychecks)";
+// Welcome stays on screen, dimmed, while the sample paychecks mount
+const WELCOME_DIM = 0.4;
 
 export default function PaychecksScreen() {
   const router = useRouter();
@@ -139,17 +142,41 @@ export default function PaychecksScreen() {
   const loadSample = useCallback(() => {
     useStore.setState({ ...buildDemoData(new Date()), paycheckOverrides: [] });
   }, []);
-  // Welcome fades out first; the paychecks fade in once they are at their opening position
+  // A copy of Welcome over the list, where Welcome was, while the sample paychecks mount: null when none
+  const welcomeRef = useRef<ComponentRef<typeof View>>(null);
+  const [swapTop, setSwapTop] = useState<number | null>(null);
+  const swapping = useRef(false);
+  // Welcome dims at once and stays, dimmed, until the paychecks are mounted at their opening position;
+  // then the two cross-fade. Mounting twelve months of cards stalls the UI thread, so the paychecks fade
+  // in only once every row is in (usePaycheckScroll), or the fade is over before it is drawn (#363).
   const handleTrySample = useCallback(() => {
-    if (swapFade.get() < 1) return;
+    if (swapping.current || swapFade.get() < 1) return;
+    swapping.current = true;
     hapticSuccess();
     toast(t("toasts.sampleLoaded"));
-    swapFade.set(
-      withTiming(0, SWAP_FADE_OUT, (finished) => {
-        if (finished) scheduleOnRN(loadSample);
-      })
-    );
+    const swap = (top: number | null) => {
+      setSwapTop(top);
+      swapFade.set(
+        withTiming(0, SWAP_FADE_OUT, (finished) => {
+          if (finished) scheduleOnRN(loadSample);
+        })
+      );
+    };
+    const welcome = welcomeRef.current;
+    if (welcome) welcome.measureInWindow((_x, y) => swap(y));
+    else swap(null);
   }, [t, swapFade, loadSample]);
+  const welcomeHoldStyle = useAnimatedStyle(() => ({ opacity: WELCOME_DIM * (1 - swapFade.value) }));
+  const endSwap = useCallback(() => {
+    swapping.current = false;
+    setSwapTop(null);
+  }, []);
+  useAnimatedReaction(
+    () => swapFade.value >= 1,
+    (shown, was) => {
+      if (shown && was === false) scheduleOnRN(endSwap);
+    }
+  );
 
   // The list stays mounted across Erase all data and keeps its scroll offset, so Welcome opens at the
   // top and every dataset on its current paycheck: at launch, when income returns, and when rows are
@@ -216,6 +243,7 @@ export default function PaychecksScreen() {
         contentContainerStyle={listContentStyle}
         onAddIncome={handleAddIncome}
         onTrySample={handleTrySample}
+        welcomeRef={welcomeRef}
       />
       {hasIncome && months.length > 0 ? (
         <PaychecksHeader
@@ -240,6 +268,17 @@ export default function PaychecksScreen() {
           />
         </View>
       ) : null}
+      {swapTop !== null ? (
+        // Side padding as the list's content, not the measured x, which RTL would put on the wrong side
+        <Animated.View
+          style={[styles.welcomeHold, gutters, { top: swapTop }, welcomeHoldStyle]}
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          <Welcome onAddIncome={handleAddIncome} onTrySample={handleTrySample} />
+        </Animated.View>
+      ) : null}
     </>
   );
 }
@@ -247,6 +286,11 @@ export default function PaychecksScreen() {
 const styles = StyleSheet.create({
   listContent: {
     paddingBottom: MEASUREMENTS.spacing.bottom,
+  },
+  welcomeHold: {
+    position: "absolute",
+    left: 0,
+    right: 0,
   },
   // Beside the list, from the window's middle to its end edge; the list is the screen's root view
   pane: {
