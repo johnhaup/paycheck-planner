@@ -400,10 +400,14 @@ name: settings
       - extendedWaitUntil:
           visible: "Settings"
           timeout: 15000
-      # Appearance comes after Notifications and Behavior (#302): scroll to the segments
+      # Appearance comes after Notifications and Behavior (#302): scroll to the segments.
+      # Scroll to the last one, System, so Light and Dark are on screen above it. No
+      # centerElement: at XXXL each swipe takes about 4 s, and centring Light took one
+      # swipe past the 20 s default (#369).
       - scrollUntilVisible:
-          element: "Light"
-          centerElement: true
+          element: "System"
+          direction: DOWN
+          timeout: 60000
       - assertVisible:
           text: "Dark"
           below: "Light"
