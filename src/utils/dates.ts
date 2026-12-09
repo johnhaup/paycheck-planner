@@ -2,12 +2,23 @@ import { getLocaleTag } from "@/stores/localeStore";
 
 const formatters = new Map<string, Intl.DateTimeFormat>();
 
+/** "ar-SA" → "ar-SA-u-ca-gregory", "ar-u-nu-latn" → "ar-u-ca-gregory-nu-latn" */
+function gregorian(tag: string): string {
+  return tag.includes("-u-") ? tag.replace("-u-", "-u-ca-gregory-") : `${tag}-u-ca-gregory`;
+}
+
+/**
+ * Every formatter writes Gregorian dates: paychecks are grouped by Gregorian month, and a
+ * region's default calendar (Hijri in ar-SA, Buddhist era in th-TH) would name two months the
+ * same and show another year (#351). Digits still follow the locale. Hermes on iOS ignores the
+ * `calendar` option, so the calendar goes on the tag.
+ */
 function formatter(options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
   const tag = getLocaleTag();
   const key = `${tag}|${JSON.stringify(options)}`;
   let cached = formatters.get(key);
   if (!cached) {
-    cached = new Intl.DateTimeFormat(tag, options);
+    cached = new Intl.DateTimeFormat(gregorian(tag), options);
     formatters.set(key, cached);
   }
   return cached;
