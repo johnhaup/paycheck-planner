@@ -6,6 +6,8 @@ import { useColors } from "@/hooks/useColors";
 import { useMoneyFormat } from "@/hooks/useMoneyFormat";
 import { useT } from "@/hooks/useLocale";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
+import { useGutters } from "@/hooks/useGutters";
+import { useSheetColumn } from "@/hooks/useSheetColumn";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
 import { AppChip } from "@/components/AppChip";
@@ -70,9 +72,11 @@ export default function MoveBillScreen() {
   }, [expenseId, target, bills, moveExpense, from, router, t]);
 
   const bottomPadding = useBottomPadding();
+  const gutters = useGutters();
+  const sheetColumn = useSheetColumn();
   const containerStyle = useMemo(
-    () => [styles.container, { backgroundColor: colors.modalBackground }, bottomPadding],
-    [colors, bottomPadding]
+    () => [styles.container, { backgroundColor: colors.modalBackground }, gutters, bottomPadding, sheetColumn],
+    [colors, gutters, bottomPadding, sheetColumn]
   );
 
   const date = formatShortDate(parseLocalDate(payDate));
