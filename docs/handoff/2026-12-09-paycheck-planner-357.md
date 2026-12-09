@@ -34,8 +34,7 @@
   deleted this worktree. `git worktree add <same path> runner/paycheck-planner-357` + `bun install` restored it;
   restart the store-demo Metro after, as the old one serves a deleted directory.
 - The audit's per-set counts are the check: a set over 8 (Duo 10) means stale shots survived a replace.
-- The loop script lives outside the worktree (`/tmp/pp357/run.sh`); when the runner recreated the worktree
-  mid-loop every later locale failed with `Script not found`. Re-run the loop at the start of each run.
-- "7 shots" = 7 raw scenes + generated `00-poster` = 8 framed. `magick: ParseError missing >` warnings are harmless.
+- A worktree recreated mid-loop fails every later locale (`Script not found`); re-run the loop each run.
+- "7 shots" = 7 raw scenes + `00-poster` = 8 framed; `magick: ParseError` warnings are harmless.
 - The pay date detail title truncates in Czech ("Den výp…") next to the Mark all paid pill, as fr/es did
   before #340. Shots were taken as the app is; a fix would be its own ticket.
