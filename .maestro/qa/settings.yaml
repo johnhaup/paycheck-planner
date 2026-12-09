@@ -21,10 +21,19 @@ name: settings
     visible: ".* paychecks"
     timeout: 10000
 - tapOn: "Settings"
+# Wait on the first row: Hide cents is near the bottom of the first screen and under
+# the navigation bar with larger text (#364); it is scrolled to below.
 - extendedWaitUntil:
-    visible: "Hide cents"
+    visible: "Paycheck Planner Pro, One-time purchase.*"
     timeout: 10000
-- assertVisible: "Paycheck Planner Pro, One-time purchase.*"
+- scrollUntilVisible:
+    element: "Hide cents"
+    direction: DOWN
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Paycheck Planner Pro, One-time purchase.*"
+    direction: UP
+    timeout: 10000
 # Android: a modal has the X only, no stack back arrow (HAU-786)
 - runFlow:
     when:
@@ -147,8 +156,9 @@ name: settings
     notVisible: "Ocultar decimales"
     timeout: 10000
 - tapOn: "Ajustes"
-- extendedWaitUntil:
-    visible: "Ocultar decimales"
+- scrollUntilVisible:
+    element: "Ocultar decimales"
+    direction: DOWN
     timeout: 10000
 # German formats amounts in German: Hermes on Android silently fell back to
 # en-US for de-US ("$1,270.15", HAU-785). The amount check is Android-only.
@@ -177,8 +187,9 @@ name: settings
       - assertVisible: ".*[0-9],[0-9]{2}.\\$ Einkommen · .*[0-9],[0-9]{2}.\\$ zugewiesen"
       - assertNotVisible: ".*\\$[0-9].*"
 - tapOn: "Einstellungen"
-- extendedWaitUntil:
-    visible: "Cent ausblenden"
+- scrollUntilVisible:
+    element: "Cent ausblenden"
+    direction: DOWN
     timeout: 10000
 # Language sits under Appearance, below the first screen (#302)
 - runFlow:
