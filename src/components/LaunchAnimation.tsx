@@ -15,6 +15,7 @@ import Animated, {
 } from "react-native-reanimated";
 import Svg, { Circle, G, Path, Rect } from "react-native-svg";
 import { scheduleOnRN } from "react-native-worklets";
+import { useLaunchStore } from "@/stores/launchStore";
 
 /**
  * The artwork of `assets/source/splash-icon.svg`, drawn at the size and on the colour the native
@@ -54,6 +55,8 @@ const PLAY_MS = BUMP_AT_MS + BUMP_MS;
 /** The finished stub stays for a beat before the cover fades */
 const HOLD_MS = 300;
 const FADE_MS = 320;
+/** If the list never reports drawn (another first screen, a stall), the cover fades anyway: it must never stay */
+const DRAWN_WAIT_MS = 5000;
 
 function box(shape: { x: number; y: number; width: number; height: number }) {
   return {
@@ -90,8 +93,10 @@ function Amount({ index, clock }: { index: number; clock: SharedValue<number> })
 /**
  * Covers the app with a copy of the launch screen, lets the native one go, then pays the stub:
  * each amount swells and turns green, the total last, and the dollar sign gives one bump. It
- * starts when `ready` is true (the first screen can be drawn), always plays to its end, holds,
- * and only then fades into the first screen. Under Reduce Motion it only fades. `onDone` runs once it is gone.
+ * starts when `ready` is true (the first screen can be drawn) and always plays to its end. Once the
+ * first screen's list is mounted and measured as well (`firstScreenDrawn`; mounting it stalls the UI
+ * thread, which would cut the fade, #363), it holds and fades into it. Under Reduce Motion it only
+ * fades. `onDone` runs once it is gone.
  */
 export function LaunchAnimation({ ready, onDone }: { ready: boolean; onDone: () => void }) {
   const reduceMotion = useReducedMotion();
@@ -100,6 +105,9 @@ export function LaunchAnimation({ ready, onDone }: { ready: boolean; onDone: () 
   const [played, setPlayed] = useState(false);
   const [done, setDone] = useState(false);
   const finished = played || reduceMotion;
+  const drawn = useLaunchStore((s) => s.firstScreenDrawn);
+  const [waitedOut, setWaitedOut] = useState(false);
+  const canFade = ready && finished && (drawn || waitedOut);
 
   // The cover is the launch screen, so the native one can go as soon as the cover is drawn
   useEffect(() => {
@@ -120,7 +128,14 @@ export function LaunchAnimation({ ready, onDone }: { ready: boolean; onDone: () 
   }, [ready, reduceMotion, clock]);
 
   useEffect(() => {
-    if (!ready || !finished) return;
+    if (!ready || !finished || drawn) return;
+    const timer = setTimeout(() => setWaitedOut(true), DRAWN_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, [ready, finished, drawn]);
+
+  // The hold counts from the later of the finished stub and the drawn list
+  useEffect(() => {
+    if (!canFade) return;
     const frame = requestAnimationFrame(() => {
       fade.value = withDelay(
         reduceMotion ? 0 : HOLD_MS,
@@ -131,7 +146,7 @@ export function LaunchAnimation({ ready, onDone }: { ready: boolean; onDone: () 
       );
     });
     return () => cancelAnimationFrame(frame);
-  }, [ready, finished, reduceMotion, fade]);
+  }, [canFade, reduceMotion, fade]);
 
   const coverStyle = useAnimatedStyle(() => ({ opacity: 1 - fade.value }));
   const markStyle = useAnimatedStyle(() => ({

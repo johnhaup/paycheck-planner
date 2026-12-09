@@ -1,5 +1,5 @@
-import { useCallback, useMemo } from "react";
-import { FlatList, StyleSheet, type StyleProp, type ViewStyle } from "react-native";
+import { type ComponentRef, type RefObject, useCallback, useMemo } from "react";
+import { FlatList, StyleSheet, type StyleProp, type View, type ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
 import { useT } from "@/hooks/useLocale";
 import { useProGate } from "@/hooks/useProGate";
@@ -32,6 +32,8 @@ interface Props {
   contentContainerStyle: StyleProp<ViewStyle>;
   onAddIncome: () => void;
   onTrySample: () => void;
+  /** Welcome, measured when the sample data replaces it */
+  welcomeRef: RefObject<ComponentRef<typeof View> | null>;
 }
 
 /**
@@ -48,6 +50,7 @@ export function PaychecksList({
   contentContainerStyle,
   onAddIncome,
   onTrySample,
+  welcomeRef,
 }: Props) {
   const t = useT();
   const { isPro, openPaywall } = useProGate();
@@ -94,11 +97,11 @@ export function PaychecksList({
   const listEmpty = useMemo(
     () =>
       hasIncome ? undefined : (
-        <Animated.View style={scroll.swapStyle}>
+        <Animated.View ref={welcomeRef} style={scroll.swapStyle}>
           <Welcome onAddIncome={onAddIncome} onTrySample={onTrySample} />
         </Animated.View>
       ),
-    [hasIncome, onAddIncome, onTrySample, scroll.swapStyle]
+    [hasIncome, onAddIncome, onTrySample, scroll.swapStyle, welcomeRef]
   );
 
   const listStyle = useMemo(() => [styles.list, LARGE_TITLE_LIST, scroll.listHiddenStyle], [scroll.listHiddenStyle]);

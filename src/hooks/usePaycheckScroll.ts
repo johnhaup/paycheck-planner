@@ -13,10 +13,12 @@ import {
   useDerivedValue,
   useSharedValue,
   withDecay,
+  withDelay,
   withTiming,
 } from "react-native-reanimated";
 import { scheduleOnRN, scheduleOnUI } from "react-native-worklets";
 import { closeOpenSwipeRow } from "@/components/AppSwipeActions";
+import { markFirstScreenDrawn } from "@/stores/launchStore";
 import { CHART_STRIP_HEIGHT } from "@/components/paychecks/MonthBarChart";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { FADE, TIMING } from "@/constants/motion";
@@ -36,6 +38,9 @@ const SLACK = 0.5;
 const MONTH_TOP_SLACK = 2;
 // Points of rows under the pinned header over which its divider fades in
 const DIVIDER_FADE = 8;
+// The UI thread stays busy for a moment after the last rows report their layout (about 200 ms in a Debug
+// build), so the swap's fade waits that out; the launch cover holds as long (LaunchAnimation's HOLD_MS)
+const SWAP_SETTLE_MS = 300;
 // A tapped scroll takes longer the farther it goes, up to the max
 const GLIDE_MIN_MS = 300;
 const GLIDE_MAX_MS = 600;
@@ -114,6 +119,7 @@ export function usePaycheckScroll({
   const pin = useDerivedValue(() => pinTop);
   const bottom = useDerivedValue(() => bottomInset);
   const firstRow = useDerivedValue(() => firstKey);
+  const lastRow = useDerivedValue(() => lastKey);
 
   // The top of the list: above 0 by the bar and the large title, since 0 is the collapsed-title position
   const topY = useDerivedValue(() => {
@@ -184,11 +190,21 @@ export function usePaycheckScroll({
       return first === undefined || first >= headerHeight.value - SLACK;
     };
 
-    // Shows the list; swapped in from Welcome, the paychecks fade in
+    // Every row is mounted and measured. The list mounts its rows in batches of ten, and each batch holds up
+    // the UI thread: a fade started before the last one can be over before a frame of it is drawn (#363)
+    const allRows = () => {
+      "worklet";
+      const key = lastRow.value;
+      return key === undefined || rowLayouts.value[key] !== undefined;
+    };
+
+    // Shows the list; swapped in from Welcome, the paychecks fade in after a beat. A layout during the beat
+    // starts it again; a fade under way is left to run.
     const reveal = () => {
       "worklet";
       hidden.set(false);
-      if (swapFade.value < 1) swapFade.set(withTiming(1, FADE));
+      if (swapFade.value <= 0)
+        swapFade.set(withDelay(SWAP_SETTLE_MS, withTiming(1, FADE), FADE.reduceMotion));
     };
 
     // Holds the list at its anchor while iOS or new layouts move it, and shows it once it is there
@@ -202,7 +218,9 @@ export function usePaycheckScroll({
         scrollTo(list, 0, want, false);
         return;
       }
-      if (laidOut()) reveal();
+      // Swapped in from Welcome, the paychecks wait for every row, so their fade is drawn whole. The last
+      // row's key reaches the UI thread after the first rows' layouts can, and the swap always has rows.
+      if (laidOut() && (swapFade.value >= 1 || (lastRow.value !== undefined && allRows()))) reveal();
     };
 
     const endGlide = (to: number) => {
@@ -362,6 +380,7 @@ export function usePaycheckScroll({
     scrollY,
     pin,
     firstRow,
+    lastRow,
     topY,
     collapseDistance,
     headerHeight,
@@ -441,8 +460,20 @@ export function usePaycheckScroll({
 
   // Layouts that move the anchor's row move the list with it
   useAnimatedReaction(
-    () => [anchor.value, rowLayouts.value, headerHeight.value, topY.value],
+    () => [anchor.value, rowLayouts.value, lastRow.value, headerHeight.value, topY.value],
     () => holdAnchor(),
+  );
+
+  // The launch cover fades once the first screen's list is shown with every row in it (Welcome has none).
+  // The rows are read here, not through allRows: a reaction only runs again for values read in it.
+  useAnimatedReaction(
+    () => {
+      const key = lastRow.value;
+      return !hidden.value && (key === undefined || rowLayouts.value[key] !== undefined);
+    },
+    (drawn, was) => {
+      if (drawn && !was) scheduleOnRN(markFirstScreenDrawn);
+    },
   );
 
   const scrollHandler = useAnimatedScrollHandler({
