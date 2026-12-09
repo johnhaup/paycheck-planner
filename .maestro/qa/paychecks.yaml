@@ -240,7 +240,12 @@ env:
     visible: "This paycheck"
     timeout: 10000
 - assertVisible: "Left over"
-- assertVisible: "Available"
+# The Available section sits under this paycheck's bills: on screen at the default
+# text size, below the fold with larger text (#364), so scroll to it, not assert.
+- scrollUntilVisible:
+    element: "Available"
+    direction: DOWN
+    timeout: 10000
 - takeScreenshot: pay-date
 
 # Toggle one bill paid and back. Name the bill: "Mark .* paid" also matches the
@@ -295,7 +300,12 @@ env:
                 timeout: 15000
 - assertTrue: ${output.undone}
 
-# Changing this paycheck's pay amount is Pro (HAU-69): the paywall, not the sheet
+# Changing this paycheck's pay amount is Pro (HAU-69): the paywall, not the sheet.
+# The control is in the hero, above the Available section scrolled to earlier.
+- scrollUntilVisible:
+    element: "Change .* pay amount for this paycheck"
+    direction: UP
+    timeout: 10000
 - tapOn:
     text: "Change .* pay amount for this paycheck"
     index: 0
