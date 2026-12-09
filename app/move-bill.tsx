@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
-import { View, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet, useWindowDimensions, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useStore } from "@/store";
 import { useColors } from "@/hooks/useColors";
@@ -74,9 +75,20 @@ export default function MoveBillScreen() {
   const bottomPadding = useBottomPadding();
   const gutters = useGutters();
   const sheetColumn = useSheetColumn();
+  const { height: windowHeight } = useWindowDimensions();
+  const { top: topInset } = useSafeAreaInsets();
+  // A fit-to-contents sheet cannot grow past the top of the screen. At large text sizes the chips are
+  // taller than that, so the body is capped to the window (as in AmountSheet): the chips scroll and
+  // Move stays pinned above the navigation bar (Android) or the home indicator (iOS).
   const containerStyle = useMemo(
-    () => [styles.container, { backgroundColor: colors.modalBackground }, gutters, bottomPadding, sheetColumn],
-    [colors, gutters, bottomPadding, sheetColumn]
+    () => [
+      styles.container,
+      { backgroundColor: colors.modalBackground, maxHeight: windowHeight - topInset - MEASUREMENTS.spacing.lg },
+      gutters,
+      bottomPadding,
+      sheetColumn,
+    ],
+    [colors, windowHeight, topInset, gutters, bottomPadding, sheetColumn]
   );
 
   const date = formatShortDate(parseLocalDate(payDate));
@@ -88,38 +100,42 @@ export default function MoveBillScreen() {
   const canMove = !!expenseId && !!target;
 
   return (
-    <View style={containerStyle}>
-      <View style={styles.heading}>
-        <AppText variant="title">{t("moveBillSheet.title")}</AppText>
-        <AppText variant="meta">{subtitle}</AppText>
-      </View>
-
-      <AppText variant="section" style={styles.label}>{t("moveBillSheet.bill")}</AppText>
-      {bills.length === 0 ? (
-        <AppText variant="meta">{t("moveBillSheet.noBills")}</AppText>
-      ) : (
-        <View style={styles.chipRow}>
-          {bills.map((bill) => (
-            <AppChip
-              key={bill.expenseId}
-              label={t("moveBillSheet.billLabel", {
-                payee: bill.payee,
-                amount: formatMoney(bill.amount),
-              })}
-              value={bill.expenseId}
-              selected={bill.expenseId === expenseId}
-              onSelect={setExpenseId}
-            />
-          ))}
+    // Never flattened, and an empty view ahead of the ScrollView: see AmountSheet
+    <View style={containerStyle} collapsable={false}>
+      <View collapsable={false} />
+      <ScrollView alwaysBounceVertical={false}>
+        <View style={styles.heading}>
+          <AppText variant="title">{t("moveBillSheet.title")}</AppText>
+          <AppText variant="meta">{subtitle}</AppText>
         </View>
-      )}
 
-      <AppText variant="section" style={styles.label}>{t("moveBillSheet.toPaycheck")}</AppText>
-      {target ? (
-        <PaycheckPicker value={target} exclude={from} onChange={setTarget} />
-      ) : (
-        <AppText variant="meta">{t("moveBillSheet.noPaychecks")}</AppText>
-      )}
+        <AppText variant="section" style={styles.label}>{t("moveBillSheet.bill")}</AppText>
+        {bills.length === 0 ? (
+          <AppText variant="meta">{t("moveBillSheet.noBills")}</AppText>
+        ) : (
+          <View style={styles.chipRow}>
+            {bills.map((bill) => (
+              <AppChip
+                key={bill.expenseId}
+                label={t("moveBillSheet.billLabel", {
+                  payee: bill.payee,
+                  amount: formatMoney(bill.amount),
+                })}
+                value={bill.expenseId}
+                selected={bill.expenseId === expenseId}
+                onSelect={setExpenseId}
+              />
+            ))}
+          </View>
+        )}
+
+        <AppText variant="section" style={styles.label}>{t("moveBillSheet.toPaycheck")}</AppText>
+        {target ? (
+          <PaycheckPicker value={target} exclude={from} onChange={setTarget} />
+        ) : (
+          <AppText variant="meta">{t("moveBillSheet.noPaychecks")}</AppText>
+        )}
+      </ScrollView>
 
       <AppButton
         title={t("common.move")}
