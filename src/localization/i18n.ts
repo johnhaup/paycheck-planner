@@ -160,6 +160,8 @@ export function getDeviceLanguage(): LanguageCode {
     const regional = locale.regionCode ? `${locale.languageCode}-${locale.regionCode}` : undefined;
     if (regional && isLanguageCode(regional)) return regional;
     if (locale.languageCode && isLanguageCode(locale.languageCode)) return locale.languageCode;
+    // iOS reports Norwegian as Bokmål ("nb") or Nynorsk ("nn"); our file is "no"
+    if (locale.languageCode === "nb" || locale.languageCode === "nn") return "no";
   }
   return DEFAULT_LANGUAGE;
 }
