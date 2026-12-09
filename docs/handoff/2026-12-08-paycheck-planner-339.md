@@ -12,7 +12,8 @@
   `scripts/store-screenshot-sizes.mjs` on `framed/l` only (the script itself rebuilds every locale), then
   `bun store:asc-media shots l` (retry: one call gave a transient 401).
 
-## Resuming
+## Resuming (follow-up #357)
+- Uploaded in run 2: en-US, ar-SA, bn-BD, ca. The other 46 are #357.
 - Before this ticket no locale had an `APP_IPHONE_65` set, so in `bun store:audit ios` a locale with
   `APP_IPHONE_65:8` is done; capture and upload only the ones without it.
 - One locale takes about 8 min on Runner 1 (not 4), so all 50 is about 6½ h.
