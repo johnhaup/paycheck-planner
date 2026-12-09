@@ -1,26 +1,23 @@
 # #346: Duo screenshots in all 50 locales, capture and upload (2026-12-08)
 
-## State: nothing captured, nothing uploaded
-- App Store Connect, read 2026-12-08 through the API (`/v1/apps/{id}/appStoreVersions?filter[platform]=IOS`):
-  one version only, **1.2.0 `WAITING_FOR_REVIEW`**. No 1.3.0 exists yet. Nothing is editable, so `bun store:asc-media duo`
-  would stop at "No App Store version open for edits". Nothing was uploaded.
-- Step that stopped: step 3's precondition, checked before step 1. The 50-locale capture (step 2, 4-8 hours) was not run:
-  the non-en-US framed sets are gitignored and die with the worktree, so a capture without an upload in the same job is lost.
-- Not tried on purpose: creating a version by hand. ASC answers 409 while the only version waits for review, and
-  `docs/handoff/2026-12-08-version-1.3.0.md` says not to touch the 1.2.0 submission outside `runner release` (replace mode).
+## State (in progress, second job, 2026-12-09)
+- First job: App Store Connect had only 1.2.0 `WAITING_FOR_REVIEW`, nothing editable, nothing captured or uploaded.
+- Second job: `bun store:audit ios` shows **1.3.0 `DEVELOPER_REJECTED`** (John pulled 1.2.0), so it can be edited.
+  Merged `origin/main` first so the capture has #347 (RTL move sheet padding) and #351 (Gregorian dates in ar-SA).
+- en-US captured, framed (committed, refreshed with main's fixes) and uploaded: 10 `APP_IPHONE_DUO` shots.
+- The other 49 locales: a driver captures one locale, uploads it at once (`bun store:asc-media duo <locale>`) and
+  then moves on, with up to three passes over the failed ones. Uploading each locale right away means a job cap
+  loses at most the locale in progress. Final per-locale result: see the end of this note.
+- Do not submit 1.3.0 for review here: it goes after the media tickets 339, 346 and 279.
 
-## When it can run
-- An editable window opens only when a version sits in `PREPARE_FOR_SUBMISSION` (or a rejected state):
-  - during `runner release paycheck-planner` after it creates 1.3.0 and before `store:review` submits it, or
-  - after Apple finishes 1.2.0/1.3.0 and the next version is created in App Store Connect.
-  Once 1.3.0 is submitted it is `WAITING_FOR_REVIEW` too, so the release itself closes the window again.
-- Then, in one job: clone duoctl v0.2.1 (`git clone --branch v0.2.1 https://github.com/skarol/duoctl`, not kept on the
-  Mac), a fresh iPhone Duo on iOS 27.1, Metro with `EXPO_PUBLIC_STORE_DEMO=1`, then
-  `DUO_SIMULATOR=<UDID> DUOCTL=<path> METRO_URL=http://127.0.0.1:<port> bun store:screenshots:duo` (re-run failed
-  locales), `bun store:asc-media duo`, and check 10 `APP_IPHONE_DUO` shots COMPLETE per locale.
+## Setup that worked
+- `xcrun simctl create "Duo Runner 1 #346" "iPhone Duo" com.apple.CoreSimulator.SimRuntime.iOS-27-1`, boot, install
+  Runner 1's dev build (`simctl get_app_container F593F599-… com.johnhaup.paycheckplanner`).
+- duoctl v0.2.1 (c6ff3e9) cloned into a `mktemp -d` scratch, passed as `DUOCTL=<scratch>/duoctl/bin/duoctl`.
+- `EXPO_PUBLIC_STORE_DEMO=1 CI=1 bunx expo start --dev-client --port 8146` in the worktree.
+- One locale (capture + frame) takes about 7 minutes; 49 take about 6 hours.
 
-## Checked on this machine (2026-12-08)
-- iOS 27.1 runtime and the iPhone Duo device type exist; `maestro`, `axe`, `rsvg-convert` on PATH; duoctl is not (clone it).
-
-## Lesson
-- Check the ASC version state first: it is one API call and decides whether the multi-hour capture is worth starting.
+## Lessons
+- Check the ASC version state first: one API call decides whether the multi-hour capture is worth starting.
+- The background Bash tool stops a command after 2 hours: start the multi-hour driver with `nohup … &!`.
+- Upload per locale inside the capture loop, not once at the end.
