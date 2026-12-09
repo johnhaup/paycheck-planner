@@ -17,11 +17,13 @@ const ZEROS = [
 
 /**
  * A typed amount as a number, NaN when it is not one. `parseFloat` alone reads only Latin digits and a
- * point: Arabic's number pad types "٨٥" (NaN, so Save did nothing) and German's types "84,99" (84).
+ * point: Arabic's number pad types "٨٥" (NaN, so Save did nothing), Urdu's puts a right-to-left mark before
+ * "85" (NaN) and German's types "84,99" (84).
  */
 export function parseAmount(text: string): number {
   let latin = "";
-  for (const char of text.trim()) {
+  // Bidi marks and other invisible format characters
+  for (const char of text.replace(/\p{Cf}/gu, "").trim()) {
     const code = char.codePointAt(0)!;
     const zero = ZEROS.find((z) => code >= z && code <= z + 9);
     latin += zero === undefined ? char : String(code - zero);

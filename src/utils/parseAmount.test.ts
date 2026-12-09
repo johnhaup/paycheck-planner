@@ -24,6 +24,11 @@ test("native digits read as their values", () => {
   expect(parseAmount("８５")).toBe(85);
 });
 
+test("bidi marks a right-to-left keyboard adds are ignored", () => {
+  expect(parseAmount("\u200f85")).toBe(85);
+  expect(parseAmount("\u200e84.99\u061c")).toBe(84.99);
+});
+
 test("anything else is not an amount", () => {
   expect(parseAmount("")).toBeNaN();
   expect(parseAmount("12abc")).toBeNaN();
