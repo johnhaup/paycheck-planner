@@ -47,7 +47,7 @@ index 10b64cfb1d78eab77198d8e6e9abfcacf9c04464..4fb09c55e66ba84a41fa272c4ba32e3f
  
          return coordinatorLayout
 diff --git a/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt b/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt
-index 337436ed618c9a526bb8a886441acbf88bc17d6e..1333183412fe9175b7a0231b70af71e78132f78e 100644
+index 337436ed618c9a526bb8a886441acbf88bc17d6e..04a0bacfb3f320b1ab20eda938ee76a95d3bdaad 100644
 --- a/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt
 +++ b/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt
 @@ -5,6 +5,7 @@ import android.animation.AnimatorListenerAdapter
@@ -58,7 +58,19 @@ index 337436ed618c9a526bb8a886441acbf88bc17d6e..1333183412fe9175b7a0231b70af71e7
  import androidx.core.view.WindowInsetsCompat
  import com.google.android.material.bottomsheet.BottomSheetBehavior
  import com.swmansion.rnscreens.Screen
-@@ -222,6 +223,34 @@ internal class SheetAnimationCoordinator(
+@@ -86,6 +87,11 @@ internal class SheetAnimationCoordinator(
+         oldHeight: Int,
+         newHeight: Int,
+     ) {
++        // paycheck-planner#315: a fold or unfold changes the content height several times in a row. A resize
++        // that starts while another still runs took the running animation's in-between translationY as the
++        // sheet's resting one, then cancelled it with its listeners, so the sheet stayed that far down (the
++        // Move a bill button ended below the screen). Jump the running one to its end state first.
++        finishContentAnimation()
+         val currentTranslationY = screen.translationY
+ 
+         /*
+@@ -222,6 +228,34 @@ internal class SheetAnimationCoordinator(
  
      internal fun notifyKeyboardAnimationEnd() {
          activeKeyboardAnimationsCount = maxOf(0, activeKeyboardAnimationsCount - 1)
@@ -93,6 +105,32 @@ index 337436ed618c9a526bb8a886441acbf88bc17d6e..1333183412fe9175b7a0231b70af71e7
      }
  
      internal fun handleKeyboardInsetsProgress(insets: WindowInsetsCompat) {
+@@ -338,6 +372,11 @@ internal class SheetAnimationCoordinator(
+             }
+         }
+ 
++    /** Jumps a running content resize to its end state, so translationY and the layout are at rest. */
++    private fun finishContentAnimation() {
++        currentContentAnimator?.end()
++    }
++
+     private fun cancelCurrentContentAnimation() {
+         currentContentAnimator?.removeAllListeners()
+         currentContentAnimator?.removeAllUpdateListeners()
+@@ -345,7 +384,12 @@ internal class SheetAnimationCoordinator(
+         currentContentAnimator = null
+     }
+ 
+-    private fun Screen.layoutBottomSheetAtHeight(height: Int) = layout(left, bottom - height, right, bottom)
++    private fun Screen.layoutBottomSheetAtHeight(height: Int) {
++        // paycheck-planner#315: against the parent's current height, so a resize that lands with a window
++        // resize places the sheet on the new window's bottom, not the old one's
++        val parentBottom = (parent as? android.view.View)?.height?.takeIf { it > 0 } ?: bottom
++        layout(left, parentBottom - height, right, parentBottom)
++    }
+ 
+     private fun Screen.finalizeBottomSheetLayoutUpdates() {
+         // Force a layout pass on the CoordinatorLayout to synchronize BottomSheetBehavior's
 diff --git a/ios/tabs/host/RNSTabBarController.mm b/ios/tabs/host/RNSTabBarController.mm
 index 4e0e1118e1aca72354dbb92d6b1bef43c3605510..60637c5cc974e3f68fa9b32a12232b51eee4625b 100644
 --- a/ios/tabs/host/RNSTabBarController.mm

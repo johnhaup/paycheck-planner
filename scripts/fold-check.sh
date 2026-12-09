@@ -11,6 +11,7 @@ set -euo pipefail
 #                     check: the keyboard is up and Send is above it
 #   (unfold)
 #                     check: the keyboard is still up and Send is above the unfolded keyboard (#316)
+#                     check: the sheet's Send button is whole and in the first column, clear of the hinge (#315)
 #   3-unfolded-again  the sheet is still open with its text and Send enabled; close it, back on Settings
 #                     check: the app process is the one part 1 started (a fold never restarts the Activity)
 #                     check: Settings is split at the hinge (Pro row left of it, Back up data right of it)
@@ -70,6 +71,15 @@ above_keyboard() {
   elif (( send[3] > top )); then echo "  $1: Send ends at ${send[3]}, under the keyboard at $top"; failed+=("send $1")
   fi
 }
+# first_column <where> <pattern>: the first node matching the pattern ends left of the hinge and is whole. uiautomator
+# clips bounds to the display, so a button pushed below the screen comes back thin or not at all.
+first_column() {
+  local node=($(nodes | grep -E -- "$2" | head -1)) middle=$(( $(width) / 2 ))
+  if (( ${#node[@]} < 4 )); then echo "  $1: '$2' not found"; failed+=("column $1")
+  elif (( node[2] > middle )); then echo "  $1: '$2' ends at ${node[2]}, past the hinge at $middle"; failed+=("column $1")
+  elif (( node[3] - node[1] < 80 )); then echo "  $1: '$2' is ${node[1]}..${node[3]}, cut off"; failed+=("column $1")
+  fi
+}
 pid() { a shell pidof "$APP_ID" | tr -d '\r'; }
 width() { a shell wm size | awk '/Physical/{print $3}' | cut -dx -f1 | tr -d '\r'; }
 hinge() {
@@ -112,6 +122,8 @@ above_keyboard "the folded sheet"
 posture unfold
 shoot 3-unfolded-request-sheet
 above_keyboard "the unfolded sheet"
+first_column "the Request a feature sheet" '\|Send$'
+hinge "the Request a feature sheet"
 flow 3-unfolded-again
 shoot 3-unfolded-settings
 [[ "$(pid)" == "$started" ]] || { echo "  the app restarted across the folds ($started -> $(pid))"; failed+=("restart"); }
