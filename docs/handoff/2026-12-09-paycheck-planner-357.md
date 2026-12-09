@@ -16,7 +16,8 @@
   stale ones `replaceSet` never listed, so never deleted (probably hidden while the agreement had lapsed). The
   current ones have ids like `xxxxxxxx-6db0-8cd3-…` (en-US's checksum matched the local framed file); the stale
   ones plain UUIDs. Deleted the stale ones with a one-off script; every set is now 8 (Duo 10).
-- Run 4 (Runner 2, Metro 8151, loop `/tmp/pp357b/run.sh`): no uploaded with Norwegian UI; 18 left (pa-IN..zh-Hant).
+- Run 4 (Runner 2, Metro 8151, loop `/tmp/pp357b/run.sh`): no, pa-IN, pl, pt-BR, pt-PT, ro, ru, sk uploaded
+  by 14:16; the rest (sl-SI..zh-Hant) went to a follow-up ticket, as this PR's merge closes #357.
   Run 3's loop got to or-IN; its pa-IN framed files went into the deleted worktree (see Pitfalls).
 
 ## Verified
