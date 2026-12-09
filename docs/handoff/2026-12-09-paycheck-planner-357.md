@@ -10,7 +10,11 @@
   re-run picks up where the last one stopped.
 
 ## Progress
-- Started with 46 to do (all but en-US, ar-SA, bn-BD, ca). Status at the end of this run: see below.
+- Run 1-2: 46 to do (all but en-US, ar-SA, bn-BD, ca); cs..kn-IN uploaded. Run 3 started at ko (25 left).
+- Run 3 found 19 locales' `APP_IPHONE_67` sets holding 16 shots (ar-SA's Duo set 20): the current 8 plus 8
+  stale ones `replaceSet` never listed, so never deleted (probably hidden while the agreement had lapsed). The
+  current ones have ids like `xxxxxxxx-6db0-8cd3-…` (en-US's checksum matched the local framed file); the stale
+  ones plain UUIDs. Deleted the stale ones with a one-off script; every set is now 8 (Duo 10).
 
 ## Verified
 - cs framed 01-paychecks, 05-amount and 6.5" 02-detail read: Czech captions and UI, Kč amounts, 9:41 status
@@ -21,6 +25,9 @@
 - The version was not submitted for review; only images were uploaded.
 
 ## Pitfalls
+- The audit's per-set counts are the check: a set over 8 (Duo 10) means stale shots survived a replace.
+- The loop script lives outside the worktree (`/tmp/pp357/run.sh`); when the runner recreated the worktree
+  mid-loop every later locale failed with `Script not found`. Re-run the loop at the start of each run.
 - Capture prints "7 shots": seven raw scenes plus the generated `00-poster` make the 8 framed images.
 - Framing prints dozens of `magick: ParseError missing >` warnings; harmless, the images are fine.
 - The pay date detail title truncates in Czech ("Den výp…") next to the Mark all paid pill, as fr/es did
