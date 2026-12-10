@@ -18,6 +18,7 @@ import { useGutters } from "@/hooks/useGutters";
 import { useColumns } from "@/hooks/useColumns";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
+import { NoScrollEdgeEffects } from "@/components/NoScrollEdgeEffects";
 import { useMoneyFormat } from "@/hooks/useMoneyFormat";
 import { useT } from "@/hooks/useLocale";
 import { hapticSelection } from "@/utils/haptics";
@@ -137,40 +138,44 @@ export function MonthBarChart({ months, selectedKey, currentKey, onSelect, onLoc
 
   const handleLayout = useCallback(() => laidOut.set((count) => count + 1), [laidOut]);
 
+  // Collapsed, the chart sits under the navigation bar, where iOS gave it a blur band of its own that could stay
+  // over the bars after they came back out (#375); the list's own blur under the bar is enough
   return (
-    <Animated.ScrollView
-      ref={scrollRef}
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={styles.content}
-      style={styles.scroll}
-      onLayout={handleLayout}
-      onContentSizeChange={handleLayout}
-    >
-      {months.length > 0 ? <Animated.View style={selectedPillStyle} pointerEvents="none" /> : null}
-      {months.map((month, index) => (
-        <MonthBar
-          key={month.key}
-          month={month}
-          index={index}
-          monthProgress={monthProgress}
-          maxMagnitude={maxMagnitude}
-          selected={month.key === selectedKey}
-          isCurrent={month.key === currentKey}
-          onSelect={onSelect}
-          barsOpacity={barsOpacity}
-          pillOpacity={pillOpacity}
-        />
-      ))}
-      {onLockedPress ? (
-        <LockedMonths
-          onPress={onLockedPress}
-          width={lockedWidth}
-          barsOpacity={barsOpacity}
-          pillOpacity={pillOpacity}
-        />
-      ) : null}
-    </Animated.ScrollView>
+    <NoScrollEdgeEffects>
+      <Animated.ScrollView
+        ref={scrollRef}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.content}
+        style={styles.scroll}
+        onLayout={handleLayout}
+        onContentSizeChange={handleLayout}
+      >
+        {months.length > 0 ? <Animated.View style={selectedPillStyle} pointerEvents="none" /> : null}
+        {months.map((month, index) => (
+          <MonthBar
+            key={month.key}
+            month={month}
+            index={index}
+            monthProgress={monthProgress}
+            maxMagnitude={maxMagnitude}
+            selected={month.key === selectedKey}
+            isCurrent={month.key === currentKey}
+            onSelect={onSelect}
+            barsOpacity={barsOpacity}
+            pillOpacity={pillOpacity}
+          />
+        ))}
+        {onLockedPress ? (
+          <LockedMonths
+            onPress={onLockedPress}
+            width={lockedWidth}
+            barsOpacity={barsOpacity}
+            pillOpacity={pillOpacity}
+          />
+        ) : null}
+      </Animated.ScrollView>
+    </NoScrollEdgeEffects>
   );
 }
 
