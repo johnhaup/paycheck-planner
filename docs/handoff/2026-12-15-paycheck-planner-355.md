@@ -25,7 +25,7 @@
 - `bunx tsc --noEmit`, `bun run lint`, `bun test` clean.
 
 ## Not verified
-- Android and the fold (no emulator on this Mac); the Release-build run of the flow (the gate runs it).
+- Android and the fold (no emulator on this Mac; filed as #386); the Release-build run of the flow (the gate runs it).
 
 ## Pitfalls
 - At XXXL `scrollUntilVisible` never finds "Add one-time expense" (the button wraps); swipe, then tap.
