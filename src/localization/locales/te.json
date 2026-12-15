@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "ఈ జీతం",
     "available": "అందుబాటులో",
+    "recent": "ఇటీవలివి",
     "emptyAssigned": "ఇంకా ఏమీ కేటాయించలేదు. కింది జాబితా నుంచి బిల్లులను జోడించండి.",
     "leftAfterBills": "మిగిలింది",
     "summaryMeta": "%{pay} జీతం · %{assigned} కేటాయించారు",

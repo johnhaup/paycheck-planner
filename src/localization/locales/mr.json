@@ -230,6 +230,7 @@
   "payDate": {
     "thisPaycheck": "हा पगार",
     "available": "उपलब्ध",
+    "recent": "अलीकडील",
     "emptyAssigned": "अजून काही नेमलेले नाही. खालील यादीतून बिले जोडा.",
     "leftAfterBills": "शिल्लक",
     "summaryMeta": "%{pay} पगार · %{assigned} नेमून दिले",

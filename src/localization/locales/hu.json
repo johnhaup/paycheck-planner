@@ -228,6 +228,7 @@
   "payDate": {
     "thisPaycheck": "Ez a fizetés",
     "available": "Elérhető",
+    "recent": "Legutóbbiak",
     "emptyAssigned": "Még nincs semmi beosztva. Adj hozzá számlákat az alábbi listából.",
     "leftAfterBills": "Marad",
     "summaryMeta": "%{pay} fizetés · %{assigned} beosztva",

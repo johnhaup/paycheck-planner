@@ -229,6 +229,7 @@
   "payDate": {
     "thisPaycheck": "Táto výplata",
     "available": "K dispozícii",
+    "recent": "Nedávne",
     "emptyAssigned": "Zatiaľ nič nie je priradené. Pridajte účty zo zoznamu nižšie.",
     "leftAfterBills": "Zostáva",
     "summaryMeta": "Výplata %{pay} · priradené %{assigned}",

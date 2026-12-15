@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "Dit salaris",
     "available": "Beschikbaar",
+    "recent": "Recent",
     "emptyAssigned": "Nog niets toegewezen. Voeg rekeningen toe uit de lijst hieronder.",
     "leftAfterBills": "Over",
     "summaryMeta": "%{pay} salaris · %{assigned} toegewezen",

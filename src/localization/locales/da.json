@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "Denne lønudbetaling",
     "available": "Tilgængeligt",
+    "recent": "Seneste",
     "emptyAssigned": "Intet tildelt endnu. Tilføj regninger fra listen nedenfor.",
     "leftAfterBills": "Tilbage",
     "summaryMeta": "%{pay} løn · %{assigned} tildelt",

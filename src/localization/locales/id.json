@@ -226,6 +226,7 @@
   "payDate": {
     "thisPaycheck": "Gaji ini",
     "available": "Tersedia",
+    "recent": "Terbaru",
     "emptyAssigned": "Belum ada yang dialokasikan. Tambahkan tagihan dari daftar di bawah.",
     "leftAfterBills": "Sisa",
     "summaryMeta": "Gaji %{pay} · %{assigned} dialokasikan",

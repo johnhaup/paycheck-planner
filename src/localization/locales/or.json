@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "ଏହି ଦରମା",
     "available": "ଉପଲବ୍ଧ",
+    "recent": "ସାମ୍ପ୍ରତିକ",
     "emptyAssigned": "ଏପର୍ଯ୍ୟନ୍ତ କିଛି ଆସାଇନ୍ ହୋଇନାହିଁ। ତଳ ତାଲିକାରୁ ବିଲ୍ ଯୋଡ଼ନ୍ତୁ।",
     "leftAfterBills": "ବାକି",
     "summaryMeta": "%{pay} ଦରମା · %{assigned} ଆସାଇନ୍",

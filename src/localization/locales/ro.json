@@ -229,6 +229,7 @@
   "payDate": {
     "thisPaycheck": "Acest salariu",
     "available": "Disponibil",
+    "recent": "Recente",
     "emptyAssigned": "Nimic alocat încă. Adaugă facturi din lista de mai jos.",
     "leftAfterBills": "Rămas",
     "summaryMeta": "Salariu %{pay} · %{assigned} alocat",

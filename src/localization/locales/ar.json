@@ -231,6 +231,7 @@
   "payDate": {
     "thisPaycheck": "هذا الراتب",
     "available": "متاح",
+    "recent": "الأخيرة",
     "emptyAssigned": "لم يُخصص شيء بعد. أضف فواتير من القائمة أدناه.",
     "leftAfterBills": "المتبقي",
     "summaryMeta": "راتب %{pay} · %{assigned} مخصص",

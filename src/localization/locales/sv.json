@@ -228,6 +228,7 @@
   "payDate": {
     "thisPaycheck": "Den här lönen",
     "available": "Tillgängligt",
+    "recent": "Senaste",
     "emptyAssigned": "Inget tilldelat än. Lägg till räkningar från listan nedan.",
     "leftAfterBills": "Kvar",
     "summaryMeta": "%{pay} lön · %{assigned} tilldelat",

@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "ਇਹ ਤਨਖ਼ਾਹ",
     "available": "ਉਪਲਬਧ",
+    "recent": "ਹਾਲੀਆ",
     "emptyAssigned": "ਹਾਲੇ ਕੁਝ ਅਸਾਈਨ ਨਹੀਂ। ਹੇਠਾਂ ਦੀ ਸੂਚੀ ਤੋਂ ਬਿੱਲ ਸ਼ਾਮਲ ਕਰੋ।",
     "leftAfterBills": "ਬਾਕੀ",
     "summaryMeta": "%{pay} ਤਨਖ਼ਾਹ · %{assigned} ਅਸਾਈਨ",

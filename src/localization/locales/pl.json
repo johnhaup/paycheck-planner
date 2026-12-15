@@ -229,6 +229,7 @@
   "payDate": {
     "thisPaycheck": "Ta wypłata",
     "available": "Dostępne",
+    "recent": "Ostatnie",
     "emptyAssigned": "Nic jeszcze nie przypisano. Dodaj rachunki z listy poniżej.",
     "leftAfterBills": "Zostaje",
     "summaryMeta": "Wypłata %{pay} · przypisano %{assigned}",

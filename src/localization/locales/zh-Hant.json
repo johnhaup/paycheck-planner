@@ -226,6 +226,7 @@
   "payDate": {
     "thisPaycheck": "這筆薪水",
     "available": "可用",
+    "recent": "最近",
     "emptyAssigned": "還沒有分配任何帳單。從下方清單新增。",
     "leftAfterBills": "剩餘",
     "summaryMeta": "薪水 %{pay} · 已分配 %{assigned}",

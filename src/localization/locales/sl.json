@@ -229,6 +229,7 @@
   "payDate": {
     "thisPaycheck": "Ta plača",
     "available": "Na voljo",
+    "recent": "Nedavno",
     "emptyAssigned": "Nič še ni dodeljeno. Dodajte račune s spodnjega seznama.",
     "leftAfterBills": "Ostane",
     "summaryMeta": "Plača %{pay} · dodeljeno %{assigned}",

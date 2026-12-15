@@ -229,6 +229,7 @@
   "payDate": {
     "thisPaycheck": "המשכורת הזו",
     "available": "זמין",
+    "recent": "אחרונים",
     "emptyAssigned": "עוד לא שובץ כלום. הוסיפו חשבונות מהרשימה למטה.",
     "leftAfterBills": "נותר",
     "summaryMeta": "משכורת %{pay} · %{assigned} שובצו",

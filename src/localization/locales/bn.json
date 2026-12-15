@@ -231,6 +231,7 @@
   "payDate": {
     "thisPaycheck": "এই বেতন",
     "available": "উপলব্ধ",
+    "recent": "সাম্প্রতিক",
     "emptyAssigned": "এখনও কিছু বরাদ্দ নেই। নিচের তালিকা থেকে বিল যোগ করুন।",
     "leftAfterBills": "বাকি",
     "summaryMeta": "%{pay} বেতন · %{assigned} বরাদ্দ",

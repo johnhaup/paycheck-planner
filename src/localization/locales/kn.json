@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "ಈ ಸಂಬಳ",
     "available": "ಲಭ್ಯ",
+    "recent": "ಇತ್ತೀಚಿನವು",
     "emptyAssigned": "ಇನ್ನೂ ಏನೂ ನಿಗದಿಯಾಗಿಲ್ಲ. ಕೆಳಗಿನ ಪಟ್ಟಿಯಿಂದ ಬಿಲ್‌ಗಳನ್ನು ಸೇರಿಸಿ.",
     "leftAfterBills": "ಉಳಿದಿದೆ",
     "summaryMeta": "%{pay} ಸಂಬಳ · %{assigned} ನಿಗದಿ",

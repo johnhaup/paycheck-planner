@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "Dieses Gehalt",
     "available": "Verfügbar",
+    "recent": "Zuletzt",
     "emptyAssigned": "Noch nichts zugewiesen. Füge Rechnungen aus der Liste unten hinzu.",
     "leftAfterBills": "Übrig",
     "summaryMeta": "%{pay} Gehalt · %{assigned} zugewiesen",
