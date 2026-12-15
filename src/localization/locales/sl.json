@@ -458,12 +458,6 @@
     "rateLimited": "Preveč zahtev. Poskusite pozneje.",
     "failed": "Pošiljanje ni uspelo. Preverite povezavo in poskusite znova."
   },
-  "moreApps": {
-    "plateWeight": "Kalkulator uteži za drog",
-    "apron": "Dnevnik napitnin za vsako izmeno",
-    "knitWit": "Števec vrst za pletenje in kvačkanje",
-    "gymNotebook": "Preprost dnevnik vadbe"
-  },
   "whatsNew": {
     "title": "Novosti",
     "details": "Podrobnosti"

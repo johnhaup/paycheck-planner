@@ -452,12 +452,6 @@
     "rateLimited": "Quá nhiều yêu cầu. Hãy thử lại sau.",
     "failed": "Không gửi được. Hãy kiểm tra kết nối và thử lại."
   },
-  "moreApps": {
-    "plateWeight": "Máy tính bánh tạ cho thanh đòn",
-    "apron": "Sổ ghi tiền tip mỗi ca",
-    "knitWit": "Bộ đếm hàng cho đan len và móc",
-    "gymNotebook": "Nhật ký tập luyện đơn giản"
-  },
   "whatsNew": {
     "title": "Có gì mới",
     "details": "Chi tiết"

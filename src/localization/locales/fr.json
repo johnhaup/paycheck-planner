@@ -455,12 +455,6 @@
     "rateLimited": "Trop de demandes. Réessayez plus tard.",
     "failed": "Envoi impossible. Vérifiez votre connexion et réessayez."
   },
-  "moreApps": {
-    "plateWeight": "Calculateur de disques pour la barre",
-    "apron": "Carnet de pourboires par service",
-    "knitWit": "Compteur de rangs pour tricot et crochet",
-    "gymNotebook": "Carnet d'entraînement simple"
-  },
   "whatsNew": {
     "title": "Nouveautés",
     "details": "Détails"

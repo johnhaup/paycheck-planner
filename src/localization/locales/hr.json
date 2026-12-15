@@ -456,12 +456,6 @@
     "rateLimited": "Previše zahtjeva. Pokušajte kasnije.",
     "failed": "Slanje nije uspjelo. Provjerite vezu i pokušajte ponovno."
   },
-  "moreApps": {
-    "plateWeight": "Kalkulator ploča za šipku",
-    "apron": "Evidencija napojnica po smjeni",
-    "knitWit": "Brojač redova za pletenje i kukičanje",
-    "gymNotebook": "Jednostavan dnevnik treninga"
-  },
   "whatsNew": {
     "title": "Što je novo",
     "details": "Pojedinosti"

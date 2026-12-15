@@ -454,12 +454,6 @@
     "rateLimited": "Çok fazla istek. Daha sonra tekrar dene.",
     "failed": "Gönderilemedi. Bağlantını kontrol edip tekrar dene."
   },
-  "moreApps": {
-    "plateWeight": "Halter plakası hesaplayıcı",
-    "apron": "Her vardiya için bahşiş kaydı",
-    "knitWit": "Örgü ve tığ işi için sıra sayacı",
-    "gymNotebook": "Basit antrenman günlüğü"
-  },
   "whatsNew": {
     "title": "Yenilikler",
     "details": "Ayrıntılar"

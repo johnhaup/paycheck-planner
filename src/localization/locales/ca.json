@@ -457,12 +457,6 @@
     "rateLimited": "Massa sol·licituds. Torna-ho a provar més tard.",
     "failed": "No s'ha pogut enviar. Comprova la connexió i torna-ho a provar."
   },
-  "moreApps": {
-    "plateWeight": "Calculadora de discos per a la barra",
-    "apron": "Registre de propines per torn",
-    "knitWit": "Comptador de files per a punt i ganxet",
-    "gymNotebook": "Registre d'entrenaments senzill"
-  },
   "whatsNew": {
     "title": "Novetats",
     "details": "Detalls"

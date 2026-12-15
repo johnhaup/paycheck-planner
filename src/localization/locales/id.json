@@ -452,12 +452,6 @@
     "rateLimited": "Terlalu banyak permintaan. Coba lagi nanti.",
     "failed": "Gagal mengirim. Periksa koneksi Anda dan coba lagi."
   },
-  "moreApps": {
-    "plateWeight": "Kalkulator piringan barbel",
-    "apron": "Catatan tip setiap shift",
-    "knitWit": "Penghitung baris untuk merajut dan merenda",
-    "gymNotebook": "Catatan latihan sederhana"
-  },
   "whatsNew": {
     "title": "Yang Baru",
     "details": "Detail"

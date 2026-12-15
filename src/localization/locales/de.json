@@ -454,12 +454,6 @@
     "rateLimited": "Zu viele Anfragen. Versuche es später erneut.",
     "failed": "Senden fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut."
   },
-  "moreApps": {
-    "plateWeight": "Hantelscheiben-Rechner",
-    "apron": "Trinkgeldbuch für jede Schicht",
-    "knitWit": "Reihenzähler zum Stricken und Häkeln",
-    "gymNotebook": "Einfaches Trainingstagebuch"
-  },
   "whatsNew": {
     "title": "Neuigkeiten",
     "details": "Details"

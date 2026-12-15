@@ -452,12 +452,6 @@
     "rateLimited": "Terlalu banyak permintaan. Cuba lagi nanti.",
     "failed": "Tidak dapat menghantar. Semak sambungan anda dan cuba lagi."
   },
-  "moreApps": {
-    "plateWeight": "Kalkulator plat barbel",
-    "apron": "Log tip untuk setiap syif",
-    "knitWit": "Pembilang baris untuk mengait dan menyulam",
-    "gymNotebook": "Log senaman ringkas"
-  },
   "whatsNew": {
     "title": "Apa Yang Baharu",
     "details": "Butiran"

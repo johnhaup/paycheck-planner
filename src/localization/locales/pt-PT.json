@@ -454,12 +454,6 @@
     "rateLimited": "Demasiados pedidos. Tente mais tarde.",
     "failed": "Não foi possível enviar. Verifique a ligação e tente novamente."
   },
-  "moreApps": {
-    "plateWeight": "Calculadora de discos para a barra",
-    "apron": "Registo de gorjetas por turno",
-    "knitWit": "Contador de carreiras para tricô e croché",
-    "gymNotebook": "Registo de treinos simples"
-  },
   "whatsNew": {
     "title": "Novidades",
     "details": "Detalhes"
