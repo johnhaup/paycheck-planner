@@ -4,13 +4,14 @@ import { useRouter } from "expo-router";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { toast } from "sonner-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import Animated, { LayoutAnimationConfig } from "react-native-reanimated";
+import Animated, { FadeInDown, LayoutAnimationConfig } from "react-native-reanimated";
+import { PaywallIcon, useBalancedText } from "@johnhaup/app-kit/paywall";
 import { useGutters } from "@/hooks/useGutters";
 import { useColumns } from "@/hooks/useColumns";
 import { useColors } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
 import { MEASUREMENTS } from "@/constants/measurements";
-import { FADE_ENTERING, FADE_EXITING, LAYOUT_SPRING } from "@/constants/motion";
+import { DURATION, FADE_ENTERING, FADE_EXITING, LAYOUT_SPRING, SPRING } from "@/constants/motion";
 import { AppText } from "@/components/AppText";
 import { AppButton } from "@/components/AppButton";
 import { PRO_PRODUCT_ID, refreshProEntitlement, useIsPro, useProStoreConnection } from "@/services/pro";
@@ -41,6 +42,16 @@ const FOOTER_MAX_SCALE = 1.5;
 // (133.5pt at 15pt), which fits a 289pt row up to 2.17x (HAU-158, HAU-182).
 const LIST_MAX_SCALE = 2;
 const FADE_HEIGHT = 32;
+// The 1024 px store icon: PaywallIcon draws it at 96 pt, so it stays sharp at 3x
+const APP_ICON = require("../assets/icon.png");
+// The rows arrive one after the next once the sheet is most of the way up. Movement only (ReduceMotion.System):
+// under Reduce Motion they are simply there and only the icon fades in.
+const ROW_ENTERING = FEATURES.map((_, i) =>
+  FadeInDown.springify()
+    .duration(SPRING.snap.duration)
+    .dampingRatio(SPRING.snap.dampingRatio)
+    .delay(DURATION.move + i * DURATION.press)
+);
 
 /**
  * The one paywall: what Pro adds in a list that scrolls behind a pinned footer with the store's
@@ -50,7 +61,7 @@ const FADE_HEIGHT = 32;
 export default function PaywallScreen() {
   return (
     <SafeAreaProvider>
-      <LayoutAnimationConfig skipEntering skipExiting>
+      <LayoutAnimationConfig skipExiting>
         <Paywall />
       </LayoutAnimationConfig>
     </SafeAreaProvider>
@@ -69,6 +80,19 @@ function FooterPart({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * Centred text that wraps into even lines. Give it a `key` that changes with the width it lays out in: the hook
+ * measures again for a new window width only, and a modal's column settles after its first layout.
+ */
+function BalancedText({ children, style, ...rest }: ComponentProps<typeof AppText> & { children: string }) {
+  const balanced = useBalancedText(children);
+  return (
+    <AppText {...rest} onTextLayout={balanced.onTextLayout} style={[style, balanced.style]}>
+      {children}
+    </AppText>
+  );
+}
+
 function Paywall() {
   const router = useRouter();
   const colors = useColors();
@@ -83,6 +107,8 @@ function Paywall() {
   const [busy, setBusy] = useState<"buy" | "restore" | undefined>();
   const [restoreMessage, setRestoreMessage] = useState<string | undefined>();
   const [footerHeight, setFooterHeight] = useState(0);
+  // Both balanced texts are measured again when the sheet's layout changes, which always moves the footer's width
+  const [footerWidth, setFooterWidth] = useState(0);
 
   // A connection that fails (no Play Store, billing unavailable) is only reported here
   const handleStoreError = useCallback(() => {
@@ -159,6 +185,7 @@ function Paywall() {
 
   const handleFooterLayout = useCallback((event: LayoutChangeEvent) => {
     setFooterHeight(event.nativeEvent.layout.height);
+    setFooterWidth(event.nativeEvent.layout.width);
   }, []);
 
   const containerStyle = useMemo(
@@ -221,24 +248,32 @@ function Paywall() {
         scrollIndicatorInsets={scrollIndicatorInsets}
         contentInsetAdjustmentBehavior="automatic"
       >
-        {/* Unlocking cross-fades the heading; the list springs if the tagline's height changes */}
-        <Animated.View key={isPro ? "unlocked" : "locked"} entering={FADE_ENTERING} exiting={FADE_EXITING}>
-          <AppText variant="title" maxFontSizeMultiplier={LIST_MAX_SCALE}>
-            {t(isPro ? "pro.unlockedTitle" : "pro.title")}
-          </AppText>
-          <AppText variant="meta" style={styles.tagline} maxFontSizeMultiplier={LIST_MAX_SCALE}>
-            {t(isPro ? "pro.unlockedBody" : "pro.subtitle")}
-          </AppText>
-        </Animated.View>
+        <PaywallIcon source={APP_ICON} glow={colors.primary} />
+        {/* Opening shows the heading at once; unlocking cross-fades it and the list springs if the tagline's height changes */}
+        <LayoutAnimationConfig skipEntering>
+          <Animated.View
+            key={isPro ? "unlocked" : "locked"}
+            entering={FADE_ENTERING}
+            exiting={FADE_EXITING}
+            style={styles.heading}
+          >
+            <AppText variant="title" center maxFontSizeMultiplier={LIST_MAX_SCALE}>
+              {t(isPro ? "pro.unlockedTitle" : "pro.title")}
+            </AppText>
+            <BalancedText key={footerWidth} variant="meta" style={styles.tagline} maxFontSizeMultiplier={LIST_MAX_SCALE}>
+              {t(isPro ? "pro.unlockedBody" : "pro.subtitle")}
+            </BalancedText>
+          </Animated.View>
+        </LayoutAnimationConfig>
 
         <Animated.View style={styles.features} layout={LAYOUT_SPRING}>
-          {FEATURES.map((feature) => (
-            <View key={feature.key} style={styles.feature}>
+          {FEATURES.map((feature, i) => (
+            <Animated.View key={feature.key} entering={ROW_ENTERING[i]} style={styles.feature}>
               <Ionicons name={feature.icon} size={22} color={colors.primaryText} />
               <AppText variant="body" style={styles.featureText} maxFontSizeMultiplier={LIST_MAX_SCALE}>
                 {t(feature.key)}
               </AppText>
-            </View>
+            </Animated.View>
           ))}
         </Animated.View>
       </ScrollView>
@@ -247,71 +282,79 @@ function Paywall() {
       {/* The footer springs with its height (it grows upward from the bottom) while its parts fade */}
       <Animated.View style={footerStyle} onLayout={handleFooterLayout} pointerEvents="box-none" layout={LAYOUT_SPRING}>
         <View style={fadeStyle} pointerEvents="none" />
-        <View style={footerBodyStyle}>
-          {isPro ? (
-            <FooterPart key="done">
-              <AppButton title={t("common.done")} onPress={handleDone} maxFontSizeMultiplier={FOOTER_MAX_SCALE} />
-            </FooterPart>
-          ) : (
-            <>
-              {!product && priceState === "failed" ? (
-                <FooterPart key="priceFailed">
-                  <View style={styles.priceState} accessibilityLiveRegion="polite">
-                    <AppText variant="meta" center maxFontSizeMultiplier={FOOTER_MAX_SCALE}>
-                      {t("pro.priceUnavailable")}
-                    </AppText>
-                    <AppButton
-                      title={t("pro.retry")}
-                      variant="outline"
-                      onPress={handleRetry}
-                      maxFontSizeMultiplier={FOOTER_MAX_SCALE}
-                    />
-                  </View>
-                </FooterPart>
-              ) : null}
-              <FooterPart key="buy">
-                <AppButton
-                  title={product ? t("pro.buy", { price: product.displayPrice }) : t("pro.oneTime")}
-                  onPress={handleBuy}
-                  loading={priceLoading}
-                  disabled={(!product && !priceLoading) || busy !== undefined}
-                  maxFontSizeMultiplier={FOOTER_MAX_SCALE}
-                />
-                <AppText variant="caption" center style={styles.footnote} maxFontSizeMultiplier={FOOTER_MAX_SCALE}>
-                  {t(Platform.OS === "android" ? "pro.footnoteAndroid" : "pro.footnote")}
-                </AppText>
+        {/* The footer is there when the sheet opens; its parts fade only when the state changes */}
+        <LayoutAnimationConfig skipEntering>
+          <View style={footerBodyStyle}>
+            {isPro ? (
+              <FooterPart key="done">
+                <AppButton title={t("common.done")} onPress={handleDone} maxFontSizeMultiplier={FOOTER_MAX_SCALE} />
               </FooterPart>
-              {restoreMessage ? (
-                <FooterPart key="restoreMessage">
-                  <AppText
-                    variant="meta"
-                    center
-                    style={styles.restoreMessage}
-                    accessibilityLiveRegion="polite"
+            ) : (
+              <>
+                {!product && priceState === "failed" ? (
+                  <FooterPart key="priceFailed">
+                    <View style={styles.priceState} accessibilityLiveRegion="polite">
+                      <AppText variant="meta" center maxFontSizeMultiplier={FOOTER_MAX_SCALE}>
+                        {t("pro.priceUnavailable")}
+                      </AppText>
+                      <AppButton
+                        title={t("pro.retry")}
+                        variant="outline"
+                        onPress={handleRetry}
+                        maxFontSizeMultiplier={FOOTER_MAX_SCALE}
+                      />
+                    </View>
+                  </FooterPart>
+                ) : null}
+                <FooterPart key="buy">
+                  <AppButton
+                    title={product ? t("pro.buy", { price: product.displayPrice }) : t("pro.oneTime")}
+                    onPress={handleBuy}
+                    loading={priceLoading}
+                    disabled={(!product && !priceLoading) || busy !== undefined}
+                    maxFontSizeMultiplier={FOOTER_MAX_SCALE}
+                  />
+                  <BalancedText
+                    key={footerWidth}
+                    variant="caption"
+                    style={styles.footnote}
                     maxFontSizeMultiplier={FOOTER_MAX_SCALE}
                   >
-                    {restoreMessage}
-                  </AppText>
+                    {t(Platform.OS === "android" ? "pro.footnoteAndroid" : "pro.footnote")}
+                  </BalancedText>
                 </FooterPart>
-              ) : null}
-              {busy ? (
-                <FooterPart key="busy">
-                  <ActivityIndicator style={styles.busy} color={colors.textSecondary} />
+                {restoreMessage ? (
+                  <FooterPart key="restoreMessage">
+                    <AppText
+                      variant="meta"
+                      center
+                      style={styles.restoreMessage}
+                      accessibilityLiveRegion="polite"
+                      maxFontSizeMultiplier={FOOTER_MAX_SCALE}
+                    >
+                      {restoreMessage}
+                    </AppText>
+                  </FooterPart>
+                ) : null}
+                {busy ? (
+                  <FooterPart key="busy">
+                    <ActivityIndicator style={styles.busy} color={colors.textSecondary} />
+                  </FooterPart>
+                ) : null}
+                <FooterPart key="restore">
+                  <AppButton
+                    title={t("pro.restore")}
+                    variant="outline"
+                    onPress={handleRestore}
+                    disabled={!connected || busy !== undefined}
+                    style={styles.secondaryAction}
+                    maxFontSizeMultiplier={FOOTER_MAX_SCALE}
+                  />
                 </FooterPart>
-              ) : null}
-              <FooterPart key="restore">
-                <AppButton
-                  title={t("pro.restore")}
-                  variant="outline"
-                  onPress={handleRestore}
-                  disabled={!connected || busy !== undefined}
-                  style={styles.secondaryAction}
-                  maxFontSizeMultiplier={FOOTER_MAX_SCALE}
-                />
-              </FooterPart>
-            </>
-          )}
-        </View>
+              </>
+            )}
+          </View>
+        </LayoutAnimationConfig>
       </Animated.View>
     </View>
   );
@@ -322,7 +365,11 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    paddingTop: MEASUREMENTS.spacing.base,
+    // PaywallIcon's glow reaches 62 pt past the 96 pt icon (2.3x wide); it fades out before the opaque header
+    paddingTop: MEASUREMENTS.spacing.section * 2,
+  },
+  heading: {
+    marginTop: MEASUREMENTS.spacing.section,
   },
   tagline: {
     marginTop: MEASUREMENTS.spacing.md,
@@ -356,7 +403,6 @@ const styles = StyleSheet.create({
   },
   footnote: {
     marginTop: MEASUREMENTS.spacing.base,
-    paddingHorizontal: MEASUREMENTS.spacing.md,
   },
   restoreMessage: {
     marginTop: MEASUREMENTS.spacing.base,
