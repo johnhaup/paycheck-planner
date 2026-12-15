@@ -345,8 +345,8 @@ env:
       selected: true
     timeout: 10000
 
-# Recent (#354): a Mesa Health paycheck offers the Haircut added on Brightline's, and one tap
-# adds it there: it moves under This paycheck and leaves Recent.
+# Recent (#354): a Mesa Health paycheck offers the sample data's Car Registration from Brightline's,
+# and one tap adds it there: it moves under This paycheck and leaves Recent.
 - scrollUntilVisible:
     element:
       text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
@@ -361,18 +361,58 @@ env:
     visible: "This paycheck"
     timeout: 10000
 - scrollUntilVisible:
-    element: "Add Haircut"
+    element: "Add Car Registration"
     direction: DOWN
     centerElement: true
     timeout: 10000
 - assertVisible: "Recent"
 - takeScreenshot: pay-date-recent
-- tapOn: "Add Haircut"
+- tapOn: "Add Car Registration"
+- extendedWaitUntil:
+    visible: "Mark Car Registration paid"
+    timeout: 10000
+- extendedWaitUntil:
+    notVisible: "Add Car Registration"
+    timeout: 10000
+# Suggestions in the one-time form (#355): the Haircut added on Brightline's is a chip under
+# Payee, typing filters the chips, and a tap fills Payee and Amount without adding.
+- scrollUntilVisible:
+    element: "Add one-time expense"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Add one-time expense"
+- extendedWaitUntil:
+    visible: "Payee"
+    timeout: 10000
+- extendedWaitUntil:
+    visible: "Haircut · .*"
+    timeout: 10000
+- inputText: "zz"
+- extendedWaitUntil:
+    notVisible: "Haircut · .*"
+    timeout: 10000
+- eraseText: 2
+- inputText: "hai"
+- extendedWaitUntil:
+    visible: "Haircut · .*"
+    timeout: 10000
+- tapOn: "Haircut · .*"
+- assertVisible: "30"
+- assertNotVisible: "Mark Haircut paid"
+# Amount has the focus: no tap on the field before typing
+- eraseText: 1
+- inputText: "5"
+- assertVisible: "35"
+- takeScreenshot: pay-date-suggestion
+- extendedWaitUntil:
+    visible: "Add"
+    timeout: 10000
+- tapOn: "Add"
 - extendedWaitUntil:
     visible: "Mark Haircut paid"
     timeout: 10000
 - extendedWaitUntil:
-    notVisible: "Add Haircut"
+    notVisible: "Payee"
     timeout: 10000
 - tapOn: "Back|Navigate up"
 - extendedWaitUntil:

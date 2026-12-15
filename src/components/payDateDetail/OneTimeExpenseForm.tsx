@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { View, StyleSheet, type LayoutChangeEvent, type TextInputInstance } from "react-native";
+import { ScrollView, View, StyleSheet, type LayoutChangeEvent, type TextInputInstance } from "react-native";
+import Animated from "react-native-reanimated";
 import { useStore } from "@/store";
 import { useColors } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
@@ -8,6 +9,14 @@ import { AppText } from "@/components/AppText";
 import { AppButton } from "@/components/AppButton";
 import { AppInput } from "@/components/AppInput";
 import { AppFormSection } from "@/components/AppFormSection";
+import { AppChip } from "@/components/AppChip";
+import { useMoneyFormat } from "@/hooks/useMoneyFormat";
+import { FADE_ENTERING, FADE_EXITING, LAYOUT_SPRING } from "@/constants/motion";
+import {
+  filterRecentByPayee,
+  getRecentOneTimeExpenses,
+  type RecentOneTimeExpense,
+} from "@/utils/recentOneTimeExpenses";
 import { toastError } from "@/utils/toastError";
 import { hapticSuccess } from "@/utils/haptics";
 import { parseAmount } from "@/utils/parseAmount";
@@ -30,20 +39,28 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
   const t = useT();
   const addExpense = useStore((s) => s.addExpense);
   const assignExpense = useStore((s) => s.assignExpense);
+  const expenses = useStore((s) => s.expenses);
+  const assignments = useStore((s) => s.assignments);
+  const { format } = useMoneyFormat();
   const [visible, setVisible] = useState(false);
   const [payee, setPayee] = useState("");
   const [amount, setAmount] = useState("");
   const amountRef = useRef<TextInputInstance>(null);
   // Bottom edge of each field and the card's height, from layout (they change with text size)
   const fieldBottoms = useRef<Record<Field, number>>({ payee: 0, amount: 0 });
+  // Top of the part below the suggestions (Amount and the buttons), which Amount's layout is relative to
+  const lowerTop = useRef(0);
   const cardHeight = useRef(0);
   const focused = useRef<Field | undefined>(undefined);
 
   const reportOffset = useCallback(() => {
     const field = focused.current;
-    onKeyboardOffsetChange(
-      field ? cardHeight.current - fieldBottoms.current[field] + MEASUREMENTS.keyboardOffset : undefined
-    );
+    if (!field) {
+      onKeyboardOffsetChange(undefined);
+      return;
+    }
+    const bottom = fieldBottoms.current[field] + (field === "amount" ? lowerTop.current : 0);
+    onKeyboardOffsetChange(cardHeight.current - bottom + MEASUREMENTS.keyboardOffset);
   }, [onKeyboardOffsetChange]);
 
   const focusField = useCallback(
@@ -70,6 +87,27 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
     },
     [reportOffset]
   );
+
+  const handleLowerLayout = useCallback(
+    (e: LayoutChangeEvent) => {
+      lowerTop.current = e.nativeEvent.layout.y;
+      reportOffset();
+    },
+    [reportOffset]
+  );
+
+  // One-time expenses used before whose payee contains what is typed, as the Recent section orders them
+  const suggestions = useMemo(
+    () => filterRecentByPayee(getRecentOneTimeExpenses(expenses, assignments, sourceId, payDate), payee),
+    [expenses, assignments, sourceId, payDate, payee]
+  );
+
+  // Fills the form and leaves the amount to change before Add; it adds nothing itself
+  const handlePick = useCallback((recent: RecentOneTimeExpense) => {
+    setPayee(recent.expense.payee);
+    setAmount(String(recent.amount));
+    amountRef.current?.focus();
+  }, []);
 
   const handleShow = useCallback(() => {
     setVisible(true);
@@ -136,26 +174,48 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
         onBlur={() => focusField(undefined)}
         onLayout={fieldLayout("payee")}
       />
-      <AppInput
-        ref={amountRef}
-        onFocus={() => focusField("amount")}
-        onBlur={() => focusField(undefined)}
-        onLayout={fieldLayout("amount")}
-        value={amount}
-        onChangeText={setAmount}
-        placeholder={t("payDate.oneTime.amount")}
-        keyboardType="decimal-pad"
-        style={styles.amountInput}
-      />
-      <View style={styles.actions}>
-        <AppButton
-          title={t("common.cancel")}
-          variant="outline"
-          onPress={handleCancel}
-          style={styles.actionButton}
+      {suggestions.length > 0 && (
+        <Animated.View entering={FADE_ENTERING} exiting={FADE_EXITING} style={styles.suggestions}>
+          <ScrollView
+            horizontal
+            keyboardShouldPersistTaps="handled"
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.suggestionsContent}
+          >
+            {suggestions.map((recent) => (
+              <AppChip
+                key={recent.key}
+                label={`${recent.expense.payee} · ${format(recent.amount)}`}
+                value={recent}
+                selected={false}
+                onSelect={handlePick}
+              />
+            ))}
+          </ScrollView>
+        </Animated.View>
+      )}
+      <Animated.View layout={LAYOUT_SPRING} onLayout={handleLowerLayout}>
+        <AppInput
+          ref={amountRef}
+          onFocus={() => focusField("amount")}
+          onBlur={() => focusField(undefined)}
+          onLayout={fieldLayout("amount")}
+          value={amount}
+          onChangeText={setAmount}
+          placeholder={t("payDate.oneTime.amount")}
+          keyboardType="decimal-pad"
+          style={styles.amountInput}
         />
-        <AppButton title={t("common.add")} onPress={handleAdd} style={styles.actionButton} />
-      </View>
+        <View style={styles.actions}>
+          <AppButton
+            title={t("common.cancel")}
+            variant="outline"
+            onPress={handleCancel}
+            style={styles.actionButton}
+          />
+          <AppButton title={t("common.add")} onPress={handleAdd} style={styles.actionButton} />
+        </View>
+      </Animated.View>
     </AppFormSection>
   );
 }
@@ -171,6 +231,12 @@ const styles = StyleSheet.create({
   },
   label: {
     marginBottom: MEASUREMENTS.spacing.md,
+  },
+  suggestions: {
+    marginTop: MEASUREMENTS.spacing.md,
+  },
+  suggestionsContent: {
+    gap: MEASUREMENTS.spacing.sm,
   },
   amountInput: {
     marginTop: MEASUREMENTS.spacing.md,
