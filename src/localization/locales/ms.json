@@ -226,6 +226,7 @@
   "payDate": {
     "thisPaycheck": "Gaji ini",
     "available": "Tersedia",
+    "recent": "Terkini",
     "emptyAssigned": "Belum ada yang diperuntukkan. Tambah bil daripada senarai di bawah.",
     "leftAfterBills": "Baki",
     "summaryMeta": "Gaji %{pay} · %{assigned} diperuntukkan",

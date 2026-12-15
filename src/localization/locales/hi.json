@@ -231,6 +231,7 @@
   "payDate": {
     "thisPaycheck": "यह सैलरी",
     "available": "उपलब्ध",
+    "recent": "हाल के",
     "emptyAssigned": "अभी कुछ असाइन नहीं। नीचे की सूची से बिल जोड़ें।",
     "leftAfterBills": "बचा",
     "summaryMeta": "%{pay} सैलरी · %{assigned} असाइन",

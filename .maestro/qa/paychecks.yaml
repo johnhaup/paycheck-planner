@@ -316,6 +316,22 @@ env:
 - extendedWaitUntil:
     visible: "Mark all paid"
     timeout: 10000
+# A one-time expense added here comes back under Recent on another paycheck (#354)
+- scrollUntilVisible:
+    element: "Add one-time expense"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Add one-time expense"
+- extendedWaitUntil:
+    visible: "Payee"
+    timeout: 10000
+- inputText: "Haircut"
+- pressKey: Enter
+- inputText: "30"
+- tapOn: "Add"
+- extendedWaitUntil:
+    visible: "Mark Haircut paid"
+    timeout: 10000
 # The header back button reads Back on iOS and Navigate up on Android
 # Back on the list, scrolled to that card: the hero may be out of view, but the
 # selected month (bar, or pill under a collapsed title) is always there.
@@ -327,6 +343,40 @@ env:
     visible:
       text: ${MONTH}
       selected: true
+    timeout: 10000
+
+# Recent (#354): a Mesa Health paycheck offers the Haircut added on Brightline's, and one tap
+# adds it there: it moves under This paycheck and leaves Recent.
+- scrollUntilVisible:
+    element:
+      text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
+      index: 0
+    direction: DOWN
+    centerElement: true
+    timeout: 15000
+- tapOn:
+    text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
+    index: 0
+- extendedWaitUntil:
+    visible: "This paycheck"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Add Haircut"
+    direction: DOWN
+    centerElement: true
+    timeout: 10000
+- assertVisible: "Recent"
+- takeScreenshot: pay-date-recent
+- tapOn: "Add Haircut"
+- extendedWaitUntil:
+    visible: "Mark Haircut paid"
+    timeout: 10000
+- extendedWaitUntil:
+    notVisible: "Add Haircut"
+    timeout: 10000
+- tapOn: "Back|Navigate up"
+- extendedWaitUntil:
+    notVisible: "This paycheck"
     timeout: 10000
 
 # iOS variant. The launch argument lasts for one launch and the data stays.

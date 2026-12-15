@@ -231,6 +231,7 @@
   "payDate": {
     "thisPaycheck": "This paycheck",
     "available": "Available",
+    "recent": "Recent",
     "emptyAssigned": "Nothing assigned yet. Add bills from the list below.",
     "leftAfterBills": "Left over",
     "summaryMeta": "%{pay} paycheck · %{assigned} assigned",

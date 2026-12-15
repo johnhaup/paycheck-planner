@@ -231,6 +231,7 @@
   "payDate": {
     "thisPaycheck": "આ પગાર",
     "available": "ઉપલબ્ધ",
+    "recent": "તાજેતરના",
     "emptyAssigned": "હજી કંઈ ફાળવેલ નથી. નીચેની યાદીમાંથી બિલ ઉમેરો.",
     "leftAfterBills": "બાકી",
     "summaryMeta": "%{pay} પગાર · %{assigned} ફાળવેલ",

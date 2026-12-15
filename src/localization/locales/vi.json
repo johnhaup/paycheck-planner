@@ -226,6 +226,7 @@
   "payDate": {
     "thisPaycheck": "Kỳ lương này",
     "available": "Khả dụng",
+    "recent": "Gần đây",
     "emptyAssigned": "Chưa phân bổ gì. Thêm hóa đơn từ danh sách bên dưới.",
     "leftAfterBills": "Còn lại",
     "summaryMeta": "Lương %{pay} · đã phân bổ %{assigned}",

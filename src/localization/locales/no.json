@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "Denne lønnen",
     "available": "Tilgjengelig",
+    "recent": "Nylige",
     "emptyAssigned": "Ingenting tildelt enda. Legg til regninger fra listen nedenfor.",
     "leftAfterBills": "Igjen",
     "summaryMeta": "%{pay} lønn · %{assigned} tildelt",

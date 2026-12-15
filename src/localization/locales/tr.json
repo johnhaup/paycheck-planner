@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "Bu maaş",
     "available": "Kullanılabilir",
+    "recent": "Son kullanılanlar",
     "emptyAssigned": "Henüz bir şey atanmadı. Aşağıdaki listeden fatura ekle.",
     "leftAfterBills": "Kalan",
     "summaryMeta": "%{pay} maaş · %{assigned} atanmış",

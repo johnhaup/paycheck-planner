@@ -229,6 +229,7 @@
   "payDate": {
     "thisPaycheck": "Эта зарплата",
     "available": "Доступно",
+    "recent": "Недавние",
     "emptyAssigned": "Пока ничего не назначено. Добавьте счета из списка ниже.",
     "leftAfterBills": "Остаётся",
     "summaryMeta": "Зарплата %{pay} · назначено %{assigned}",

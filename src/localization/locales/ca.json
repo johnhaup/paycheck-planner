@@ -230,6 +230,7 @@
   "payDate": {
     "thisPaycheck": "Aquest sou",
     "available": "Disponible",
+    "recent": "Recents",
     "emptyAssigned": "Encara no hi ha res assignat. Afegeix factures de la llista de sota.",
     "leftAfterBills": "El que queda",
     "summaryMeta": "Sou de %{pay} · %{assigned} assignats",

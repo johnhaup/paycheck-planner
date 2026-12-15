@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "Este pagamento",
     "available": "Disponíveis",
+    "recent": "Recentes",
     "emptyAssigned": "Nada atribuído ainda. Adicione contas da lista abaixo.",
     "leftAfterBills": "Sobra",
     "summaryMeta": "Pagamento de %{pay} · %{assigned} atribuídos",

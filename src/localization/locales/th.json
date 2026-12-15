@@ -226,6 +226,7 @@
   "payDate": {
     "thisPaycheck": "เงินเดือนงวดนี้",
     "available": "ใช้ได้",
+    "recent": "ล่าสุด",
     "emptyAssigned": "ยังไม่ได้จัดสรรอะไร เพิ่มบิลจากรายการด้านล่าง",
     "leftAfterBills": "เหลือ",
     "summaryMeta": "เงินเดือน %{pay} · จัดสรรแล้ว %{assigned}",

@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "Αυτός ο μισθός",
     "available": "Διαθέσιμο",
+    "recent": "Πρόσφατα",
     "emptyAssigned": "Δεν έχει ανατεθεί τίποτα ακόμα. Πρόσθεσε λογαριασμούς από την παρακάτω λίστα.",
     "leftAfterBills": "Υπόλοιπο",
     "summaryMeta": "Μισθός %{pay} · %{assigned} ανατεθειμένα",

@@ -228,6 +228,7 @@
   "payDate": {
     "thisPaycheck": "Ce salaire",
     "available": "Disponibles",
+    "recent": "Récents",
     "emptyAssigned": "Rien d'affecté pour le moment. Ajoutez des factures depuis la liste ci-dessous.",
     "leftAfterBills": "Reste",
     "summaryMeta": "Salaire de %{pay} · %{assigned} affectés",

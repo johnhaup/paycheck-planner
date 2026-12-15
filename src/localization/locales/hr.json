@@ -228,6 +228,7 @@
   "payDate": {
     "thisPaycheck": "Ova plaća",
     "available": "Dostupno",
+    "recent": "Nedavno",
     "emptyAssigned": "Još ništa nije dodijeljeno. Dodajte račune s popisa u nastavku.",
     "leftAfterBills": "Ostaje",
     "summaryMeta": "Plaća %{pay} · dodijeljeno %{assigned}",

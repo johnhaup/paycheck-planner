@@ -27,6 +27,7 @@ import { OneTimeExpenseForm } from "@/components/payDateDetail/OneTimeExpenseFor
 import { MarkAllPaidButton, markAllPaidHeaderOptions } from "@/components/payDateDetail/MarkAllPaidButton";
 import { usePaycheckBills } from "@/hooks/usePaycheckBills";
 import { billsFirst } from "@/utils/paycheckBills";
+import { getRecentOneTimeExpenses } from "@/utils/recentOneTimeExpenses";
 import { getPayAmount } from "@/utils/paycheckMonths";
 import { askForReview, isAssignmentPaid } from "@/services/reviewPrompt";
 import { useProGate } from "@/hooks/useProGate";
@@ -39,8 +40,10 @@ type ListItem =
   | { key: string; type: "section-title"; title: string; trailing?: string }
   | {
       key: string;
-      type: "assigned" | "unassigned";
+      type: "assigned" | "unassigned" | "recent";
       expense: Expense;
+      /** Recent rows: the amount it is added again with */
+      amount?: number;
       isFirst: boolean;
       isLast: boolean;
     };
@@ -65,7 +68,16 @@ interface Props {
   embedded?: boolean;
 }
 
-/** One paycheck: what is left, its bills, the bills that could be added, and a one-time expense form. */
+/** Recent one-time expenses offered on the pay date */
+const RECENT_LIMIT = 5;
+
+/** A row not on this paycheck has no paid toggle, remove or amount control */
+function noop() {}
+
+/**
+ * One paycheck: what is left, its bills, recent one-time expenses to add again, the bills that
+ * could be added, and a one-time expense form.
+ */
 export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedded }: Props) {
   const router = useRouter();
   const navigation = useNavigation<Navigation>();
@@ -76,6 +88,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   const assignments = useStore((s) => s.assignments);
   const paycheckOverrides = useStore((s) => s.paycheckOverrides);
   const assignExpense = useStore((s) => s.assignExpense);
+  const addExpense = useStore((s) => s.addExpense);
   const unassignExpense = useStore((s) => s.unassignExpense);
   const togglePaid = useStore((s) => s.togglePaid);
   const autoMarkPaid = useThemeStore((s) => s.autoMarkPaidOnLinkTap);
@@ -180,6 +193,36 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
     [expenses, assignedExpenseIds, linkedExpenseIds, scheduledElsewhereIds]
   );
 
+  const recentExpenses = useMemo(
+    () => getRecentOneTimeExpenses(expenses, assignments, sourceId, payDate).slice(0, RECENT_LIMIT),
+    [expenses, assignments, sourceId, payDate]
+  );
+
+  // A recent one-time expense is added as a new one on this paycheck, like the one-time form does
+  const handleAddRecent = useCallback(
+    (expenseId: string) => {
+      const recent = recentExpenses.find((r) => r.expense.id === expenseId);
+      if (!recent) return;
+      const { payee, link, kind, icon } = recent.expense;
+      const id = addExpense({
+        payee: payee.trim(),
+        amount: recent.amount,
+        isRecurring: false,
+        dueDate: payDate,
+        ...(link ? { link } : {}),
+        ...(kind ? { kind } : {}),
+        ...(icon ? { icon } : {}),
+      });
+      assignExpense(id, payDate, sourceId);
+    },
+    [recentExpenses, addExpense, assignExpense, payDate, sourceId]
+  );
+
+  // Tapping a recent row's link only opens it: the row is not a bill on any paycheck yet
+  const handleOpenRecentLink = useCallback((link: string) => {
+    openPaymentLink(link);
+  }, []);
+
   const totalAssigned = useMemo(
     () =>
       assignedExpenses.reduce(
@@ -262,6 +305,20 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
       });
     });
 
+    if (recentExpenses.length > 0) {
+      items.push({ key: "recent-title", type: "section-title", title: t("payDate.recent") });
+      recentExpenses.forEach((recent, i) => {
+        items.push({
+          key: `recent-${recent.key}`,
+          type: "recent",
+          expense: recent.expense,
+          amount: recent.amount,
+          isFirst: i === 0,
+          isLast: i === recentExpenses.length - 1,
+        });
+      });
+    }
+
     if (unassignedExpenses.length > 0) {
       items.push({ key: "available-title", type: "section-title", title: t("payDate.available") });
       unassignedExpenses.forEach((expense, i) => {
@@ -278,7 +335,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
     items.push({ key: "one-time-form", type: "one-time-form" });
 
     return items;
-  }, [assignedExpenses, unassignedExpenses, t]);
+  }, [assignedExpenses, recentExpenses, unassignedExpenses, t]);
 
   const listStyle = useMemo(
     () => ({ backgroundColor: colors.screenBackground }),
@@ -336,6 +393,24 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
             />
           );
         }
+        case "recent":
+          return (
+            <PayDateExpenseRow
+              expense={item.expense}
+              payDate={payDate}
+              amount={item.amount ?? item.expense.amount}
+              isAssigned={false}
+              isPaid={false}
+              isLinkedPreload={false}
+              isFirst={item.isFirst}
+              isLast={item.isLast}
+              onTogglePaid={noop}
+              onOpenLink={handleOpenRecentLink}
+              onAssign={handleAddRecent}
+              onUnassign={noop}
+              onEditAmount={noop}
+            />
+          );
       }
     },
     [
@@ -355,6 +430,8 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
       handleTogglePaid,
       handleOpenLink,
       handleEditAmount,
+      handleAddRecent,
+      handleOpenRecentLink,
       t,
     ]
   );

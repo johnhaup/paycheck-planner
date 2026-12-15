@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "یہ تنخواہ",
     "available": "دستیاب",
+    "recent": "حالیہ",
     "emptyAssigned": "ابھی کچھ مختص نہیں۔ نیچے دی گئی فہرست سے بل شامل کریں۔",
     "leftAfterBills": "باقی",
     "summaryMeta": "%{pay} تنخواہ · %{assigned} مختص",

@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "Este ordenado",
     "available": "Disponíveis",
+    "recent": "Recentes",
     "emptyAssigned": "Ainda nada atribuído. Adicione faturas da lista abaixo.",
     "leftAfterBills": "Sobra",
     "summaryMeta": "Ordenado de %{pay} · %{assigned} atribuídos",

@@ -228,6 +228,7 @@
   "payDate": {
     "thisPaycheck": "Questo stipendio",
     "available": "Disponibili",
+    "recent": "Recenti",
     "emptyAssigned": "Niente assegnato. Aggiungi le bollette dall'elenco qui sotto.",
     "leftAfterBills": "Rimanente",
     "summaryMeta": "Stipendio di %{pay} · %{assigned} assegnati",

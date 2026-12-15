@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "Tämä palkka",
     "available": "Käytettävissä",
+    "recent": "Viimeisimmät",
     "emptyAssigned": "Ei vielä kohdistuksia. Lisää laskuja alla olevasta luettelosta.",
     "leftAfterBills": "Jäljellä",
     "summaryMeta": "Palkka %{pay} · %{assigned} kohdistettu",

@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "ഈ ശമ്പളം",
     "available": "ലഭ്യം",
+    "recent": "സമീപകാലം",
     "emptyAssigned": "ഇതുവരെ ഒന്നും നീക്കിവെച്ചിട്ടില്ല. താഴെയുള്ള ലിസ്‌റ്റിൽ നിന്ന് ബില്ലുകൾ ചേർക്കുക.",
     "leftAfterBills": "ബാക്കി",
     "summaryMeta": "%{pay} ശമ്പളം · %{assigned} നീക്കിവെച്ചു",

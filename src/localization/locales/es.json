@@ -227,6 +227,7 @@
   "payDate": {
     "thisPaycheck": "Este sueldo",
     "available": "Disponible",
+    "recent": "Recientes",
     "emptyAssigned": "Aún no hay nada asignado. Añade facturas de la lista de abajo.",
     "leftAfterBills": "Lo que queda",
     "summaryMeta": "Sueldo de %{pay} · %{assigned} asignados",

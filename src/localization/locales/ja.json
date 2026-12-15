@@ -226,6 +226,7 @@
   "payDate": {
     "thisPaycheck": "この給料",
     "available": "利用可能",
+    "recent": "最近",
     "emptyAssigned": "まだ何も割り当てられていません。下のリストから支払いを追加してください。",
     "leftAfterBills": "残り",
     "summaryMeta": "給料 %{pay} · 割り当て %{assigned}",
