@@ -454,12 +454,6 @@
     "rateLimited": "Liian monta pyyntöä. Yritä myöhemmin uudelleen.",
     "failed": "Lähetys epäonnistui. Tarkista yhteys ja yritä uudelleen."
   },
-  "moreApps": {
-    "plateWeight": "Levytankolaskuri",
-    "apron": "Juomarahakirjanpito joka vuoroon",
-    "knitWit": "Kerroslaskuri neulomiseen ja virkkaukseen",
-    "gymNotebook": "Yksinkertainen treenipäiväkirja"
-  },
   "whatsNew": {
     "title": "Uutta",
     "details": "Lisätiedot"

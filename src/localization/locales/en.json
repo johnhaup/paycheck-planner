@@ -458,12 +458,6 @@
     "rateLimited": "Too many requests. Try again later.",
     "failed": "Couldn't send. Check your connection and try again."
   },
-  "moreApps": {
-    "plateWeight": "Barbell plate calculator",
-    "apron": "Tip log for every shift",
-    "knitWit": "Row counter for knitting and crochet",
-    "gymNotebook": "Simple workout log"
-  },
   "whatsNew": {
     "title": "What's New",
     "details": "Details"

@@ -454,12 +454,6 @@
     "rateLimited": "Demasiadas solicitudes. Inténtalo más tarde.",
     "failed": "No se pudo enviar. Revisa tu conexión e inténtalo de nuevo."
   },
-  "moreApps": {
-    "plateWeight": "Calculadora de discos para la barra",
-    "apron": "Registro de propinas por turno",
-    "knitWit": "Contador de vueltas para tejer y crochet",
-    "gymNotebook": "Registro de entrenamientos sencillo"
-  },
   "whatsNew": {
     "title": "Novedades",
     "details": "Detalles"

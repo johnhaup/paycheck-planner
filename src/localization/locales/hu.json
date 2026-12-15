@@ -455,12 +455,6 @@
     "rateLimited": "Túl sok kérés. Próbáld újra később.",
     "failed": "Nem sikerült elküldeni. Ellenőrizd a kapcsolatot, és próbáld újra."
   },
-  "moreApps": {
-    "plateWeight": "Súlytárcsa-kalkulátor",
-    "apron": "Borravalónapló minden műszakra",
-    "knitWit": "Sorszámláló kötéshez és horgoláshoz",
-    "gymNotebook": "Egyszerű edzésnapló"
-  },
   "whatsNew": {
     "title": "Újdonságok",
     "details": "Részletek"

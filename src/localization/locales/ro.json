@@ -457,12 +457,6 @@
     "rateLimited": "Prea multe cereri. Încearcă mai târziu.",
     "failed": "Nu s-a putut trimite. Verifică conexiunea și încearcă din nou."
   },
-  "moreApps": {
-    "plateWeight": "Calculator de discuri pentru bară",
-    "apron": "Jurnal de bacșișuri pe fiecare tură",
-    "knitWit": "Numărător de rânduri pentru tricotat și croșetat",
-    "gymNotebook": "Jurnal de antrenament simplu"
-  },
   "whatsNew": {
     "title": "Noutăți",
     "details": "Detalii"

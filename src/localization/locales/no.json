@@ -454,12 +454,6 @@
     "rateLimited": "For mange forespørsler. Prøv igjen senere.",
     "failed": "Kunne ikke sende. Sjekk tilkoblingen og prøv igjen."
   },
-  "moreApps": {
-    "plateWeight": "Skivekalkulator for vektstang",
-    "apron": "Tipslogg for hvert skift",
-    "knitWit": "Omgangsteller for strikking og hekling",
-    "gymNotebook": "Enkel treningslogg"
-  },
   "whatsNew": {
     "title": "Nyheter",
     "details": "Detaljer"

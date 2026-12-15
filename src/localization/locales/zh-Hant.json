@@ -452,12 +452,6 @@
     "rateLimited": "請求過多，請稍後再試。",
     "failed": "無法傳送。請檢查網路連線後再試一次。"
   },
-  "moreApps": {
-    "plateWeight": "槓鈴片計算機",
-    "apron": "每個班次的小費記錄",
-    "knitWit": "棒針與鉤針的行數計數器",
-    "gymNotebook": "簡單的訓練日誌"
-  },
   "whatsNew": {
     "title": "新功能",
     "details": "詳細資訊"

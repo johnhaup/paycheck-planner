@@ -70,19 +70,6 @@ async function openFirst(links: string[]) {
   Alert.alert(t("links.openFailed"), links[links.length - 1]);
 }
 
-/** Another app's store page: the App Store or Play app, falling back to the web page. */
-export function openStorePage(app: { appStoreId?: string; playPackage: string }) {
-  if (Platform.OS === "ios") {
-    if (!app.appStoreId) return;
-    openFirst([`itms-apps://apps.apple.com/app/id${app.appStoreId}`, `https://apps.apple.com/app/id${app.appStoreId}`]);
-  } else {
-    openFirst([
-      `market://details?id=${app.playPackage}`,
-      `https://play.google.com/store/apps/details?id=${app.playPackage}`,
-    ]);
-  }
-}
-
 /** This app's review form on the App Store, or its Play listing (Play has no link to the review form). */
 export function openReviewPage() {
   const url = StoreReview.storeUrl();

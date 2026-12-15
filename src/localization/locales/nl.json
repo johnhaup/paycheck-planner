@@ -454,12 +454,6 @@
     "rateLimited": "Te veel verzoeken. Probeer het later opnieuw.",
     "failed": "Versturen mislukt. Controleer je verbinding en probeer het opnieuw."
   },
-  "moreApps": {
-    "plateWeight": "Halterschijvencalculator",
-    "apron": "Fooienlog per dienst",
-    "knitWit": "Toerenteller voor breien en haken",
-    "gymNotebook": "Eenvoudig trainingslogboek"
-  },
   "whatsNew": {
     "title": "Wat is er nieuw",
     "details": "Details"

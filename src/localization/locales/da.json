@@ -454,12 +454,6 @@
     "rateLimited": "For mange forespørgsler. Prøv igen senere.",
     "failed": "Kunne ikke sende. Tjek din forbindelse, og prøv igen."
   },
-  "moreApps": {
-    "plateWeight": "Skiveberegner til vægtstangen",
-    "apron": "Drikkepengelog for hver vagt",
-    "knitWit": "Rækketæller til strik og hækling",
-    "gymNotebook": "Enkel træningslog"
-  },
   "whatsNew": {
     "title": "Nyheder",
     "details": "Detaljer"

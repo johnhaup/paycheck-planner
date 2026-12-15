@@ -458,12 +458,6 @@
     "rateLimited": "Příliš mnoho požadavků. Zkuste to později.",
     "failed": "Nepodařilo se odeslat. Zkontrolujte připojení a zkuste to znovu."
   },
-  "moreApps": {
-    "plateWeight": "Kalkulačka kotoučů na činku",
-    "apron": "Záznam spropitného za každou směnu",
-    "knitWit": "Počítadlo řad pro pletení a háčkování",
-    "gymNotebook": "Jednoduchý deník tréninků"
-  },
   "whatsNew": {
     "title": "Co je nového",
     "details": "Podrobnosti"

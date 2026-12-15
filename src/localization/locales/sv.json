@@ -455,12 +455,6 @@
     "rateLimited": "För många förfrågningar. Försök igen senare.",
     "failed": "Det gick inte att skicka. Kontrollera anslutningen och försök igen."
   },
-  "moreApps": {
-    "plateWeight": "Viktskivekalkylator för skivstång",
-    "apron": "Dricksjournal för varje pass",
-    "knitWit": "Varvräknare för stickning och virkning",
-    "gymNotebook": "Enkel träningslogg"
-  },
   "whatsNew": {
     "title": "Nyheter",
     "details": "Detaljer"

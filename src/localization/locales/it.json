@@ -455,12 +455,6 @@
     "rateLimited": "Troppe richieste. Riprova più tardi.",
     "failed": "Invio non riuscito. Controlla la connessione e riprova."
   },
-  "moreApps": {
-    "plateWeight": "Calcolatore di dischi per il bilanciere",
-    "apron": "Registro mance per ogni turno",
-    "knitWit": "Contagiri per maglia e uncinetto",
-    "gymNotebook": "Diario di allenamento semplice"
-  },
   "whatsNew": {
     "title": "Novità",
     "details": "Dettagli"
