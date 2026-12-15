@@ -66,3 +66,19 @@ export function getRecentOneTimeExpenses(
     return { key, expense, amount };
   });
 }
+
+/** How many suggestions the one-time form offers under Payee */
+export const SUGGESTION_LIMIT = 5;
+
+/**
+ * The first `limit` of `recents` whose payee contains `text` (trimmed, case-insensitive), in the
+ * same order. Empty text matches every payee.
+ */
+export function filterRecentByPayee(
+  recents: RecentOneTimeExpense[],
+  text: string,
+  limit = SUGGESTION_LIMIT
+): RecentOneTimeExpense[] {
+  const query = payeeKey(text);
+  return recents.filter((r) => r.key.includes(query)).slice(0, limit);
+}

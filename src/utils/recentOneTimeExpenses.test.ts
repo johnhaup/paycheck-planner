@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import type { Expense, ExpenseAssignment } from "@/types";
-import { getRecentOneTimeExpenses } from "@/utils/recentOneTimeExpenses";
+import { filterRecentByPayee, getRecentOneTimeExpenses } from "@/utils/recentOneTimeExpenses";
 
 function oneTime(id: string, payee: string, amount: number, extra: Partial<Expense> = {}): Expense {
   return { id, payee, amount, isRecurring: false, ...extra };
@@ -66,4 +66,35 @@ test("leaves out payees on this paycheck and recurring bills; unassigned ones co
   ];
   expect(payees(getRecentOneTimeExpenses(expenses, assignments, "job", "2026-12-19"))).toEqual(["Vet 80"]);
   expect(getRecentOneTimeExpenses([], [], "job", "2026-12-19")).toEqual([]);
+});
+
+const recents = (...names: string[]) =>
+  getRecentOneTimeExpenses(
+    names.map((name, i) => oneTime(name, name, i + 1)),
+    names.map((name, i) => on(name, `2026-12-${String(20 - i).padStart(2, "0")}`, "job")),
+    "job",
+    "2026-12-25"
+  );
+
+const names = (list: ReturnType<typeof getRecentOneTimeExpenses>) => list.map((r) => r.expense.payee);
+
+test("suggestions: empty text gives the first five, in order", () => {
+  const list = recents("A", "B", "C", "D", "E", "F", "G");
+  expect(names(filterRecentByPayee(list, ""))).toEqual(["A", "B", "C", "D", "E"]);
+  expect(names(filterRecentByPayee(list, "  "))).toEqual(["A", "B", "C", "D", "E"]);
+});
+
+test("suggestions: payees containing the text, trimmed and case-insensitive", () => {
+  const list = recents("Vet", "Haircut", "Chair rental", "Gift");
+  expect(names(filterRecentByPayee(list, "HAI"))).toEqual(["Haircut", "Chair rental"]);
+  expect(names(filterRecentByPayee(list, " hai "))).toEqual(["Haircut", "Chair rental"]);
+  expect(filterRecentByPayee(list, "Tires")).toEqual([]);
+  expect(filterRecentByPayee([], "")).toEqual([]);
+});
+
+test("suggestions: searched over the whole history, at most five", () => {
+  const list = recents("A", "B", "C", "D", "E", "F", "Haircut");
+  expect(names(filterRecentByPayee(list, "hair"))).toEqual(["Haircut"]);
+  const many = recents("Gift 1", "Gift 2", "Vet", "Gift 3", "Gift 4", "Gift 5", "Gift 6");
+  expect(names(filterRecentByPayee(many, "gift"))).toEqual(["Gift 1", "Gift 2", "Gift 3", "Gift 4", "Gift 5"]);
 });
