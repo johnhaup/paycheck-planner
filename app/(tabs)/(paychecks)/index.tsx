@@ -28,6 +28,7 @@ import { useProGate } from "@/hooks/useProGate";
 import { buildDemoData } from "@/utils/demoData";
 import { DURATION, FADE } from "@/constants/motion";
 import type { PaycheckRow } from "@/components/paychecks/types";
+import type { IncomeSource } from "@/types";
 
 // Collapsed portrait iPhone navigation bar; the app is portrait-only and iPhone-only
 const NAV_BAR_HEIGHT = 44;
@@ -36,12 +37,21 @@ const SWAP_FADE_OUT = { duration: DURATION.press, reduceMotion: FADE.reduceMotio
 const PAYCHECKS_TAB = "(paychecks)";
 // Welcome stays on screen, dimmed, while the sample paychecks mount
 const WELCOME_DIM = 0.4;
+const NO_INCOME: IncomeSource[] = [];
 
 export default function PaychecksScreen() {
   const router = useRouter();
   const colors = useColors();
   const t = useT();
-  const liveIncomeSources = useFocusedStore((s) => s.incomeSources);
+  const storeIncomeSources = useFocusedStore((s) => s.incomeSources);
+  // Welcome leaves through a fade, however the first income source arrives (the sample data #216, the
+  // income form #387): it dims first, and only then does the list get the income, so the paychecks
+  // mount under the dimmed copy and fade in over it once every row is in (usePaycheckScroll).
+  const storeHasIncome = storeIncomeSources.length > 0;
+  const [welcomeShown, setWelcomeShown] = useState(!storeHasIncome);
+  if (!welcomeShown && !storeHasIncome) setWelcomeShown(true);
+  const welcomeLeaving = welcomeShown && storeHasIncome;
+  const liveIncomeSources = welcomeLeaving ? NO_INCOME : storeIncomeSources;
   const liveExpenses = useFocusedStore((s) => s.expenses);
   const liveAssignments = useFocusedStore((s) => s.assignments);
   const livePaycheckOverrides = useFocusedStore((s) => s.paycheckOverrides);
@@ -142,35 +152,32 @@ export default function PaychecksScreen() {
   const loadSample = useCallback(() => {
     useStore.setState({ ...buildDemoData(new Date()), paycheckOverrides: [] });
   }, []);
-  // A copy of Welcome over the list, where Welcome was, while the sample paychecks mount: null when none
+  const handleTrySample = useCallback(() => {
+    if (useStore.getState().incomeSources.length > 0) return;
+    hapticSuccess();
+    toast(t("toasts.sampleLoaded"));
+    loadSample();
+  }, [t, loadSample]);
+  // A copy of Welcome over the list, where Welcome was, while the first paychecks mount: null when none
   const welcomeRef = useRef<ComponentRef<typeof View>>(null);
   const [swapTop, setSwapTop] = useState<number | null>(null);
-  const swapping = useRef(false);
   // Welcome dims at once and stays, dimmed, until the paychecks are mounted at their opening position;
   // then the two cross-fade. Mounting twelve months of cards stalls the UI thread, so the paychecks fade
   // in only once every row is in (usePaycheckScroll), or the fade is over before it is drawn (#363).
-  const handleTrySample = useCallback(() => {
-    if (swapping.current || swapFade.get() < 1) return;
-    swapping.current = true;
-    hapticSuccess();
-    toast(t("toasts.sampleLoaded"));
+  const showIncome = useCallback(() => setWelcomeShown(false), []);
+  useEffect(() => {
+    if (!welcomeLeaving) return;
     const swap = (top: number | null) => {
       setSwapTop(top);
-      swapFade.set(
-        withTiming(0, SWAP_FADE_OUT, (finished) => {
-          if (finished) scheduleOnRN(loadSample);
-        })
-      );
+      // Released even when cut short, or the list would keep Welcome with income in the store
+      swapFade.set(withTiming(0, SWAP_FADE_OUT, () => scheduleOnRN(showIncome)));
     };
     const welcome = welcomeRef.current;
     if (welcome) welcome.measureInWindow((_x, y) => swap(y));
     else swap(null);
-  }, [t, swapFade, loadSample]);
+  }, [welcomeLeaving, swapFade, showIncome]);
   const welcomeHoldStyle = useAnimatedStyle(() => ({ opacity: WELCOME_DIM * (1 - swapFade.value) }));
-  const endSwap = useCallback(() => {
-    swapping.current = false;
-    setSwapTop(null);
-  }, []);
+  const endSwap = useCallback(() => setSwapTop(null), []);
   useAnimatedReaction(
     () => swapFade.value >= 1,
     (shown, was) => {
