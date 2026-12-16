@@ -1,43 +1,47 @@
-import { useCallback, useMemo, useRef, useState } from "react";
-import type { GestureResponderEvent, StyleProp, ViewStyle } from "react-native";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { StyleProp, ViewStyle } from "react-native";
 
-/** A touch held this long lights the row; a tap shorter than this still shows it for 130 ms */
+/** A touch must stay this long before the row lights, as UIKit waits before highlighting a cell */
 const PRESS_DELAY = 130;
-/** A touch that moves this far is a scroll or a swipe, not a press: the row stays unlit */
-const MOVE_SLOP = 10;
+/** A tap shorter than `PRESS_DELAY` still lights the row this long while its push or sheet opens */
+const TAP_FLASH = 130;
 
 /**
- * Props for a React Native `Pressable` list row or card whose background takes `color` while
- * pressed, like a table cell (HAU-446), but only for a tap or a held press. As in UIKit, the
- * highlight waits `PRESS_DELAY`, and a touch that moves `MOVE_SLOP` before or after it shows
- * (a scroll or a swipe-to-delete starting) never lights the row or clears it at once. Waiting
- * for the list to cancel the press is not enough: inside a swipeable row the list takes the
- * touch late, and React Native keeps a press lit for at least 130 ms.
+ * Props for a list row or card `Pressable` (React Native's or gesture-handler's) whose background
+ * takes `color` while pressed, like a table cell (HAU-446), but only for a tap or a held press.
+ * The press-in waits `PRESS_DELAY`, so a touch that becomes a scroll or a swipe-to-delete is
+ * cancelled before the row ever lights. A cancel can still report press-in and press-out in the
+ * same tick (gesture-handler's delayed press), which React batches into no change; a tap lights
+ * the row from `onPress`, the one callback a cancel never fires.
  */
-export function useRowHighlight(style: StyleProp<ViewStyle>, color: string) {
+export function useRowHighlight(style: StyleProp<ViewStyle>, color: string, onPress: () => void) {
   const [highlighted, setHighlighted] = useState(false);
-  const origin = useRef<{ x: number; y: number } | null>(null);
+  const flash = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const onTouchStart = useCallback((event: GestureResponderEvent) => {
-    origin.current = { x: event.nativeEvent.pageX, y: event.nativeEvent.pageY };
+  const clearFlash = useCallback(() => {
+    if (flash.current) clearTimeout(flash.current);
+    flash.current = null;
   }, []);
-
-  const onPressMove = useCallback((event: GestureResponderEvent) => {
-    const start = origin.current;
-    if (
-      start &&
-      Math.hypot(event.nativeEvent.pageX - start.x, event.nativeEvent.pageY - start.y) > MOVE_SLOP
-    ) {
-      origin.current = null;
-      setHighlighted(false);
-    }
-  }, []);
+  useEffect(() => clearFlash, [clearFlash]);
 
   const onPressIn = useCallback(() => {
-    if (origin.current) setHighlighted(true);
+    clearFlash();
+    setHighlighted(true);
+  }, [clearFlash]);
+
+  const onPressOut = useCallback(() => {
+    if (!flash.current) setHighlighted(false);
   }, []);
 
-  const onPressOut = useCallback(() => setHighlighted(false), []);
+  const handlePress = useCallback(() => {
+    setHighlighted(true);
+    clearFlash();
+    flash.current = setTimeout(() => {
+      flash.current = null;
+      setHighlighted(false);
+    }, TAP_FLASH);
+    onPress();
+  }, [clearFlash, onPress]);
 
   const rowStyle = useMemo(
     () => (highlighted ? [style, { backgroundColor: color }] : style),
@@ -46,10 +50,9 @@ export function useRowHighlight(style: StyleProp<ViewStyle>, color: string) {
 
   return {
     style: rowStyle,
-    onTouchStart,
-    onPressMove,
     onPressIn,
     onPressOut,
+    onPress: handlePress,
     unstable_pressDelay: PRESS_DELAY,
   };
 }

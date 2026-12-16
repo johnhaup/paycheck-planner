@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
-import { View, Pressable, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
+import { Pressable } from "react-native-gesture-handler";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
 import { useColors } from "@/hooks/useColors";
@@ -98,14 +99,14 @@ export function ExpenseRow({
     () => (stacked ? [groupedStyles.row, styles.rowStacked] : groupedStyles.row),
     [stacked, groupedStyles]
   );
-  const rowHighlight = useRowHighlight(rowStyle, colors.rowPressed);
+  const rowHighlight = useRowHighlight(rowStyle, colors.rowPressed, handlePress);
 
   return (
     <AppSwipeActions
       endAction={deleteAction}
       style={groupedStyles.container}
     >
-      <Pressable {...rowHighlight} onPress={handlePress}>
+      <Pressable {...rowHighlight}>
         <AppLetterTile label={expense.payee} tintIndex={tintIndex} icon={expense.icon} />
         <View style={stacked ? styles.textStacked : styles.text}>
           <View style={styles.titleRow}>

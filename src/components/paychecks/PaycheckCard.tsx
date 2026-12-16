@@ -89,9 +89,9 @@ export const PaycheckCard = memo(function PaycheckCard({
   );
   const emptyRowStyle = useMemo(() => [styles.emptyRow, { borderTopColor: colors.divider }], [colors]);
 
-  const headerHighlight = useRowHighlight(stacked ? styles.headerStacked : styles.header, colors.rowPressed);
-  const emptyRowHighlight = useRowHighlight(emptyRowStyle, colors.rowPressed);
-  const shortRowHighlight = useRowHighlight(shortRowStyle, colors.rowPressed);
+  const headerHighlight = useRowHighlight(stacked ? styles.headerStacked : styles.header, colors.rowPressed, handlePress);
+  const emptyRowHighlight = useRowHighlight(emptyRowStyle, colors.rowPressed, handlePress);
+  const shortRowHighlight = useRowHighlight(shortRowStyle, colors.rowPressed, handleMoveBill);
 
   const cardStyle = useMemo(
     () =>
@@ -115,7 +115,6 @@ export const PaycheckCard = memo(function PaycheckCard({
     <AppCard style={cardStyle}>
       <Pressable
         {...headerHighlight}
-        onPress={handlePress}
         accessibilityRole="button"
         accessibilityState={accessibilityState}
         accessibilityHint={t("paychecks.opensPaycheck")}
@@ -169,7 +168,7 @@ export const PaycheckCard = memo(function PaycheckCard({
           />
         ))
       ) : (
-        <Pressable {...emptyRowHighlight} onPress={handlePress}>
+        <Pressable {...emptyRowHighlight}>
           <AppText variant="meta" color="textMuted">{t("paychecks.noBillsYet")}</AppText>
         </Pressable>
       )}
@@ -177,7 +176,6 @@ export const PaycheckCard = memo(function PaycheckCard({
         <AppFormSection>
           <Pressable
             {...shortRowHighlight}
-            onPress={handleMoveBill}
             accessibilityRole="button"
             accessibilityLabel={t("paychecks.moveBill")}
           >

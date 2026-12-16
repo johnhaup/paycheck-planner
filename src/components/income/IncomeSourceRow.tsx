@@ -1,5 +1,6 @@
 import { useCallback, useMemo } from "react";
-import { View, Pressable, StyleSheet } from "react-native";
+import { View, StyleSheet } from "react-native";
+import { Pressable } from "react-native-gesture-handler";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
 import { useColors } from "@/hooks/useColors";
@@ -56,14 +57,14 @@ export function IncomeSourceRow({ source, tintIndex, isFirst, isLast, onEdit, on
     () => (stacked ? [groupedStyles.row, styles.rowStacked] : groupedStyles.row),
     [stacked, groupedStyles]
   );
-  const rowHighlight = useRowHighlight(rowStyle, colors.rowPressed);
+  const rowHighlight = useRowHighlight(rowStyle, colors.rowPressed, handlePress);
 
   return (
     <AppSwipeActions
       endAction={deleteAction}
       style={groupedStyles.container}
     >
-      <Pressable {...rowHighlight} onPress={handlePress}>
+      <Pressable {...rowHighlight}>
         <AppLetterTile label={source.name} tintIndex={tintIndex} size={44} />
         <View style={stacked ? styles.textStacked : styles.text}>
           {stacked ? (
