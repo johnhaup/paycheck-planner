@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { crossFadeTheme } from "@/utils/themeTransition";
 
 export type ThemeMode = "light" | "dark" | "system";
 
@@ -17,7 +18,7 @@ interface ThemeState {
 export const useThemeStore = create<ThemeState>()(
   (set) => ({
     themeMode: "dark",
-    setThemeMode: (mode) => set({ themeMode: mode }),
+    setThemeMode: (mode) => void crossFadeTheme(() => set({ themeMode: mode })),
     autoMarkPaidOnLinkTap: false,
     setAutoMarkPaidOnLinkTap: (value) => set({ autoMarkPaidOnLinkTap: value }),
     hideCents: false,

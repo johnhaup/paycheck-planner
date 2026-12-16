@@ -3,6 +3,7 @@ import { useLocaleStore } from "@/stores/localeStore";
 import { useNotificationStore } from "@/stores/notificationStore";
 import { useThemeStore } from "@/stores/themeStore";
 import { t } from "@/localization/i18n";
+import { crossFadeTheme } from "@/utils/themeTransition";
 import { withUndo } from "@/utils/undo";
 
 /**
@@ -18,17 +19,23 @@ export function eraseAllData() {
     t("toasts.erased"),
     () => {
       useStore.setState({ incomeSources: [], expenses: [], assignments: [], paycheckOverrides: [] });
-      useThemeStore.setState(useThemeStore.getInitialState());
+      setThemeSettings(useThemeStore.getInitialState());
       useNotificationStore.setState(useNotificationStore.getInitialState());
       useLocaleStore.getState().setCurrency(useLocaleStore.getInitialState().currency);
       // Through the setter: a language that changes direction reloads the app (RTL)
       useLocaleStore.getState().setLanguage(useLocaleStore.getInitialState().language);
     },
     () => {
-      useThemeStore.setState(theme);
+      setThemeSettings(theme);
       useNotificationStore.setState(notifications);
       useLocaleStore.getState().setCurrency(currency);
       useLocaleStore.getState().setLanguage(language);
     }
   );
+}
+
+/** A Light app reset to the default Dark (or put back by Undo) cross-fades like the Appearance control. */
+function setThemeSettings(next: ReturnType<typeof useThemeStore.getState>) {
+  if (useThemeStore.getState().themeMode === next.themeMode) useThemeStore.setState(next);
+  else void crossFadeTheme(() => useThemeStore.setState(next));
 }
