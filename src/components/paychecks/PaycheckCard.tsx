@@ -4,6 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
 import { useColors } from "@/hooks/useColors";
 import { useMoneyFormat } from "@/hooks/useMoneyFormat";
+import { useRowHighlight } from "@/hooks/useRowHighlight";
 import { useT } from "@/hooks/useLocale";
 import { formatWeekday } from "@/utils/dates";
 import { MEASUREMENTS } from "@/constants/measurements";
@@ -21,7 +22,7 @@ import type {
   PaycheckItem,
   TogglePaidHandler,
 } from "@/components/paychecks/types";
-import { DIM_ON_PRESS, highlightOnPress } from "@/constants/press";
+import { DIM_ON_PRESS } from "@/constants/press";
 
 /** A pay amount too long for the card's width shrinks this far instead of breaking mid-number */
 const AMOUNT_MIN_FONT_SCALE = 0.5;
@@ -83,23 +84,14 @@ export const PaycheckCard = memo(function PaycheckCard({
   );
 
   const shortRowStyle = useMemo(
-    () =>
-      highlightOnPress(
-        [stacked ? styles.shortRowStacked : styles.shortRow, { borderTopColor: colors.divider }],
-        colors.rowPressed
-      ),
+    () => [stacked ? styles.shortRowStacked : styles.shortRow, { borderTopColor: colors.divider }],
     [stacked, colors]
   );
+  const emptyRowStyle = useMemo(() => [styles.emptyRow, { borderTopColor: colors.divider }], [colors]);
 
-  const emptyRowStyle = useMemo(
-    () => highlightOnPress([styles.emptyRow, { borderTopColor: colors.divider }], colors.rowPressed),
-    [colors]
-  );
-
-  const headerStyle = useMemo(
-    () => highlightOnPress(stacked ? styles.headerStacked : styles.header, colors.rowPressed),
-    [stacked, colors]
-  );
+  const headerHighlight = useRowHighlight(stacked ? styles.headerStacked : styles.header, colors.rowPressed, handlePress);
+  const emptyRowHighlight = useRowHighlight(emptyRowStyle, colors.rowPressed, handlePress);
+  const shortRowHighlight = useRowHighlight(shortRowStyle, colors.rowPressed, handleMoveBill);
 
   const cardStyle = useMemo(
     () =>
@@ -122,8 +114,7 @@ export const PaycheckCard = memo(function PaycheckCard({
   return (
     <AppCard style={cardStyle}>
       <Pressable
-        style={headerStyle}
-        onPress={handlePress}
+        {...headerHighlight}
         accessibilityRole="button"
         accessibilityState={accessibilityState}
         accessibilityHint={t("paychecks.opensPaycheck")}
@@ -177,15 +168,14 @@ export const PaycheckCard = memo(function PaycheckCard({
           />
         ))
       ) : (
-        <Pressable style={emptyRowStyle} onPress={handlePress}>
+        <Pressable {...emptyRowHighlight}>
           <AppText variant="meta" color="textMuted">{t("paychecks.noBillsYet")}</AppText>
         </Pressable>
       )}
       {canMoveBill ? (
         <AppFormSection>
           <Pressable
-            style={shortRowStyle}
-            onPress={handleMoveBill}
+            {...shortRowHighlight}
             accessibilityRole="button"
             accessibilityLabel={t("paychecks.moveBill")}
           >

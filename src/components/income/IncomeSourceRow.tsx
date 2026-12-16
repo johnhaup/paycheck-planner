@@ -4,6 +4,7 @@ import { Pressable } from "react-native-gesture-handler";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
 import { useColors } from "@/hooks/useColors";
+import { useRowHighlight } from "@/hooks/useRowHighlight";
 import { useGroupedRowStyles } from "@/hooks/useGroupedRowStyles";
 import { useMoneyFormat } from "@/hooks/useMoneyFormat";
 import { useT } from "@/hooks/useLocale";
@@ -13,7 +14,6 @@ import { AppSwipeActions, type SwipeAction } from "@/components/AppSwipeActions"
 import { AppWordWrapText } from "@/components/AppWordWrapText";
 import { describePaySchedule } from "@/utils/payDates";
 import type { IncomeSource } from "@/types";
-import { highlightOnPress } from "@/constants/press";
 
 /** A pay amount too long for the row's width shrinks this far instead of breaking mid-number */
 const AMOUNT_MIN_FONT_SCALE = 0.5;
@@ -54,16 +54,17 @@ export function IncomeSourceRow({ source, tintIndex, isFirst, isLast, onEdit, on
   );
 
   const rowStyle = useMemo(
-    () => highlightOnPress(stacked ? [groupedStyles.row, styles.rowStacked] : groupedStyles.row, colors.rowPressed),
-    [stacked, groupedStyles, colors]
+    () => (stacked ? [groupedStyles.row, styles.rowStacked] : groupedStyles.row),
+    [stacked, groupedStyles]
   );
+  const rowHighlight = useRowHighlight(rowStyle, colors.rowPressed, handlePress);
 
   return (
     <AppSwipeActions
       endAction={deleteAction}
       style={groupedStyles.container}
     >
-      <Pressable style={rowStyle} onPress={handlePress}>
+      <Pressable {...rowHighlight}>
         <AppLetterTile label={source.name} tintIndex={tintIndex} size={44} />
         <View style={stacked ? styles.textStacked : styles.text}>
           {stacked ? (
