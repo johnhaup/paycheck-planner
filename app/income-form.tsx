@@ -12,6 +12,7 @@ import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
 import { AppInput } from "@/components/AppInput";
 import { AppButton } from "@/components/AppButton";
+import { KeyboardBackdrop } from "@/components/KeyboardBackdrop";
 import { AppChip } from "@/components/AppChip";
 import { AppDatePicker } from "@/components/AppDatePicker";
 import { AppToggle } from "@/components/AppToggle";
@@ -33,6 +34,7 @@ export default function IncomeFormScreen() {
   return (
     <SafeAreaProvider>
       <IncomeForm />
+      <KeyboardBackdrop />
     </SafeAreaProvider>
   );
 }
