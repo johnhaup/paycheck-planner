@@ -12,6 +12,7 @@ import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
 import { AppInput } from "@/components/AppInput";
 import { AppButton } from "@/components/AppButton";
+import { KeyboardBackdrop } from "@/components/KeyboardBackdrop";
 import { AppChip } from "@/components/AppChip";
 import { AppFormSection } from "@/components/AppFormSection";
 import { AppColumns } from "@/components/AppColumns";
@@ -49,6 +50,7 @@ export default function ExpenseFormScreen() {
   return (
     <SafeAreaProvider>
       <ExpenseForm />
+      <KeyboardBackdrop />
     </SafeAreaProvider>
   );
 }
