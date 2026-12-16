@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { I18nManager, Platform } from "react-native";
+import { useEffect, useMemo, useState } from "react";
+import { I18nManager, Keyboard, Platform } from "react-native";
 import { NativeTabs } from "expo-router/native-tabs";
 import { useSafeAreaFrame } from "react-native-safe-area-context";
 import { isRegularWidth } from "@/constants/layout";
@@ -22,6 +22,18 @@ export default function TabsLayout() {
   // There the tabs move into iOS's sidebar, which overlays the first column only. Everywhere else
   // they stay a tab bar: folded and on its side iOS puts it in the control column, and a sidebar
   // on its side would dock and squeeze both columns.
+  // iOS 27's keyboard is translucent and the native tab bar sits above any JS view, so a backdrop
+  // cannot cover it (paycheck-planner-397): the bar hides while the keyboard is up.
+  const [keyboardUp, setKeyboardUp] = useState(false);
+  useEffect(() => {
+    if (Platform.OS !== "ios") return;
+    const show = Keyboard.addListener("keyboardWillShow", () => setKeyboardUp(true));
+    const hide = Keyboard.addListener("keyboardWillHide", () => setKeyboardUp(false));
+    return () => {
+      show.remove();
+      hide.remove();
+    };
+  }, []);
   const tabPlacement = isRegularWidth(width) && height > width ? "sidebar" : "tabBar";
 
   // iOS 26 Liquid Glass derives its look from the content behind it, so only the
@@ -45,7 +57,7 @@ export default function TabsLayout() {
   );
 
   return (
-    <NativeTabs {...tabBarProps} preferredPlacement={tabPlacement} disableTransparentOnScrollEdge unstable_nativeProps={NATIVE_PROPS}>
+    <NativeTabs {...tabBarProps} hidden={keyboardUp} preferredPlacement={tabPlacement} disableTransparentOnScrollEdge unstable_nativeProps={NATIVE_PROPS}>
       <NativeTabs.Trigger name="(paychecks)">
         <NativeTabs.Trigger.Label>{t("tabs.paychecks")}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={PAYCHECKS_SF} md="account_balance_wallet" />
