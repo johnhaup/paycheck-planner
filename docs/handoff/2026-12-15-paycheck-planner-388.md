@@ -25,7 +25,10 @@ with ffmpeg:
   row open with no sheet. A tap on Car Payment lit it before the Expense sheet opened.
 - Income: drag on Mesa Health and a left swipe on it, no lit frame. A tap on Brightline (light) lit it before
   the Income source sheet opened.
-- `bunx tsc --noEmit`, `bun run lint` clean. Maestro `income`, `expenses`, `paychecks` on Metro: see PR.
+- `bunx tsc --noEmit`, `bun run lint` clean. Maestro on Metro: `income` passed; `expenses` passed on the 4th
+  run (earlier runs failed at form steps: Yearly tap, a row label read mid-update), and so did `main` in 1 of 2;
+  `paychecks` fails at the same step ("30", keystrokes dropped while typing Haircut) on this branch and on `main`.
+  Flaky on the shared dev build, not this change; the Release gate is the judge.
 
 **Pitfall.** In Maestro, tapping a row at 50% x on Expenses hits the payment-link icon (hitSlop) of rows
 that have one, and opens the in-app browser, not the edit sheet. Tap rows at about 25% x.
