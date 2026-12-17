@@ -336,6 +336,7 @@
     "contactSupport": "Contact met support",
     "supportSubject": "Paycheck Planner-support",
     "share": "Deel Paycheck Planner",
+    "showTipsAgain": "Tips opnieuw tonen",
     "showWhatsNew": "Toon wat er nieuw is na updates",
     "about": "Over",
     "privacy": "Privacybeleid",
@@ -458,5 +459,24 @@
   "whatsNew": {
     "title": "Wat is er nieuw",
     "details": "Details"
+  },
+  "tour": {
+    "next": "Volgende",
+    "skip": "Overslaan",
+    "stepCount": "%{current} van %{total}",
+    "paychecks": {
+      "amount": "Wat er deze maand over is nadat alle rekeningen betaald zijn.",
+      "card": "Elk salaris toont de rekeningen die het dekt en wat ervan over is.",
+      "cardNoBills": "Elk salaris krijgt een kaart. Je rekeningen verschijnen hier zodra je ze toevoegt.",
+      "chart": "Elke balk is een maand. Tik erop om erheen te gaan.",
+      "tabs": "Voeg wat je verdient toe bij %{income} en je rekeningen bij %{expenses}.",
+      "settings": "Herinneringen, synchronisatie en back-up vind je in %{settings}."
+    },
+    "settings": {
+      "notifications": "Krijg een herinnering op betaaldag en voor rekeningen die nog open staan.",
+      "appearance": "Wissel tussen licht en donker en verberg centen voor ronde bedragen.",
+      "sync": "Synchronisatie houdt je budget gelijk op al je apparaten.",
+      "data": "Maak een back-up van je budget in een bestand, zet het terug of exporteer je rekeningen als spreadsheet."
+    }
   }
 }

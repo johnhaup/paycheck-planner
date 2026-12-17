@@ -10,6 +10,7 @@ name: catalog-seed
     clearState: true
     arguments:
       "--initialUrl": ${METRO_URL}
+      "-skipTips": true
       "-EXDevMenuShowsAtLaunch": "NO"
       "-EXDevMenuShowFloatingActionButton": "NO"
       "-EXDevMenuIsOnboardingFinished": "YES"

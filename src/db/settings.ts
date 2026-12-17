@@ -32,6 +32,11 @@ export const SETTINGS_STORES = {
     legacyKey: "paycheck-planner-pro",
     fields: { isPro: "pro" },
   },
+  // The spotlight tours (#260). Never in AsyncStorage: the legacy import finds nothing under this key.
+  tour: {
+    legacyKey: "paycheck-planner-tour",
+    fields: { paychecksSeen: "tour.paychecksSeen", settingsSeen: "tour.settingsSeen" },
+  },
 } as const satisfies Record<string, { legacyKey: string; fields: Record<string, string> }>;
 
 /** This device's last seen app version, for What's New. Never synced. */

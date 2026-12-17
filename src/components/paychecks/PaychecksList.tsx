@@ -1,6 +1,7 @@
 import { type ComponentRef, type RefObject, useCallback, useMemo } from "react";
-import { FlatList, StyleSheet, type StyleProp, type View, type ViewStyle } from "react-native";
+import { FlatList, StyleSheet, View, type StyleProp, type ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
+import { useTourTarget } from "@johnhaup/app-kit/tour";
 import { useT } from "@/hooks/useLocale";
 import { useProGate } from "@/hooks/useProGate";
 import { LARGE_TITLE_LIST } from "@/constants/direction";
@@ -55,6 +56,8 @@ export function PaychecksList({
   const t = useT();
   const { isPro, openPaywall } = useProGate();
   const { list, scrollHandler, handleScrollToTop, handleListLayout, handleContentSizeChange } = scroll;
+  // The Paychecks tour lights the first card
+  const { ref: firstCardRef, onLayout: onFirstCardLayout } = useTourTarget("paychecksCard");
 
   // Each month's title scrolls with its first card
   const renderItem = useCallback(
@@ -67,10 +70,17 @@ export function PaychecksList({
             trailing={String(item.month.paychecks.length)}
           />
         ) : null}
-        {renderPaycheck({ item: item.paycheck })}
+        {/* The same tree in every row, so a row that becomes the first keeps its card; the others flatten away */}
+        <View
+          ref={index === 0 ? firstCardRef : undefined}
+          onLayout={index === 0 ? onFirstCardLayout : undefined}
+          collapsable={index === 0 ? false : undefined}
+        >
+          {renderPaycheck({ item: item.paycheck })}
+        </View>
       </>
     ),
-    [renderPaycheck, showEarlierMonths, openPaywall, t]
+    [renderPaycheck, showEarlierMonths, openPaywall, t, firstCardRef, onFirstCardLayout]
   );
 
   const cellLayouts = useMemo(

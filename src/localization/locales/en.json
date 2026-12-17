@@ -340,6 +340,7 @@
     "contactSupport": "Contact support",
     "supportSubject": "Paycheck Planner support",
     "share": "Share Paycheck Planner",
+    "showTipsAgain": "Show tips again",
     "showWhatsNew": "Show What's New after updates",
     "about": "About",
     "privacy": "Privacy policy",
@@ -462,5 +463,24 @@
   "whatsNew": {
     "title": "What's New",
     "details": "Details"
+  },
+  "tour": {
+    "next": "Next",
+    "skip": "Skip",
+    "stepCount": "%{current} of %{total}",
+    "paychecks": {
+      "amount": "What is left this month after every bill is paid.",
+      "card": "Each paycheck lists the bills it covers and what is left of it.",
+      "cardNoBills": "Every paycheck gets a card. Your bills appear here once you add them.",
+      "chart": "Each bar is a month. Tap one to jump to it.",
+      "tabs": "Add what you earn under %{income} and your bills under %{expenses}.",
+      "settings": "Reminders, sync and backup are in %{settings}."
+    },
+    "settings": {
+      "notifications": "Get a reminder on payday and for bills that are still unpaid.",
+      "appearance": "Switch between light and dark, and hide cents for rounder amounts.",
+      "sync": "Sync keeps your budget the same on all your devices.",
+      "data": "Back up your budget to a file, restore it, or export your bills as a spreadsheet."
+    }
   }
 }

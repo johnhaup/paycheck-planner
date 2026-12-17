@@ -7,6 +7,7 @@ appId: com.johnhaup.paycheckplanner
     stopApp: true
     arguments:
       "--initialUrl": ${METRO_URL}
+      "-skipTips": true
       "-EXDevMenuShowsAtLaunch": "NO"
       "-EXDevMenuShowFloatingActionButton": "NO"
       "-EXDevMenuIsOnboardingFinished": "YES"

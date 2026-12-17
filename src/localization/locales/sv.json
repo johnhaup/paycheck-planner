@@ -337,6 +337,7 @@
     "contactSupport": "Kontakta support",
     "supportSubject": "Paycheck Planner-support",
     "share": "Dela Paycheck Planner",
+    "showTipsAgain": "Visa tips igen",
     "showWhatsNew": "Visa nyheter efter uppdateringar",
     "about": "Om",
     "privacy": "Integritetspolicy",
@@ -459,5 +460,24 @@
   "whatsNew": {
     "title": "Nyheter",
     "details": "Detaljer"
+  },
+  "tour": {
+    "next": "Nästa",
+    "skip": "Hoppa över",
+    "stepCount": "%{current} av %{total}",
+    "paychecks": {
+      "amount": "Det som blir kvar den här månaden när alla räkningar är betalda.",
+      "card": "Varje lön visar räkningarna den täcker och vad som blir kvar av den.",
+      "cardNoBills": "Varje lön får ett kort. Dina räkningar visas här när du lägger till dem.",
+      "chart": "Varje stapel är en månad. Tryck på en för att gå dit.",
+      "tabs": "Lägg till det du tjänar under %{income} och dina räkningar under %{expenses}.",
+      "settings": "Påminnelser, synkronisering och säkerhetskopia finns i %{settings}."
+    },
+    "settings": {
+      "notifications": "Få en påminnelse på lönedagen och för räkningar som inte är betalda.",
+      "appearance": "Växla mellan ljust och mörkt, och dölj ören för jämnare belopp.",
+      "sync": "Synkronisering håller budgeten likadan på alla dina enheter.",
+      "data": "Säkerhetskopiera budgeten till en fil, återställ den eller exportera räkningarna som kalkylark."
+    }
   }
 }

@@ -15,6 +15,7 @@ env:
     clearState: true
     arguments:
       "--initialUrl": ${METRO_URL}
+      "-skipTips": true
       "-EXDevMenuShowsAtLaunch": "NO"
       "-EXDevMenuShowFloatingActionButton": "NO"
       "-EXDevMenuIsOnboardingFinished": "YES"
@@ -25,6 +26,10 @@ env:
 - extendedWaitUntil:
     visible: ".* · left over"
     timeout: 10000
+- runFlow:
+    when:
+      platform: Android
+    file: ../steps/skip-tour.yaml
 - assertVisible: ".* in · .* assigned"
 - assertVisible: ".* paychecks"
 # The cards themselves, not just the header: on Android the list once came up empty under the pinned
@@ -432,6 +437,7 @@ env:
           stopApp: true
           arguments:
             "--initialUrl": ${METRO_URL}
+            "-skipTips": true
             "-EXDevMenuShowsAtLaunch": "NO"
             "-EXDevMenuShowFloatingActionButton": "NO"
             "-EXDevMenuIsOnboardingFinished": "YES"
@@ -455,6 +461,7 @@ env:
           stopApp: true
           arguments:
             "--initialUrl": ${METRO_URL}
+            "-skipTips": true
             "-EXDevMenuShowsAtLaunch": "NO"
             "-EXDevMenuShowFloatingActionButton": "NO"
             "-EXDevMenuIsOnboardingFinished": "YES"

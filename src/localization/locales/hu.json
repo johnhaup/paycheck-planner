@@ -337,6 +337,7 @@
     "contactSupport": "Kapcsolat az ügyfélszolgálattal",
     "supportSubject": "Paycheck Planner ügyfélszolgálat",
     "share": "Paycheck Planner megosztása",
+    "showTipsAgain": "Tippek újbóli megjelenítése",
     "showWhatsNew": "Újdonságok megjelenítése frissítés után",
     "about": "Névjegy",
     "privacy": "Adatvédelmi irányelvek",
@@ -459,5 +460,24 @@
   "whatsNew": {
     "title": "Újdonságok",
     "details": "Részletek"
+  },
+  "tour": {
+    "next": "Tovább",
+    "skip": "Kihagyás",
+    "stepCount": "%{current}/%{total}",
+    "paychecks": {
+      "amount": "Ennyi marad ebben a hónapban, ha minden számlát kifizettél.",
+      "card": "Minden fizetés mutatja, mely számlákat fedezi, és mennyi marad belőle.",
+      "cardNoBills": "Minden fizetésnek saját kártyája van. A számlák itt jelennek meg, ha hozzáadod őket.",
+      "chart": "Minden oszlop egy hónap. Koppints rá, hogy odaugorj.",
+      "tabs": "A keresetedet a %{income}, a számláidat a %{expenses} lapon add hozzá.",
+      "settings": "Az emlékeztetők, a szinkronizálás és a mentés a %{settings} között van."
+    },
+    "settings": {
+      "notifications": "Kapj emlékeztetőt fizetésnapon és a még ki nem fizetett számlákról.",
+      "appearance": "Válts világos és sötét között, és rejtsd el a filléreket a kerek összegekért.",
+      "sync": "A szinkronizálás minden eszközödön ugyanazon tartja a költségvetést.",
+      "data": "Mentsd a költségvetést fájlba, állítsd vissza, vagy exportáld a számlákat táblázatként."
+    }
   }
 }

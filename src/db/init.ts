@@ -7,19 +7,26 @@ import { importLegacyStore } from "@/db/legacyImport";
 import { migrate } from "@/db/migrations";
 import { readSettings, SETTINGS_STORES, storeSettings, writeSetting, type SettingsStoreName } from "@/db/settings";
 import { SYNC_CONFIG } from "@/db/sync";
-import { useProStore } from "@/services/pro";
+import { hasLaunchFlag } from "@/services/launchArguments";
+import { IS_STORE_DEMO, useProStore } from "@/services/pro";
 import { checkWhatsNew } from "@/services/whatsNew";
 import { useStore } from "@/store";
 import { syncLayoutDirection, useLocaleStore } from "@/stores/localeStore";
 import { useNotificationStore } from "@/stores/notificationStore";
 import { useThemeStore } from "@/stores/themeStore";
+import { useTourStore } from "@/stores/tourStore";
+import { initialTourSeen } from "@/utils/tour";
 
 const SETTINGS_STORE_APIS: Record<SettingsStoreName, StoreApi<object>> = {
   theme: useThemeStore,
   notifications: useNotificationStore,
   locale: useLocaleStore,
   pro: useProStore,
+  tour: useTourStore,
 };
+
+/** Launched with it (the Maestro flows, the screen catalog, the store screenshots) neither tour runs */
+const SKIP_TIPS = IS_STORE_DEMO || hasLaunchFlag("skipTips");
 
 let unsubscribers: (() => void)[] = [];
 /** True while the stores are filled from the database, so the fill is not written back and re-stamped. */
@@ -45,6 +52,7 @@ export async function initDatabase(db: SQLiteDatabase) {
 
   loadStores(db);
   guarded(() => checkWhatsNew(db));
+  guarded(() => decideTours(db));
 
   unsubscribers.forEach((unsubscribe) => unsubscribe());
   unsubscribers = [
@@ -81,4 +89,18 @@ export function loadStores(db: SQLiteDatabase) {
   } finally {
     loading = false;
   }
+}
+
+/**
+ * The first launch with no tour rows decides them from what is on the device now: an income source means
+ * the app was in use before the tours existed. Both rows are written, false too, so the next launch is not
+ * taken for an update. Erase all data leaves them alone.
+ */
+function decideTours(db: SQLiteDatabase) {
+  const { fields } = SETTINGS_STORES.tour;
+  if (!SKIP_TIPS && fields.paychecksSeen in readSettings(db)) return;
+  const seen = initialTourSeen(useStore.getState().incomeSources.length > 0, SKIP_TIPS);
+  writeSetting(db, fields.paychecksSeen, seen.paychecksSeen);
+  writeSetting(db, fields.settingsSeen, seen.settingsSeen);
+  useTourStore.setState(seen);
 }

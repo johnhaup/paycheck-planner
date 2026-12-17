@@ -10,6 +10,7 @@ name: fold-1-unfolded
     clearState: true
     arguments:
       "--initialUrl": ${METRO_URL}
+      "-skipTips": true
       "-EXDevMenuShowsAtLaunch": "NO"
       "-EXDevMenuShowFloatingActionButton": "NO"
       "-EXDevMenuIsOnboardingFinished": "YES"

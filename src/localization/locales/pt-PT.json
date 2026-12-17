@@ -336,6 +336,7 @@
     "contactSupport": "Contactar o suporte",
     "supportSubject": "Suporte do Paycheck Planner",
     "share": "Partilhar o Paycheck Planner",
+    "showTipsAgain": "Mostrar dicas novamente",
     "showWhatsNew": "Mostrar novidades após atualizações",
     "about": "Acerca de",
     "privacy": "Política de privacidade",
@@ -458,5 +459,24 @@
   "whatsNew": {
     "title": "Novidades",
     "details": "Detalhes"
+  },
+  "tour": {
+    "next": "Seguinte",
+    "skip": "Saltar",
+    "stepCount": "%{current} de %{total}",
+    "paychecks": {
+      "amount": "O que sobra este mês depois de pagas todas as contas.",
+      "card": "Cada ordenado mostra as contas que cobre e o que sobra dele.",
+      "cardNoBills": "Cada ordenado tem um cartão. As suas contas aparecem aqui quando as adicionar.",
+      "chart": "Cada barra é um mês. Toque numa para ir até ele.",
+      "tabs": "Adicione o que ganha em %{income} e as suas contas em %{expenses}.",
+      "settings": "Os lembretes, a sincronização e a cópia de segurança estão em %{settings}."
+    },
+    "settings": {
+      "notifications": "Receba um lembrete no dia do ordenado e para contas ainda por pagar.",
+      "appearance": "Alterne entre claro e escuro e oculte os cêntimos para valores redondos.",
+      "sync": "A sincronização mantém o seu orçamento igual em todos os seus dispositivos.",
+      "data": "Guarde uma cópia do orçamento num ficheiro, restaure-a ou exporte as contas como folha de cálculo."
+    }
   }
 }

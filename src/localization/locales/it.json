@@ -337,6 +337,7 @@
     "contactSupport": "Contatta l'assistenza",
     "supportSubject": "Assistenza Paycheck Planner",
     "share": "Condividi Paycheck Planner",
+    "showTipsAgain": "Mostra di nuovo i suggerimenti",
     "showWhatsNew": "Mostra le novità dopo gli aggiornamenti",
     "about": "Informazioni",
     "privacy": "Informativa sulla privacy",
@@ -459,5 +460,24 @@
   "whatsNew": {
     "title": "Novità",
     "details": "Dettagli"
+  },
+  "tour": {
+    "next": "Avanti",
+    "skip": "Salta",
+    "stepCount": "%{current} di %{total}",
+    "paychecks": {
+      "amount": "Quello che resta questo mese dopo aver pagato tutte le bollette.",
+      "card": "Ogni stipendio mostra le bollette che copre e quanto ne resta.",
+      "cardNoBills": "Ogni stipendio ha una scheda. Le bollette compariranno qui quando le aggiungi.",
+      "chart": "Ogni barra è un mese. Toccane una per andarci.",
+      "tabs": "Aggiungi quello che guadagni in %{income} e le bollette in %{expenses}.",
+      "settings": "Promemoria, sincronizzazione e backup sono in %{settings}."
+    },
+    "settings": {
+      "notifications": "Ricevi un promemoria il giorno di paga e per le bollette ancora da pagare.",
+      "appearance": "Passa da chiaro a scuro e nascondi i centesimi per importi arrotondati.",
+      "sync": "La sincronizzazione mantiene il budget uguale su tutti i tuoi dispositivi.",
+      "data": "Salva il budget in un file, ripristinalo o esporta le bollette come foglio di calcolo."
+    }
   }
 }

@@ -1,7 +1,8 @@
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Platform, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { useRouter } from "expo-router";
+import { useIsFocused, useNavigation, useRouter } from "expo-router";
+import { Tour, useTourTarget, type TourStep } from "@johnhaup/app-kit/tour";
 import { useSQLiteContext } from "expo-sqlite";
 import { toast } from "sonner-native";
 import { useStore } from "@/store";
@@ -9,13 +10,16 @@ import { stampBudget } from "@/db/budget";
 import { restoreProPurchases } from "@/services/pro";
 import { useGutters } from "@/hooks/useGutters";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { useSafeAreaFrame } from "react-native-safe-area-context";
 import { useColors } from "@/hooks/useColors";
 import { LayoutAnimationConfig } from "react-native-reanimated";
 import { AppFormSection } from "@/components/AppFormSection";
 import { AppColumns } from "@/components/AppColumns";
 import { useLocale, useT } from "@/hooks/useLocale";
 import { useThemeStore, ThemeMode } from "@/stores/themeStore";
+import { useTourStore } from "@/stores/tourStore";
+import { useTourLabels } from "@/hooks/useTourConfig";
+import { useColumns } from "@/hooks/useColumns";
 import { useLocaleStore, SYSTEM } from "@/stores/localeStore";
 import { REMINDER_OFFSETS, useNotificationStore, type ReminderOffset } from "@/stores/notificationStore";
 import { LANGUAGES } from "@/localization/languages";
@@ -50,16 +54,7 @@ import { toastError } from "@/utils/toastError";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 import { hapticSuccess, hapticWarning } from "@/utils/haptics";
 
-// A modal reads its own safe area: iPhone Duo centres it clear of the status column when unfolded
 export default function SettingsScreen() {
-  return (
-    <SafeAreaProvider>
-      <SettingsContent />
-    </SafeAreaProvider>
-  );
-}
-
-function SettingsContent() {
   const router = useRouter();
   const db = useSQLiteContext();
   const colors = useColors();
@@ -95,6 +90,24 @@ function SettingsContent() {
   // Reminders and CSV export are Pro; a reminder already switched on keeps working and can be turned off
   const { isPro, locked, gate, openPaywall } = useProGate();
   const { denied: notificationsDenied, refresh: refreshNotificationsDenied } = useNotificationsDenied();
+
+  // The Settings tour (#260), the first time Settings opens. It waits until the modal is fully up, or the
+  // card would show on the sliding sheet; the root stack's "settings" route emits transitionEnd.
+  const settingsSeen = useTourStore((s) => s.settingsSeen);
+  const finishSettings = useTourStore((s) => s.finishSettings);
+  const resetTours = useTourStore((s) => s.resetTours);
+  const isFocused = useIsFocused();
+  const navigation = useNavigation();
+  const [presented, setPresented] = useState(false);
+  // Show tips again closes Settings: its own tour must not start in the closing sheet
+  const [leaving, setLeaving] = useState(false);
+  const tourLabels = useTourLabels();
+  const notificationsTarget = useTourTarget("settingsNotifications");
+  const appearanceTarget = useTourTarget("settingsAppearance");
+  const syncTarget = useTourTarget("settingsSync");
+  const dataTarget = useTourTarget("settingsData");
+  const columns = useColumns();
+  const { width: frameWidth } = useSafeAreaFrame();
 
   const handleOpenLanguage = useCallback(() => {
     router.push("/language");
@@ -215,6 +228,13 @@ function SettingsContent() {
     }
   }, [t]);
 
+  const handleShowTips = useCallback(() => {
+    hapticSuccess();
+    setLeaving(true);
+    resetTours();
+    router.back();
+  }, [resetTours, router]);
+
   const handlePrivacy = useCallback(() => openWebPage(PRIVACY_URL), []);
   const handleTerms = useCallback(() => openWebPage(TERMS_URL), []);
 
@@ -271,6 +291,25 @@ function SettingsContent() {
 
   const reminderTime = useMemo(() => new Date(2000, 0, 1, hour, minute), [hour, minute]);
 
+  // In screen order, so the light only moves down
+  const tourSteps = useMemo<TourStep[]>(
+    () => [
+      { target: "settingsNotifications", body: t("tour.settings.notifications") },
+      { target: "settingsAppearance", body: t("tour.settings.appearance") },
+      { target: "settingsSync", body: t("tour.settings.sync") },
+      { target: "settingsData", body: t("tour.settings.data") },
+    ],
+    [t]
+  );
+
+  useEffect(
+    () =>
+      navigation.getParent()?.addListener("transitionEnd" as never, (e: { data?: { closing?: boolean } }) => {
+        if (!e.data?.closing) setPresented(true);
+      }),
+    [navigation]
+  );
+
   const containerStyle = useMemo(() => ({ backgroundColor: colors.modalBackground }), [colors]);
 
   return (
@@ -291,6 +330,7 @@ function SettingsContent() {
                 onPress={openPaywall}
               />
 
+              <View {...notificationsTarget}>
               <AppSectionHeader title={t("settings.notifications")} />
               <SettingsToggleRow
                 label={t("settings.paydayReminder")}
@@ -326,6 +366,7 @@ function SettingsContent() {
                   pro={locked && !unpaidEnabled}
                 />
               </AppFormSection>
+              </View>
               {remindersEnabled || unpaidEnabled ? (
                 <AppFormSection>
                   <AppText variant="section" style={styles.label}>{t("settings.remindTime")}</AppText>
@@ -351,14 +392,16 @@ function SettingsContent() {
                 />
                 <SettingsLinkRow label={t("settings.currency")} value={currencyValue} onPress={handleOpenCurrency} />
 
-                <AppSectionHeader title={t("settings.appearance")} />
-                <AppSegmentedControl options={themeOptions} value={themeMode} onChange={setThemeMode} />
-                <SettingsToggleRow
-                  label={t("settings.hideCents")}
-                  hint={t("settings.hideCentsHint")}
-                  value={hideCents}
-                  onValueChange={setHideCents}
-                />
+                <View {...appearanceTarget}>
+                  <AppSectionHeader title={t("settings.appearance")} />
+                  <AppSegmentedControl options={themeOptions} value={themeMode} onChange={setThemeMode} />
+                  <SettingsToggleRow
+                    label={t("settings.hideCents")}
+                    hint={t("settings.hideCentsHint")}
+                    value={hideCents}
+                    onValueChange={setHideCents}
+                  />
+                </View>
                 <SettingsLinkRow label={t("settings.language")} value={languageValue} onPress={handleOpenLanguage} />
               </AppFormSection>
             </>
@@ -366,10 +409,14 @@ function SettingsContent() {
           second={
             <AppFormSection>
               <AppSectionHeader title={t("settings.data.title")} />
-              <SettingsSyncSection />
-              <SettingsLinkRow label={t("settings.data.backup")} onPress={handleBackup} />
-              <SettingsLinkRow label={t("settings.data.restore")} onPress={handleRestore} />
-              <SettingsLinkRow label={t("settings.data.exportCsv")} onPress={handleExportCsv} pro={locked} />
+              <View {...syncTarget}>
+                <SettingsSyncSection />
+              </View>
+              <View {...dataTarget}>
+                <SettingsLinkRow label={t("settings.data.backup")} onPress={handleBackup} />
+                <SettingsLinkRow label={t("settings.data.restore")} onPress={handleRestore} />
+                <SettingsLinkRow label={t("settings.data.exportCsv")} onPress={handleExportCsv} pro={locked} />
+              </View>
               <SettingsLinkRow label={t("settings.data.erase")} destructive onPress={handleErase} />
               <AppText variant="caption" style={styles.hint}>
                 {t("settings.data.hint")}
@@ -380,6 +427,7 @@ function SettingsContent() {
               <SettingsLinkRow label={t("featureRequest.title")} onPress={handleRequestFeature} />
               <SettingsLinkRow label={t("settings.rate")} onPress={openReviewPage} />
               <SettingsLinkRow label={t("settings.share")} onPress={shareApp} />
+              <SettingsLinkRow label={t("settings.showTipsAgain")} onPress={handleShowTips} />
               <SettingsToggleRow label={t("settings.showWhatsNew")} value={showWhatsNew} onValueChange={setShowWhatsNew} />
 
               <AppSectionHeader title={t("settings.about")} />
@@ -397,6 +445,17 @@ function SettingsContent() {
           }
         />
       </LayoutAnimationConfig>
+      <Tour
+        id="settings"
+        steps={tourSteps}
+        labels={tourLabels}
+        seen={settingsSeen}
+        enabled={presented && isFocused && !leaving}
+        onFinish={finishSettings}
+        scrollRef={scrollRef}
+        // Two columns: the card keeps to one side of the fold
+        avoidX={columns ? frameWidth / 2 : undefined}
+      />
     </ScrollView>
   );
 }

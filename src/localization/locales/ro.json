@@ -338,6 +338,7 @@
     "contactSupport": "Contactează asistența",
     "supportSubject": "Asistență Paycheck Planner",
     "share": "Distribuie Paycheck Planner",
+    "showTipsAgain": "Arată din nou sfaturile",
     "showWhatsNew": "Arată noutățile după actualizări",
     "about": "Despre",
     "privacy": "Politica de confidențialitate",
@@ -461,5 +462,24 @@
   "whatsNew": {
     "title": "Noutăți",
     "details": "Detalii"
+  },
+  "tour": {
+    "next": "Înainte",
+    "skip": "Omite",
+    "stepCount": "%{current} din %{total}",
+    "paychecks": {
+      "amount": "Ce rămâne luna aceasta după ce plătești toate facturile.",
+      "card": "Fiecare salariu arată facturile pe care le acoperă și cât rămâne din el.",
+      "cardNoBills": "Fiecare salariu are un card. Facturile vor apărea aici după ce le adaugi.",
+      "chart": "Fiecare bară este o lună. Atinge una ca să mergi la ea.",
+      "tabs": "Adaugă ce câștigi în %{income} și facturile în %{expenses}.",
+      "settings": "Mementourile, sincronizarea și backupul sunt în %{settings}."
+    },
+    "settings": {
+      "notifications": "Primește un memento în ziua de salariu și pentru facturile încă neplătite.",
+      "appearance": "Comută între luminos și întunecat și ascunde banii pentru sume rotunde.",
+      "sync": "Sincronizarea păstrează bugetul la fel pe toate dispozitivele tale.",
+      "data": "Salvează bugetul într-un fișier, restaurează-l sau exportă facturile ca foaie de calcul."
+    }
   }
 }

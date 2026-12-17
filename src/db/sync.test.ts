@@ -57,6 +57,8 @@ test("Pro and the other device settings never sync; budget settings do", () => {
   writeSetting(db, "pro", true);
   writeSetting(db, "language", "ar");
   writeSetting(db, "reminders.enabled", true);
+  writeSetting(db, "tour.paychecksSeen", true);
+  writeSetting(db, "tour.settingsSeen", true);
   expect(dirty()).toEqual([]);
   writeSetting(db, "currency", "EUR");
   writeSetting(db, "pro", false);

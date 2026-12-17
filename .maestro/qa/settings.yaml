@@ -10,6 +10,7 @@ name: settings
     clearState: true
     arguments:
       "--initialUrl": ${METRO_URL}
+      "-skipTips": true
       "-EXDevMenuShowsAtLaunch": "NO"
       "-EXDevMenuShowFloatingActionButton": "NO"
       "-EXDevMenuIsOnboardingFinished": "YES"
@@ -20,12 +21,20 @@ name: settings
 - extendedWaitUntil:
     visible: ".* paychecks"
     timeout: 10000
+- runFlow:
+    when:
+      platform: Android
+    file: ../steps/skip-tour.yaml
 - tapOn: "Settings"
 # Wait on the first row: Hide cents is near the bottom of the first screen and under
 # the navigation bar with larger text (#364); it is scrolled to below.
 - extendedWaitUntil:
     visible: "Paycheck Planner Pro, One-time purchase.*"
     timeout: 10000
+- runFlow:
+    when:
+      platform: Android
+    file: ../steps/skip-tour.yaml
 - scrollUntilVisible:
     element: "Hide cents"
     direction: DOWN
@@ -346,6 +355,7 @@ name: settings
           stopApp: true
           arguments:
             "--initialUrl": ${METRO_URL}
+            "-skipTips": true
             "-EXDevMenuShowsAtLaunch": "NO"
             "-EXDevMenuShowFloatingActionButton": "NO"
             "-EXDevMenuIsOnboardingFinished": "YES"
@@ -389,6 +399,7 @@ name: settings
           stopApp: true
           arguments:
             "--initialUrl": ${METRO_URL}
+            "-skipTips": true
             "-EXDevMenuShowsAtLaunch": "NO"
             "-EXDevMenuShowFloatingActionButton": "NO"
             "-EXDevMenuIsOnboardingFinished": "YES"

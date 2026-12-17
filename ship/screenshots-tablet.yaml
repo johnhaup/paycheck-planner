@@ -29,6 +29,7 @@ env:
     clearState: true
     arguments:
       "--initialUrl": ${METRO_URL}
+      "-skipTips": true
 # Android drops a link that arrives before the first screen is up
 - extendedWaitUntil:
     visible: ${T_TRY_SAMPLE}

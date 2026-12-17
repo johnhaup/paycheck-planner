@@ -335,6 +335,7 @@
     "contactSupport": "联系支持",
     "supportSubject": "Paycheck Planner 支持",
     "share": "分享 Paycheck Planner",
+    "showTipsAgain": "再次显示提示",
     "showWhatsNew": "更新后显示新功能",
     "about": "关于",
     "privacy": "隐私政策",
@@ -456,5 +457,24 @@
   "whatsNew": {
     "title": "新功能",
     "details": "详细信息"
+  },
+  "tour": {
+    "next": "下一步",
+    "skip": "跳过",
+    "stepCount": "%{current}/%{total}",
+    "paychecks": {
+      "amount": "付清所有账单后本月还剩下的钱。",
+      "card": "每笔工资都会列出它要支付的账单和剩余金额。",
+      "cardNoBills": "每笔工资都有一张卡片。添加账单后会显示在这里。",
+      "chart": "每根柱子代表一个月。轻点即可跳到该月。",
+      "tabs": "在“%{income}”中添加收入，在“%{expenses}”中添加账单。",
+      "settings": "提醒、同步和备份都在“%{settings}”中。"
+    },
+    "settings": {
+      "notifications": "在发薪日以及有未付账单时收到提醒。",
+      "appearance": "在浅色和深色之间切换，并隐藏零头让金额更整齐。",
+      "sync": "同步让你的预算在所有设备上保持一致。",
+      "data": "将预算备份到文件、从文件恢复，或将账单导出为电子表格。"
+    }
   }
 }

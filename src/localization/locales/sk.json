@@ -338,6 +338,7 @@
     "contactSupport": "Kontaktovať podporu",
     "supportSubject": "Podpora Paycheck Planner",
     "share": "Zdieľať Paycheck Planner",
+    "showTipsAgain": "Znova zobraziť tipy",
     "showWhatsNew": "Zobraziť novinky po aktualizácii",
     "about": "O aplikácii",
     "privacy": "Zásady ochrany súkromia",
@@ -462,5 +463,24 @@
   "whatsNew": {
     "title": "Čo je nové",
     "details": "Podrobnosti"
+  },
+  "tour": {
+    "next": "Ďalej",
+    "skip": "Preskočiť",
+    "stepCount": "%{current} z %{total}",
+    "paychecks": {
+      "amount": "Koľko tento mesiac zostane po zaplatení všetkých účtov.",
+      "card": "Každá výplata ukazuje účty, ktoré pokryje, a koľko z nej zostane.",
+      "cardNoBills": "Každá výplata má svoju kartu. Účty sa tu zobrazia, keď ich pridáte.",
+      "chart": "Každý stĺpec je jeden mesiac. Ťuknutím naň prejdete.",
+      "tabs": "Čo zarábate, pridajte v %{income} a účty v %{expenses}.",
+      "settings": "Pripomienky, synchronizácia a záloha sú v %{settings}."
+    },
+    "settings": {
+      "notifications": "Pripomienka vo výplatný deň a pri účtoch, ktoré ešte nie sú zaplatené.",
+      "appearance": "Prepínajte medzi svetlým a tmavým vzhľadom a skryte centy pre zaokrúhlené sumy.",
+      "sync": "Synchronizácia udržiava rozpočet rovnaký na všetkých vašich zariadeniach.",
+      "data": "Zálohujte rozpočet do súboru, obnovte ho alebo exportujte účty ako tabuľku."
+    }
   }
 }

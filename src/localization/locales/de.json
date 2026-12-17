@@ -336,6 +336,7 @@
     "contactSupport": "Support kontaktieren",
     "supportSubject": "Paycheck Planner Support",
     "share": "Paycheck Planner teilen",
+    "showTipsAgain": "Tipps erneut zeigen",
     "showWhatsNew": "Neuigkeiten nach Updates zeigen",
     "about": "Info",
     "privacy": "Datenschutzerklärung",
@@ -458,5 +459,24 @@
   "whatsNew": {
     "title": "Neuigkeiten",
     "details": "Details"
+  },
+  "tour": {
+    "next": "Weiter",
+    "skip": "Überspringen",
+    "stepCount": "%{current} von %{total}",
+    "paychecks": {
+      "amount": "Was diesen Monat übrig bleibt, wenn alle Rechnungen bezahlt sind.",
+      "card": "Jedes Gehalt zeigt die Rechnungen, die es deckt, und was davon übrig bleibt.",
+      "cardNoBills": "Jedes Gehalt bekommt eine Karte. Deine Rechnungen erscheinen hier, sobald du sie hinzufügst.",
+      "chart": "Jeder Balken ist ein Monat. Tippe darauf, um hinzuspringen.",
+      "tabs": "Trage unter %{income} ein, was du verdienst, und unter %{expenses} deine Rechnungen.",
+      "settings": "Erinnerungen, Sync und Backup findest du in den %{settings}."
+    },
+    "settings": {
+      "notifications": "Erhalte am Zahltag eine Erinnerung und für Rechnungen, die noch offen sind.",
+      "appearance": "Wechsle zwischen hell und dunkel und blende Cents für runde Beträge aus.",
+      "sync": "Sync hält dein Budget auf all deinen Geräten gleich.",
+      "data": "Sichere dein Budget in einer Datei, stelle es wieder her oder exportiere deine Rechnungen als Tabelle."
+    }
   }
 }

@@ -336,6 +336,7 @@
     "contactSupport": "Destekle iletişime geç",
     "supportSubject": "Paycheck Planner desteği",
     "share": "Paycheck Planner'ı paylaş",
+    "showTipsAgain": "İpuçlarını yeniden göster",
     "showWhatsNew": "Güncellemelerden sonra yenilikleri göster",
     "about": "Hakkında",
     "privacy": "Gizlilik politikası",
@@ -458,5 +459,24 @@
   "whatsNew": {
     "title": "Yenilikler",
     "details": "Ayrıntılar"
+  },
+  "tour": {
+    "next": "İleri",
+    "skip": "Atla",
+    "stepCount": "%{current}/%{total}",
+    "paychecks": {
+      "amount": "Tüm faturalar ödendikten sonra bu ay kalan tutar.",
+      "card": "Her maaş, karşıladığı faturaları ve ondan kalanı gösterir.",
+      "cardNoBills": "Her maaşın bir kartı var. Faturalarınız eklediğinizde burada görünür.",
+      "chart": "Her çubuk bir aydır. O aya gitmek için dokunun.",
+      "tabs": "Kazancınızı %{income}, faturalarınızı %{expenses} bölümüne ekleyin.",
+      "settings": "Hatırlatıcılar, eşzamanlama ve yedekleme %{settings} bölümünde."
+    },
+    "settings": {
+      "notifications": "Maaş gününde ve henüz ödenmemiş faturalar için hatırlatma alın.",
+      "appearance": "Açık ve koyu arasında geçiş yapın, yuvarlak tutarlar için kuruşları gizleyin.",
+      "sync": "Eşzamanlama bütçenizi tüm cihazlarınızda aynı tutar.",
+      "data": "Bütçenizi bir dosyaya yedekleyin, geri yükleyin ya da faturalarınızı tablo olarak dışa aktarın."
+    }
   }
 }
