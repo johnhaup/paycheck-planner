@@ -264,9 +264,31 @@ name: settings
 # Help & Feedback: the What's New switch (#309)
 - scrollUntilVisible:
     element: "Show What's New after updates"
+# Show tips again (#260) closes Settings and brings back both spotlight tours: Paychecks' at once,
+# Settings' the next time it opens. -skipTips only marks them seen at launch.
+- tapOn: "Show tips again.*"
+- extendedWaitUntil:
+    visible: "What is left this month after every bill is paid."
+    timeout: 15000
+- tapOn:
+    id: "tourSkip"
+- extendedWaitUntil:
+    notVisible:
+      id: "tourCard"
+    timeout: 5000
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Get a reminder on payday and for bills that are still unpaid."
+    timeout: 15000
+- tapOn:
+    id: "tourSkip"
+- extendedWaitUntil:
+    notVisible:
+      id: "tourCard"
+    timeout: 5000
 - scrollUntilVisible:
     element: ".*Erase all data.*"
-    direction: UP
+    centerElement: true
 
 # Erase all data, then Undo from the toast, which renders over the Settings modal.
 # The toast dismisses itself after 4 s: tap Undo the moment it shows (HAU-102). Under

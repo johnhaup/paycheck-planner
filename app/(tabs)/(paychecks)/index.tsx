@@ -73,18 +73,28 @@ const TAB_BAR_RECT: StepRect = ({ window, insets }) => {
   };
 };
 // The gear is at the header's end: the right, or the left in a right-to-left language. In the status column its
-// place depends on the status items above it, so the column above the tabs is lit.
-const GEAR_RECT: StepRect = ({ window, insets }) => {
-  const column = statusColumn(window.width, insets);
-  if (!column)
+// place depends on the status items above it, so the column above the tabs is lit. iPhone Duo unfolded upright puts
+// the clock and status icons in the top bar after it: a 40 pt button this far from the window's right edge.
+const UPRIGHT_GEAR = { end: 148, top: 28, size: 40 };
+const gearRect =
+  (twoColumns: boolean): StepRect =>
+  ({ window, insets }) => {
+    const column = statusColumn(window.width, insets);
+    if (column) return { ...column, y: 0, height: window.height - COLUMN_TABS_BOTTOM - COLUMN_TABS_HEIGHT - GEAR_EDGE };
+    if (twoColumns && Platform.OS === "ios")
+      return {
+        x: window.width - UPRIGHT_GEAR.end - UPRIGHT_GEAR.size,
+        y: UPRIGHT_GEAR.top,
+        width: UPRIGHT_GEAR.size,
+        height: UPRIGHT_GEAR.size,
+      };
     return {
       x: I18nManager.isRTL ? GEAR_EDGE : window.width - GEAR_EDGE - GEAR_SIZE,
       y: insets.top + GEAR_TOP,
       width: GEAR_SIZE,
       height: GEAR_SIZE,
     };
-  return { ...column, y: 0, height: window.height - COLUMN_TABS_BOTTOM - COLUMN_TABS_HEIGHT - GEAR_EDGE };
-};
+  };
 
 function statusColumn(windowWidth: number, insets: { top: number; left: number; right: number }) {
   if (Platform.OS !== "ios" || insets.top > 0) return undefined;
@@ -125,6 +135,7 @@ export default function PaychecksScreen() {
   const { incomeSources, expenses, assignments, paycheckOverrides } = useDeferredValue(useValueAfterCounts(live));
   const [reusePaychecks] = useState(createPaycheckReuse);
   const insets = useSafeAreaInsets();
+  const { width: windowWidth } = useSafeAreaFrame();
   const hasIncome = incomeSources.length > 0;
   const { isPro } = useProGate();
   // Regular width (iPhone Duo unfolded): the list keeps to the first column and the picked paycheck is beside it
@@ -301,18 +312,18 @@ export default function PaychecksScreen() {
   const inStatusColumn = statusColumn(0, insets) !== undefined;
   const tourSteps = useMemo<TourStep[]>(
     () => [
-      { target: "paychecksAmount", body: "DBG " + JSON.stringify(insets) },
+      { target: "paychecksAmount", body: t("tour.paychecks.amount") },
       { target: "paychecksCard", body: t(hasBills ? "tour.paychecks.card" : "tour.paychecks.cardNoBills") },
       { target: "paychecksChart", body: t("tour.paychecks.chart") },
       // Unfolded upright, two columns put the tabs in iOS's sidebar, which is hidden: no tab bar to light
       ...(columns && !inStatusColumn
         ? []
         : [{ rect: TAB_BAR_RECT, body: t("tour.paychecks.tabs", { income: t("tabs.income"), expenses: t("tabs.expenses") }) }]),
-      { rect: GEAR_RECT, body: t("tour.paychecks.settings", { settings: t("screens.settings") }) },
+      { rect: gearRect(columns !== undefined), body: t("tour.paychecks.settings", { settings: t("screens.settings") }) },
     ],
-    [t, hasBills, columns, inStatusColumn, insets]
+    [t, hasBills, columns, inStatusColumn]
   );
-  const { width: windowWidth } = useSafeAreaFrame();
+  
 
   // Free shows this month and next. Where the months Pro adds would continue,
   // before the first row and after the last, a row opens the paywall instead.
