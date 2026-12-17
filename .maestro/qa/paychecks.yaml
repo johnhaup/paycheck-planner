@@ -333,6 +333,7 @@ env:
 - inputText: "Haircut"
 - pressKey: Enter
 - inputText: "30"
+- runFlow: ../steps/one-time-form-clear.yaml
 - tapOn: "Add"
 - extendedWaitUntil:
     visible: "Mark Haircut paid"
@@ -401,6 +402,7 @@ env:
 - extendedWaitUntil:
     visible: "Haircut · .*"
     timeout: 10000
+- runFlow: ../steps/one-time-form-clear.yaml
 - tapOn: "Haircut · .*"
 - assertVisible: "30"
 - assertNotVisible: "Mark Haircut paid"
@@ -409,9 +411,7 @@ env:
 - inputText: "5"
 - assertVisible: "35"
 - takeScreenshot: pay-date-suggestion
-- extendedWaitUntil:
-    visible: "Add"
-    timeout: 10000
+- runFlow: ../steps/one-time-form-clear.yaml
 - tapOn: "Add"
 - extendedWaitUntil:
     visible: "Mark Haircut paid"
