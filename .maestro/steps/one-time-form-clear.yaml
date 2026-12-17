@@ -1,0 +1,13 @@
+appId: com.johnhaup.paycheckplanner
+# Pay date's one-time form, before a tap on a chip or a button in it (#399). After `inputText` the
+# software keyboard may be up (a tap on a control under it lands on a key: "Haircut" became "haie")
+# or hidden as for a hardware keyboard (the form stays where it was, under the tab bar, and a tap on
+# Add opened Expenses). Maestro counts both as visible. A tap on the form's title closes any
+# keyboard, and a swipe brings the list to its end, where the whole card sits above the tab bar.
+---
+- tapOn: "One-time expense"
+- swipe:
+    direction: UP
+- extendedWaitUntil:
+    visible: "Add"
+    timeout: 10000
