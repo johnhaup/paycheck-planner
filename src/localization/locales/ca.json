@@ -339,6 +339,7 @@
     "contactSupport": "Contacta amb el suport",
     "supportSubject": "Suport de Paycheck Planner",
     "share": "Comparteix Paycheck Planner",
+    "showTipsAgain": "Torna a mostrar els consells",
     "showWhatsNew": "Mostra les novetats després d'actualitzar",
     "about": "Informació",
     "privacy": "Política de privadesa",
@@ -461,5 +462,24 @@
   "whatsNew": {
     "title": "Novetats",
     "details": "Detalls"
+  },
+  "tour": {
+    "next": "Següent",
+    "skip": "Omet",
+    "stepCount": "%{current} de %{total}",
+    "paychecks": {
+      "amount": "El que queda aquest mes després de pagar totes les factures.",
+      "card": "Cada sou mostra les factures que cobreix i el que en queda.",
+      "cardNoBills": "Cada sou té una targeta. Les factures hi apareixeran quan les afegeixis.",
+      "chart": "Cada barra és un mes. Toca'n una per anar-hi.",
+      "tabs": "Afegeix el que guanyes a %{income} i les factures a %{expenses}.",
+      "settings": "Els recordatoris, la sincronització i la còpia de seguretat són a %{settings}."
+    },
+    "settings": {
+      "notifications": "Rep un recordatori el dia de cobrament i per a les factures pendents.",
+      "appearance": "Canvia entre clar i fosc, i amaga els cèntims per veure xifres rodones.",
+      "sync": "La sincronització manté el pressupost igual a tots els teus dispositius.",
+      "data": "Fes una còpia del pressupost en un fitxer, restaura-la o exporta les factures com a full de càlcul."
+    }
   }
 }

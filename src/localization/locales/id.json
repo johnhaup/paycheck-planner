@@ -335,6 +335,7 @@
     "contactSupport": "Hubungi dukungan",
     "supportSubject": "Dukungan Paycheck Planner",
     "share": "Bagikan Paycheck Planner",
+    "showTipsAgain": "Tampilkan tips lagi",
     "showWhatsNew": "Tampilkan Yang Baru setelah pembaruan",
     "about": "Tentang",
     "privacy": "Kebijakan privasi",
@@ -456,5 +457,24 @@
   "whatsNew": {
     "title": "Yang Baru",
     "details": "Detail"
+  },
+  "tour": {
+    "next": "Lanjut",
+    "skip": "Lewati",
+    "stepCount": "%{current} dari %{total}",
+    "paychecks": {
+      "amount": "Sisa bulan ini setelah semua tagihan dibayar.",
+      "card": "Setiap gaji menampilkan tagihan yang ditanggungnya dan sisanya.",
+      "cardNoBills": "Setiap gaji punya kartu. Tagihan Anda akan muncul di sini setelah ditambahkan.",
+      "chart": "Setiap batang adalah satu bulan. Ketuk untuk melompat ke bulan itu.",
+      "tabs": "Tambahkan penghasilan di %{income} dan tagihan di %{expenses}.",
+      "settings": "Pengingat, sinkronisasi, dan cadangan ada di %{settings}."
+    },
+    "settings": {
+      "notifications": "Dapatkan pengingat saat hari gajian dan untuk tagihan yang belum dibayar.",
+      "appearance": "Beralih antara terang dan gelap, dan sembunyikan sen agar jumlah lebih bulat.",
+      "sync": "Sinkronisasi menjaga anggaran tetap sama di semua perangkat Anda.",
+      "data": "Cadangkan anggaran ke file, pulihkan, atau ekspor tagihan sebagai spreadsheet."
+    }
   }
 }

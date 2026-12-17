@@ -335,6 +335,7 @@
     "contactSupport": "サポートに問い合わせる",
     "supportSubject": "Paycheck Plannerサポート",
     "share": "Paycheck Plannerを共有",
+    "showTipsAgain": "ヒントをもう一度表示",
     "showWhatsNew": "アップデート後に新機能を表示",
     "about": "情報",
     "privacy": "プライバシーポリシー",
@@ -456,5 +457,24 @@
   "whatsNew": {
     "title": "新機能",
     "details": "詳細"
+  },
+  "tour": {
+    "next": "次へ",
+    "skip": "スキップ",
+    "stepCount": "%{current}/%{total}",
+    "paychecks": {
+      "amount": "すべての支払いを済ませた後、今月に残る金額です。",
+      "card": "給料ごとに、まかなう支払いと残る金額が表示されます。",
+      "cardNoBills": "給料ごとにカードが表示されます。支払いを追加するとここに並びます。",
+      "chart": "棒は1本が1か月です。タップするとその月に移動します。",
+      "tabs": "収入は「%{income}」、支払いは「%{expenses}」で追加します。",
+      "settings": "リマインダー、同期、バックアップは「%{settings}」にあります。"
+    },
+    "settings": {
+      "notifications": "給料日と、まだ支払っていない請求をお知らせします。",
+      "appearance": "ライトとダークを切り替えたり、端数を隠して金額を見やすくできます。",
+      "sync": "同期すると、すべてのデバイスで同じ予算を使えます。",
+      "data": "予算をファイルにバックアップ・復元したり、支払いを表計算ファイルに書き出せます。"
+    }
   }
 }

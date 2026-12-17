@@ -9,6 +9,7 @@ name: income
     clearState: true
     arguments:
       "--initialUrl": ${METRO_URL}
+      "-skipTips": true
       "-EXDevMenuShowsAtLaunch": "NO"
       "-EXDevMenuShowFloatingActionButton": "NO"
       "-EXDevMenuIsOnboardingFinished": "YES"
@@ -76,6 +77,10 @@ name: income
 - extendedWaitUntil:
     visible: ".* paychecks"
     timeout: 10000
+- runFlow:
+    when:
+      platform: Android
+    file: ../steps/skip-tour.yaml
 - tapOn: "Income"
 - extendedWaitUntil:
     visible: "Per month"

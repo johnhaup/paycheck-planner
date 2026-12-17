@@ -6,8 +6,8 @@ import { WHATS_NEW_SETTING } from "@/db/settings";
 /**
  * Settings that belong to this phone and never sync: Pro is re-asked from the store on every device,
  * reminders need this phone's notification permission, the language reloads into RTL, the theme
- * follows the phone, the legacy import ran once on this install and What's New (shown once, and whether
- * it shows at all) is per device.
+ * follows the phone, the legacy import ran once on this install, What's New (shown once, and whether
+ * it shows at all) is per device, and so is whether this phone has seen the spotlight tours.
  */
 export const DEVICE_SETTINGS = [
   "pro",
@@ -21,6 +21,8 @@ export const DEVICE_SETTINGS = [
   "reminders.hour",
   "reminders.minute",
   "reminders.unpaidEnabled",
+  "tour.paychecksSeen",
+  "tour.settingsSeen",
 ];
 
 /** Settings that describe the budget and follow it to every device. */

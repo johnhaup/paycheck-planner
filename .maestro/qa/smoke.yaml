@@ -60,6 +60,72 @@ name: smoke
 - assertVisible: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
 - takeScreenshot: paychecks
 
+# The Paychecks tour (#260) starts once the sample toast has gone; this flow has no -skipTips.
+# Every step by its text, so a step that drops out or changes order fails here.
+- extendedWaitUntil:
+    visible: "What is left this month after every bill is paid."
+    timeout: 15000
+- assertVisible: "1 of 5"
+- tapOn:
+    id: "tourNext"
+- extendedWaitUntil:
+    visible: "Each paycheck lists the bills it covers and what is left of it."
+    timeout: 5000
+- tapOn:
+    id: "tourNext"
+- extendedWaitUntil:
+    visible: "Each bar is a month. Tap one to jump to it."
+    timeout: 5000
+- tapOn:
+    id: "tourNext"
+- extendedWaitUntil:
+    visible: "Add what you earn under Income and your bills under Expenses."
+    timeout: 5000
+- tapOn:
+    id: "tourNext"
+- extendedWaitUntil:
+    visible: "Reminders, sync and backup are in Settings."
+    timeout: 5000
+- assertVisible: "5 of 5"
+- tapOn:
+    id: "tourNext"
+- extendedWaitUntil:
+    notVisible:
+      id: "tourCard"
+    timeout: 5000
+
+# The Settings tour, the first time Settings opens
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Get a reminder on payday and for bills that are still unpaid."
+    timeout: 10000
+- assertVisible: "1 of 4"
+- tapOn:
+    id: "tourNext"
+- extendedWaitUntil:
+    visible: "Switch between light and dark, and hide cents for rounder amounts."
+    timeout: 5000
+- tapOn:
+    id: "tourNext"
+- extendedWaitUntil:
+    visible: "Sync keeps your budget the same on all your devices."
+    timeout: 5000
+- tapOn:
+    id: "tourNext"
+- extendedWaitUntil:
+    visible: "Back up your budget to a file, restore it, or export your bills as a spreadsheet."
+    timeout: 5000
+- tapOn:
+    id: "tourNext"
+- extendedWaitUntil:
+    notVisible:
+      id: "tourCard"
+    timeout: 5000
+- tapOn: "Close"
+- extendedWaitUntil:
+    visible: ".* paychecks"
+    timeout: 10000
+
 # Persisted state survives a kill and relaunch. launchApp stops the app itself, so
 # there is no stopApp before it.
 - launchApp:
@@ -72,4 +138,15 @@ name: smoke
     visible: ".* paychecks"
     timeout: 60000
 - assertVisible: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+# Both tours ran once: neither comes back on a relaunch
+- tapOn: "Settings"
+- extendedWaitUntil:
+    visible: "Paycheck Planner Pro, One-time purchase.*"
+    timeout: 10000
+- waitForAnimationToEnd
+- assertNotVisible:
+    id: "tourCard"
+- tapOn: "Close"
+- assertNotVisible:
+    id: "tourCard"
 - takeScreenshot: relaunched

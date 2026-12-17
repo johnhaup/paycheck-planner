@@ -338,6 +338,7 @@
     "contactSupport": "Skontaktuj się z pomocą",
     "supportSubject": "Pomoc Paycheck Planner",
     "share": "Udostępnij Paycheck Planner",
+    "showTipsAgain": "Pokaż wskazówki ponownie",
     "showWhatsNew": "Pokazuj nowości po aktualizacji",
     "about": "Informacje",
     "privacy": "Polityka prywatności",
@@ -462,5 +463,24 @@
   "whatsNew": {
     "title": "Co nowego",
     "details": "Szczegóły"
+  },
+  "tour": {
+    "next": "Dalej",
+    "skip": "Pomiń",
+    "stepCount": "%{current} z %{total}",
+    "paychecks": {
+      "amount": "Tyle zostaje w tym miesiącu po opłaceniu wszystkich rachunków.",
+      "card": "Każda wypłata pokazuje rachunki, które pokrywa, i ile z niej zostaje.",
+      "cardNoBills": "Każda wypłata ma swoją kartę. Rachunki pojawią się tu, gdy je dodasz.",
+      "chart": "Każdy słupek to miesiąc. Dotknij go, aby do niego przejść.",
+      "tabs": "Dodaj zarobki w %{income}, a rachunki w %{expenses}.",
+      "settings": "Przypomnienia, synchronizacja i kopia zapasowa są w %{settings}."
+    },
+    "settings": {
+      "notifications": "Otrzymuj przypomnienie w dniu wypłaty i o nieopłaconych rachunkach.",
+      "appearance": "Przełączaj jasny i ciemny motyw oraz ukryj grosze, by kwoty były okrągłe.",
+      "sync": "Synchronizacja utrzymuje ten sam budżet na wszystkich Twoich urządzeniach.",
+      "data": "Zapisz kopię budżetu w pliku, przywróć ją lub wyeksportuj rachunki jako arkusz."
+    }
   }
 }

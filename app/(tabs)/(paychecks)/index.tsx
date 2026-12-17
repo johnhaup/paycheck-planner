@@ -1,11 +1,12 @@
 import { type ComponentRef, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { View, Platform, StyleSheet } from "react-native";
+import { I18nManager, View, Platform, StyleSheet } from "react-native";
 import Animated, { useAnimatedReaction, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useSafeAreaFrame, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter, useSegments } from "expo-router";
 import { startOfDay } from "date-fns";
 import { toast } from "sonner-native";
+import { Tour, type StepRect, type TourStep } from "@johnhaup/app-kit/tour";
 import { useStore } from "@/store";
 import { useColors } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
@@ -16,6 +17,8 @@ import { useGutters } from "@/hooks/useGutters";
 import { useColumns } from "@/hooks/useColumns";
 import { LIST_TOP, usePaycheckScroll } from "@/hooks/usePaycheckScroll";
 import { usePaycheckSelectionStore } from "@/stores/paycheckSelectionStore";
+import { useTourStore } from "@/stores/tourStore";
+import { useTourLabels } from "@/hooks/useTourConfig";
 import { hapticSelection, hapticSuccess } from "@/utils/haptics";
 import { PayDateDetail } from "@/components/payDateDetail/PayDateDetail";
 import { LARGE_TITLE_LIST_CONTENT } from "@/constants/direction";
@@ -38,6 +41,67 @@ const PAYCHECKS_TAB = "(paychecks)";
 // Welcome stays on screen, dimmed, while the sample paychecks mount
 const WELCOME_DIM = 0.4;
 const NO_INCOME: IncomeSource[] = [];
+// The sample-data toast stays this long; the tour starts once it has gone
+const SAMPLE_TOAST_MS = 4000;
+const TOAST_GONE_MS = SAMPLE_TOAST_MS + 400;
+// The list settles at the top (and the paychecks finish fading in) before the first step measures
+const TOUR_START_DELAY_MS = 700;
+// The native tab bar and the gear cannot hold a ref: the tour lights a rectangle worked out from the window
+const TAB_BAR_HEIGHT = Platform.OS === "android" ? 80 : 62;
+const GEAR_SIZE = Platform.OS === "android" ? 40 : 44;
+const GEAR_TOP = Platform.OS === "android" ? 8 : 0;
+const GEAR_EDGE = 16;
+// iPhone Duo folded or unfolded on its side (no top inset): iOS moves the tab bar and the gear into the status column
+// at the window's side, the tabs a pill this far from its bottom (measured on the iOS 27.1 simulator)
+const COLUMN_TABS_HEIGHT = 174;
+const COLUMN_TABS_BOTTOM = 18;
+const COLUMN_TABS_WIDTH = 56;
+const TAB_BAR_RECT: StepRect = ({ window, insets }) => {
+  const column = statusColumn(window.width, insets);
+  if (!column)
+    return {
+      x: 0,
+      y: window.height - insets.bottom - TAB_BAR_HEIGHT,
+      width: window.width,
+      height: TAB_BAR_HEIGHT + insets.bottom,
+    };
+  return {
+    x: column.x + (column.width - COLUMN_TABS_WIDTH) / 2,
+    y: window.height - COLUMN_TABS_BOTTOM - COLUMN_TABS_HEIGHT,
+    width: COLUMN_TABS_WIDTH,
+    height: COLUMN_TABS_HEIGHT,
+  };
+};
+// The gear is at the header's end: the right, or the left in a right-to-left language. In the status column its
+// place depends on the status items above it, so the column above the tabs is lit. iPhone Duo unfolded upright puts
+// the clock and status icons in the top bar after it: a 40 pt button this far from the window's right edge.
+const UPRIGHT_GEAR = { end: 148, top: 28, size: 40 };
+const gearRect =
+  (twoColumns: boolean): StepRect =>
+  ({ window, insets }) => {
+    const column = statusColumn(window.width, insets);
+    if (column) return { ...column, y: 0, height: window.height - COLUMN_TABS_BOTTOM - COLUMN_TABS_HEIGHT - GEAR_EDGE };
+    if (twoColumns && Platform.OS === "ios")
+      return {
+        x: window.width - UPRIGHT_GEAR.end - UPRIGHT_GEAR.size,
+        y: UPRIGHT_GEAR.top,
+        width: UPRIGHT_GEAR.size,
+        height: UPRIGHT_GEAR.size,
+      };
+    return {
+      x: I18nManager.isRTL ? GEAR_EDGE : window.width - GEAR_EDGE - GEAR_SIZE,
+      y: insets.top + GEAR_TOP,
+      width: GEAR_SIZE,
+      height: GEAR_SIZE,
+    };
+  };
+
+function statusColumn(windowWidth: number, insets: { top: number; left: number; right: number }) {
+  if (Platform.OS !== "ios" || insets.top > 0) return undefined;
+  if (insets.right > 0) return { x: windowWidth - insets.right, width: insets.right };
+  if (insets.left > 0) return { x: 0, width: insets.left };
+  return undefined;
+}
 
 export default function PaychecksScreen() {
   const router = useRouter();
@@ -71,6 +135,7 @@ export default function PaychecksScreen() {
   const { incomeSources, expenses, assignments, paycheckOverrides } = useDeferredValue(useValueAfterCounts(live));
   const [reusePaychecks] = useState(createPaycheckReuse);
   const insets = useSafeAreaInsets();
+  const { width: windowWidth } = useSafeAreaFrame();
   const hasIncome = incomeSources.length > 0;
   const { isPro } = useProGate();
   // Regular width (iPhone Duo unfolded): the list keeps to the first column and the picked paycheck is beside it
@@ -152,12 +217,20 @@ export default function PaychecksScreen() {
   const loadSample = useCallback(() => {
     useStore.setState({ ...buildDemoData(new Date()), paycheckOverrides: [] });
   }, []);
+  // The Paychecks tour waits for the sample-data toast to leave
+  const [toastUp, setToastUp] = useState(false);
   const handleTrySample = useCallback(() => {
     if (useStore.getState().incomeSources.length > 0) return;
     hapticSuccess();
-    toast(t("toasts.sampleLoaded"));
+    toast(t("toasts.sampleLoaded"), { duration: SAMPLE_TOAST_MS });
+    setToastUp(true);
     loadSample();
   }, [t, loadSample]);
+  useEffect(() => {
+    if (!toastUp) return;
+    const timer = setTimeout(() => setToastUp(false), TOAST_GONE_MS);
+    return () => clearTimeout(timer);
+  }, [toastUp]);
   // A copy of Welcome over the list, where Welcome was, while the first paychecks mount: null when none
   const welcomeRef = useRef<ComponentRef<typeof View>>(null);
   const [swapTop, setSwapTop] = useState<number | null>(null);
@@ -203,6 +276,54 @@ export default function PaychecksScreen() {
     if (tab !== PAYCHECKS_TAB && lastTab.current === PAYCHECKS_TAB) open(hasIncome ? homeTarget : LIST_TOP, false);
     lastTab.current = tab;
   }, [tab, open, hasIncome, homeTarget]);
+
+  // The Paychecks tour (#260): the first time the list has paychecks, after Welcome has faded out, on this
+  // tab with nothing over it. Its first steps are the header, so the list goes to the top first.
+  const paychecksSeen = useTourStore((s) => s.paychecksSeen);
+  const launchDone = useTourStore((s) => s.launchDone);
+  const finishPaychecks = useTourStore((s) => s.finishPaychecks);
+  const tourLabels = useTourLabels();
+  const { scrollToRow } = scroll;
+  const tourDue =
+    !paychecksSeen &&
+    launchDone &&
+    segments.length === 2 &&
+    tab === PAYCHECKS_TAB &&
+    hasIncome &&
+    !welcomeShown &&
+    swapTop === null &&
+    rows.length > 0 &&
+    !toastUp;
+  const [tourOn, setTourOn] = useState(false);
+  useEffect(() => {
+    if (!tourDue) return;
+    scrollToRow(LIST_TOP, 0);
+    const timer = setTimeout(() => setTourOn(true), TOUR_START_DELAY_MS);
+    return () => {
+      clearTimeout(timer);
+      setTourOn(false);
+    };
+  }, [tourDue, scrollToRow]);
+  const handleTourDone = useCallback(() => {
+    finishPaychecks();
+    if (homeTarget !== LIST_TOP && homeRow) scrollToRow(homeTarget, homeRow.monthIndex);
+  }, [finishPaychecks, homeTarget, homeRow, scrollToRow]);
+  const hasBills = expenses.length > 0;
+  const inStatusColumn = statusColumn(0, insets) !== undefined;
+  const tourSteps = useMemo<TourStep[]>(
+    () => [
+      { target: "paychecksAmount", body: t("tour.paychecks.amount") },
+      { target: "paychecksCard", body: t(hasBills ? "tour.paychecks.card" : "tour.paychecks.cardNoBills") },
+      { target: "paychecksChart", body: t("tour.paychecks.chart") },
+      // Unfolded upright, two columns put the tabs in iOS's sidebar, which is hidden: no tab bar to light
+      ...(columns && !inStatusColumn
+        ? []
+        : [{ rect: TAB_BAR_RECT, body: t("tour.paychecks.tabs", { income: t("tabs.income"), expenses: t("tabs.expenses") }) }]),
+      { rect: gearRect(columns !== undefined), body: t("tour.paychecks.settings", { settings: t("screens.settings") }) },
+    ],
+    [t, hasBills, columns, inStatusColumn]
+  );
+  
 
   // Free shows this month and next. Where the months Pro adds would continue,
   // before the first row and after the last, a row opens the paywall instead.
@@ -286,6 +407,17 @@ export default function PaychecksScreen() {
           <Welcome onAddIncome={handleAddIncome} onTrySample={handleTrySample} />
         </Animated.View>
       ) : null}
+      {/* Renders nothing here: the overlay is drawn by the root's TourProvider, over the headers and tab bar */}
+      <Tour
+        id="paychecks"
+        steps={tourSteps}
+        labels={tourLabels}
+        seen={paychecksSeen}
+        enabled={tourOn}
+        onFinish={handleTourDone}
+        // Two columns: the card keeps to the list's side of the fold
+        avoidX={columns ? windowWidth / 2 : undefined}
+      />
     </>
   );
 }

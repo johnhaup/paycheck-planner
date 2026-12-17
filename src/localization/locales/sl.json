@@ -338,6 +338,7 @@
     "contactSupport": "Obrni se na podporo",
     "supportSubject": "Podpora za Paycheck Planner",
     "share": "Deli Paycheck Planner",
+    "showTipsAgain": "Znova prikaži nasvete",
     "showWhatsNew": "Pokaži novosti po posodobitvah",
     "about": "O aplikaciji",
     "privacy": "Pravilnik o zasebnosti",
@@ -462,5 +463,24 @@
   "whatsNew": {
     "title": "Novosti",
     "details": "Podrobnosti"
+  },
+  "tour": {
+    "next": "Naprej",
+    "skip": "Preskoči",
+    "stepCount": "%{current} od %{total}",
+    "paychecks": {
+      "amount": "Kar ta mesec ostane, ko so vsi računi plačani.",
+      "card": "Vsaka plača pokaže račune, ki jih pokrije, in koliko od nje ostane.",
+      "cardNoBills": "Vsaka plača ima svojo kartico. Računi se bodo prikazali tukaj, ko jih dodate.",
+      "chart": "Vsak stolpec je en mesec. Tapnite ga, da skočite nanj.",
+      "tabs": "Zaslužek dodajte v %{income}, račune pa v %{expenses}.",
+      "settings": "Opomniki, sinhronizacija in varnostna kopija so v %{settings}."
+    },
+    "settings": {
+      "notifications": "Prejmite opomnik na dan plače in za še neplačane račune.",
+      "appearance": "Preklapljajte med svetlim in temnim ter skrijte cente za okrogle zneske.",
+      "sync": "Sinhronizacija ohranja enak proračun na vseh vaših napravah.",
+      "data": "Proračun shranite v datoteko, ga obnovite ali račune izvozite kot preglednico."
+    }
   }
 }

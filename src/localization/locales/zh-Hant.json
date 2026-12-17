@@ -335,6 +335,7 @@
     "contactSupport": "聯絡支援",
     "supportSubject": "Paycheck Planner 支援",
     "share": "分享 Paycheck Planner",
+    "showTipsAgain": "再次顯示提示",
     "showWhatsNew": "更新後顯示新功能",
     "about": "關於",
     "privacy": "隱私權政策",
@@ -456,5 +457,24 @@
   "whatsNew": {
     "title": "新功能",
     "details": "詳細資訊"
+  },
+  "tour": {
+    "next": "下一步",
+    "skip": "略過",
+    "stepCount": "%{current}/%{total}",
+    "paychecks": {
+      "amount": "付清所有帳單後本月還剩下的錢。",
+      "card": "每筆薪水都會列出它要支付的帳單和剩餘金額。",
+      "cardNoBills": "每筆薪水都有一張卡片。加入帳單後會顯示在這裡。",
+      "chart": "每根長條代表一個月。點一下即可跳到該月。",
+      "tabs": "在「%{income}」中加入收入，在「%{expenses}」中加入帳單。",
+      "settings": "提醒、同步和備份都在「%{settings}」中。"
+    },
+    "settings": {
+      "notifications": "在發薪日以及有未付帳單時收到提醒。",
+      "appearance": "在淺色和深色之間切換，並隱藏零頭讓金額更整齊。",
+      "sync": "同步讓你的預算在所有裝置上保持一致。",
+      "data": "將預算備份到檔案、從檔案回復，或將帳單匯出為試算表。"
+    }
   }
 }

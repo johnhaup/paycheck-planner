@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
-import { Platform, Settings } from "react-native";
+import { Settings } from "react-native";
 import type { Product, Purchase, useIAP } from "expo-iap";
+import { hasLaunchFlag } from "@/services/launchArguments";
 
 /**
  * A stand-in for the App Store, used only when the app is launched with the
@@ -22,18 +23,14 @@ const REVOKE_ARG = "proStoreMockRevoke";
 const OWNED_KEY = "proStoreMockOwned";
 const BUY_DELAY_MS = 800;
 
-function isOn(value: unknown): boolean {
-  return value === true || value === 1 || value === "true" || value === "YES" || value === "1";
-}
+export const isProStoreMock = hasLaunchFlag(MOCK_ARG);
 
-export const isProStoreMock = Platform.OS === "ios" && isOn(Settings.get(MOCK_ARG));
-
-if (isProStoreMock && isOn(Settings.get(REVOKE_ARG))) {
+if (isProStoreMock && hasLaunchFlag(REVOKE_ARG)) {
   Settings.set({ [OWNED_KEY]: false });
 }
 
 function mockOwns(): boolean {
-  return isOn(Settings.get(OWNED_KEY));
+  return hasLaunchFlag(OWNED_KEY);
 }
 
 function mockProduct(id: string): Product {

@@ -337,6 +337,7 @@
     "contactSupport": "Contacter l'assistance",
     "supportSubject": "Assistance Paycheck Planner",
     "share": "Partager Paycheck Planner",
+    "showTipsAgain": "Revoir les astuces",
     "showWhatsNew": "Afficher les nouveautés après une mise à jour",
     "about": "À propos",
     "privacy": "Politique de confidentialité",
@@ -459,5 +460,24 @@
   "whatsNew": {
     "title": "Nouveautés",
     "details": "Détails"
+  },
+  "tour": {
+    "next": "Suivant",
+    "skip": "Passer",
+    "stepCount": "%{current} sur %{total}",
+    "paychecks": {
+      "amount": "Ce qui reste ce mois-ci une fois toutes les factures payées.",
+      "card": "Chaque salaire indique les factures qu’il couvre et ce qu’il en reste.",
+      "cardNoBills": "Chaque salaire a sa carte. Vos factures s’afficheront ici une fois ajoutées.",
+      "chart": "Chaque barre est un mois. Touchez-en une pour y aller.",
+      "tabs": "Ajoutez ce que vous gagnez dans %{income} et vos factures dans %{expenses}.",
+      "settings": "Les rappels, la synchronisation et la sauvegarde sont dans %{settings}."
+    },
+    "settings": {
+      "notifications": "Recevez un rappel le jour de paie et pour les factures encore impayées.",
+      "appearance": "Passez du clair au sombre, et masquez les centimes pour des montants ronds.",
+      "sync": "La synchronisation garde le même budget sur tous vos appareils.",
+      "data": "Sauvegardez votre budget dans un fichier, restaurez-le ou exportez vos factures en tableur."
+    }
   }
 }

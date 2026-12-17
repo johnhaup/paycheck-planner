@@ -8,6 +8,7 @@ import {
 import Animated, { useAnimatedReaction } from "react-native-reanimated";
 import { GestureDetector } from "react-native-gesture-handler";
 import { scheduleOnRN } from "react-native-worklets";
+import { useTourTarget } from "@johnhaup/app-kit/tour";
 import { format } from "date-fns";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useColors } from "@/hooks/useColors";
@@ -60,6 +61,8 @@ export function PaychecksHeader({
   const { isPro, openPaywall } = useProGate();
   const { topMonth, monthProgress, glideMonth, scrollToRow, headerHeight } = scroll;
   const [monthKey, setMonthKey] = useState<string | undefined>(undefined);
+  const { ref: amountRef, onLayout: onAmountTargetLayout } = useTourTarget("paychecksAmount");
+  const chartTarget = useTourTarget("paychecksChart");
 
   const homeMonth = rows[homeIndex]?.month;
   const selectedMonth =
@@ -121,7 +124,8 @@ export function PaychecksHeader({
         height: height > current.height ? height : 0,
       };
     });
-  }, []);
+    onAmountTargetLayout(event);
+  }, [onAmountTargetLayout]);
 
   // The first short paycheck still to come, outside the month on screen if there is one; the chart's
   // red bar is easy to miss. The line shows whichever month is on screen, so the header keeps its height.
@@ -197,6 +201,8 @@ export function PaychecksHeader({
         >
           <Animated.View style={scroll.summaryStyle} pointerEvents="box-none">
             <View
+              ref={amountRef}
+              collapsable={false}
               style={summaryFloorStyle}
               onLayout={handleSummaryLayout}
               pointerEvents="box-none"
@@ -242,7 +248,7 @@ export function PaychecksHeader({
               floorKey={months}
             />
           </Animated.View>
-          <View style={styles.chart} pointerEvents="box-none">
+          <View style={styles.chart} pointerEvents="box-none" {...chartTarget}>
             <MonthBarChart
               months={months}
               selectedKey={selectedMonth.key}

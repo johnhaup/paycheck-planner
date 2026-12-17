@@ -335,6 +335,7 @@
     "contactSupport": "Liên hệ hỗ trợ",
     "supportSubject": "Hỗ trợ Paycheck Planner",
     "share": "Chia sẻ Paycheck Planner",
+    "showTipsAgain": "Hiện lại mẹo",
     "showWhatsNew": "Hiện Có gì mới sau khi cập nhật",
     "about": "Giới thiệu",
     "privacy": "Chính sách quyền riêng tư",
@@ -456,5 +457,24 @@
   "whatsNew": {
     "title": "Có gì mới",
     "details": "Chi tiết"
+  },
+  "tour": {
+    "next": "Tiếp",
+    "skip": "Bỏ qua",
+    "stepCount": "%{current}/%{total}",
+    "paychecks": {
+      "amount": "Số tiền còn lại tháng này sau khi trả hết hóa đơn.",
+      "card": "Mỗi kỳ lương cho thấy các hóa đơn nó chi trả và số tiền còn lại.",
+      "cardNoBills": "Mỗi kỳ lương có một thẻ. Hóa đơn sẽ hiện ở đây khi bạn thêm vào.",
+      "chart": "Mỗi cột là một tháng. Chạm vào để chuyển đến tháng đó.",
+      "tabs": "Thêm thu nhập trong %{income} và hóa đơn trong %{expenses}.",
+      "settings": "Nhắc nhở, đồng bộ và sao lưu nằm trong %{settings}."
+    },
+    "settings": {
+      "notifications": "Nhận nhắc nhở vào ngày lương và cho các hóa đơn chưa trả.",
+      "appearance": "Chuyển giữa sáng và tối, và ẩn số lẻ để số tiền tròn hơn.",
+      "sync": "Đồng bộ giữ ngân sách giống nhau trên mọi thiết bị của bạn.",
+      "data": "Sao lưu ngân sách ra tệp, khôi phục, hoặc xuất hóa đơn thành bảng tính."
+    }
   }
 }

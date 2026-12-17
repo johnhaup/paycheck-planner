@@ -1,0 +1,15 @@
+appId: com.johnhaup.paycheckplanner
+# Android only: there is no `-skipTips` launch argument there (launch arguments are iOS NSUserDefaults), so a flow
+# that loads its first income or opens Settings for the first time waits for the spotlight tour and skips it.
+# The Paychecks tour starts once the sample-data toast has gone (about 5 s).
+---
+- extendedWaitUntil:
+    visible:
+      id: "tourSkip"
+    timeout: 15000
+- tapOn:
+    id: "tourSkip"
+- extendedWaitUntil:
+    notVisible:
+      id: "tourCard"
+    timeout: 5000

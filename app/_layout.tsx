@@ -1,30 +1,31 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Appearance, I18nManager, LogBox, Platform, Pressable, StyleSheet } from "react-native";
+import { Appearance, I18nManager, LogBox, Platform, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { KeyboardProvider } from "react-native-keyboard-controller";
 import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider, useRouter } from "expo-router";
 import { SQLiteProvider } from "expo-sqlite";
 import { CloudSyncProvider } from "@johnhaup/expo-cloud-sync";
+import { TourProvider } from "@johnhaup/app-kit/tour";
 import { requireOptionalNativeModule } from "expo";
 import { StatusBar } from "expo-status-bar";
 import { NavigationBar } from "expo-navigation-bar";
 import { Toaster } from "sonner-native";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { useColors, useIsDark } from "@/hooks/useColors";
 import { useStackScreenOptions } from "@/hooks/useStackScreenOptions";
 import { useT } from "@/hooks/useLocale";
 import { usePaydayReminders } from "@/hooks/usePaydayReminders";
 import { useThemeStore } from "@/stores/themeStore";
+import { useTourStore } from "@/stores/tourStore";
+import { useTourTheme } from "@/hooks/useTourConfig";
 import { useProEntitlement } from "@/services/pro";
 import { useWhatsNewStore } from "@/services/whatsNew";
 import { useReviewPromptNavigation } from "@/services/reviewPrompt";
-import { MEASUREMENTS } from "@/constants/measurements";
 import { FONT_FAMILY } from "@/constants/font";
-import { DIM_ON_PRESS } from "@/constants/press";
 import { initDatabase } from "@/db/init";
 import { SYNC_CONFIG } from "@/db/sync";
 import { LaunchAnimation } from "@/components/LaunchAnimation";
+import { renderModalCloseButton } from "@/components/ModalCloseButton";
 import { SyncedStores } from "@/components/SyncedStores";
 
 // sonner-native 0.27.0 passes dependency arrays to useDerivedValue/useAnimatedStyle,
@@ -82,28 +83,10 @@ function RootNavigator({ launched }: { launched: boolean }) {
   const t = useT();
   const themeMode = useThemeStore((s) => s.themeMode);
   const whatsNewDue = useWhatsNewStore((s) => s.due);
+  const tourTheme = useTourTheme();
   usePaydayReminders();
   useProEntitlement();
   useReviewPromptNavigation();
-
-  const handleCloseModal = useCallback(() => {
-    router.back();
-  }, [router]);
-
-  const renderCloseButton = useCallback(
-    () => (
-      <Pressable
-        style={DIM_ON_PRESS}
-        onPress={handleCloseModal}
-        hitSlop={MEASUREMENTS.hitSlop}
-        accessibilityRole="button"
-        accessibilityLabel={t("common.close")}
-      >
-        <Ionicons name="close" size={24} color={colors.textDefault} />
-      </Pressable>
-    ),
-    [handleCloseModal, colors, t]
-  );
 
   const navigationTheme = useMemo(() => {
     const base = isDark ? DarkTheme : DefaultTheme;
@@ -132,8 +115,8 @@ function RootNavigator({ launched }: { launched: boolean }) {
   );
 
   const incomeFormOptions = useMemo(
-    () => ({ ...modalOptions, title: t("screens.incomeSource"), headerRight: renderCloseButton }),
-    [modalOptions, renderCloseButton, t]
+    () => ({ ...modalOptions, title: t("screens.incomeSource"), headerRight: renderModalCloseButton }),
+    [modalOptions, t]
   );
 
   const expenseFormOptions = useMemo(
@@ -144,19 +127,19 @@ function RootNavigator({ launched }: { launched: boolean }) {
       // control could not be tapped (HAU-669).
       ...(Platform.OS === "ios" ? { headerStyle: { backgroundColor: "transparent" }, headerTransparent: true } : null),
       title: t("screens.expense"),
-      headerRight: renderCloseButton,
+      headerRight: renderModalCloseButton,
     }),
-    [modalOptions, renderCloseButton, t]
+    [modalOptions, t]
   );
 
   const languageOptions = useMemo(
-    () => ({ ...modalOptions, title: t("screens.language"), headerRight: renderCloseButton }),
-    [modalOptions, renderCloseButton, t]
+    () => ({ ...modalOptions, title: t("screens.language"), headerRight: renderModalCloseButton }),
+    [modalOptions, t]
   );
 
   const currencyOptions = useMemo(
-    () => ({ ...modalOptions, title: t("screens.currency"), headerRight: renderCloseButton }),
-    [modalOptions, renderCloseButton, t]
+    () => ({ ...modalOptions, title: t("screens.currency"), headerRight: renderModalCloseButton }),
+    [modalOptions, t]
   );
 
   const sheetOptions = useMemo(
@@ -170,19 +153,17 @@ function RootNavigator({ launched }: { launched: boolean }) {
     [colors]
   );
 
-  const settingsOptions = useMemo(
-    () => ({ ...modalOptions, title: t("screens.settings"), headerRight: renderCloseButton }),
-    [modalOptions, renderCloseButton, t]
-  );
+  // Settings draws its own header (app/settings/_layout.tsx), so its tour can dim it
+  const settingsOptions = useMemo(() => ({ ...modalOptions, headerShown: false }), [modalOptions]);
 
   const whatsNewOptions = useMemo(
-    () => ({ ...modalOptions, title: t("whatsNew.title"), headerRight: renderCloseButton }),
-    [modalOptions, renderCloseButton, t]
+    () => ({ ...modalOptions, title: t("whatsNew.title"), headerRight: renderModalCloseButton }),
+    [modalOptions, t]
   );
 
   const paywallOptions = useMemo(
-    () => ({ ...modalOptions, title: t("screens.pro"), headerRight: renderCloseButton }),
-    [modalOptions, renderCloseButton, t]
+    () => ({ ...modalOptions, title: t("screens.pro"), headerRight: renderModalCloseButton }),
+    [modalOptions, t]
   );
 
   const toastOptions = useMemo(
@@ -218,6 +199,11 @@ function RootNavigator({ launched }: { launched: boolean }) {
     Appearance.setColorScheme(themeMode === "system" ? "unspecified" : themeMode);
   }, [themeMode]);
 
+  // The Paychecks tour waits for the launch animation too
+  useEffect(() => {
+    if (launched) useTourStore.setState({ launchDone: true });
+  }, [launched]);
+
   // After the launch animation, so the sheet never comes up over the cover
   useEffect(() => {
     if (!launched || !whatsNewDue) return;
@@ -231,6 +217,8 @@ function RootNavigator({ launched }: { launched: boolean }) {
       <ThemeProvider value={navigationTheme}>
         <StatusBar style={isDark ? "light" : "dark"} />
         {Platform.OS === "android" ? <NavigationBar style={isDark ? "light" : "dark"} /> : null}
+        {/* Over the tabs' headers and tab bar; Settings is a native modal with its own provider */}
+        <TourProvider theme={tourTheme}>
         <Stack screenOptions={screenOptions}>
           <Stack.Screen name="(tabs)" options={TABS_OPTIONS} />
           <Stack.Screen name="income-form" options={incomeFormOptions} />
@@ -246,6 +234,7 @@ function RootNavigator({ launched }: { launched: boolean }) {
           <Stack.Screen name="feature-request" options={sheetOptions} />
           <Stack.Screen name="whats-new" options={whatsNewOptions} />
         </Stack>
+        </TourProvider>
         <Toaster theme={isDark ? "dark" : "light"} toastOptions={toastOptions} {...toasterProps} />
       </ThemeProvider>
       </KeyboardProvider>

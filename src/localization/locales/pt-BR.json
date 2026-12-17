@@ -336,6 +336,7 @@
     "contactSupport": "Falar com o suporte",
     "supportSubject": "Suporte do Paycheck Planner",
     "share": "Compartilhar o Paycheck Planner",
+    "showTipsAgain": "Mostrar dicas novamente",
     "showWhatsNew": "Mostrar novidades após atualizações",
     "about": "Sobre",
     "privacy": "Política de privacidade",
@@ -458,5 +459,24 @@
   "whatsNew": {
     "title": "Novidades",
     "details": "Detalhes"
+  },
+  "tour": {
+    "next": "Próximo",
+    "skip": "Pular",
+    "stepCount": "%{current} de %{total}",
+    "paychecks": {
+      "amount": "O que sobra este mês depois de pagar todas as contas.",
+      "card": "Cada pagamento mostra as contas que cobre e o que sobra dele.",
+      "cardNoBills": "Cada pagamento tem um cartão. Suas contas aparecem aqui quando você as adiciona.",
+      "chart": "Cada barra é um mês. Toque em uma para ir até ele.",
+      "tabs": "Adicione o que você ganha em %{income} e suas contas em %{expenses}.",
+      "settings": "Lembretes, sincronização e backup ficam em %{settings}."
+    },
+    "settings": {
+      "notifications": "Receba um lembrete no dia do pagamento e para contas ainda não pagas.",
+      "appearance": "Alterne entre claro e escuro e oculte os centavos para valores redondos.",
+      "sync": "A sincronização mantém seu orçamento igual em todos os seus aparelhos.",
+      "data": "Faça backup do orçamento em um arquivo, restaure-o ou exporte suas contas como planilha."
+    }
   }
 }

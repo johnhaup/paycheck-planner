@@ -335,6 +335,7 @@
     "contactSupport": "Hubungi sokongan",
     "supportSubject": "Sokongan Paycheck Planner",
     "share": "Kongsi Paycheck Planner",
+    "showTipsAgain": "Tunjukkan petua lagi",
     "showWhatsNew": "Tunjukkan Apa Yang Baharu selepas kemas kini",
     "about": "Perihal",
     "privacy": "Dasar privasi",
@@ -456,5 +457,24 @@
   "whatsNew": {
     "title": "Apa Yang Baharu",
     "details": "Butiran"
+  },
+  "tour": {
+    "next": "Seterusnya",
+    "skip": "Langkau",
+    "stepCount": "%{current} daripada %{total}",
+    "paychecks": {
+      "amount": "Baki bulan ini selepas semua bil dibayar.",
+      "card": "Setiap gaji menunjukkan bil yang ditanggungnya dan bakinya.",
+      "cardNoBills": "Setiap gaji ada kadnya. Bil anda akan muncul di sini selepas ditambah.",
+      "chart": "Setiap bar ialah satu bulan. Ketik untuk pergi ke bulan itu.",
+      "tabs": "Tambah pendapatan anda di %{income} dan bil di %{expenses}.",
+      "settings": "Peringatan, penyegerakan dan sandaran ada dalam %{settings}."
+    },
+    "settings": {
+      "notifications": "Dapatkan peringatan pada hari gaji dan untuk bil yang belum dibayar.",
+      "appearance": "Tukar antara cerah dan gelap, dan sembunyikan sen untuk jumlah yang lebih bulat.",
+      "sync": "Penyegerakan mengekalkan bajet yang sama pada semua peranti anda.",
+      "data": "Sandarkan bajet ke fail, pulihkan, atau eksport bil sebagai hamparan."
+    }
   }
 }

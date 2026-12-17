@@ -336,6 +336,7 @@
     "contactSupport": "Contactar con soporte",
     "supportSubject": "Soporte de Paycheck Planner",
     "share": "Compartir Paycheck Planner",
+    "showTipsAgain": "Volver a mostrar los consejos",
     "showWhatsNew": "Mostrar novedades tras actualizar",
     "about": "Acerca de",
     "privacy": "Política de privacidad",
@@ -458,5 +459,24 @@
   "whatsNew": {
     "title": "Novedades",
     "details": "Detalles"
+  },
+  "tour": {
+    "next": "Siguiente",
+    "skip": "Omitir",
+    "stepCount": "%{current} de %{total}",
+    "paychecks": {
+      "amount": "Lo que queda este mes después de pagar todas las facturas.",
+      "card": "Cada sueldo muestra las facturas que cubre y lo que queda de él.",
+      "cardNoBills": "Cada sueldo tiene una tarjeta. Tus facturas aparecerán aquí cuando las añadas.",
+      "chart": "Cada barra es un mes. Toca una para ir a él.",
+      "tabs": "Añade lo que ganas en %{income} y tus facturas en %{expenses}.",
+      "settings": "Los recordatorios, la sincronización y la copia de seguridad están en %{settings}."
+    },
+    "settings": {
+      "notifications": "Recibe un aviso el día de cobro y por las facturas aún sin pagar.",
+      "appearance": "Cambia entre claro y oscuro, y oculta los céntimos para ver cifras redondas.",
+      "sync": "La sincronización mantiene tu presupuesto igual en todos tus dispositivos.",
+      "data": "Guarda una copia del presupuesto en un archivo, restáurala o exporta tus facturas como hoja de cálculo."
+    }
   }
 }

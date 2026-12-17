@@ -336,6 +336,7 @@
     "contactSupport": "Kontakt support",
     "supportSubject": "Paycheck Planner-support",
     "share": "Del Paycheck Planner",
+    "showTipsAgain": "Vis tips igen",
     "showWhatsNew": "Vis nyheder efter opdateringer",
     "about": "Om",
     "privacy": "Privatlivspolitik",
@@ -458,5 +459,24 @@
   "whatsNew": {
     "title": "Nyheder",
     "details": "Detaljer"
+  },
+  "tour": {
+    "next": "Næste",
+    "skip": "Spring over",
+    "stepCount": "%{current} af %{total}",
+    "paychecks": {
+      "amount": "Det, der er tilbage i denne måned, når alle regninger er betalt.",
+      "card": "Hver løn viser de regninger, den dækker, og hvad der er tilbage af den.",
+      "cardNoBills": "Hver løn får et kort. Dine regninger vises her, når du tilføjer dem.",
+      "chart": "Hver søjle er en måned. Tryk på en for at gå til den.",
+      "tabs": "Tilføj det, du tjener, under %{income} og dine regninger under %{expenses}.",
+      "settings": "Påmindelser, synkronisering og sikkerhedskopi findes i %{settings}."
+    },
+    "settings": {
+      "notifications": "Få en påmindelse på lønningsdagen og om regninger, der ikke er betalt.",
+      "appearance": "Skift mellem lyst og mørkt, og skjul øre for rundere beløb.",
+      "sync": "Synkronisering holder dit budget ens på alle dine enheder.",
+      "data": "Sikkerhedskopiér dit budget til en fil, gendan det, eller eksportér dine regninger som regneark."
+    }
   }
 }

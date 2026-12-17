@@ -336,6 +336,7 @@
     "contactSupport": "Ota yhteyttä tukeen",
     "supportSubject": "Paycheck Planner -tuki",
     "share": "Jaa Paycheck Planner",
+    "showTipsAgain": "Näytä vinkit uudelleen",
     "showWhatsNew": "Näytä uutuudet päivitysten jälkeen",
     "about": "Tietoja",
     "privacy": "Tietosuojakäytäntö",
@@ -458,5 +459,24 @@
   "whatsNew": {
     "title": "Uutta",
     "details": "Lisätiedot"
+  },
+  "tour": {
+    "next": "Seuraava",
+    "skip": "Ohita",
+    "stepCount": "%{current}/%{total}",
+    "paychecks": {
+      "amount": "Mitä tässä kuussa jää, kun kaikki laskut on maksettu.",
+      "card": "Jokainen palkka näyttää laskut, jotka se kattaa, ja mitä siitä jää.",
+      "cardNoBills": "Jokaisella palkalla on oma korttinsa. Laskut näkyvät tässä, kun lisäät ne.",
+      "chart": "Jokainen pylväs on kuukausi. Siirry kuukauteen napauttamalla.",
+      "tabs": "Lisää tulosi kohdassa %{income} ja laskusi kohdassa %{expenses}.",
+      "settings": "Muistutukset, synkronointi ja varmuuskopio löytyvät kohdasta %{settings}."
+    },
+    "settings": {
+      "notifications": "Saat muistutuksen palkkapäivänä ja maksamattomista laskuista.",
+      "appearance": "Vaihda vaalean ja tumman välillä ja piilota sentit pyöreämpiä summia varten.",
+      "sync": "Synkronointi pitää budjettisi samana kaikilla laitteillasi.",
+      "data": "Varmuuskopioi budjetti tiedostoon, palauta se tai vie laskut taulukkona."
+    }
   }
 }
