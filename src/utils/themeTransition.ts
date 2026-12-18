@@ -2,7 +2,7 @@ import { requireOptionalNativeModule } from "expo";
 import { Platform } from "react-native";
 import { DURATION } from "@/constants/motion";
 
-/** modules/theme-transition: the cross-fade on iOS; `setAppNightMode` exists on Android only. */
+/** modules/theme-transition: the cross-fade on iOS and Android; `setAppNightMode` exists on Android only. */
 const native = requireOptionalNativeModule<{
   freeze: () => Promise<boolean>;
   fade: (milliseconds: number) => Promise<void>;
@@ -11,7 +11,7 @@ const native = requireOptionalNativeModule<{
 
 /**
  * Android 12+: the system's per-app night mode, set next to `Appearance.setColorScheme`, so native
- * alerts, pickers and the launch splash keep Settings → Appearance after a cold start
+ * alerts and pickers keep Settings → Appearance after a cold start
  * (paycheck-planner#415). "unspecified" follows the phone.
  */
 export function setAppNightMode(mode: "light" | "dark" | "unspecified") {
