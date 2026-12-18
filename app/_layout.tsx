@@ -27,6 +27,7 @@ import { SYNC_CONFIG } from "@/db/sync";
 import { LaunchAnimation } from "@/components/LaunchAnimation";
 import { renderModalCloseButton } from "@/components/ModalCloseButton";
 import { SyncedStores } from "@/components/SyncedStores";
+import { setAppNightMode } from "@/utils/themeTransition";
 
 // sonner-native 0.27.0 passes dependency arrays to useDerivedValue/useAnimatedStyle,
 // which Reanimated 4 warns about on native. The warning fires with the first toast
@@ -194,9 +195,11 @@ function RootNavigator({ launched }: { launched: boolean }) {
   );
 
   // Native chrome (tab bar, alerts, pickers) follows the OS-level scheme, so
-  // mirror the in-app choice there.
+  // mirror the in-app choice there (and in Android's per-app night mode).
   useEffect(() => {
-    Appearance.setColorScheme(themeMode === "system" ? "unspecified" : themeMode);
+    const scheme = themeMode === "system" ? "unspecified" : themeMode;
+    Appearance.setColorScheme(scheme);
+    setAppNightMode(scheme);
   }, [themeMode]);
 
   // The Paychecks tour waits for the launch animation too
