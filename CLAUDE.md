@@ -10,13 +10,13 @@ Budgets one paycheck at a time: income sources and bills, every upcoming paychec
 bun install
 bunx expo start                  # dev server (Metro)
 bunx expo run:ios --device <UDID> --no-bundler   # dev build on a simulator
-bunx tsc --noEmit                # type check
+bun run typecheck                # type check (tsc --noEmit)
 bun run lint                     # expo lint
 maestro --udid <QA sim UDID> test .maestro/qa/   # regression suite, also the release gate
 bun run ship:ios                 # local EAS build + TestFlight upload (expo-local-ship); the runner does this, not you
 ```
 
-No unit tests exist. Type check and lint before calling anything done.
+Unit tests: `bun run test` (bun test). The runner runs `typecheck`, `lint` and `test` before every merge and store upload; run all three before calling anything done.
 
 ## Layout
 
