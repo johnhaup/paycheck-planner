@@ -48,9 +48,11 @@ const TOAST_GONE_MS = SAMPLE_TOAST_MS + 400;
 const TOUR_START_DELAY_MS = 700;
 // The native tab bar and the gear cannot hold a ref: the tour lights a rectangle worked out from the window
 const TAB_BAR_HEIGHT = Platform.OS === "android" ? 80 : 62;
-const GEAR_SIZE = Platform.OS === "android" ? 40 : 44;
-const GEAR_TOP = Platform.OS === "android" ? 8 : 0;
+// Android's gear button is 22 dp wide, 16 dp from the end: a 32 dp light centred on it (measured on the emulator)
+const GEAR_SIZE = Platform.OS === "android" ? 32 : 44;
+const GEAR_TOP = Platform.OS === "android" ? 12 : 0;
 const GEAR_EDGE = 16;
+const GEAR_END = Platform.OS === "android" ? 11 : GEAR_EDGE;
 // iPhone Duo folded or unfolded on its side (no top inset): iOS moves the tab bar and the gear into the status column
 // at the window's side, the tabs a pill this far from its bottom (measured on the iOS 27.1 simulator)
 const COLUMN_TABS_HEIGHT = 174;
@@ -89,7 +91,7 @@ const gearRect =
         height: UPRIGHT_GEAR.size,
       };
     return {
-      x: I18nManager.isRTL ? GEAR_EDGE : window.width - GEAR_EDGE - GEAR_SIZE,
+      x: I18nManager.isRTL ? GEAR_END : window.width - GEAR_END - GEAR_SIZE,
       y: insets.top + GEAR_TOP,
       width: GEAR_SIZE,
       height: GEAR_SIZE,
@@ -315,8 +317,9 @@ export default function PaychecksScreen() {
       { target: "paychecksAmount", body: t("tour.paychecks.amount") },
       { target: "paychecksCard", body: t(hasBills ? "tour.paychecks.card" : "tour.paychecks.cardNoBills") },
       { target: "paychecksChart", body: t("tour.paychecks.chart") },
-      // Unfolded upright, two columns put the tabs in iOS's sidebar, which is hidden: no tab bar to light
-      ...(columns && !inStatusColumn
+      // Unfolded upright, two columns put the tabs in iOS's sidebar, which is hidden: no tab bar to light.
+      // Android keeps its tab bar at the bottom when unfolded, so the fold never changes the step count there.
+      ...(Platform.OS === "ios" && columns && !inStatusColumn
         ? []
         : [{ rect: TAB_BAR_RECT, body: t("tour.paychecks.tabs", { income: t("tabs.income"), expenses: t("tabs.expenses") }) }]),
       { rect: gearRect(columns !== undefined), body: t("tour.paychecks.settings", { settings: t("screens.settings") }) },
