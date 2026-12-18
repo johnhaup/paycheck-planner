@@ -46,6 +46,8 @@ const SAMPLE_TOAST_MS = 4000;
 const TOAST_GONE_MS = SAMPLE_TOAST_MS + 400;
 // The list settles at the top (and the paychecks finish fading in) before the first step measures
 const TOUR_START_DELAY_MS = 700;
+// A fold or rotation pauses the tour this long after the window's last size change (#407)
+const TOUR_RESIZE_PAUSE_MS = 500;
 // The native tab bar and the gear cannot hold a ref: the tour lights a rectangle worked out from the window
 const TAB_BAR_HEIGHT = Platform.OS === "android" ? 80 : 62;
 const GEAR_SIZE = Platform.OS === "android" ? 40 : 44;
@@ -135,7 +137,7 @@ export default function PaychecksScreen() {
   const { incomeSources, expenses, assignments, paycheckOverrides } = useDeferredValue(useValueAfterCounts(live));
   const [reusePaychecks] = useState(createPaycheckReuse);
   const insets = useSafeAreaInsets();
-  const { width: windowWidth } = useSafeAreaFrame();
+  const { width: windowWidth, height: windowHeight } = useSafeAreaFrame();
   const hasIncome = incomeSources.length > 0;
   const { isPro } = useProGate();
   // Regular width (iPhone Duo unfolded): the list keeps to the first column and the picked paycheck is beside it
@@ -304,6 +306,15 @@ export default function PaychecksScreen() {
       setTourOn(false);
     };
   }, [tourDue, scrollToRow]);
+  // A fold lays the screen out at the new size with the old columns' padding until the list re-renders, so the
+  // lit targets are 0 wide for a moment and the overlay would skip their steps (#407, app-kit#5). The tour is
+  // paused (it keeps its step) until the window has held one size, then measures afresh.
+  const windowSize = `${windowWidth}x${windowHeight}`;
+  const [tourSize, setTourSize] = useState(windowSize);
+  useEffect(() => {
+    const timer = setTimeout(() => setTourSize(windowSize), TOUR_RESIZE_PAUSE_MS);
+    return () => clearTimeout(timer);
+  }, [windowSize]);
   const handleTourDone = useCallback(() => {
     finishPaychecks();
     if (homeTarget !== LIST_TOP && homeRow) scrollToRow(homeTarget, homeRow.monthIndex);
@@ -413,7 +424,7 @@ export default function PaychecksScreen() {
         steps={tourSteps}
         labels={tourLabels}
         seen={paychecksSeen}
-        enabled={tourOn}
+        enabled={tourOn && tourSize === windowSize}
         onFinish={handleTourDone}
         // Two columns: the card keeps to the list's side of the fold
         avoidX={columns ? windowWidth / 2 : undefined}
