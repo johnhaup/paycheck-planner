@@ -73,11 +73,13 @@ function generatePaychecks(
 
   if (source.payFrequency === "monthly") {
     // Clamp per month so an anchor on the 31st pays on the last day of shorter
-    // months instead of overflowing into the next one.
-    let month = new Date(start.getFullYear(), start.getMonth(), 1);
+    // months instead of overflowing into the next one. Nothing before the first
+    // pay date: a source starting next month has no paycheck this month.
+    const first = isBefore(start, anchor) ? anchor : start;
+    let month = new Date(first.getFullYear(), first.getMonth(), 1);
     while (true) {
       const date = setDate(month, Math.min(anchor.getDate(), daysInMonth(month)));
-      if (!isBefore(date, start)) {
+      if (!isBefore(date, first)) {
         if (!accept(date, paychecks.length)) return paychecks;
         paychecks.push({ date, ordinal: 0, isLast: true });
       }
