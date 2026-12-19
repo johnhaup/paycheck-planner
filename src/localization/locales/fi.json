@@ -1,6 +1,7 @@
 {
   "common": {
     "cancel": "Peruuta",
+    "ok": "OK",
     "delete": "Poista",
     "undo": "Kumoa",
     "done": "Valmis",

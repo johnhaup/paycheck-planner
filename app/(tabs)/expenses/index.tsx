@@ -1,7 +1,5 @@
 import { useCallback, useMemo, useState, useRef } from "react";
 import {
-  ActionSheetIOS,
-  Alert,
   BackHandler,
   Platform,
   View,
@@ -34,6 +32,7 @@ import { AppSegmentedControl, type SegmentOption } from "@/components/AppSegment
 import { ExpenseRow } from "@/components/expenses/ExpenseRow";
 import { openPaymentLink } from "@/utils/links";
 import { withUndo } from "@/utils/undo";
+import { ask } from "@/services/ask";
 import {
   buildExpenseSections,
   summarizeExpenses,
@@ -232,43 +231,14 @@ export default function ExpensesScreen() {
     [swap, sort]
   );
 
-  const handleSortPress = useCallback(() => {
+  const handleSortPress = useCallback(async () => {
     const sorts: ExpenseSort[] = ["default", "amount", "name"];
-    if (Platform.OS !== "ios") {
-      // ActionSheetIOS throws on Android. An Android alert holds three buttons:
-      // the two orders not in use, and Cancel.
-      Alert.alert(
-        t("expenses.sort.title"),
-        undefined,
-        [
-          ...sorts
-            .filter((s) => s !== sort)
-            .map((s) => ({ text: t(`expenses.sort.${s}`), onPress: () => applySort(s) })),
-          { text: t("common.cancel"), style: "cancel" as const },
-        ],
-        { cancelable: true }
-      );
-      return;
-    }
-    ActionSheetIOS.showActionSheetWithOptions(
-      {
-        title: t("expenses.sort.title"),
-        options: [
-          t("expenses.sort.default"),
-          t("expenses.sort.amount"),
-          t("expenses.sort.name"),
-          t("common.cancel"),
-        ],
-        cancelButtonIndex: sorts.length,
-      },
-      (index) => {
-        const next = sorts[index];
-        if (next) {
-          applySort(next);
-        }
-      }
-    );
-  }, [t, sort, applySort]);
+    const next = await ask(t("expenses.sort.title"), undefined, [
+      ...sorts.map((s) => ({ label: t(`expenses.sort.${s}`), value: s })),
+      { label: t("common.cancel"), value: undefined, role: "cancel" as const },
+    ]);
+    if (next) applySort(next);
+  }, [t, applySort]);
 
   const renderSortButton = useCallback(
     () => (

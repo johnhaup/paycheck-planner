@@ -1,6 +1,7 @@
 {
   "common": {
     "cancel": "취소",
+    "ok": "확인",
     "delete": "삭제",
     "undo": "실행 취소",
     "done": "완료",

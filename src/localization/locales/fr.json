@@ -1,6 +1,7 @@
 {
   "common": {
     "cancel": "Annuler",
+    "ok": "OK",
     "delete": "Supprimer",
     "undo": "Annuler",
     "done": "OK",

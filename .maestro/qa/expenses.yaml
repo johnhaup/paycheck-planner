@@ -88,12 +88,25 @@ name: expenses
 - tapOn: "All"
 - assertVisible: ".*Groceries.*"
 
-# Sort action sheet, opened by the icon-only button's label (HAU-61)
+# Sort asks in the app's sheet, opened by the icon-only button's label (HAU-61). A tap
+# above the sheet cancels it; then pick an order.
+- tapOn: "Sort"
+- extendedWaitUntil:
+    visible: "Amount, highest first"
+    timeout: 15000
+- tapOn:
+    point: "50%,15%"
+- extendedWaitUntil:
+    notVisible: "Amount, highest first"
+    timeout: 10000
 - tapOn: "Sort"
 - extendedWaitUntil:
     visible: "Amount, highest first"
     timeout: 15000
 - tapOn: "Amount, highest first"
+- extendedWaitUntil:
+    notVisible: "Amount, highest first"
+    timeout: 10000
 - assertVisible: ".*Groceries.*"
 
 # The form's Set-aside option is Pro: it opens the paywall and the form stays (HAU-146)
