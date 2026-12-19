@@ -455,6 +455,8 @@ export default function SettingsScreen() {
         scrollRef={scrollRef}
         // Two columns: the card keeps to one side of the fold
         avoidX={columns ? frameWidth / 2 : undefined}
+        // Large text beside a tall target: the card covers part of the cutout rather than scrolling its text
+        overlapCutout
       />
     </ScrollView>
   );
