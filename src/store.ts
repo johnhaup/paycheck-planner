@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { randomUUID } from "expo-crypto";
 import { getPaycheck, isExpenseLinkedToPaycheck } from "@/utils/payDates";
+import { moveToNewSchedule } from "@/utils/payScheduleChange";
 import type {
   IncomeSource,
   Expense,
@@ -50,11 +51,16 @@ export const useStore = create<AppState>()(
       })),
 
     updateIncomeSource: (id, updates) =>
-      set((s) => ({
-        incomeSources: s.incomeSources.map((e) =>
-          e.id === id ? { ...e, ...updates } : e
-        ),
-      })),
+      set((s) => {
+        const old = s.incomeSources.find((e) => e.id === id);
+        if (!old) return s;
+        const next = { ...old, ...updates };
+        return {
+          incomeSources: s.incomeSources.map((e) => (e.id === id ? next : e)),
+          // Bills, paid marks and pay amounts on paychecks the new schedule drops move with it
+          ...moveToNewSchedule(old, next, s),
+        };
+      }),
 
     deleteIncomeSource: (id) =>
       set((s) => ({

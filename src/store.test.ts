@@ -1,0 +1,98 @@
+import { beforeEach, expect, mock, test } from "bun:test";
+import type { Expense, ExpenseAssignment, IncomeSource, PaycheckOverride } from "@/types";
+
+// The pay date helpers import the app's i18n and locale store, which load React Native; these tests need no strings
+mock.module("@/localization/i18n", () => ({ t: (key: string) => key, formatOrdinal: String }));
+mock.module("@/stores/localeStore", () => ({ getLocaleTag: () => "en-US" }));
+mock.module("expo-crypto", () => ({ randomUUID: () => crypto.randomUUID() }));
+const { useStore } = await import("@/store");
+const { buildMonthGroups } = await import("@/utils/paycheckMonths");
+
+// Weekly from Fri 2026-12-18: Dec 18, 25, Jan 1, ...
+const diner: IncomeSource = { id: "diner", name: "Diner", payAmount: 800, payFrequency: "weekly", firstPayDate: "2026-12-18" };
+const other: IncomeSource = { id: "other", name: "Other", payAmount: 500, payFrequency: "weekly", firstPayDate: "2026-12-18" };
+const car: Expense = { id: "car", payee: "Car repair", amount: 420, isRecurring: false, dueDate: "2026-12-25" };
+const rent: Expense = { id: "rent", payee: "Rent", amount: 100, isRecurring: true, incomeSourceId: "diner" };
+
+const carRow: ExpenseAssignment = { id: "a-car", expenseId: "car", payDate: "2026-12-25", employerId: "diner", paid: true };
+const rentRow: ExpenseAssignment = { id: "a-rent", expenseId: "rent", payDate: "2026-12-25", employerId: "diner", paid: true, amount: 50 };
+const otherRow: ExpenseAssignment = { id: "a-other", expenseId: "car", payDate: "2026-12-25", employerId: "other" };
+const override: PaycheckOverride = { sourceId: "diner", payDate: "2026-12-25", payAmount: 900 };
+const otherOverride: PaycheckOverride = { sourceId: "other", payDate: "2026-12-25", payAmount: 600 };
+
+function seed(extra: { assignments?: ExpenseAssignment[]; paycheckOverrides?: PaycheckOverride[] } = {}) {
+  useStore.setState({
+    incomeSources: [diner, other],
+    expenses: [car, rent],
+    assignments: [carRow, rentRow, otherRow, ...(extra.assignments ?? [])],
+    paycheckOverrides: [override, otherOverride, ...(extra.paycheckOverrides ?? [])],
+  });
+}
+
+const row = (id: string) => useStore.getState().assignments.find((a) => a.id === id);
+const dinerOverrides = () => useStore.getState().paycheckOverrides.filter((o) => o.sourceId === "diner");
+const carDueDate = () => useStore.getState().expenses.find((e) => e.id === "car")?.dueDate;
+
+beforeEach(() => seed());
+
+test("a first pay date a day earlier moves the one-time bill, paid marks, amounts and pay amount to the new paycheck", () => {
+  useStore.getState().updateIncomeSource("diner", { firstPayDate: "2026-12-17" });
+  expect(row("a-car")).toEqual({ ...carRow, payDate: "2026-12-24" });
+  expect(carDueDate()).toBe("2026-12-24");
+  expect(row("a-rent")).toEqual({ ...rentRow, payDate: "2026-12-24" });
+  expect(dinerOverrides()).toEqual([{ ...override, payDate: "2026-12-24" }]);
+  // Another source's rows on the same date stay
+  expect(row("a-other")).toEqual(otherRow);
+  expect(useStore.getState().paycheckOverrides).toContainEqual(otherOverride);
+});
+
+test("after the move December still counts the one-time bill as assigned", () => {
+  useStore.setState({ incomeSources: [diner], expenses: [car], assignments: [carRow], paycheckOverrides: [] });
+  useStore.getState().updateIncomeSource("diner", { firstPayDate: "2026-12-17" });
+  const s = useStore.getState();
+  const december = buildMonthGroups(s.incomeSources, s.expenses, s.assignments, s.paycheckOverrides, new Date(2026, 11, 18))[0];
+  expect(december.assigned).toBe(420);
+});
+
+test("weekly to bi-weekly moves rows off the weeks that go away; a tie goes to the earlier paycheck", () => {
+  // Bi-weekly from Dec 18: Dec 18, Jan 1
+  useStore.getState().updateIncomeSource("diner", { payFrequency: "biweekly" });
+  expect(row("a-car")?.payDate).toBe("2026-12-18");
+  expect(row("a-car")?.paid).toBe(true);
+  expect(carDueDate()).toBe("2026-12-18");
+  expect(dinerOverrides()).toEqual([{ ...override, payDate: "2026-12-18" }]);
+  expect(row("a-rent")?.payDate).toBe("2026-12-18");
+});
+
+test("a moved row never doubles one already on the target paycheck", () => {
+  const rentThere: ExpenseAssignment = { id: "a-rent-18", expenseId: "rent", payDate: "2026-12-18", employerId: "diner" };
+  seed({ assignments: [rentThere], paycheckOverrides: [{ sourceId: "diner", payDate: "2026-12-18", payAmount: 1000 }] });
+  useStore.getState().updateIncomeSource("diner", { payFrequency: "biweekly" });
+  expect(dinerOverrides()).toEqual([{ sourceId: "diner", payDate: "2026-12-18", payAmount: 1000 }]);
+  const rentRows = useStore.getState().assignments.filter((a) => a.expenseId === "rent" && a.payDate === "2026-12-18");
+  expect(rentRows).toEqual([rentThere]);
+});
+
+test("a moved bill replaces the skip marker on the target paycheck", () => {
+  const marker: ExpenseAssignment = { id: "skip", expenseId: "rent", payDate: "2026-12-18", employerId: "diner", skipped: true };
+  seed({ assignments: [marker] });
+  useStore.getState().updateIncomeSource("diner", { payFrequency: "biweekly" });
+  expect(row("skip")).toBeUndefined();
+  expect(row("a-rent")).toEqual({ ...rentRow, payDate: "2026-12-18" });
+});
+
+test("a later first pay date moves the one-time bill to the first new paycheck", () => {
+  useStore.getState().updateIncomeSource("diner", { firstPayDate: "2027-01-01" });
+  expect(row("a-car")?.payDate).toBe("2027-01-01");
+  expect(carDueDate()).toBe("2027-01-01");
+});
+
+test("a name or amount change moves nothing", () => {
+  const before = useStore.getState();
+  useStore.getState().updateIncomeSource("diner", { name: "Cafe", payAmount: 900 });
+  const after = useStore.getState();
+  expect(after.incomeSources[0]).toEqual({ ...diner, name: "Cafe", payAmount: 900 });
+  expect(after.assignments).toBe(before.assignments);
+  expect(after.paycheckOverrides).toBe(before.paycheckOverrides);
+  expect(after.expenses).toBe(before.expenses);
+});
