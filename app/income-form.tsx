@@ -19,7 +19,8 @@ import { AppToggle } from "@/components/AppToggle";
 import { AppFormSection } from "@/components/AppFormSection";
 import { AppColumns } from "@/components/AppColumns";
 import { LayoutAnimationConfig } from "react-native-reanimated";
-import { formatPayDate, parseLocalDate } from "@/utils/payDates";
+import { parseLocalDate } from "@/utils/payDates";
+import { incomeSourceData } from "@/utils/incomeSourceData";
 import type { PayFrequency } from "@/types";
 import { hapticSuccess, hapticWarning } from "@/utils/haptics";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
@@ -116,16 +117,11 @@ function IncomeForm() {
       return;
     }
 
-    const data = {
-      name: name.trim(),
-      payAmount: amount,
-      payFrequency: frequency,
-      firstPayDate: formatPayDate(frequency === "semi-monthly" ? new Date() : firstPayDate),
-      semiMonthlyDays:
-        frequency === "semi-monthly" ? semiMonthlyDays : undefined,
-      adjustToWorkday:
-        frequency === "semi-monthly" ? adjustToWorkday : undefined,
-    };
+    const data = incomeSourceData(
+      { name: name.trim(), payAmount: amount, frequency, firstPayDate, semiMonthlyDays, adjustToWorkday },
+      existing,
+      new Date()
+    );
 
     if (existing) {
       updateIncomeSource(existing.id, data);
