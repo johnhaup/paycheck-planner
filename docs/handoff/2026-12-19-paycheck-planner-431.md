@@ -16,7 +16,7 @@
   `askChoice-cancel` and waits on `"<title>\\?.*"`.
 
 ## Verified (Runner 1, iPhone 17 Pro iOS 27.0, dev build on Metro)
-- typecheck, lint, test (147) pass. Scratch flows: Sort / Erase / OK-only in dark and light; a scrim tap cancels Sort,
+- typecheck, lint, test (147) pass; `.maestro/qa/expenses.yaml` and `settings.yaml` pass on the dev build. Scratch flows: Sort / Erase / OK-only in dark and light; a scrim tap cancels Sort,
   does not close OK-only; XXXL; Arabic device language (RTL); unfolded iPhone Duo (iOS 27.1, on its side: 520 pt wide,
   centred, clear of the status column); accessibility tree while up holds only the sheet (tabs hidden).
 - Motion from a screen recording: rises with the scrim fading in, falls ease-in, no flash before the rise.
