@@ -1,6 +1,7 @@
 {
   "common": {
     "cancel": "取消",
+    "ok": "好",
     "delete": "刪除",
     "undo": "復原",
     "done": "完成",

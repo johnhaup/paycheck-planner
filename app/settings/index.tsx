@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { useIsFocused, useNavigation, useRouter } from "expo-router";
 import { Tour, useTourTarget, type TourStep } from "@johnhaup/app-kit/tour";
@@ -26,6 +26,7 @@ import { LANGUAGES } from "@/localization/languages";
 import { requestReminderPermission } from "@/utils/paydayReminders";
 import { pickBackup, shareBackup, shareExpensesCsv } from "@/utils/backup";
 import { withUndo } from "@/utils/undo";
+import { confirmDestructive, tell } from "@/services/ask";
 import { eraseAllData } from "@/utils/erase";
 import {
   APP_BUILD,
@@ -138,7 +139,7 @@ export default function SettingsScreen() {
         toast.success(t("toasts.remindersOn"));
       } else {
         hapticWarning();
-        Alert.alert(t("settings.permissionDeniedTitle"), t("settings.permissionDeniedBody"));
+        tell(t("settings.permissionDeniedTitle"), t("settings.permissionDeniedBody"));
       }
     },
     [setRemindersEnabled, locked, openPaywall, t, refreshNotificationsDenied]
@@ -161,7 +162,7 @@ export default function SettingsScreen() {
         toast.success(t("toasts.unpaidOn"));
       } else {
         hapticWarning();
-        Alert.alert(t("settings.permissionDeniedTitle"), t("settings.permissionDeniedBody"));
+        tell(t("settings.permissionDeniedTitle"), t("settings.permissionDeniedBody"));
       }
     },
     [setUnpaidEnabled, locked, openPaywall, t, refreshNotificationsDenied]
@@ -188,30 +189,26 @@ export default function SettingsScreen() {
       toastError(t("settings.data.invalidBackup"));
       return;
     }
-    Alert.alert(t("settings.data.restoreTitle"), t("settings.data.restoreBody"), [
-      { text: t("common.cancel"), style: "cancel" },
-      {
-        text: t("settings.data.restoreConfirm"),
-        style: "destructive",
-        // Stamped, or rows the restore left unchanged could lose to an older copy from another device
-        onPress: () =>
-          withUndo(t("toasts.restored"), () => {
-            useStore.setState(result.data);
-            stampBudget(db);
-          }),
-      },
-    ]);
+    const restore = await confirmDestructive(
+      t("settings.data.restoreTitle"),
+      t("settings.data.restoreBody"),
+      t("settings.data.restoreConfirm")
+    );
+    if (!restore) return;
+    // Stamped, or rows the restore left unchanged could lose to an older copy from another device
+    withUndo(t("toasts.restored"), () => {
+      useStore.setState(result.data);
+      stampBudget(db);
+    });
   }, [db, t]);
 
-  const handleErase = useCallback(() => {
-    Alert.alert(
+  const handleErase = useCallback(async () => {
+    const erase = await confirmDestructive(
       t("settings.data.eraseTitle"),
       t("settings.data.eraseBody", { cloud: Platform.OS === "ios" ? "iCloud" : "Google Drive" }),
-      [
-        { text: t("common.cancel"), style: "cancel" },
-        { text: t("common.delete"), style: "destructive", onPress: eraseAllData },
-      ]
+      t("common.delete")
     );
+    if (erase) eraseAllData();
   }, [t]);
 
   const handleRestorePurchases = useCallback(async () => {

@@ -1,6 +1,7 @@
 {
   "common": {
     "cancel": "キャンセル",
+    "ok": "OK",
     "delete": "削除",
     "undo": "元に戻す",
     "done": "完了",

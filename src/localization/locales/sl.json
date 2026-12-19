@@ -1,6 +1,7 @@
 {
   "common": {
     "cancel": "Prekliči",
+    "ok": "V redu",
     "delete": "Izbriši",
     "undo": "Razveljavi",
     "done": "Končano",

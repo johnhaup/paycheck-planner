@@ -7,11 +7,12 @@ import { useColors } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
 import { useStackScreenOptions } from "@/hooks/useStackScreenOptions";
 import { useTourTheme } from "@/hooks/useTourConfig";
+import { AppAskProvider } from "@/components/AppAskProvider";
 import { renderModalCloseButton } from "@/components/ModalCloseButton";
 
 /**
  * Settings is a native modal, drawn above the root's tour provider, so its tour needs its own, over its
- * header. The modal reads its own safe area: iPhone Duo centres it clear of the status column when unfolded.
+ * header, and so do its questions. The modal reads its own safe area: iPhone Duo centres it clear of the status column when unfolded.
  */
 export default function SettingsLayout() {
   const colors = useColors();
@@ -33,11 +34,13 @@ export default function SettingsLayout() {
 
   return (
     <SafeAreaProvider>
-      <TourProvider theme={tourTheme}>
-        <Stack screenOptions={screenOptions}>
-          <Stack.Screen name="index" options={indexOptions} />
-        </Stack>
-      </TourProvider>
+      <AppAskProvider>
+        <TourProvider theme={tourTheme}>
+          <Stack screenOptions={screenOptions}>
+            <Stack.Screen name="index" options={indexOptions} />
+          </Stack>
+        </TourProvider>
+      </AppAskProvider>
     </SafeAreaProvider>
   );
 }

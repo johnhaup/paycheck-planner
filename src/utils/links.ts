@@ -1,8 +1,9 @@
-import { Alert, Linking, Platform, Share } from "react-native";
+import { Linking, Platform, Share } from "react-native";
 import * as Application from "expo-application";
 import * as StoreReview from "expo-store-review";
 import * as WebBrowser from "expo-web-browser";
 import { t } from "@/localization/i18n";
+import { tell } from "@/services/ask";
 import { SUPPORT_EMAIL, supportMailUrl } from "@/utils/appInfo";
 
 // A host with a dot and a letters-only top-level domain, optional port, then a path, query or fragment
@@ -37,15 +38,15 @@ let browserOpen = false;
 export function openPaymentLink(link: string) {
   const url = normalizeLink(link) ?? link;
   if (!/^https?:\/\//i.test(url)) {
-    Linking.openURL(url).catch(() => Alert.alert(t("links.openFailed"), link));
+    Linking.openURL(url).catch(() => tell(t("links.openFailed"), link));
     return;
   }
   openWebPage(url, link);
 }
 
-/** A web page in a browser sheet over the app; an alert showing `shown` when it cannot open. */
+/** A web page in a browser sheet over the app; a message showing `shown` when it cannot open. */
 export function openWebPage(url: string, shown = url) {
-  const fail = () => Alert.alert(t("links.openFailed"), shown);
+  const fail = () => tell(t("links.openFailed"), shown);
   if (browserOpen) return;
   browserOpen = true;
   WebBrowser.openBrowserAsync(url, {
@@ -57,7 +58,7 @@ export function openWebPage(url: string, shown = url) {
     });
 }
 
-/** Opens the first link the system can open, in order; an alert when none can. */
+/** Opens the first link the system can open, in order; a message when none can. */
 async function openFirst(links: string[]) {
   for (const link of links) {
     try {
@@ -67,7 +68,7 @@ async function openFirst(links: string[]) {
       // try the next one
     }
   }
-  Alert.alert(t("links.openFailed"), links[links.length - 1]);
+  await tell(t("links.openFailed"), links[links.length - 1]);
 }
 
 /** This app's review form on the App Store, or its Play listing (Play has no link to the review form). */
@@ -87,11 +88,11 @@ export function openReviewPage() {
 export const APP_VERSION = Application.nativeApplicationVersion ?? "";
 export const APP_BUILD = Application.nativeBuildVersion ?? "";
 
-/** Settings › Contact support: a mail with the version, build and OS; an alert with the address when no mail app can send it. */
+/** Settings › Contact support: a mail with the version, build and OS; a message with the address when no mail app can send it. */
 export function openSupportMail() {
   const os = `${Platform.OS === "ios" ? "iOS" : "Android"} ${Platform.Version}`;
   Linking.openURL(supportMailUrl(t("settings.supportSubject"), APP_VERSION, APP_BUILD, os)).catch(() =>
-    Alert.alert(t("links.openFailed"), SUPPORT_EMAIL)
+    tell(t("links.openFailed"), SUPPORT_EMAIL)
   );
 }
 

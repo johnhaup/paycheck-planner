@@ -1,6 +1,7 @@
 {
   "common": {
     "cancel": "Hủy",
+    "ok": "OK",
     "delete": "Xóa",
     "undo": "Hoàn tác",
     "done": "Xong",

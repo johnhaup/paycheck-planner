@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { Alert, Platform } from "react-native";
+import { Platform } from "react-native";
 import { useCloudSync, type SyncState } from "@johnhaup/expo-cloud-sync";
 import { useT } from "@/hooks/useLocale";
 import { formatDateTime } from "@/utils/dates";
@@ -7,6 +7,7 @@ import { toastError } from "@/utils/toastError";
 import { SettingsLinkRow } from "@/components/settings/SettingsLinkRow";
 import { SettingsToggleRow } from "@/components/settings/SettingsToggleRow";
 import { hapticSuccess } from "@/utils/haptics";
+import { ask, confirmDestructive } from "@/services/ask";
 
 /** States in which a cloud copy may exist and can be deleted from here */
 const HAS_CLOUD_COPY: SyncState[] = ["idle", "syncing", "quotaExceeded", "error"];
@@ -54,22 +55,18 @@ export function SettingsSyncSection() {
     syncNow().catch(failed);
   }, [syncNow, failed]);
 
-  const handleMerge = useCallback(() => {
-    Alert.alert(p("mergeTitle"), p("mergeBody"), [
-      { text: t("settings.sync.notNow"), style: "cancel" },
-      { text: t("settings.sync.mergeConfirm"), onPress: () => adoptAccount().then(hapticSuccess, failed) },
+  const handleMerge = useCallback(async () => {
+    const merge = await ask(p("mergeTitle"), p("mergeBody"), [
+      { label: t("settings.sync.mergeConfirm"), value: true, role: "main" },
+      { label: t("settings.sync.notNow"), value: false, role: "cancel" },
     ]);
+    if (merge) adoptAccount().then(hapticSuccess, failed);
   }, [adoptAccount, failed, p, t]);
 
-  const handleDeleteCopy = useCallback(() => {
-    Alert.alert(p("deleteCopyTitle"), p("deleteCopyBody"), [
-      { text: t("common.cancel"), style: "cancel" },
-      {
-        text: t("common.delete"),
-        style: "destructive",
-        onPress: () => signOut({ deleteCloudCopy: true }).then(hapticSuccess, failed),
-      },
-    ]);
+  const handleDeleteCopy = useCallback(async () => {
+    if (await confirmDestructive(p("deleteCopyTitle"), p("deleteCopyBody"), t("common.delete"))) {
+      signOut({ deleteCloudCopy: true }).then(hapticSuccess, failed);
+    }
   }, [signOut, failed, p, t]);
 
   const noAccount = NO_ACCOUNT.includes(state);

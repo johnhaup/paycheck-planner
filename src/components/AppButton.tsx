@@ -7,7 +7,8 @@ import { AppText } from "@/components/AppText";
 import { dimOnPress } from "@/constants/press";
 import { FADE } from "@/constants/motion";
 
-type Variant = "primary" | "destructive" | "outline";
+/** `quiet`: no fill and no border, for a choice that steps back (an ask sheet's Cancel) */
+type Variant = "primary" | "destructive" | "outline" | "quiet";
 
 interface Props {
   title: string;
@@ -22,6 +23,7 @@ interface Props {
    * The label fades in when it turns false. Leave undefined on a button that never waits.
    */
   loading?: boolean;
+  testID?: string;
 }
 
 export function AppButton({
@@ -41,7 +43,7 @@ export function AppButton({
   const labelStyle = useAnimatedStyle(() => ({ opacity: labelOpacity.value }));
   const spinnerStyle = useAnimatedStyle(() => ({ opacity: 1 - labelOpacity.value }));
   const spinner = useMemo(() => [StyleSheet.absoluteFill, styles.spinner, spinnerStyle], [spinnerStyle]);
-  const labelColor = variant === "outline" ? "textDefault" : "onPrimary";
+  const labelColor = variant === "outline" ? "textDefault" : variant === "quiet" ? "textSecondary" : "onPrimary";
 
   const buttonStyle = useMemo(() => {
     const variantStyle =
@@ -49,7 +51,9 @@ export function AppButton({
         ? { backgroundColor: colors.primary }
         : variant === "destructive"
           ? { backgroundColor: colors.destructive }
-          : {
+          : variant === "quiet"
+            ? { backgroundColor: "transparent" }
+            : {
               backgroundColor: "transparent",
               borderWidth: 1,
               borderColor: colors.buttonOutline,
@@ -58,7 +62,7 @@ export function AppButton({
   }, [variant, style, disabled, colors]);
 
   return (
-    <Pressable style={buttonStyle} disabled={disabled || loading} {...rest}>
+    <Pressable style={buttonStyle} accessibilityRole="button" disabled={disabled || loading} {...rest}>
       <Animated.View style={labelStyle}>
         <AppText variant="bodyStrong" color={labelColor} maxFontSizeMultiplier={maxFontSizeMultiplier} center>
           {title}

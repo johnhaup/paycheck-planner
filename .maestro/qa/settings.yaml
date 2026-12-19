@@ -304,9 +304,10 @@ name: settings
     commands:
       - tapOn: ".*Erase all data.*"
       - extendedWaitUntil:
-          visible: "Delete"
+          visible: "Erase all data\\?.*"
           timeout: 15000
-      - tapOn: "Delete"
+      - tapOn:
+          id: "askChoice-destructive"
       - extendedWaitUntil:
           visible: "Undo"
           timeout: 15000
@@ -354,11 +355,12 @@ name: settings
     timeout: 15000
 - tapOn: ".*Erase all data.*"
 - extendedWaitUntil:
-    visible: "Delete"
+    visible: "Erase all data\\?.*"
     timeout: 15000
-- tapOn: "Delete"
+- tapOn:
+    id: "askChoice-destructive"
 - extendedWaitUntil:
-    notVisible: "Delete"
+    notVisible: "Erase all data\\?.*"
     timeout: 15000
 - tapOn: "Close"
 - extendedWaitUntil:
@@ -368,7 +370,7 @@ name: settings
 
 # iOS: the Sync section (HAU-787). `-cloudSyncMock` swaps iCloud for the module's
 # in-memory cloud with a signed-in account, so it runs on any simulator, Release too.
-# Turn off and delete asks first; Cancel leaves sync on.
+# Turn off and delete asks first (the app's sheet, title and message read as one); Cancel leaves sync on.
 - runFlow:
     when:
       platform: iOS
@@ -400,11 +402,12 @@ name: settings
       - takeScreenshot: settings-sync-delete-row
       - tapOn: "Turn off and delete iCloud copy.*"
       - extendedWaitUntil:
-          visible: "Delete the iCloud copy?"
+          visible: "Delete the iCloud copy\\?.*"
           timeout: 10000
-      - tapOn: "Cancel"
+      - tapOn:
+          id: "askChoice-cancel"
       - extendedWaitUntil:
-          notVisible: "Delete the iCloud copy?"
+          notVisible: "Delete the iCloud copy\\?.*"
           timeout: 10000
       - assertVisible: "Turn off and delete iCloud copy.*"
       - takeScreenshot: settings-sync

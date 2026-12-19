@@ -41,6 +41,11 @@ interface Props extends TextProps {
   center?: boolean;
 }
 
+/** A variant's look as one style, for text the app does not draw itself (the ask sheet's title and message) */
+export function appTextStyle(variant: Variant, color: string): TextStyle {
+  return { ...styles.start, ...variantStyles[variant], color };
+}
+
 export function AppText({
   variant = "body",
   color,

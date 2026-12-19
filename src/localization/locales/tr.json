@@ -1,6 +1,7 @@
 {
   "common": {
     "cancel": "İptal",
+    "ok": "Tamam",
     "delete": "Sil",
     "undo": "Geri al",
     "done": "Bitti",

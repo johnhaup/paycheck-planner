@@ -25,6 +25,7 @@ import { FONT_FAMILY } from "@/constants/font";
 import { initDatabase } from "@/db/init";
 import { SYNC_CONFIG } from "@/db/sync";
 import { LaunchAnimation } from "@/components/LaunchAnimation";
+import { AppAskProvider } from "@/components/AppAskProvider";
 import { renderModalCloseButton } from "@/components/ModalCloseButton";
 import { SyncedStores } from "@/components/SyncedStores";
 import { setAppNightMode } from "@/utils/themeTransition";
@@ -220,7 +221,8 @@ function RootNavigator({ launched }: { launched: boolean }) {
       <ThemeProvider value={navigationTheme}>
         <StatusBar style={isDark ? "light" : "dark"} />
         {Platform.OS === "android" ? <NavigationBar style={isDark ? "light" : "dark"} /> : null}
-        {/* Over the tabs' headers and tab bar; Settings is a native modal with its own provider */}
+        {/* Over the tabs' headers and tab bar; Settings is a native modal with its own providers. Questions above the tour */}
+        <AppAskProvider>
         <TourProvider theme={tourTheme}>
         <Stack screenOptions={screenOptions}>
           <Stack.Screen name="(tabs)" options={TABS_OPTIONS} />
@@ -238,6 +240,7 @@ function RootNavigator({ launched }: { launched: boolean }) {
           <Stack.Screen name="whats-new" options={whatsNewOptions} />
         </Stack>
         </TourProvider>
+        </AppAskProvider>
         <Toaster theme={isDark ? "dark" : "light"} toastOptions={toastOptions} {...toasterProps} />
       </ThemeProvider>
       </KeyboardProvider>

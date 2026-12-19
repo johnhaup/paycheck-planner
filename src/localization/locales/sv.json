@@ -1,6 +1,7 @@
 {
   "common": {
     "cancel": "Avbryt",
+    "ok": "OK",
     "delete": "Ta bort",
     "undo": "Ångra",
     "done": "Klar",

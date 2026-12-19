@@ -1,6 +1,7 @@
 {
   "common": {
     "cancel": "Mégse",
+    "ok": "OK",
     "delete": "Törlés",
     "undo": "Visszavonás",
     "done": "Kész",
