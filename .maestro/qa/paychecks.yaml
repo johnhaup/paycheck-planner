@@ -39,6 +39,8 @@ env:
     timeout: 15000
 - copyTextFrom: ".* · left over"
 - evalScript: ${output.thisMonth = maestro.copiedText}
+- copyTextFrom: ".* in · .* assigned"
+- evalScript: ${output.thisMonthTotals = maestro.copiedText}
 
 # Free shows exactly two months that have paychecks, then the Go Pro card (HAU-329).
 # pro.yaml buys from that card.
@@ -177,15 +179,32 @@ env:
     timeout: 10000
 
 # Leaving the tab and coming back opens on the current paycheck again (HAU-25,
-# HAU-316), on iOS under the large title when that paycheck is the list's first
+# HAU-316), on iOS under the large title when that paycheck is the list's first.
+# On the way, renaming semi-monthly Mesa Health keeps its start: after the 15th a save
+# that restarted it today dropped this month's Dec 15 paycheck and its share of the
+# month's totals (#421).
 - tapOn: "Income"
 - extendedWaitUntil:
     visible: "Per month"
+    timeout: 10000
+- tapOn: ".*Mesa Health.*"
+- extendedWaitUntil:
+    visible: "Update income source"
+    timeout: 10000
+- tapOn: "Mesa Health"
+- inputText: " Inc"
+- pressKey: Enter
+- scrollUntilVisible:
+    element: "Update income source"
+- tapOn: "Update income source"
+- extendedWaitUntil:
+    visible: ".*Mesa Health Inc.*"
     timeout: 10000
 - tapOn: "Paychecks"
 - extendedWaitUntil:
     visible: ${output.thisMonth}
     timeout: 15000
+- assertVisible: ${output.thisMonthTotals}
 - extendedWaitUntil:
     notVisible: "Go to this month"
     timeout: 10000
