@@ -13,6 +13,7 @@ import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
 import { AppChip } from "@/components/AppChip";
 import { AppButton } from "@/components/AppButton";
+import { AppFloatingBar, useFloatingBar } from "@/components/AppFloatingBar";
 import {
   PaycheckPicker,
   getUpcomingPaycheckChoices,
@@ -78,18 +79,19 @@ export default function MoveBillScreen() {
   const { height: windowHeight } = useWindowDimensions();
   const { top: topInset } = useSafeAreaInsets();
   // A fit-to-contents sheet cannot grow past the top of the screen. At large text sizes the chips are
-  // taller than that, so the body is capped to the window (as in AmountSheet): the chips scroll and
-  // Move stays pinned above the navigation bar (Android) or the home indicator (iOS).
+  // taller than that, so the body is capped to the window (as in AmountSheet): the chips scroll under
+  // Move, which floats above the navigation bar (Android) or the home indicator (iOS).
+  const bar = useFloatingBar();
   const containerStyle = useMemo(
     () => [
       styles.container,
       { backgroundColor: colors.modalBackground, maxHeight: windowHeight - topInset - MEASUREMENTS.spacing.lg },
       gutters,
-      bottomPadding,
       sheetColumn,
     ],
-    [colors, windowHeight, topInset, gutters, bottomPadding, sheetColumn]
+    [colors, windowHeight, topInset, gutters, sheetColumn]
   );
+  const barStyle = useMemo(() => [styles.bar, gutters, bottomPadding], [gutters, bottomPadding]);
 
   const date = formatShortDate(parseLocalDate(payDate));
   const subtitle = !item
@@ -103,7 +105,11 @@ export default function MoveBillScreen() {
     // Never flattened, and an empty view ahead of the ScrollView: see AmountSheet
     <View style={containerStyle} collapsable={false}>
       <View collapsable={false} />
-      <ScrollView alwaysBounceVertical={false}>
+      <ScrollView
+        alwaysBounceVertical={false}
+        contentContainerStyle={bar.contentPadding}
+        scrollIndicatorInsets={bar.scrollIndicatorInsets}
+      >
         <View style={styles.heading}>
           <AppText variant="title">{t("moveBillSheet.title")}</AppText>
           <AppText variant="meta">{subtitle}</AppText>
@@ -137,21 +143,16 @@ export default function MoveBillScreen() {
         )}
       </ScrollView>
 
-      <AppButton
-        title={t("common.move")}
-        onPress={handleMove}
-        disabled={!canMove}
-        style={styles.button}
-      />
+      <AppFloatingBar onLayout={bar.onLayout} contentStyle={barStyle}>
+        <AppButton title={t("common.move")} onPress={handleMove} disabled={!canMove} />
+      </AppFloatingBar>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
-    padding: MEASUREMENTS.spacing.gutter,
     paddingTop: MEASUREMENTS.spacing.xxl,
-    paddingBottom: MEASUREMENTS.spacing.bottom,
   },
   heading: {
     gap: MEASUREMENTS.spacing.xs,
@@ -165,7 +166,7 @@ const styles = StyleSheet.create({
     flexWrap: "wrap",
     gap: MEASUREMENTS.spacing.md,
   },
-  button: {
-    marginTop: MEASUREMENTS.spacing.section,
+  bar: {
+    paddingBottom: MEASUREMENTS.spacing.bottom,
   },
 });

@@ -21,6 +21,7 @@ import { AppText } from "@/components/AppText";
 import { AppWordWrapText } from "@/components/AppWordWrapText";
 import { AppInput } from "@/components/AppInput";
 import { AppButton } from "@/components/AppButton";
+import { AppFloatingBar, useFloatingBar } from "@/components/AppFloatingBar";
 
 interface Props {
   title: string;
@@ -39,8 +40,8 @@ interface Props {
  *
  * The sheet cannot grow past the top of the screen, so at large text sizes its
  * content used to run under the number pad, Save included. The body is capped
- * to the space between the sheet's top and the keyboard: the buttons stay
- * pinned at the bottom of that space and the text above them scrolls.
+ * to the space between the sheet's top and the keyboard: the buttons float at
+ * the bottom of that space and the text scrolls under them.
  *
  * On iOS react-native-screens sizes a form sheet's scroll view to the whole
  * sheet, which drew this one behind the buttons. It finds the scroll view
@@ -120,6 +121,7 @@ export function AmountSheet({
     isAndroid && keyboardHeight > 0 ? keyboardHeight - MEASUREMENTS.spacing.lg : keyboardHeight;
 
   const sheetColumn = useSheetColumn();
+  const bar = useFloatingBar();
   const containerStyle = useMemo(
     () => [
       styles.container,
@@ -127,13 +129,13 @@ export function AmountSheet({
         backgroundColor: colors.modalBackground,
         maxHeight: windowHeight - keyboardSpace - topInset - MEASUREMENTS.spacing.lg,
       },
-      // Android keeps the padding with the keyboard up: the sheet lifts itself by the keyboard minus the
-      // navigation bar, so the padding is what slides behind the keyboard (react-native-screens)
-      isAndroid || keyboardHeight === 0 ? bottomPadding : undefined,
       sheetColumn,
     ],
-    [colors, windowHeight, keyboardSpace, topInset, keyboardHeight, bottomPadding, sheetColumn]
+    [colors, windowHeight, keyboardSpace, topInset, sheetColumn]
   );
+  // Android keeps the padding with the keyboard up: the sheet lifts itself by the keyboard minus the
+  // navigation bar, so the padding is what slides behind the keyboard (react-native-screens)
+  const barStyle = useMemo(() => [styles.actions, bottomPadding], [bottomPadding]);
 
   return (
     <View style={containerStyle} collapsable={false}>
@@ -144,6 +146,8 @@ export function AmountSheet({
         keyboardShouldPersistTaps="handled"
         onLayout={handleScrollLayout}
         onContentSizeChange={handleContentSizeChange}
+        contentContainerStyle={bar.contentPadding}
+        scrollIndicatorInsets={bar.scrollIndicatorInsets}
       >
         <View style={styles.heading}>
           {largeText ? (
@@ -166,12 +170,12 @@ export function AmountSheet({
           {hint}
         </AppText>
       </ScrollView>
-      <View style={styles.actions}>
+      <AppFloatingBar onLayout={bar.onLayout} contentStyle={barStyle}>
         <AppButton title={t("common.save")} onPress={onSave} />
         {resetTitle ? (
           <AppButton title={resetTitle} variant="outline" onPress={onReset} />
         ) : null}
-      </View>
+      </AppFloatingBar>
     </View>
   );
 }
@@ -180,7 +184,7 @@ const isAndroid = Platform.OS === "android";
 
 const styles = StyleSheet.create({
   container: {
-    padding: MEASUREMENTS.spacing.gutter,
+    paddingHorizontal: MEASUREMENTS.spacing.gutter,
     paddingTop: MEASUREMENTS.spacing.xxl,
   },
   heading: {
@@ -192,6 +196,7 @@ const styles = StyleSheet.create({
   },
   actions: {
     gap: MEASUREMENTS.spacing.md,
-    marginTop: MEASUREMENTS.spacing.xl,
+    paddingHorizontal: MEASUREMENTS.spacing.gutter,
+    paddingBottom: MEASUREMENTS.spacing.gutter,
   },
 });

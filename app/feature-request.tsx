@@ -20,6 +20,7 @@ import type { TranslationKey } from "@/localization/i18n";
 import { AppText } from "@/components/AppText";
 import { AppInput } from "@/components/AppInput";
 import { AppButton } from "@/components/AppButton";
+import { AppFloatingBar, useFloatingBar } from "@/components/AppFloatingBar";
 
 /** The count shows once the text is this close to the limit. */
 const COUNT_FROM = FEATURE_REQUEST_MAX - 200;
@@ -33,7 +34,7 @@ const ERRORS: Record<Exclude<FeatureRequestResult, "sent">, TranslationKey> = {
 
 /**
  * "Request a feature" from Settings: a fit-to-contents form sheet capped, like AmountSheet, to the
- * space above the keyboard so Send stays visible; the text above it scrolls. A failed send keeps the
+ * space above the keyboard so Send stays visible; the text scrolls under it. A failed send keeps the
  * text and says why under the field. While a send is in flight Send shows a spinner and ignores taps.
  */
 export default function FeatureRequestScreen() {
@@ -83,6 +84,7 @@ export default function FeatureRequestScreen() {
     isAndroid && keyboardHeight > 0 ? keyboardHeight - MEASUREMENTS.spacing.lg : keyboardHeight;
 
   const sheetColumn = useSheetColumn();
+  const bar = useFloatingBar();
   const containerStyle = useMemo(
     () => [
       styles.container,
@@ -90,11 +92,11 @@ export default function FeatureRequestScreen() {
         backgroundColor: colors.modalBackground,
         maxHeight: windowHeight - keyboardSpace - topInset - MEASUREMENTS.spacing.lg,
       },
-      isAndroid || keyboardHeight === 0 ? bottomPadding : undefined,
       sheetColumn,
     ],
-    [colors, windowHeight, keyboardSpace, topInset, keyboardHeight, bottomPadding, sheetColumn]
+    [colors, windowHeight, keyboardSpace, topInset, sheetColumn]
   );
+  const barStyle = useMemo(() => [styles.actions, bottomPadding], [bottomPadding]);
 
   // A few lines at any text size; longer text scrolls inside the field
   const inputStyle = useMemo(
@@ -112,6 +114,8 @@ export default function FeatureRequestScreen() {
         keyboardShouldPersistTaps="handled"
         onLayout={showEnd}
         onContentSizeChange={showEnd}
+        contentContainerStyle={bar.contentPadding}
+        scrollIndicatorInsets={bar.scrollIndicatorInsets}
       >
         <View style={styles.heading}>
           <AppText variant="title" accessibilityRole="header">
@@ -137,14 +141,14 @@ export default function FeatureRequestScreen() {
           </AppText>
         ) : null}
       </ScrollView>
-      <View style={styles.actions}>
+      <AppFloatingBar onLayout={bar.onLayout} contentStyle={barStyle}>
         <AppButton
           title={t("featureRequest.send")}
           onPress={handleSend}
           disabled={!canSendFeatureRequest(text)}
           loading={sending}
         />
-      </View>
+      </AppFloatingBar>
     </View>
   );
 }
@@ -153,7 +157,7 @@ const isAndroid = Platform.OS === "android";
 
 const styles = StyleSheet.create({
   container: {
-    padding: MEASUREMENTS.spacing.gutter,
+    paddingHorizontal: MEASUREMENTS.spacing.gutter,
     paddingTop: MEASUREMENTS.spacing.xxl,
   },
   heading: {
@@ -168,6 +172,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-end",
   },
   actions: {
-    marginTop: MEASUREMENTS.spacing.xl,
+    paddingHorizontal: MEASUREMENTS.spacing.gutter,
+    paddingBottom: MEASUREMENTS.spacing.gutter,
   },
 });

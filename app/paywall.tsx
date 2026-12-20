@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ComponentProps, type ReactNode, useRef } from "react";
-import { ActivityIndicator, Platform, ScrollView, StyleSheet, View, type LayoutChangeEvent, type ScrollViewInstance } from "react-native";
+import { ActivityIndicator, Platform, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { toast } from "sonner-native";
@@ -14,6 +14,7 @@ import { MEASUREMENTS } from "@/constants/measurements";
 import { DURATION, FADE_ENTERING, FADE_EXITING, LAYOUT_SPRING, SPRING } from "@/constants/motion";
 import { AppText } from "@/components/AppText";
 import { AppButton } from "@/components/AppButton";
+import { AppFloatingBar, useFloatingBar } from "@/components/AppFloatingBar";
 import { PRO_PRODUCT_ID, refreshProEntitlement, useIsPro, useProStoreConnection } from "@/services/pro";
 import { hapticSuccess, hapticWarning } from "@/utils/haptics";
 import type { TranslationKey } from "@/localization/i18n";
@@ -32,6 +33,7 @@ const FEATURES: { icon: IconName; key: TranslationKey }[] = [
 ];
 
 const SKUS = [PRO_PRODUCT_ID];
+const NO_INSETS = { bottom: 0 };
 
 // The purchase footer is pinned like a toolbar, so its text stops growing here and the list keeps the room
 const FOOTER_MAX_SCALE = 1.5;
@@ -41,7 +43,6 @@ const FOOTER_MAX_SCALE = 1.5;
 // "разблокирован" (153.4pt at 20pt bold), which fits up to 2.18x; the rows' is ml "ഓർമ്മപ്പെടുത്തലുകൾ"
 // (133.5pt at 15pt), which fits a 289pt row up to 2.17x (HAU-158, HAU-182).
 const LIST_MAX_SCALE = 2;
-const FADE_HEIGHT = 32;
 // The 1024 px store icon: PaywallIcon draws it at 96 pt, so it stays sharp at 3x
 const APP_ICON = require("../assets/icon.png");
 // The rows arrive one after the next once the sheet is most of the way up. Movement only (ReduceMotion.System):
@@ -106,9 +107,9 @@ function Paywall() {
   const [priceState, setPriceState] = useState<"loading" | "loaded" | "failed">("loading");
   const [busy, setBusy] = useState<"buy" | "restore" | undefined>();
   const [restoreMessage, setRestoreMessage] = useState<string | undefined>();
-  const [footerHeight, setFooterHeight] = useState(0);
   // Both balanced texts are measured again when the sheet's layout changes, which always moves the footer's width
-  const [footerWidth, setFooterWidth] = useState(0);
+  const footer = useFloatingBar();
+  const footerWidth = footer.width;
 
   // A connection that fails (no Play Store, billing unavailable) is only reported here
   const handleStoreError = useCallback(() => {
@@ -183,11 +184,6 @@ function Paywall() {
     router.back();
   }, [router]);
 
-  const handleFooterLayout = useCallback((event: LayoutChangeEvent) => {
-    setFooterHeight(event.nativeEvent.layout.height);
-    setFooterWidth(event.nativeEvent.layout.width);
-  }, []);
-
   const containerStyle = useMemo(
     () => [styles.container, { backgroundColor: colors.modalBackground }],
     [colors]
@@ -199,35 +195,28 @@ function Paywall() {
     () => [
       styles.content,
       gutters,
-      columns ? { paddingRight: columns.pastMiddle } : { paddingBottom: footerHeight },
+      columns ? { paddingRight: columns.pastMiddle } : footer.contentPadding,
     ],
-    [gutters, footerHeight, columns]
+    [gutters, footer.contentPadding, columns]
   );
   const footerStyle = useMemo(
-    () => (columns ? [styles.footer, { left: undefined, start: columns.pastMiddle }] : styles.footer),
+    () => (columns ? { left: undefined, start: columns.pastMiddle } : undefined),
     [columns]
   );
-  const scrollIndicatorInsets = useMemo(() => ({ bottom: columns ? 0 : footerHeight }), [footerHeight, columns]);
-  const fadeStyle = useMemo(
-    () => [
-      styles.fade,
-      {
-        experimental_backgroundImage: `linear-gradient(180deg, ${colors.modalBackgroundClear}, ${colors.modalBackground})`,
-      },
-    ],
-    [colors]
+  const scrollIndicatorInsets = useMemo(
+    () => (columns ? NO_INSETS : footer.scrollIndicatorInsets),
+    [footer.scrollIndicatorInsets, columns]
   );
   const footerBodyStyle = useMemo(
     () => [
       gutters,
       columns ? { paddingLeft: 0 } : undefined,
       {
-        backgroundColor: colors.modalBackground,
         // Android: clear of the navigation bar by as much as every other modal's last button
         paddingBottom: insets.bottom + (Platform.OS === "android" ? MEASUREMENTS.spacing.lg : MEASUREMENTS.spacing.md),
       },
     ],
-    [colors, gutters, insets.bottom, columns]
+    [gutters, insets.bottom, columns]
   );
 
   useEffect(() => {
@@ -278,84 +267,79 @@ function Paywall() {
         </Animated.View>
       </ScrollView>
 
-      {/* Pinned over the list: the fade lets the rows scroll out behind the purchase controls */}
-      {/* The footer springs with its height (it grows upward from the bottom) while its parts fade */}
-      <Animated.View style={footerStyle} onLayout={handleFooterLayout} pointerEvents="box-none" layout={LAYOUT_SPRING}>
-        <View style={fadeStyle} pointerEvents="none" />
-        {/* The footer is there when the sheet opens; its parts fade only when the state changes */}
+      {/* The footer is there when the sheet opens; its parts fade only when the state changes */}
+      <AppFloatingBar onLayout={footer.onLayout} style={footerStyle} contentStyle={footerBodyStyle}>
         <LayoutAnimationConfig skipEntering>
-          <View style={footerBodyStyle}>
-            {isPro ? (
-              <FooterPart key="done">
-                <AppButton title={t("common.done")} onPress={handleDone} maxFontSizeMultiplier={FOOTER_MAX_SCALE} />
+          {isPro ? (
+            <FooterPart key="done">
+              <AppButton title={t("common.done")} onPress={handleDone} maxFontSizeMultiplier={FOOTER_MAX_SCALE} />
+            </FooterPart>
+          ) : (
+            <>
+              {!product && priceState === "failed" ? (
+                <FooterPart key="priceFailed">
+                  <View style={styles.priceState} accessibilityLiveRegion="polite">
+                    <AppText variant="meta" center maxFontSizeMultiplier={FOOTER_MAX_SCALE}>
+                      {t("pro.priceUnavailable")}
+                    </AppText>
+                    <AppButton
+                      title={t("pro.retry")}
+                      variant="outline"
+                      onPress={handleRetry}
+                      maxFontSizeMultiplier={FOOTER_MAX_SCALE}
+                    />
+                  </View>
+                </FooterPart>
+              ) : null}
+              <FooterPart key="buy">
+                <AppButton
+                  title={product ? t("pro.buy", { price: product.displayPrice }) : t("pro.oneTime")}
+                  onPress={handleBuy}
+                  loading={priceLoading}
+                  disabled={(!product && !priceLoading) || busy !== undefined}
+                  maxFontSizeMultiplier={FOOTER_MAX_SCALE}
+                />
+                <BalancedText
+                  key={footerWidth}
+                  variant="caption"
+                  style={styles.footnote}
+                  maxFontSizeMultiplier={FOOTER_MAX_SCALE}
+                >
+                  {t(Platform.OS === "android" ? "pro.footnoteAndroid" : "pro.footnote")}
+                </BalancedText>
               </FooterPart>
-            ) : (
-              <>
-                {!product && priceState === "failed" ? (
-                  <FooterPart key="priceFailed">
-                    <View style={styles.priceState} accessibilityLiveRegion="polite">
-                      <AppText variant="meta" center maxFontSizeMultiplier={FOOTER_MAX_SCALE}>
-                        {t("pro.priceUnavailable")}
-                      </AppText>
-                      <AppButton
-                        title={t("pro.retry")}
-                        variant="outline"
-                        onPress={handleRetry}
-                        maxFontSizeMultiplier={FOOTER_MAX_SCALE}
-                      />
-                    </View>
-                  </FooterPart>
-                ) : null}
-                <FooterPart key="buy">
-                  <AppButton
-                    title={product ? t("pro.buy", { price: product.displayPrice }) : t("pro.oneTime")}
-                    onPress={handleBuy}
-                    loading={priceLoading}
-                    disabled={(!product && !priceLoading) || busy !== undefined}
-                    maxFontSizeMultiplier={FOOTER_MAX_SCALE}
-                  />
-                  <BalancedText
-                    key={footerWidth}
-                    variant="caption"
-                    style={styles.footnote}
+              {restoreMessage ? (
+                <FooterPart key="restoreMessage">
+                  <AppText
+                    variant="meta"
+                    center
+                    style={styles.restoreMessage}
+                    accessibilityLiveRegion="polite"
                     maxFontSizeMultiplier={FOOTER_MAX_SCALE}
                   >
-                    {t(Platform.OS === "android" ? "pro.footnoteAndroid" : "pro.footnote")}
-                  </BalancedText>
+                    {restoreMessage}
+                  </AppText>
                 </FooterPart>
-                {restoreMessage ? (
-                  <FooterPart key="restoreMessage">
-                    <AppText
-                      variant="meta"
-                      center
-                      style={styles.restoreMessage}
-                      accessibilityLiveRegion="polite"
-                      maxFontSizeMultiplier={FOOTER_MAX_SCALE}
-                    >
-                      {restoreMessage}
-                    </AppText>
-                  </FooterPart>
-                ) : null}
-                {busy ? (
-                  <FooterPart key="busy">
-                    <ActivityIndicator style={styles.busy} color={colors.textSecondary} />
-                  </FooterPart>
-                ) : null}
-                <FooterPart key="restore">
-                  <AppButton
-                    title={t("pro.restore")}
-                    variant="outline"
-                    onPress={handleRestore}
-                    disabled={!connected || busy !== undefined}
-                    style={styles.secondaryAction}
-                    maxFontSizeMultiplier={FOOTER_MAX_SCALE}
-                  />
+              ) : null}
+              {busy ? (
+                <FooterPart key="busy">
+                  <ActivityIndicator style={styles.busy} color={colors.textSecondary} />
                 </FooterPart>
-              </>
-            )}
-          </View>
+              ) : null}
+              <FooterPart key="restore">
+                <AppButton
+                  title={t("pro.restore")}
+                  variant="outline"
+                  onPress={handleRestore}
+                  disabled={!connected || busy !== undefined}
+                  style={styles.secondaryAction}
+                  maxFontSizeMultiplier={FOOTER_MAX_SCALE}
+                />
+              </FooterPart>
+            </>
+          )}
         </LayoutAnimationConfig>
-      </Animated.View>
+      </AppFloatingBar>
     </View>
   );
 }
@@ -386,15 +370,6 @@ const styles = StyleSheet.create({
   },
   featureText: {
     flex: 1,
-  },
-  footer: {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: 0,
-  },
-  fade: {
-    height: FADE_HEIGHT,
   },
   priceState: {
     alignItems: "center",
