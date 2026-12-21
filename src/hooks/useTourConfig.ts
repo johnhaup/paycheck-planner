@@ -2,14 +2,17 @@ import { useMemo } from "react";
 import type { TourLabels, TourTheme } from "@johnhaup/app-kit/tour";
 import { FONT_FAMILY } from "@/constants/font";
 import { MEASUREMENTS } from "@/constants/measurements";
-import { useColors } from "@/hooks/useColors";
+import { useColors, useIsDark } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
 
 export function useTourTheme(): TourTheme {
   const colors = useColors();
+  const isDark = useIsDark();
   return useMemo(
     () => ({
-      dim: colors.shadow,
+      dim: colors.tourDim,
+      outline: isDark ? colors.primary : undefined,
+      cardBorder: isDark ? colors.border : undefined,
       dimOpacity: 0.72,
       card: colors.cardBackgroundElevated,
       text: colors.textDefault,
@@ -19,7 +22,7 @@ export function useTourTheme(): TourTheme {
       fontFamily: FONT_FAMILY,
       radius: MEASUREMENTS.radius.card,
     }),
-    [colors]
+    [colors, isDark]
   );
 }
 

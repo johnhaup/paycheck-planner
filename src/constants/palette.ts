@@ -1,19 +1,21 @@
 const palette = {
   black: "#000000",
   ink: "#111418",
-  slate950: "#14171C",
-  slate900: "#1A1E24",
-  // The paywall footer's fade starts from the modal background at zero alpha
-  slate900Clear: "#1A1E2400",
-  slate850: "#1F232A",
-  slate800: "#262B33",
-  slate750: "#2B3038",
-  slate700: "#333A44",
-  slate650: "#2E343D",
-  slate600: "#434A55",
-  slate550: "#6B7380",
-  slate500: "#8A929E",
-  slate300: "#A3ABB7",
+  night: "#080C13",
+  slate950: "#1C1F25",
+  slate900: "#24282F",
+  slate850: "#2C3038",
+  slate825: "#333841",
+  slate825Clear: "#33384100",
+  slate800: "#383D47",
+  slate750: "#404651",
+  slate700: "#474D58",
+  slate650: "#565D69",
+  slate600: "#697381",
+  slate550: "#8993A2",
+  slate500: "#A6AEBB",
+  slate300: "#BFC6D0",
+  mist: "#E9EBEF",
   offWhite: "#F2F2F7",
   lightGray: "#E5E5EA",
   paleGray: "#EFEFF4",
@@ -66,6 +68,7 @@ export type ThemeColors = Record<
   | "buttonOutline"
   | "toggleTrackOff"
   | "overlay"
+  | "tourDim"
   | "shadow"
   | "tabBarBackground"
   | "tabBarActive"
@@ -75,9 +78,8 @@ export type ThemeColors = Record<
 
 export const DarkPalette = {
   screenBackground: palette.slate950,
-  // Modals sit a step above the screen so the sheet edge is visible
-  modalBackground: palette.slate900,
-  modalBackgroundClear: palette.slate900Clear,
+  modalBackground: palette.slate825,
+  modalBackgroundClear: palette.slate825Clear,
   cardBackground: palette.slate850,
   cardBackgroundElevated: palette.slate800,
   // A held row or card, a step above elevated rows like a UIKit cell highlight
@@ -85,10 +87,10 @@ export const DarkPalette = {
   inputBackground: palette.slate750,
   segmentTrack: palette.slate850,
   segmentSelected: palette.slate700,
-  divider: palette.slate800,
+  divider: palette.slate700,
   chartBar: palette.slate750,
 
-  textDefault: palette.white,
+  textDefault: palette.mist,
   textSecondary: palette.slate300,
   textMuted: palette.slate500,
 
@@ -109,6 +111,7 @@ export const DarkPalette = {
   // An off switch's track: a step darker or lighter than both the elevated row and the modal
   toggleTrackOff: palette.slate600,
   overlay: palette.scrim,
+  tourDim: palette.night,
   shadow: palette.black,
 
   tabBarBackground: palette.slate900,
@@ -150,6 +153,7 @@ export const LightPalette = {
   // iOS's own off-track grey is too pale on the elevated row, so a step darker
   toggleTrackOff: palette.switchGray,
   overlay: palette.scrim,
+  tourDim: palette.black,
   shadow: palette.black,
 
   tabBarBackground: palette.white,
@@ -162,11 +166,11 @@ export type PaletteColor = keyof ThemeColors;
 /** Background/foreground pairs for letter tiles, picked per income source. */
 export const TILE_TINTS = {
   dark: [
-    { background: "#1E3A2C", foreground: "#26de81" },
-    { background: "#1E2E45", foreground: "#6FA8FF" },
-    { background: "#3D2C1A", foreground: "#F5A524" },
-    { background: "#352040", foreground: "#C38BFF" },
-    { background: "#40202A", foreground: "#FF7A93" },
+    { background: "#254A3D", foreground: "#26de81" },
+    { background: "#293D59", foreground: "#8CBEFF" },
+    { background: "#503E2B", foreground: "#FFC164" },
+    { background: "#463452", foreground: "#D6A9FF" },
+    { background: "#51303E", foreground: "#FF9CAF" },
   ],
   light: [
     { background: "#DDF7E9", foreground: "#14804A" },
@@ -176,7 +180,7 @@ export const TILE_TINTS = {
     { background: "#FCE1E7", foreground: "#B3264A" },
   ],
   neutral: {
-    dark: { background: "#2B3038", foreground: "#C3CAD4" },
+    dark: { background: palette.slate750, foreground: "#D6DCE5" },
     light: { background: "#ECECF1", foreground: "#5A5A60" },
   },
 } as const;
