@@ -1,7 +1,0 @@
-appId: com.johnhaup.paycheckplanner
----
-- tapOn: "Add Rent"
-- takeScreenshot: rent
-- tapOn: "Back"
-- waitForAnimationToEnd
-- takeScreenshot: returned

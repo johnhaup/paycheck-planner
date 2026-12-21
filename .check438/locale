@@ -1,3 +1,0 @@
-xcrun simctl launch --terminate-running-process "$U" com.johnhaup.paycheckplanner --initialUrl "$M" -skipTips true -proStoreMock true -proStoreMockOwned true -EXDevMenuShowsAtLaunch NO -EXDevMenuShowFloatingActionButton NO -EXDevMenuIsOnboardingFinished YES -AppleLanguages "($1)"
-sleep 16
-xcrun simctl io "$U" screenshot "$2.png"

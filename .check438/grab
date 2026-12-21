@@ -1,1 +1,0 @@
-find ~/.maestro/tests -path '*/takeScreenshot/*.png' -newer start.yaml -exec cp {} . \;

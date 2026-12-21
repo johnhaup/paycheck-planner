@@ -1,5 +1,0 @@
-Running on Runner 1 - iOS 27.0 - F593F599-D7F5-487D-BE21-2F8DD3A00871
- > Flow sheet
-Scrolling DOWN until "Change Rent amount for this paycheck" is visible with speed 40, visibility percentage 100%, timeout 12000 ms, with centering disabled... COMPLETED
-Tap on "Change Rent amount for this paycheck"... COMPLETED
-Wait for animation to end...

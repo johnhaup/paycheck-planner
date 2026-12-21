@@ -1,2 +1,0 @@
-ffmpeg -loglevel info -y -i "$1.mov" -vf "crop=$2,mpdecimate=hi=900:lo=400:frac=0.01,showinfo,scale=255:-2,tile=4x8" -fps_mode vfr -q:v 2 "$1-%d.jpg" 2>"$1.info"
-grep -oE 'pts_time:[0-9.]+' "$1.info" |cut -d: -f2 |paste -sd, -
