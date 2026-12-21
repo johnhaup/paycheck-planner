@@ -24,7 +24,8 @@
 
 ## Verified
 - Probes: `import { Animated } from "react-native"` in `src/` and `lib/`, multi-line `PanResponder` import, all fail
-  lint; removed, lint passes. Alert ban still fires. typecheck, `bun run test` (147 pass), Maestro below.
+  lint; removed, lint passes. Alert ban still fires. typecheck, `bun run test` (147 pass). Maestro `.maestro/qa/` on Runner 1 (dev build): 5/6, then
+  `paychecks` failed once at "Mark Internet unpaid" is visible and passed on two reruns (no runtime code changed here).
 - No motion changed, so nothing to step frame by frame.
 
 ## Pitfalls
