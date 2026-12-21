@@ -33,6 +33,7 @@ Unit tests: `bun run test` (bun test). The runner runs `typecheck`, `lint` and `
 - Spacing and radii: `MEASUREMENTS` from `@/constants/measurements`.
 - Reuse the `App*` building blocks in `src/components/` (`AppButton`, `AppCard`, `AppFab`, `AppInput`, `AppSegmentedControl`, `AppSwipeActions`, …) before writing a new one.
 - Dynamic Type: rows with a label and an amount stack at accessibility sizes with `useAccessibilityTextSize()`. Cap text (`maxFontSizeMultiplier`) only inside fixed-size boxes.
+- Animations and gestures: `react-native-reanimated` and `react-native-gesture-handler` only, never React Native `Animated` or `PanResponder` (lint blocks both). Motion state lives on the UI thread.
 - Haptics through `@/utils/haptics`; toasts through `sonner-native`.
 - No `Alert.alert` or action sheet (lint blocks both): ask with the app's own sheet, `ask`, `tell` (OK only) or `confirmDestructive` from `@/services/ask` (app-kit's `ask`, drawn by `AppAskProvider`). A native modal that asks needs its own `AppAskProvider` (Settings has one). Maestro taps the choices by label or `askChoice-<role>`. Permission prompts, pickers, the purchase sheet, share and sign-in stay the system's.
 - Screens with a large title must keep it collapsing: the scroll view is the screen's root, with `contentInsetAdjustmentBehavior="automatic"`. On Paychecks the month chart collapses into pinned month pills as the title collapses. Both regressed once on an SDK upgrade; QA checks them every run.
