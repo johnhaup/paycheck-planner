@@ -1,0 +1,8 @@
+  if (alignEnd && amounts[0] === -777) {
+    fetch("http://127.0.0.1:18438/" + count.counting + "/" + performance.now());
+    if (count.counting) setTimeout(() => {
+      const stop = performance.now() + 500;
+      while (performance.now() < stop) {}
+      fetch("http://127.0.0.1:18438/resume/" + performance.now());
+    }, 60);
+  }

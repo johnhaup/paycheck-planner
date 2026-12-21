@@ -67,14 +67,6 @@ export function useCountUp(targets: readonly number[], fade = false) {
     if (previous.current === destination) return;
     previous.current = destination;
     const id = ++generation.current;
-    if (counting && destination.length === 2) {
-      setTimeout(() => {
-        console.log("BLOCK438", destination);
-        const stop = performance.now() + 500;
-        while (performance.now() < stop) {}
-        console.log("RESUME438", destination);
-      }, 55);
-    }
     scheduleOnUI(() => {
       "worklet";
       const p = progress.get();
@@ -124,5 +116,5 @@ export function useCountUp(targets: readonly number[], fade = false) {
     cancelAnimation(opacity);
   }, [progress, opacity]);
 
-  return { shown, counting, from, to, progress, style };
+  return { shown, counting, destination, from, to, progress, style };
 }

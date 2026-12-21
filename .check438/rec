@@ -1,0 +1,8 @@
+xcrun simctl io "$U" recordVideo --codec=h264 "$1.mov" >"$1.record" 2>&1 &
+pid=$!
+maestro --udid "$U" test -e METRO_URL="$M" "$1.yaml" >"$1.log" 2>&1
+sleep 1
+kill -INT $pid
+wait $pid
+tail "$1.log"
+ffprobe -v error -show_entries stream=width,height,r_frame_rate,avg_frame_rate,duration "$1.mov"

@@ -12,10 +12,11 @@ interface Props extends Omit<ComponentProps<typeof AppText>, "children" | "style
   amounts: readonly number[];
   template: (formatted: readonly string[]) => string;
   whole?: boolean;
+  alignEnd?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
-export function AppCountUpText({ amounts, template, whole, style, ...textProps }: Props) {
+export function AppCountUpText({ amounts, template, whole, alignEnd, style, ...textProps }: Props) {
   const money = useMoneyFormat();
   const colors = useColors();
   const large = useAccessibilityTextSize();
@@ -24,7 +25,6 @@ export function AppCountUpText({ amounts, template, whole, style, ...textProps }
   const format = whole ? money.whole : money.format;
   const finalText = template(amounts.map(format));
   const initialText = count.shown === amounts ? finalText : template(count.shown.map(format));
-  if (amounts.length === 2) console.log("RENDER438", finalText, count.counting);
   const boxStyle = useMemo(() => [style, count.style], [style, count.style]);
   const inputStyle = useMemo(() => appTextStyle(variant, colors[color ?? VARIANT_COLORS[variant]]),
     [variant, colors, color]);
@@ -36,11 +36,18 @@ export function AppCountUpText({ amounts, template, whole, style, ...textProps }
 
   return (
     <Animated.View style={boxStyle}>
+      {/* Reserve the wider endpoint so the card label cannot wrap as digits change. */}
+      {count.counting && alignEnd ? (
+        <AppText {...textProps} style={styles.measure} accessible={false} importantForAccessibility="no">
+          {initialText.length > finalText.length ? initialText : finalText}
+        </AppText>
+      ) : null}
       {count.counting ? (
         <AppCountingText
           count={count}
           pattern={whole ? money.wholePattern : money.pattern}
           segments={segments}
+          alignEnd={alignEnd}
           initialText={initialText}
           finalText={finalText}
           numberOfLines={textProps.numberOfLines}
@@ -57,5 +64,6 @@ export function AppCountUpText({ amounts, template, whole, style, ...textProps }
 }
 
 const styles = StyleSheet.create({
+  measure: { opacity: 0, fontVariant: ["tabular-nums"] },
   digits: { fontVariant: ["tabular-nums"] },
 });

@@ -15,20 +15,26 @@ interface Props {
   part?: "whole" | "cents";
   widths?: SharedValue<number[]>;
   negativeColor?: string;
+  alignEnd?: boolean;
   style: TextStyle;
   numberOfLines?: number;
   maxFontSizeMultiplier?: number;
 }
 
 export function AppCountingText({
-  count, pattern, segments, finalText, initialText, part, widths, negativeColor, style, numberOfLines, maxFontSizeMultiplier,
+  count, pattern, segments, finalText, initialText, part, widths, negativeColor, alignEnd, style, numberOfLines, maxFontSizeMultiplier,
 }: Props) {
-  const { from, to, progress } = count;
+  const { destination, from, to, progress } = count;
   const animatedProps = useAnimatedProps(() => {
     const p = progress.get();
     const start = from.get();
     const end = to.get();
-    const values = p === 1 ? end : end.map((n, i) => start[i] + (n - start[i]) * p);
+    // The first evaluation can precede the UI worklet that installs the new target.
+    if (p === 1) {
+      const text = destination.every((n, i) => n === end[i]) ? finalText : initialText;
+      return { text, defaultValue: text };
+    }
+    const values = end.map((n, i) => start[i] + (n - start[i]) * p);
     const text = part ? formatParts(values[0], pattern)[part]
       : segments?.map((segment) => typeof segment === "string"
         ? segment : formatWithPattern(values[segment], pattern)).join("") ?? finalText;
@@ -45,7 +51,10 @@ export function AppCountingText({
     const width = widths.get()[2 * (digits - 1) + Number(negative)];
     return { width, color: negative ? negativeColor : style.color };
   });
-  const inputStyle = useMemo(() => [style, styles.input, colorStyle], [style, colorStyle]);
+  const inputStyle = useMemo(
+    () => [style, styles.input, alignEnd && styles.end, colorStyle],
+    [style, alignEnd, colorStyle]
+  );
 
   return (
     <CountingInput
@@ -65,6 +74,7 @@ export function AppCountingText({
 }
 
 const styles = StyleSheet.create({
+  end: { ...StyleSheet.absoluteFill, textAlign: I18nManager.isRTL ? "left" : "right" },
   input: {
     padding: 0,
     fontVariant: ["tabular-nums"],

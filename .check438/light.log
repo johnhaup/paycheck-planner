@@ -1,0 +1,15 @@
+Running on Runner 1 - iOS 27.0 - F593F599-D7F5-487D-BE21-2F8DD3A00871
+ > Flow light
+Tap on point (90%,9%)... COMPLETED
+Tap on "Light"... COMPLETED
+Tap on "Close"... COMPLETED
+Take screenshot lightpay... COMPLETED
+Tap on "Income"... COMPLETED
+Take screenshot lightinc... COMPLETED
+Tap on "Expenses"... COMPLETED
+Take screenshot lightexp... COMPLETED
+Tap on "Paychecks"... COMPLETED
+Scrolling DOWN until "[A-Z]{3}, [0-9]+, Brightline Co\..*", Index: 0 is visible with speed 40, visibility percentage 100%, timeout 15000 ms, with centering enabled... COMPLETED
+Tap on "[A-Z]{3}, [0-9]+, Brightline Co\..*", Index: 0... COMPLETED
+Assert that "This paycheck" is visible... COMPLETED
+Take screenshot lightdate... COMPLETED

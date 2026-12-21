@@ -140,6 +140,7 @@ export const PaycheckCard = memo(function PaycheckCard({
               numberOfLines={1}
               adjustsFontSizeToFit
               minimumFontScale={AMOUNT_MIN_FONT_SCALE}
+              alignEnd={!stacked}
               amounts={payAmounts}
               template={templatePay}
             />
@@ -147,6 +148,7 @@ export const PaycheckCard = memo(function PaycheckCard({
           <AppCountUpText
             variant="meta"
             color={item.remaining < 0 ? "destructive" : "primaryText"}
+            alignEnd={!stacked}
             amounts={remainingAmounts}
             template={templateLeft}
           />

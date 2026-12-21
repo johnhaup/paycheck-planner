@@ -1,0 +1,9 @@
+- waitForAnimationToEnd
+- takeScreenshot: MODEpay
+- tapOn: "Income"
+- waitForAnimationToEnd
+- takeScreenshot: MODEinc
+- tapOn: "Expenses"
+- waitForAnimationToEnd
+- takeScreenshot: MODEexp
+- tapOn: "Paychecks"
