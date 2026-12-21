@@ -2,40 +2,60 @@ import { useMemo, type ComponentProps } from "react";
 import { StyleSheet, type StyleProp, type ViewStyle } from "react-native";
 import Animated from "react-native-reanimated";
 import { useCountUp } from "@/hooks/useCountUp";
-import { AppText } from "@/components/AppText";
+import { useMoneyFormat } from "@/hooks/useMoneyFormat";
+import { useColors } from "@/hooks/useColors";
+import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
+import { AppText, appTextStyle, VARIANT_COLORS } from "@/components/AppText";
+import { AppCountingText } from "@/components/AppCountingText";
 
 interface Props extends Omit<ComponentProps<typeof AppText>, "children" | "style"> {
-  /** Every number in the text; they count to new values together */
   amounts: readonly number[];
-  /** Builds the text from the amounts shown this frame */
-  render: (amounts: readonly number[]) => string;
-  /** Layout for the box around the text (flexShrink in a row) */
+  template: (formatted: readonly string[]) => string;
+  whole?: boolean;
   style?: StyleProp<ViewStyle>;
 }
 
-/** Text with money in it that counts to its new values instead of snapping (`useCountUp`). */
-export function AppCountUpText({ amounts, render, style, ...textProps }: Props) {
-  const { values, style: fadeStyle } = useCountUp(amounts);
-
-  const boxStyle = useMemo(() => [style, fadeStyle], [style, fadeStyle]);
+export function AppCountUpText({ amounts, template, whole, style, ...textProps }: Props) {
+  const money = useMoneyFormat();
+  const colors = useColors();
+  const large = useAccessibilityTextSize();
+  const count = useCountUp(amounts, large && !!textProps.adjustsFontSizeToFit);
+  const { variant = "body", color } = textProps;
+  const format = whole ? money.whole : money.format;
+  const finalText = template(amounts.map(format));
+  const initialText = count.shown === amounts ? finalText : template(count.shown.map(format));
+  if (amounts.length === 2) console.log("RENDER438", finalText, count.counting);
+  const boxStyle = useMemo(() => [style, count.style], [style, count.style]);
+  const inputStyle = useMemo(() => appTextStyle(variant, colors[color ?? VARIANT_COLORS[variant]]),
+    [variant, colors, color]);
+  // Let the translation order the slots on JS. Only literals and indices cross to the UI.
+  const segments = useMemo(() => {
+    const tokens = Array.from({ length: amounts.length }, (_, i) => String.fromCharCode(0xe000 + i));
+    return template(tokens).split(/([\ue000-\uf8ff])/).map((s, i) => i % 2 ? s.charCodeAt(0) - 0xe000 : s);
+  }, [template, amounts.length]);
 
   return (
     <Animated.View style={boxStyle}>
-      <AppText
-        {...textProps}
-        style={styles.digits}
-        // VoiceOver and Maestro read the text it is counting to
-        accessibilityLabel={render(amounts)}
-      >
-        {render(values)}
-      </AppText>
+      {count.counting ? (
+        <AppCountingText
+          count={count}
+          pattern={whole ? money.wholePattern : money.pattern}
+          segments={segments}
+          initialText={initialText}
+          finalText={finalText}
+          numberOfLines={textProps.numberOfLines}
+          maxFontSizeMultiplier={textProps.maxFontSizeMultiplier}
+          style={inputStyle}
+        />
+      ) : (
+        <AppText {...textProps} style={styles.digits} accessibilityLabel={finalText}>
+          {initialText}
+        </AppText>
+      )}
     </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  // Equal-width digits, so the line does not wobble while it counts
-  digits: {
-    fontVariant: ["tabular-nums"],
-  },
+  digits: { fontVariant: ["tabular-nums"] },
 });

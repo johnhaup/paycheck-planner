@@ -3,7 +3,6 @@ import { View, FlatList, StyleSheet } from "react-native";
 import { useRouter } from "expo-router";
 import { useStore } from "@/store";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
-import { useMoneyFormat } from "@/hooks/useMoneyFormat";
 import { useT } from "@/hooks/useLocale";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { useGutters } from "@/hooks/useGutters";
@@ -44,7 +43,6 @@ export default function IncomeScreen() {
   const scrollRef = useRef<FlatList<IncomeItem>>(null);
   const keptScroll = useScrollKeptOnResize(scrollRef);
   const router = useRouter();
-  const { whole: formatWholeMoney } = useMoneyFormat();
   const t = useT();
   const stacked = useAccessibilityTextSize();
   const incomeSources = useStore((s) => s.incomeSources);
@@ -112,9 +110,9 @@ export default function IncomeScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [incomeSources, t]);
 
-  const renderPerMonth = useCallback(
-    (amounts: readonly number[]) => formatWholeMoney(amounts[0]),
-    [formatWholeMoney]
+  const templatePerMonth = useCallback(
+    (amounts: readonly string[]) => amounts[0],
+    []
   );
 
   // Regular width (iPhone Duo unfolded): the totals in the first column, the sources in the second.
@@ -145,7 +143,8 @@ export default function IncomeScreen() {
               adjustsFontSizeToFit
               minimumFontScale={TILE_VALUE_MIN_FONT_SCALE}
               amounts={summary.perMonth}
-              render={renderPerMonth}
+              whole
+              template={templatePerMonth}
             />
           </AppCard>
           <AppCard style={stacked ? styles.tileStacked : styles.tile}>
@@ -163,7 +162,7 @@ export default function IncomeScreen() {
         <AppSectionHeader title={t("income.sources")} />
       </View>
     ),
-    [summary, renderPerMonth, t, stacked, tilesStyle]
+    [summary, templatePerMonth, t, stacked, tilesStyle]
   );
 
   const listEmpty = useMemo(

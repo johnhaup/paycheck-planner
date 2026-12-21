@@ -5,7 +5,7 @@ import { afterCounts } from "@/hooks/useCountUp";
 /**
  * `value` as it is while the screen is focused. While it is not (Paychecks on a hidden tab), a new
  * value arrives only once the counts it set off have finished: a twelve-month list mounting or
- * unmounting its cards holds the JS thread for a moment, and every count in the app runs there (#203).
+ * unmounting its cards holds the JS thread during the interaction (#203).
  * The screen catches up at once when it is focused again.
  */
 export function useValueAfterCounts<T>(value: T): T {

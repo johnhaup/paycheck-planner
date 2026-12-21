@@ -3,7 +3,6 @@ import { View, Pressable, StyleSheet } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
 import { useColors } from "@/hooks/useColors";
-import { useMoneyFormat } from "@/hooks/useMoneyFormat";
 import { useRowHighlight } from "@/hooks/useRowHighlight";
 import { useT } from "@/hooks/useLocale";
 import { formatWeekday } from "@/utils/dates";
@@ -55,7 +54,6 @@ export const PaycheckCard = memo(function PaycheckCard({
   onMoveExpense,
 }: Props) {
   const colors = useColors();
-  const { format: formatMoney } = useMoneyFormat();
   const t = useT();
   const stacked = useAccessibilityTextSize();
 
@@ -73,14 +71,15 @@ export const PaycheckCard = memo(function PaycheckCard({
 
   const payAmounts = useMemo(() => [item.payAmount], [item.payAmount]);
   const remainingAmounts = useMemo(() => [item.remaining], [item.remaining]);
-  const renderPay = useCallback((amounts: readonly number[]) => formatMoney(amounts[0]), [formatMoney]);
-  const renderLeft = useCallback(
-    (amounts: readonly number[]) => t("paychecks.amountLeft", { amount: formatMoney(amounts[0]) }),
-    [t, formatMoney]
+  const shortAmounts = useMemo(() => [-item.remaining], [item.remaining]);
+  const templatePay = useCallback((amounts: readonly string[]) => amounts[0], []);
+  const templateLeft = useCallback(
+    (amounts: readonly string[]) => t("paychecks.amountLeft", { amount: amounts[0] }),
+    [t]
   );
-  const renderShort = useCallback(
-    (amounts: readonly number[]) => t("paychecks.shortBy", { amount: formatMoney(-amounts[0]) }),
-    [t, formatMoney]
+  const templateShort = useCallback(
+    (amounts: readonly string[]) => t("paychecks.shortBy", { amount: amounts[0] }),
+    [t]
   );
 
   const shortRowStyle = useMemo(
@@ -142,14 +141,14 @@ export const PaycheckCard = memo(function PaycheckCard({
               adjustsFontSizeToFit
               minimumFontScale={AMOUNT_MIN_FONT_SCALE}
               amounts={payAmounts}
-              render={renderPay}
+              template={templatePay}
             />
           </Pressable>
           <AppCountUpText
             variant="meta"
             color={item.remaining < 0 ? "destructive" : "primaryText"}
             amounts={remainingAmounts}
-            render={renderLeft}
+            template={templateLeft}
           />
         </View>
       </Pressable>
@@ -184,8 +183,8 @@ export const PaycheckCard = memo(function PaycheckCard({
               variant="meta"
               color="destructive"
               style={stacked ? undefined : styles.shortText}
-              amounts={remainingAmounts}
-              render={renderShort}
+              amounts={shortAmounts}
+              template={templateShort}
             />
             <AppText variant="bodyStrong" color="primaryText">{t("paychecks.moveBill")}</AppText>
           </Pressable>
