@@ -3,9 +3,10 @@
 # the Pay date screen (paid toggles, Mark all paid with Undo). iOS adds the collapsing
 # large title with the pinned month pills, and Arabic.
 # No step names a month, so the flow passes on any date.
-appId: com.johnhaup.paycheckplanner
+appId: ${APP_ID}
 name: paychecks
 env:
+  APP_ID: com.johnhaup.paycheckplanner
   # A month's bar in the chart, or its pill once collapsed: "November (this month), $1.3k left", "January 2027, $5k left"
   MONTH: "[A-Za-z]+( [0-9]{4})?( \\(this month\\))?, -?\\$[0-9.,]+k? left"
   # The same for any month but this one. On the free tier that is next month only.
@@ -390,7 +391,12 @@ env:
     direction: DOWN
     centerElement: true
     timeout: 10000
-- assertVisible: "Recent"
+# On Android the scroll to the second row can carry its heading above the viewport.
+- scrollUntilVisible:
+    element: "Recent"
+    direction: UP
+    centerElement: true
+    timeout: 10000
 - takeScreenshot: pay-date-recent
 - tapOn: "Add Car Registration"
 - extendedWaitUntil:
