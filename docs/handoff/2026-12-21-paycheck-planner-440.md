@@ -17,4 +17,17 @@ Use Settings → Show tips again to replay. Also checked the empty welcome scree
 | Light | ![Light before](440/before-light.png) | ![Light after](440/after-light.png) |
 
 - Metro can retain the old compiled tour after bun install. Check the outline on device and restart the worktree Metro if missing. Touching build/tour alone did not refresh it here.
-- Android comparisons are assigned to #443 on Linux. The existing Paychecks tour scroll timer is tracked in #442.
+- The existing Paychecks tour scroll timer is tracked in #442.
+
+## Android Release · runner phone · #443
+
+Sample Paychecks, Settings and Paychecks tour step one, left to right.
+
+| Appearance | Before (943eaaa) | After (deae74f) |
+| --- | --- | --- |
+| Dark | ![Android dark before](440/android-before-dark.png) | ![Android dark after](440/android-after-dark.png) |
+| Light | ![Android light before](440/android-before-light.png) | ![Android light after](440/android-after-light.png) |
+
+- Paychecks and Settings show lighter slate surfaces with legible muted labels. Both the monthly balance and Notifications spotlights have a green outline and a raised, bordered instruction card.
+- All three light screenshots matched pixel for pixel below the status bar. Android Back closed Settings to Paychecks.
+- Empty Paychecks, Income and Expenses showed the right actions and selected tabs, clear of the system gesture bar.
