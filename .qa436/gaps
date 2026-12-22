@@ -1,1 +1,0 @@
-for f in "$@"; do echo -n "$f "; convert .qa436/$f.png -crop 1x400+200+2000 -depth 8 txt:- |awk '$3!=prev {y=$1;prev=$3}END{print y,prev}'; done

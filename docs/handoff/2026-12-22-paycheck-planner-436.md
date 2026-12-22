@@ -28,3 +28,12 @@ Move before/after, bill and pay stay left. Request before and after unfolding
 keeps the text and clears the keyboard (dark Send bottom 1333, IME top 1372).
 ![Fold](436/fold.jpg)
 ![Unfolded number pads](436/numbers.jpg)
+
+## TalkBack on runner
+Tab with TalkBack active reached the last paycheck, Move, Retry, Restore,
+both Saves, reset, request field and Send. Touch exploration reached CSV
+and the disabled purchase button. Swiping left focused both amount hints.
+TalkBack focus verified visually. Speech and live purchases unverified. No Maestro run.
+![Focus](436/focus.jpg)
+![TalkBack exploration](436/explore.jpg)
+Typecheck, lint and 211 tests passed, including keyboard gap coverage.
