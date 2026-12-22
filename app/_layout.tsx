@@ -155,6 +155,13 @@ function RootNavigator({ launched }: { launched: boolean }) {
     [colors]
   );
 
+  // Both keyboard sheets already cap their content at the current top inset.
+  // Let Android compute the keyboard lift against the full window when it resizes.
+  const keyboardSheetOptions = useMemo(
+    () => ({ ...sheetOptions, sheetShouldOverflowTopInset: true }),
+    [sheetOptions]
+  );
+
   // Settings draws its own header (app/settings/_layout.tsx), so its tour can dim it
   const settingsOptions = useMemo(() => ({ ...modalOptions, headerShown: false }), [modalOptions]);
 
@@ -232,11 +239,11 @@ function RootNavigator({ launched }: { launched: boolean }) {
           <Stack.Screen name="paywall" options={paywallOptions} />
           <Stack.Screen name="language" options={languageOptions} />
           <Stack.Screen name="currency" options={currencyOptions} />
-          <Stack.Screen name="expense-amount" options={sheetOptions} />
-          <Stack.Screen name="paycheck-amount" options={sheetOptions} />
+          <Stack.Screen name="expense-amount" options={keyboardSheetOptions} />
+          <Stack.Screen name="paycheck-amount" options={keyboardSheetOptions} />
           <Stack.Screen name="move-bill" options={sheetOptions} />
           <Stack.Screen name="date-picker" options={sheetOptions} />
-          <Stack.Screen name="feature-request" options={sheetOptions} />
+          <Stack.Screen name="feature-request" options={keyboardSheetOptions} />
           <Stack.Screen name="whats-new" options={whatsNewOptions} />
         </Stack>
         </TourProvider>

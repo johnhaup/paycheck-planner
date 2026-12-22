@@ -1,0 +1,52 @@
+a(){ adb -s emulator-${port:-5580} "$@"; }
+s(){ a shell "$@"; }
+p=com.johnhaup.paycheckplanner
+openroute(){ s "am start -W -a android.intent.action.VIEW -d 'paycheck-planner://$1' $p" >/dev/null; sleep 1; }
+snap(){ a exec-out screencap -p >.qa436/$1.png; }
+back(){ s input keyevent 4; sleep .55; }
+up(){ s input swipe ${x:-500} ${y:-1570} ${x:-500} 290 270; sleep .85; }
+bill='expense-amount?sourceId=demo-mesa&payDate=2026-12-30&expenseId=demo-electric'
+pay='paycheck-amount?sourceId=demo-brightline&payDate=2026-12-25'
+move='move-bill?sourceId=demo-brightline&payDate=2026-12-25'
+nav(){ s cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.$1; sleep 1; }
+checks(){
+ local k=$1
+ if [[ $2 != skip ]]; then openroute paywall; sleep 1; snap ${k}1; fi
+ for i in {1..4}; do y=890 up; done; snap ${k}2; back
+ openroute "$bill"; sleep .6; snap ${k}3; back; snap ${k}4; back
+ openroute "$pay"; sleep .6; snap ${k}5; back; snap ${k}6; back
+ openroute "$move"; snap ${k}7; up; snap ${k}8; back
+ openroute feature-request; sleep .6; snap ${k}9; back; snap ${k}10; back
+}
+tap(){ s input tap "$@"; sleep .75; }
+sample(){
+ s input swipe 500 1700 500 400 350; sleep .8; tap 500 1840; sleep 4; tap 640 1150
+}
+theme(){
+ openroute settings; sleep .6
+ s input swipe 500 1800 500 650 480; sleep .9
+}
+note=docs/handoff/2026-12-22-paycheck-planner-436.md
+publishstep(){
+ git add "$note" "docs/handoff/436/$1.jpg" && git commit -m "$2" && git push origin HEAD:runner/paycheck-planner-436
+}
+requestcheck(){
+ openroute feature-request; sleep 1; s input text Sample; sleep .6; y=790 up; snap ${1}typed; back; sleep 1.6; snap ${1}closed; back
+}
+foldsnap(){ a exec-out screencap -p | python3 -c 'import sys;b=sys.stdin.buffer.read();sys.stdout.buffer.write(b[b.index(b"\x89PNG"):])' >.qa436/$1.png; }
+nodes() {
+  a shell uiautomator dump /sdcard/fold-check.xml >/dev/null
+  a exec-out cat /sdcard/fold-check.xml | tr '>' '\n' | grep '<node ' |
+    sed -E 's/.* text="([^"]*)".*content-desc="([^"]*)".* clickable="([^"]*)".*bounds="\[([0-9]+),([0-9]+)\]\[([0-9]+),([0-9]+)\]".*/\4 \5 \6 \7 \3 \1|\2/'
+}
+cycle(){
+ s cmd device_state state 0; sleep 2; openroute "$1"; sleep 1; foldsnap $2pre
+ s cmd device_state state 2; sleep 3; foldsnap $2post
+ s dumpsys window |grep 'type=ime frame' |head -1; nodes|tail -16; back; sleep 1; foldsnap $2down; back
+}
+installapk(){ a install -r ../_dev-android/android/app/build/outputs/apk/release/app-release.apk; }
+startapp(){ s am start -n $p/.MainActivity; sleep 4; }
+foldrequest(){
+ s cmd device_state state 0; sleep 2; startapp; openroute feature-request; sleep 2
+ s input text Sample; sleep .8; foldsnap $1pre; s cmd device_state state 2; sleep 4; foldsnap $1post; nodes|grep Send
+}

@@ -1,0 +1,2 @@
+RUNNER_ANDROID=1 RUNNER_APP_SLUG=paycheck-planner RUNNER_WORK_ROOT=/home/dadnotnoob/runner RUNNER_SIM_UDID=emulator-5580 /home/dadnotnoob/bin/runner devapp >.qa436/dev 2>&1
+tail -6 .qa436/dev
