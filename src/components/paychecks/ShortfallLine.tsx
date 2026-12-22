@@ -1,13 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { Pressable, StyleSheet, type LayoutChangeEvent } from "react-native";
 import Animated, {
   measure,
-  ReduceMotion,
+  useAnimatedReaction,
   useAnimatedRef,
   useAnimatedStyle,
   useReducedMotion,
   useSharedValue,
-  withDelay,
   withSpring,
   withTiming,
   type SharedValue,
@@ -19,7 +18,8 @@ import { useColors } from "@/hooks/useColors";
 import { FORWARD_CHEVRON } from "@/constants/direction";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { dimOnPress } from "@/constants/press";
-import { DURATION, FADE, SPRING } from "@/constants/motion";
+import { shortfallTransition } from "@/utils/shortfallTransition";
+import { FADE, SPRING } from "@/constants/motion";
 
 type Props = {
   /** The line's text; undefined hides it */
@@ -33,9 +33,8 @@ type Props = {
 
 /**
  * The Paychecks header's "short by" line. It fades in and out, and its height springs open and shut so
- * the chart and cards below glide to their place instead of jumping (paycheck-planner-211). Under Reduce
- * Motion, or with the header down to its pills (whose place follows the header's measured height, a
- * frame behind), the height changes at once: on the way in before the fade, on the way out after it.
+ * the chart and cards below glide to their place instead of jumping (paycheck-planner-211).
+ * A collapsed header only fades the line. Reduce Motion skips both animations.
  */
 export function ShortfallLine({ label, onPress, collapse, floorKey }: Props) {
   const colors = useColors();
@@ -47,13 +46,12 @@ export function ShortfallLine({ label, onPress, collapse, floorKey }: Props) {
   if (floor.key !== floorKey) setFloor({ key: floorKey, width: 0, height: 0 });
 
   const present = label !== undefined;
-  const presentRef = useRef(present);
   const contentRef = useAnimatedRef<Animated.View>();
   const open = useSharedValue(present ? 1 : 0);
   const opacity = useSharedValue(present ? 1 : 0);
 
   const clear = useCallback(() => {
-    if (!presentRef.current) setShown(undefined);
+    setShown(undefined);
   }, []);
 
   const handleLayout = useCallback((event: LayoutChangeEvent) => {
@@ -81,23 +79,35 @@ export function ShortfallLine({ label, onPress, collapse, floorKey }: Props) {
     [floor.height, contentStyle]
   );
 
-  useEffect(() => {
-    presentRef.current = present;
-    const glides = !reduceMotion && collapse.get() === 0;
-    if (present) {
-      opacity.set(withTiming(1, FADE));
-      open.set(glides ? withSpring(1, SPRING.snap) : 1);
-      return;
+  useAnimatedReaction(
+    () => present,
+    (visible, previous) => {
+      const transition = shortfallTransition(visible, previous, reduceMotion, collapse.get());
+      if (transition === "idle") return;
+
+      const target = visible ? 1 : 0;
+      if (transition === "instant") {
+        opacity.set(target);
+        open.set(target);
+        if (!visible) scheduleOnRN(clear);
+        return;
+      }
+
+      const finish = (finished?: boolean) => {
+        "worklet";
+        if (!finished || visible) return;
+        if (transition === "fade") open.set(0);
+        scheduleOnRN(clear);
+      };
+      if (transition === "fade") {
+        open.set(1);
+        opacity.set(withTiming(target, FADE, finish));
+      } else {
+        opacity.set(withTiming(target, FADE));
+        open.set(withSpring(target, SPRING.snap, finish));
+      }
     }
-    opacity.set(withTiming(0, FADE));
-    const done = (finished?: boolean) => {
-      "worklet";
-      if (finished) scheduleOnRN(clear);
-    };
-    // Under Reduce Motion the height waits for the fade; withDelay would otherwise skip the wait
-    const shut = withDelay(DURATION.fade, withTiming(0, { duration: 0 }, done), ReduceMotion.Never);
-    open.set(glides ? withSpring(0, SPRING.snap, done) : shut);
-  }, [present, reduceMotion, collapse, clear, opacity, open]);
+  );
 
   if (shown === undefined) return null;
 
