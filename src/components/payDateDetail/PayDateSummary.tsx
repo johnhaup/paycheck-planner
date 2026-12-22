@@ -7,10 +7,12 @@ import { MEASUREMENTS } from "@/constants/measurements";
 import { dimOnPress } from "@/constants/press";
 import { useT } from "@/hooks/useLocale";
 import { AppText } from "@/components/AppText";
-import { AppFormSection } from "@/components/AppFormSection";
+import Animated from "react-native-reanimated";
+import { FADE_ENTERING } from "@/constants/motion";
+import { settledShortfall } from "@/utils/settledShortfall";
 import { AppWordWrapText } from "@/components/AppWordWrapText";
 import { AppDateTile } from "@/components/AppDateTile";
-import { AppHeroAmount } from "@/components/AppHeroAmount";
+import { AppHeroBalance, useHeroAmount } from "@/components/AppHeroAmount";
 import { AppCountUpText } from "@/components/AppCountUpText";
 import { parseLocalDate } from "@/utils/payDates";
 import { formatLongDate } from "@/utils/dates";
@@ -44,20 +46,16 @@ export function PayDateSummary({
   const t = useT();
   const stacked = useAccessibilityTextSize();
   const { fontScale } = useWindowDimensions();
+  const hero = useHeroAmount(remaining);
+  const shortfall = settledShortfall(remaining, hero.count.shown[0], hero.count.counting);
   const date = parseLocalDate(payDate);
 
   const metaAmounts = useMemo(() => [payAmount, totalAssigned], [payAmount, totalAssigned]);
-  const shortAmounts = useMemo(() => [-remaining], [remaining]);
   const templateMeta = useCallback(
     ([pay, assigned]: readonly string[]) =>
       t("payDate.summaryMeta", { pay, assigned }),
     [t]
   );
-  const templateShort = useCallback(
-    (amounts: readonly string[]) => t("paychecks.shortBy", { amount: amounts[0] }),
-    [t]
-  );
-
   const metaStyle = useMemo(() => dimOnPress(stacked ? [styles.meta, styles.metaStacked] : styles.meta), [stacked]);
   const shortRowStyle = useMemo(
     () => dimOnPress(stacked ? styles.shortRowStacked : styles.shortRow),
@@ -79,7 +77,7 @@ export function PayDateSummary({
         {action}
       </View>
       <AppText variant="meta" style={styles.heroLabel}>{t("payDate.leftAfterBills")}</AppText>
-      <AppHeroAmount amount={remaining} />
+      <AppHeroBalance {...hero} />
       <Pressable
         style={metaStyle}
         onPress={onEditPayAmount}
@@ -90,8 +88,8 @@ export function PayDateSummary({
         <AppCountUpText variant="meta" style={styles.shrink} amounts={metaAmounts} template={templateMeta} />
         <Ionicons name="create-outline" size={stacked ? 14 * fontScale : 14} color={colors.textMuted} />
       </Pressable>
-      {remaining < 0 && canMoveBill ? (
-        <AppFormSection>
+      {shortfall !== null && canMoveBill ? (
+        <Animated.View entering={FADE_ENTERING}>
           <Pressable
             style={shortRowStyle}
             onPress={onMoveBill}
@@ -100,16 +98,16 @@ export function PayDateSummary({
             accessibilityLabel={t("paychecks.moveBill")}
           >
             <Ionicons name="alert-circle" size={16} color={colors.destructive} />
-            <AppCountUpText
+            <AppText
               variant="meta"
               color="destructive"
               style={stacked ? undefined : styles.shortText}
-              amounts={shortAmounts}
-              template={templateShort}
-            />
+            >
+              {t("paychecks.shortBy", { amount: hero.money.format(shortfall) })}
+            </AppText>
             <AppText variant="bodyStrong" color="primaryText">{t("paychecks.moveBill")}</AppText>
           </Pressable>
-        </AppFormSection>
+        </Animated.View>
       ) : null}
     </View>
   );
