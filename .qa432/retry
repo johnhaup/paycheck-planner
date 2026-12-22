@@ -1,0 +1,4 @@
+#!/bin/bash
+while [ ! -e .qa432/suiteExit ];do sleep 2;done
+maestro --udid emulator-5580 test .maestro/qa/expenses.yaml >.qa432/expenses 2>&1
+echo $? >.qa432/retryExit

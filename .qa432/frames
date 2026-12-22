@@ -1,0 +1,5 @@
+#!/bin/bash
+cd "$(dirname "$0")"
+mkdir -p "$1"
+ffmpeg -loglevel error -i "$1.mp4" -vf "fps=${3:-12},${2:-scale=135:300}" -q:v 2 -y "$1/%03d.jpg"
+montage "$1"/*.jpg -tile ${4:-8}x -geometry +1+1 "$1-review.jpg"

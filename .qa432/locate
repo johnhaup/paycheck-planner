@@ -1,0 +1,21 @@
+#!/usr/bin/python3
+import subprocess as sp, sys,re,xml.etree.ElementTree as ET,time
+adb=['adb','-s','emulator-5580']
+for i in range(7):
+ raw=sp.check_output(adb+['exec-out','uiautomator','dump','/dev/tty']).decode()
+ if '</hierarchy>' not in raw:continue
+ for node in ET.fromstring(raw.split('</hierarchy>')[0]+'</hierarchy>').iter('node'):
+  a=node.attrib
+  value=next((s for s in (a['text'],a['content-desc'],a['resource-id']) if re.fullmatch(sys.argv[1],s)),None)
+  if not value:continue
+  l,t,r,b=map(int,re.findall('[0-9]+',a['bounds']))
+  if b>2330 or t<100:continue
+  x,y=(l+r)//2,(t+b)//2
+  print(value[:60],x,y)
+  if 'pos' not in sys.argv:sp.run(adb+['shell','input','tap',str(x),str(y)])
+  time.sleep(.7)
+  sys.exit(0)
+ if 'scroll' not in sys.argv:break
+ sp.run(adb+['shell','input','swipe','500','1750','500','730','470'])
+ time.sleep(.6)
+sys.exit(1)

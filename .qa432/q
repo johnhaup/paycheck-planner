@@ -1,0 +1,31 @@
+#!/bin/bash
+cd "$(dirname "$0")"
+p=com.johnhaup.paycheckplanner
+device(){ adb -s emulator-5580 "$@"; }
+shell(){ device shell "$@"; }
+for arg; do
+case "$arg" in
+fresh) shell pm clear $p;;&
+fresh|start) shell am start -n $p/.MainActivity; sleep 1.6;;
+restart) shell am force-stop $p; shell am start -n $p/.MainActivity; sleep 1.7;;
+back) shell input keyevent 4; sleep .45;;
+up) shell input swipe 500 1900 500 620 440; sleep .6;;
+down) shell input swipe 500 600 500 2000 300; sleep .6;;
+font*) shell settings put system font_scale ${arg#font}; sleep 1;;
+lang*) shell cmd locale set-app-locales $p --locales ${arg#lang}; sleep 1;;
+anim*) for i in animator_duration_scale transition_animation_scale window_animation_scale; do shell settings put global $i ${arg#anim}; done;;
+tree) device exec-out uiautomator dump /dev/tty | python3 -c 'import xml.etree.ElementTree as e,sys
+for n in e.fromstring(sys.stdin.read().split("</hierarchy>")[0]+"</hierarchy>").iter("node"):
+ a=n.attrib
+ s=a["content-desc"] or a["text"] or a["resource-id"]
+ if s:print(a["bounds"],s[:120])';;
+rec*) name=${arg#rec}; device shell screenrecord --size 540x1200 --bit-rate 6000000 --time-limit 4 /sdcard/$name.mp4 & sleep .65;;
+end) wait; device pull /sdcard/$name.mp4 .;;
+tb) shell settings put secure enabled_accessibility_services com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService; sleep 2;;
+off) shell settings put secure enabled_accessibility_services null; sleep .6;;
+*:*) shell input tap $(("${arg%:*}"*5)) $(("${arg#*:}"*5)); sleep .48;;
+[0-9]*) sleep "$arg";;
+!*) shell "${arg#!}";;
+*) device exec-out screencap -p >$arg.png; convert $arg.png -resize 216 $arg.jpg;;
+esac
+done
