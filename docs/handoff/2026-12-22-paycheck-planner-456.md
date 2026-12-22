@@ -36,5 +36,4 @@ measured from `simctl recordVideo`. Temporary probes were local edits, reverted,
 - Rotation not run: the app is portrait-locked (`app.json`), and a pool iPhone cannot be rotated
   from the command line (`axe rotate` is Duo/physical only; AppleScript on Simulator hangs).
 
-Lesson: VoiceOver works on the simulator; the cursor shows in screenshots. With it on, tap once
-to focus and `axe tap --count 2` to activate. Dismiss the one-time "VoiceOver Gestures" alert first.
+Lesson: VoiceOver runs on the simulator and its cursor shows in screenshots; see the brain note.
