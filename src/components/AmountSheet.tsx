@@ -1,21 +1,16 @@
 import { useCallback, useMemo, useRef } from "react";
 import {
   LayoutChangeEvent,
-  Platform,
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
   type TextInputInstance,
-  useWindowDimensions,
   View,
 } from "react-native";
-import { useKeyboardState } from "react-native-keyboard-controller";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useColors } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
-import { useSheetColumn } from "@/hooks/useSheetColumn";
+import { useKeyboardSheetStyle } from "@/hooks/useKeyboardSheetStyle";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
 import { AppWordWrapText } from "@/components/AppWordWrapText";
@@ -61,13 +56,11 @@ export function AmountSheet({
   resetTitle,
   onReset,
 }: Props) {
-  const colors = useColors();
   const t = useT();
   const largeText = useAccessibilityTextSize();
-  const { height: windowHeight } = useWindowDimensions();
-  const { top: topInset } = useSafeAreaInsets();
-  const keyboardHeight = useKeyboardState((state) => state.height);
   // Android: the sheet runs under the navigation bar, unless the keyboard (which covers it) is up
+  const sheetStyle = useKeyboardSheetStyle();
+  const bar = useFloatingBar();
   const bottomPadding = useBottomPadding();
 
   const scrollRef = useRef<ScrollViewInstance>(null);
@@ -113,28 +106,7 @@ export function AmountSheet({
     [showInput]
   );
 
-  // Android lifts the sheet itself by the keyboard minus the navigation bar, but its top stops at the
-  // status bar plus the navigation bar's height (react-native-screens). So with the keyboard up the
-  // sheet may be at most window - keyboard - top inset tall, as in app/feature-request.tsx; taller
-  // (large text) it would leave Save under the keyboard.
-  const keyboardSpace =
-    isAndroid && keyboardHeight > 0 ? keyboardHeight - MEASUREMENTS.spacing.lg : keyboardHeight;
-
-  const sheetColumn = useSheetColumn();
-  const bar = useFloatingBar();
-  const containerStyle = useMemo(
-    () => [
-      styles.container,
-      {
-        backgroundColor: colors.modalBackground,
-        maxHeight: windowHeight - keyboardSpace - topInset - MEASUREMENTS.spacing.lg,
-      },
-      sheetColumn,
-    ],
-    [colors, windowHeight, keyboardSpace, topInset, sheetColumn]
-  );
-  // Android keeps the padding with the keyboard up: the sheet lifts itself by the keyboard minus the
-  // navigation bar, so the padding is what slides behind the keyboard (react-native-screens)
+  const containerStyle = useMemo(() => [styles.container, sheetStyle], [sheetStyle]);
   const barStyle = useMemo(() => [styles.actions, bottomPadding], [bottomPadding]);
 
   return (
@@ -179,8 +151,6 @@ export function AmountSheet({
     </View>
   );
 }
-
-const isAndroid = Platform.OS === "android";
 
 const styles = StyleSheet.create({
   container: {

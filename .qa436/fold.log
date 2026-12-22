@@ -12,7 +12,7 @@ INFO         |      Ok: Hardware GPU compatibility checks are not required
 INFO         |   Checking: hasSufficientSystem
 INFO         |      Ok: System requirements to run avd: `fold` are met
 WARNING      | Feature QuickbootFileBacked is disabled due to stability issues, if you really want that, the environment variable ANDROID_EMU_FORCE_QUICKBOOT_FILE_BACKED need to set to 1
-INFO         | Storing crashdata in: /tmp/android-dadnotnoob/emu-crash-37.2.13.db, detection is enabled for process: 2422756
+INFO         | Storing crashdata in: /tmp/android-dadnotnoob/emu-crash-37.2.13.db, detection is enabled for process: 2432751
 INFO         | Initializing gfxstream backend
 INFO         | startOpenglesRendererImpl: gpu info
 INFO         | 
@@ -84,7 +84,7 @@ INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6720
 INFO         |   androidboot.veritymode=enforcing
 INFO         | Activated packet streamer for bluetooth emulation
-WARNING: cannnot unmap ptr 0x7345e1c01000 as it is in the protected range from 0x7344e1c00000 to 0x7345e1e00000
+WARNING: cannnot unmap ptr 0x7d1c71401000 as it is in the protected range from 0x7d1b71400000 to 0x7d1c71600000
 pc_memory_init: above 4g size: 40000000
 INFO         | Monitoring duration of emulator setup.
 INFO         | Successfully initialized netsim WiFi
@@ -92,7 +92,5 @@ INFO         | Setting display: 0 configuration to: 2076x2152, dpi: 390x390
 INFO         | setDisplayActiveConfig: id:0, 2076x2152
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
-INFO         | Boot completed in 30181 ms
+INFO         | Boot completed in 27628 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-ERROR        | Failed to find ColorBuffer: 483
-ERROR        | Failed to bind to texture: invalid color buffer.
