@@ -1,6 +1,6 @@
 import { type ComponentRef, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { I18nManager, View, Platform, StyleSheet } from "react-native";
-import Animated, { useAnimatedReaction, useAnimatedStyle, withTiming } from "react-native-reanimated";
+import Animated, { measure, useAnimatedRef, useAnimatedReaction, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaFrame, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter, useSegments } from "expo-router";
@@ -28,6 +28,7 @@ import { PaychecksList } from "@/components/paychecks/PaychecksList";
 import { Welcome } from "@/components/paychecks/Welcome";
 import { buildMonthGroups, createPaycheckReuse, FULL_MONTHS_AHEAD, hasEarlierMonths, PAST_MONTHS } from "@/utils/paycheckMonths";
 import { useProGate } from "@/hooks/useProGate";
+import { welcomeTransition } from "@/utils/welcomeTransition";
 import { buildDemoData } from "@/utils/demoData";
 import { DURATION, FADE } from "@/constants/motion";
 import type { PaycheckRow } from "@/components/paychecks/types";
@@ -232,23 +233,28 @@ export default function PaychecksScreen() {
     return () => clearTimeout(timer);
   }, [toastUp]);
   // A copy of Welcome over the list, where Welcome was, while the first paychecks mount: null when none
-  const welcomeRef = useRef<ComponentRef<typeof View>>(null);
+  const welcomeRef = useAnimatedRef<ComponentRef<typeof View>>();
   const [swapTop, setSwapTop] = useState<number | null>(null);
   // Welcome dims at once and stays, dimmed, until the paychecks are mounted at their opening position;
   // then the two cross-fade. Mounting twelve months of cards stalls the UI thread, so the paychecks fade
   // in only once every row is in (usePaycheckScroll), or the fade is over before it is drawn (#363).
   const showIncome = useCallback(() => setWelcomeShown(false), []);
-  useEffect(() => {
-    if (!welcomeLeaving) return;
-    const swap = (top: number | null) => {
-      setSwapTop(top);
-      // Released even when cut short, or the list would keep Welcome with income in the store
+  useAnimatedReaction(
+    () => welcomeTransition(welcomeLeaving, swapTop),
+    (step, previous) => {
+      if (step === previous || step === "idle") return;
+      if (step === "measure") {
+        const bounds = measure(welcomeRef);
+        if (bounds) {
+          // Wait for the positioned copy to commit before dimming the original.
+          scheduleOnRN(setSwapTop, bounds.pageY);
+          return;
+        }
+      }
+      // Even an unavailable view or an interrupted fade must release the income.
       swapFade.set(withTiming(0, SWAP_FADE_OUT, () => scheduleOnRN(showIncome)));
-    };
-    const welcome = welcomeRef.current;
-    if (welcome) welcome.measureInWindow((_x, y) => swap(y));
-    else swap(null);
-  }, [welcomeLeaving, swapFade, showIncome]);
+    }
+  );
   const welcomeHoldStyle = useAnimatedStyle(() => ({ opacity: WELCOME_DIM * (1 - swapFade.value) }));
   const endSwap = useCallback(() => setSwapTop(null), []);
   useAnimatedReaction(
