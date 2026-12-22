@@ -17,3 +17,14 @@ The solid background continues to the bottom.
 Same rows. Electric Save and reset, Brightline Save and enabled Send clear
 the IME. Let the IME finish closing before measuring the navigation inset.
 ![Keyboard](436/keyboard.jpg)
+
+## Fold
+Unfolding with the keyboard open could clip the bottom of Send. Both amount
+routes and Request now share one height cap and let Android measure the lift
+against the full window. Wide Android sheets reserve the bottom inset and
+16 dp with the keyboard open. Phone and iOS height formulas stay the same.
+Light then dark, two rows each. Pro ends with CSV, controls on the right.
+Move before/after, bill and pay stay left. Request before and after unfolding
+keeps the text and clears the keyboard (dark Send bottom 1333, IME top 1372).
+![Fold](436/fold.jpg)
+![Unfolded number pads](436/numbers.jpg)
