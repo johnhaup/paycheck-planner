@@ -340,6 +340,10 @@ export default function PaychecksScreen() {
     () => [styles.listContent, gutters, { paddingRight: contentPaddingRight }, LARGE_TITLE_LIST_CONTENT],
     [gutters, contentPaddingRight]
   );
+  const welcomeOverlayStyle = useMemo(
+    () => swapTop === null ? null : [styles.welcomeHold, gutters, { top: swapTop }, welcomeHoldStyle],
+    [gutters, swapTop, welcomeHoldStyle]
+  );
   const paneStyle = useMemo(
     () =>
       columns
@@ -397,10 +401,10 @@ export default function PaychecksScreen() {
           />
         </View>
       ) : null}
-      {swapTop !== null ? (
+      {welcomeOverlayStyle ? (
         // Side padding as the list's content, not the measured x, which RTL would put on the wrong side
         <Animated.View
-          style={[styles.welcomeHold, gutters, { top: swapTop }, welcomeHoldStyle]}
+          style={welcomeOverlayStyle}
           pointerEvents="none"
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
