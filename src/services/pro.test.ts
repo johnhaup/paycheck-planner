@@ -9,6 +9,7 @@ const platform = { OS: "android" as "android" | "ios" };
 mock.module("react-native", () => ({
   Platform: platform,
   AppState: { addEventListener: () => ({ remove() {} }) },
+  Keyboard: { dismiss: () => {} },
 }));
 mock.module("expo-iap", () => ({
   finishTransaction,
