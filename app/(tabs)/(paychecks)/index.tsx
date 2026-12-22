@@ -28,7 +28,7 @@ import { PaychecksList } from "@/components/paychecks/PaychecksList";
 import { Welcome } from "@/components/paychecks/Welcome";
 import { buildMonthGroups, createPaycheckReuse, FULL_MONTHS_AHEAD, hasEarlierMonths, PAST_MONTHS } from "@/utils/paycheckMonths";
 import { useProGate } from "@/hooks/useProGate";
-import { welcomeTransition } from "@/utils/welcomeTransition";
+import { welcomeOverlayTop, welcomeTransition } from "@/utils/welcomeTransition";
 import { buildDemoData } from "@/utils/demoData";
 import { DURATION, FADE } from "@/constants/motion";
 import type { PaycheckRow } from "@/components/paychecks/types";
@@ -209,7 +209,7 @@ export default function PaychecksScreen() {
   const scroll = usePaycheckScroll({ rows, pinTop, homeMonthIndex: homeRow?.monthIndex ?? 0,
     bottomInset: insets.bottom,
   });
-  const { open, swapFade } = scroll;
+  const { list, open, swapFade } = scroll;
 
   const handleAddIncome = useCallback(() => {
     router.push("/income-form");
@@ -245,9 +245,10 @@ export default function PaychecksScreen() {
       if (step === previous || step === "idle") return;
       if (step === "measure") {
         const bounds = measure(welcomeRef);
-        if (bounds) {
+        const listBounds = measure(list);
+        if (bounds && listBounds) {
           // Wait for the positioned copy to commit before dimming the original.
-          scheduleOnRN(setSwapTop, bounds.pageY);
+          scheduleOnRN(setSwapTop, welcomeOverlayTop(bounds.pageY, listBounds.pageY));
           return;
         }
       }
