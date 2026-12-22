@@ -1,3 +1,0 @@
-#!/bin/bash
-adb -s emulator-5580 shell "e(){ sendevent /dev/input/event2 \"\$@\"; }; e 3 47 0; e 3 57 123; e 3 58 300; for x in $(echo $([ "$1" = l ] && seq 25500 -2300 4800 || seq 4800 2300 25500)); do e 3 53 \$x; e 3 54 14000; e 0 0 0; done; e 3 57 -1; e 0 0 0"
-sleep .7

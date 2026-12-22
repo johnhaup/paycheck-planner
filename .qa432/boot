@@ -1,5 +1,0 @@
-#!/bin/bash
-setsid emulator -avd runner -port 5580 -no-window -no-audio -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect >.qa432/emu 2>&1 </dev/null &
-until [ "$(adb -s emulator-5580 shell getprop sys.boot_completed 2>/dev/null)" = 1 ]; do sleep 1; done
-adb -s emulator-5580 install -r ../_dev-android/android/app/build/outputs/apk/release/app-release.apk
-.qa432/q '!settings put secure show_ime_with_hard_keyboard 1' anim0 fresh welcome

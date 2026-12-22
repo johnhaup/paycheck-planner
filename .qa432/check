@@ -1,4 +1,0 @@
-#!/bin/bash
-for ((n=0;n<${1:-10};n++)); do [ -e .qa432/suiteExit ] && break; sleep 5;done
-head -10 .qa432/flows2
-tail -2 ~/.maestro/tests/*021849/maestro.log|cut -c1-165

@@ -1,3 +1,0 @@
-#!/bin/bash
-maestro --udid emulator-5580 test --exclude-tags ios .maestro/qa/ >.qa432/flows2 2>&1
-echo $? >.qa432/suiteExit

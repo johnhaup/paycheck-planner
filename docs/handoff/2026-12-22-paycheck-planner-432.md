@@ -14,3 +14,7 @@ Drive was signed out with zero device accounts. Signed-in check filed as #457.
 ![Large English and Arabic plus Arabic scroll endpoints](432/scaling.jpg)
 
 Settings passed. Expenses passed on rerun with Gboard handwriting disabled after its tutorial covered validation. Typecheck, lint and 204 tests passed.
+
+Resumed on the same app code after the runner timeout. A fresh API 35 install
+confirmed Back canceled Erase in place and only OK dismissed the no-mail error.
+[Reviewed screenshots on the issue](https://github.com/johnhaup/paycheck-planner/issues/432#issuecomment-7949325508).
