@@ -7,7 +7,7 @@
       "dependencies": {
         "@expo-google-fonts/manrope": "^0.4.3",
         "@expo/vector-icons": "^15.0.2",
-        "@johnhaup/app-kit": "git+ssh://git@github.com/johnhaup/app-kit.git#v0.6.5",
+        "@johnhaup/app-kit": "git+ssh://git@github.com/johnhaup/app-kit.git#v0.6.6",
         "@johnhaup/expo-cloud-sync": "github:johnhaup/expo-cloud-sync#v0.4.8",
         "@react-native-community/datetimepicker": "9.2.1",
         "date-fns": "^4.4.0",
@@ -332,7 +332,7 @@
 
     "@jest/types": ["@jest/types@29.6.3", "", { "dependencies": { "@jest/schemas": "^29.6.3", "@types/istanbul-lib-coverage": "^2.0.0", "@types/istanbul-reports": "^3.0.0", "@types/node": "*", "@types/yargs": "^17.0.8", "chalk": "^4.0.0" } }, "sha512-u3UPsIilWKOM3F9CXtrG8LEJmNxwoCQC/XVj4IKYXvvpx7QIi/Kg1LI5uDmDpKlac62NUtX7eLjRh+jVZcLOzw=="],
 
-    "@johnhaup/app-kit": ["@johnhaup/app-kit@git+ssh://git@github.com/johnhaup/app-kit.git#9d8cca20876e6e70151b57513001c459638bb801", { "peerDependencies": { "react": "*", "react-native": "*", "react-native-reanimated": "*", "react-native-safe-area-context": "*" } }, "9d8cca20876e6e70151b57513001c459638bb801"],
+    "@johnhaup/app-kit": ["@johnhaup/app-kit@git+ssh://git@github.com/johnhaup/app-kit.git#a20cd199a0ceb1dedc6f199116ead7a8b381acda", { "peerDependencies": { "react": "*", "react-native": "*", "react-native-reanimated": "*", "react-native-safe-area-context": "*" } }, "a20cd199a0ceb1dedc6f199116ead7a8b381acda"],
 
     "@johnhaup/expo-cloud-sync": ["@johnhaup/expo-cloud-sync@github:johnhaup/expo-cloud-sync#9a607e7", { "peerDependencies": { "expo": "*", "expo-sqlite": "*", "react": "*", "react-native": "*" } }, "johnhaup-expo-cloud-sync-9a607e7", "sha512-5E9DP2dVWmTtF/t+1lkxfezL42mOySA2hlpPzKjoG5MQzmSHdhRbbvQJnCf3PS+XiZajnI7HlVpGamx9zih1hQ=="],
 
