@@ -1,13 +1,10 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { Platform, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from "react-native";
+import { ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from "react-native";
 import { useRouter } from "expo-router";
-import { useKeyboardState } from "react-native-keyboard-controller";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { toast } from "sonner-native";
-import { useColors } from "@/hooks/useColors";
 import { useLocale, useT } from "@/hooks/useLocale";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
-import { useSheetColumn } from "@/hooks/useSheetColumn";
+import { useKeyboardSheetStyle } from "@/hooks/useKeyboardSheetStyle";
 import { sendFeatureRequest } from "@/services/featureRequest";
 import {
   canSendFeatureRequest,
@@ -39,12 +36,11 @@ const ERRORS: Record<Exclude<FeatureRequestResult, "sent">, TranslationKey> = {
  */
 export default function FeatureRequestScreen() {
   const router = useRouter();
-  const colors = useColors();
   const t = useT();
   const { localeTag } = useLocale();
-  const { height: windowHeight, fontScale } = useWindowDimensions();
-  const { top: topInset } = useSafeAreaInsets();
-  const keyboardHeight = useKeyboardState((state) => state.height);
+  const { fontScale } = useWindowDimensions();
+  const sheetStyle = useKeyboardSheetStyle();
+  const bar = useFloatingBar();
   const bottomPadding = useBottomPadding();
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
@@ -76,26 +72,7 @@ export default function FeatureRequestScreen() {
     setError(ERRORS[result]);
   }, [text, localeTag, t, router]);
 
-  // Android lifts the sheet itself by the keyboard minus the navigation bar, but its top stops at the
-  // status bar plus the navigation bar's height (react-native-screens' SheetAnimationCoordinator). So
-  // with the keyboard up the sheet may be at most window - keyboard - top inset tall, its bottom
-  // padding sliding behind the keyboard; taller (large text) it would leave Send under the keyboard.
-  const keyboardSpace =
-    isAndroid && keyboardHeight > 0 ? keyboardHeight - MEASUREMENTS.spacing.lg : keyboardHeight;
-
-  const sheetColumn = useSheetColumn();
-  const bar = useFloatingBar();
-  const containerStyle = useMemo(
-    () => [
-      styles.container,
-      {
-        backgroundColor: colors.modalBackground,
-        maxHeight: windowHeight - keyboardSpace - topInset - MEASUREMENTS.spacing.lg,
-      },
-      sheetColumn,
-    ],
-    [colors, windowHeight, keyboardSpace, topInset, sheetColumn]
-  );
+  const containerStyle = useMemo(() => [styles.container, sheetStyle], [sheetStyle]);
   const barStyle = useMemo(() => [styles.actions, bottomPadding], [bottomPadding]);
 
   // A few lines at any text size; longer text scrolls inside the field
@@ -152,8 +129,6 @@ export default function FeatureRequestScreen() {
     </View>
   );
 }
-
-const isAndroid = Platform.OS === "android";
 
 const styles = StyleSheet.create({
   container: {
