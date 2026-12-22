@@ -12,13 +12,26 @@ import { AppText, appTextStyle } from "@/components/AppText";
 /** Low enough that the largest accessibility text size (40pt × 3.57) still fits long amounts on one line */
 const MIN_FONT_SCALE = 0.25;
 
+export function useHeroAmount(amount: number) {
+  const money = useMoneyFormat();
+  const large = useAccessibilityTextSize();
+  const targets = useMemo(() => [amount], [amount]);
+  const count = useCountUp(targets, large || money.pattern.rtl);
+  return { amount, money, large, count };
+}
+
 interface Props {
   amount: number;
 }
 
 export function AppHeroAmount({ amount }: Props) {
+  const hero = useHeroAmount(amount);
+  return <AppHeroBalance {...hero} />;
+}
+
+export function AppHeroBalance({ amount, money, large, count }: ReturnType<typeof useHeroAmount>) {
   const colors = useColors();
-  const { split, format, pattern } = useMoneyFormat();
+  const { split, format, pattern } = money;
   // TextInput measures its previous string for one frame. Reserve the current tabular
   // width up front so a minus sign or an extra digit never clips or overlaps the cents.
   const widths = useSharedValue<number[]>([]);
@@ -29,9 +42,6 @@ export function AppHeroAmount({ amount }: Props) {
     const n = 10 ** i;
     return [split(n).whole, split(-n).whole];
   }).flat().join("\n"), [split]);
-  const targets = useMemo(() => [amount], [amount]);
-  const large = useAccessibilityTextSize();
-  const count = useCountUp(targets, large || pattern.rtl);
   const shown = count.shown[0];
   const final = split(amount);
   const heroStyle = useMemo(() => appTextStyle("hero", colors.textDefault), [colors]);
