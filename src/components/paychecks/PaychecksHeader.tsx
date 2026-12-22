@@ -154,13 +154,13 @@ export function PaychecksHeader({
     () => [selectedMonth?.income ?? 0, selectedMonth?.assigned ?? 0],
     [selectedMonth?.income, selectedMonth?.assigned],
   );
-  const renderHeroMeta = useCallback(
-    ([income, assigned]: readonly number[]) =>
+  const templateHeroMeta = useCallback(
+    ([income, assigned]: readonly string[]) =>
       t("paychecks.heroMeta", {
-        income: formatMoney(income),
-        assigned: formatMoney(assigned),
+        income,
+        assigned,
       }),
-    [t, formatMoney],
+    [t],
   );
 
   const containerStyle = useMemo(
@@ -237,7 +237,7 @@ export function PaychecksHeader({
                   variant="meta"
                   style={styles.heroMeta}
                   amounts={heroMetaAmounts}
-                  render={renderHeroMeta}
+                  template={templateHeroMeta}
                 />
               </View>
             </View>

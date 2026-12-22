@@ -5,7 +5,6 @@ import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
 import { useColors } from "@/hooks/useColors";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { dimOnPress } from "@/constants/press";
-import { useMoneyFormat } from "@/hooks/useMoneyFormat";
 import { useT } from "@/hooks/useLocale";
 import { AppText } from "@/components/AppText";
 import { AppFormSection } from "@/components/AppFormSection";
@@ -42,22 +41,21 @@ export function PayDateSummary({
   action,
 }: Props) {
   const colors = useColors();
-  const { format: formatMoney } = useMoneyFormat();
   const t = useT();
   const stacked = useAccessibilityTextSize();
   const { fontScale } = useWindowDimensions();
   const date = parseLocalDate(payDate);
 
   const metaAmounts = useMemo(() => [payAmount, totalAssigned], [payAmount, totalAssigned]);
-  const remainingAmounts = useMemo(() => [remaining], [remaining]);
-  const renderMeta = useCallback(
-    ([pay, assigned]: readonly number[]) =>
-      t("payDate.summaryMeta", { pay: formatMoney(pay), assigned: formatMoney(assigned) }),
-    [t, formatMoney]
+  const shortAmounts = useMemo(() => [-remaining], [remaining]);
+  const templateMeta = useCallback(
+    ([pay, assigned]: readonly string[]) =>
+      t("payDate.summaryMeta", { pay, assigned }),
+    [t]
   );
-  const renderShort = useCallback(
-    (amounts: readonly number[]) => t("paychecks.shortBy", { amount: formatMoney(-amounts[0]) }),
-    [t, formatMoney]
+  const templateShort = useCallback(
+    (amounts: readonly string[]) => t("paychecks.shortBy", { amount: amounts[0] }),
+    [t]
   );
 
   const metaStyle = useMemo(() => dimOnPress(stacked ? [styles.meta, styles.metaStacked] : styles.meta), [stacked]);
@@ -89,7 +87,7 @@ export function PayDateSummary({
         accessibilityRole="button"
         accessibilityLabel={t("paychecks.changePayAmount", { source: sourceName })}
       >
-        <AppCountUpText variant="meta" style={styles.shrink} amounts={metaAmounts} render={renderMeta} />
+        <AppCountUpText variant="meta" style={styles.shrink} amounts={metaAmounts} template={templateMeta} />
         <Ionicons name="create-outline" size={stacked ? 14 * fontScale : 14} color={colors.textMuted} />
       </Pressable>
       {remaining < 0 && canMoveBill ? (
@@ -106,8 +104,8 @@ export function PayDateSummary({
               variant="meta"
               color="destructive"
               style={stacked ? undefined : styles.shortText}
-              amounts={remainingAmounts}
-              render={renderShort}
+              amounts={shortAmounts}
+              template={templateShort}
             />
             <AppText variant="bodyStrong" color="primaryText">{t("paychecks.moveBill")}</AppText>
           </Pressable>

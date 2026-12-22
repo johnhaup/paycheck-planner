@@ -24,7 +24,7 @@ type Variant =
   | "caption"
   | "section";
 
-const VARIANT_COLORS: Record<Variant, PaletteColor> = {
+export const VARIANT_COLORS: Record<Variant, PaletteColor> = {
   hero: "textDefault",
   title: "textDefault",
   rowTitle: "textDefault",

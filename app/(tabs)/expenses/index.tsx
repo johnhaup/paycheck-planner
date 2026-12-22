@@ -346,22 +346,22 @@ export default function ExpensesScreen() {
   );
 
   const summaryAmounts = useMemo(() => [summary.monthlyTotal], [summary.monthlyTotal]);
-  const renderSummary = useCallback(
-    (amounts: readonly number[]) =>
-      t("expenses.monthlySummary", { amount: formatMoney(amounts[0]), count: summary.recurringCount }),
-    [t, formatMoney, summary.recurringCount]
+  const templateSummary = useCallback(
+    (amounts: readonly string[]) =>
+      t("expenses.monthlySummary", { amount: amounts[0], count: summary.recurringCount }),
+    [t, summary.recurringCount]
   );
 
   const listHeader = useMemo(
     () => (
       <View style={startColumnStyle ? styles.headerWide : styles.header}>
-        <AppCountUpText variant="meta" style={startColumnStyle} amounts={summaryAmounts} render={renderSummary} />
+        <AppCountUpText variant="meta" style={startColumnStyle} amounts={summaryAmounts} template={templateSummary} />
         <View style={startColumnStyle ? styles.endColumn : undefined}>
           <AppSegmentedControl options={filterOptions} value={filter} onChange={handleFilterChange} />
         </View>
       </View>
     ),
-    [summaryAmounts, renderSummary, filter, filterOptions, handleFilterChange, startColumnStyle]
+    [summaryAmounts, templateSummary, filter, filterOptions, handleFilterChange, startColumnStyle]
   );
 
   const listEmpty = useMemo(
