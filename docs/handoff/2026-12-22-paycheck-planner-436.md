@@ -12,3 +12,8 @@ paycheck clear the fade. The short forms fit without scrolling with the IME clos
 Move ends at y=2295 or 2232, 42 px (16 dp) above navigation at 2337 or 2274.
 The solid background continues to the bottom.
 ![Phone](436/phone.jpg)
+
+## Phone keyboards
+Same rows. Electric Save and reset, Brightline Save and enabled Send clear
+the IME. Let the IME finish closing before measuring the navigation inset.
+![Keyboard](436/keyboard.jpg)
