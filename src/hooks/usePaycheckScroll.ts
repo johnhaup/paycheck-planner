@@ -22,6 +22,7 @@ import { markFirstScreenDrawn } from "@/stores/launchStore";
 import { CHART_STRIP_HEIGHT } from "@/components/paychecks/MonthBarChart";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { FADE, TIMING } from "@/constants/motion";
+import { paycheckTourPosition } from "@/utils/paycheckTour";
 import type { PaycheckRow } from "@/components/paychecks/types";
 
 /** Once collapsed, the header shows the month pills with room above them (clear of the bar's edge blur) and below */
@@ -127,6 +128,12 @@ export function usePaycheckScroll({
     const height = titleHeight.value;
     return height === undefined ? null : -(pinTop + (height ?? 0));
   });
+
+  const tourPosition = useDerivedValue(() =>
+    hidden.value || swapFade.value < 1 || headerHeight.value <= 0
+      ? null
+      : paycheckTourPosition(resolveY(scrollY.value, pinTop), topY.value, gliding.value, SLACK),
+  );
 
   const collapseDistance = useDerivedValue(() =>
     Math.max(0, headerHeight.value - COLLAPSED_HEADER_HEIGHT),
@@ -579,6 +586,8 @@ export function usePaycheckScroll({
     swapFade,
     open,
     scrollToRow,
+    glideTo,
+    tourPosition,
     handleScrollToTop,
     handleListLayout,
     handleContentSizeChange,

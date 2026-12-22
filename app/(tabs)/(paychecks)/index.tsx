@@ -44,8 +44,6 @@ const NO_INCOME: IncomeSource[] = [];
 // The sample-data toast stays this long; the tour starts once it has gone
 const SAMPLE_TOAST_MS = 4000;
 const TOAST_GONE_MS = SAMPLE_TOAST_MS + 400;
-// The list settles at the top (and the paychecks finish fading in) before the first step measures
-const TOUR_START_DELAY_MS = 700;
 // The native tab bar and the gear cannot hold a ref: the tour lights a rectangle worked out from the window
 const TAB_BAR_HEIGHT = Platform.OS === "android" ? 80 : 62;
 // Android's gear button is 22 dp wide, 16 dp from the end: a 32 dp light centred on it (measured on the emulator)
@@ -285,7 +283,7 @@ export default function PaychecksScreen() {
   const launchDone = useTourStore((s) => s.launchDone);
   const finishPaychecks = useTourStore((s) => s.finishPaychecks);
   const tourLabels = useTourLabels();
-  const { scrollToRow } = scroll;
+  const { scrollToRow, glideTo, tourPosition } = scroll;
   const tourDue =
     !paychecksSeen &&
     launchDone &&
@@ -297,15 +295,15 @@ export default function PaychecksScreen() {
     rows.length > 0 &&
     !toastUp;
   const [tourOn, setTourOn] = useState(false);
-  useEffect(() => {
-    if (!tourDue) return;
-    scrollToRow(LIST_TOP, 0);
-    const timer = setTimeout(() => setTourOn(true), TOUR_START_DELAY_MS);
-    return () => {
-      clearTimeout(timer);
-      setTourOn(false);
-    };
-  }, [tourDue, scrollToRow]);
+  useAnimatedReaction(
+    () => (tourDue ? tourPosition.value : null),
+    (position, previous) => {
+      if (position === previous) return;
+      // Request once. A drag can interrupt the glide without starting another under the finger.
+      if (previous === null && position !== null && position !== "ready") glideTo(LIST_TOP, 0);
+      if (position === "ready" || previous === "ready") scheduleOnRN(setTourOn, position === "ready");
+    },
+  );
   const handleTourDone = useCallback(() => {
     finishPaychecks();
     if (homeTarget !== LIST_TOP && homeRow) scrollToRow(homeTarget, homeRow.monthIndex);
@@ -416,7 +414,7 @@ export default function PaychecksScreen() {
         steps={tourSteps}
         labels={tourLabels}
         seen={paychecksSeen}
-        enabled={tourOn}
+        enabled={tourDue && tourOn}
         onFinish={handleTourDone}
         // Two columns: the card keeps to the list's side of the fold
         avoidX={columns ? windowWidth / 2 : undefined}
