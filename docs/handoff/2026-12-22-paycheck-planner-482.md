@@ -11,7 +11,7 @@ the sheet, while TalkBack still sees the screen under it as hidden, and TalkBack
   iOS is untouched. `tell` and `confirmDestructive` go through `ask`, so every caller is covered.
 - `src/services/ask.test.ts` (new): the resend, the unmounted control, iOS and no-ref cases.
   `pro.test.ts` and `SettingsSyncSection.test.tsx` mock `AccessibilityInfo` too (bun module mocks
-  are global, and both load the real `@/services/ask`).
+  are global, and both load the real `@/services/ask`). Pitfall: file order differs per machine, so every mock of a module must export all names any test file reads (CI failed on `AppState`); check with `bun test --randomize`.
 - Root cause is App Kit's (app-kit-49). When it ships, pin it and delete `returnTalkBackFocus` and its test.
 
 ## Verified (Linux, `runner` AVD API 35, Release build, TalkBack 15, real touch gestures)

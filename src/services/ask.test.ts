@@ -7,11 +7,12 @@ let frames: FrameRequestCallback[] = [];
 
 mock.module("react-native", () => ({
   Platform: platform,
+  AppState: { addEventListener: () => ({ remove() {} }) },
   Keyboard: { dismiss: () => {} },
   AccessibilityInfo: { sendAccessibilityEvent },
 }));
 mock.module("@johnhaup/app-kit/ask", () => ({ ask: askSheet }));
-mock.module("@/localization/i18n", () => ({ t: (key: string) => key }));
+mock.module("@/localization/i18n", () => ({ t: (key: string) => key, formatOrdinal: String }));
 globalThis.requestAnimationFrame = (frame: FrameRequestCallback) => frames.push(frame);
 
 const { ask } = await import("@/services/ask");
