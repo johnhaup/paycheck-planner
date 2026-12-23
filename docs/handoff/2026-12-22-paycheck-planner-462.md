@@ -10,8 +10,8 @@ rows of Welcome's green button in each frame (1206×2622).
 
 | Recording | Button top row, first frame → last frame it shows | Result |
 | --- | --- | --- |
-| Sample, Dark | 1450 → 1450 (34 frames) | stays put, dims, cross-fades |
-| Sample, Light | 1450 → 1450 (29 frames) | same |
+| Sample, Dark | 1450 → 1450 | stays put, dims, cross-fades |
+| Sample, Light | 1450 → 1450 | same |
 | Payroll, Dark | 1450 → 1450, also as the form sheet slides off | same |
 | Payroll, Light | 1450 → 1450, also as the form sheet slides off | same |
 
