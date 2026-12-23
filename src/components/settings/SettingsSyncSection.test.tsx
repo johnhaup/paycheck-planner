@@ -7,7 +7,7 @@ const setEnabled = mock(async (_enabled: boolean) => {});
 const links = new Map<string, () => void>();
 let toggleValue: boolean | undefined;
 let choose: "destructive" | "cancel" = "cancel";
-const askSheet = mock(async (_title: string, _message: string, choices: { label: string; role: string; value: boolean }[]) => {
+const askSheet = mock(async (_title: string, _message: string, choices: { label: string; role: string; value: boolean }[], _options?: unknown) => {
   return choices.find((choice) => choice.role === choose)?.value;
 });
 
@@ -62,6 +62,8 @@ test("deleting the Drive copy asks with a destructive Delete and a Cancel", asyn
     { label: "common.delete", value: true, role: "destructive" },
     { label: "common.cancel", value: false, role: "cancel" },
   ]);
+  // The row's ref, so the screen reader goes back to Delete once the sheet has left
+  expect(askSheet.mock.calls[0][3]).toEqual({ returnFocus: { current: null } });
 });
 
 test("Cancel deletes nothing and leaves sync on", async () => {

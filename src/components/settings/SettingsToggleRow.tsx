@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { StyleSheet, View } from "react-native";
+import { useMemo, type Ref } from "react";
+import { StyleSheet, View, type HostInstance } from "react-native";
 import { useColors } from "@/hooks/useColors";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
 import { MEASUREMENTS } from "@/constants/measurements";
@@ -19,9 +19,11 @@ interface Props {
   disabled?: boolean;
   /** Id for UI tests: the switch has no text of its own */
   testID?: string;
+  /** The switch: what a question asked from this row returns screen reader focus to */
+  ref?: Ref<HostInstance>;
 }
 
-export function SettingsToggleRow({ label, hint, value, onValueChange, pro, disabled, testID }: Props) {
+export function SettingsToggleRow({ label, hint, value, onValueChange, pro, disabled, testID, ref }: Props) {
   const colors = useColors();
   const stacked = useAccessibilityTextSize();
 
@@ -42,14 +44,14 @@ export function SettingsToggleRow({ label, hint, value, onValueChange, pro, disa
           <AppWordWrapText variant="body">{label}</AppWordWrapText>
           <View style={styles.controls}>
             {pro ? <ProBadge /> : <View />}
-            <AppToggle value={value} onValueChange={onValueChange} disabled={disabled} testID={testID} />
+            <AppToggle value={value} onValueChange={onValueChange} disabled={disabled} testID={testID} ref={ref} />
           </View>
         </AppCard>
       ) : (
         <AppCard style={cardStyle}>
           <AppText variant="body" style={styles.label}>{label}</AppText>
           {pro ? <ProBadge /> : null}
-          <AppToggle value={value} onValueChange={onValueChange} disabled={disabled} testID={testID} />
+          <AppToggle value={value} onValueChange={onValueChange} disabled={disabled} testID={testID} ref={ref} />
         </AppCard>
       )}
       {hint ? (

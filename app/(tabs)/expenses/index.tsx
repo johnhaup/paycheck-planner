@@ -6,6 +6,7 @@ import {
   Pressable,
   SectionList,
   StyleSheet,
+  type HostInstance,
   type SectionListData,
   type NativeSyntheticEvent,
 } from "react-native";
@@ -223,6 +224,8 @@ export default function ExpensesScreen() {
     [swap]
   );
 
+  const sortButtonRef = useRef<HostInstance>(null);
+
   const applySort = useCallback(
     (next: ExpenseSort) => {
       if (next !== sort) hapticSelection();
@@ -233,16 +236,23 @@ export default function ExpensesScreen() {
 
   const handleSortPress = useCallback(async () => {
     const sorts: ExpenseSort[] = ["default", "amount", "name"];
-    const next = await ask(t("expenses.sort.title"), undefined, [
-      ...sorts.map((s) => ({ label: t(`expenses.sort.${s}`), value: s })),
-      { label: t("common.cancel"), value: undefined, role: "cancel" as const },
-    ]);
+    const next = await ask(
+      t("expenses.sort.title"),
+      undefined,
+      [
+        ...sorts.map((s) => ({ label: t(`expenses.sort.${s}`), value: s })),
+        { label: t("common.cancel"), value: undefined, role: "cancel" as const },
+      ],
+      // Android only: on iOS Sort is a native bar button item, which has no React ref to return to
+      { returnFocus: sortButtonRef }
+    );
     if (next) applySort(next);
   }, [t, applySort]);
 
   const renderSortButton = useCallback(
     () => (
       <Pressable
+        ref={sortButtonRef}
         style={DIM_ON_PRESS}
         onPress={handleSortPress}
         hitSlop={MEASUREMENTS.hitSlop}

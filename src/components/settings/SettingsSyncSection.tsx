@@ -1,5 +1,5 @@
-import { useCallback } from "react";
-import { Platform } from "react-native";
+import { useCallback, useRef } from "react";
+import { Platform, type HostInstance } from "react-native";
 import { useCloudSync, type SyncState } from "@johnhaup/expo-cloud-sync";
 import { useT } from "@/hooks/useLocale";
 import { formatDateTime } from "@/utils/dates";
@@ -34,6 +34,9 @@ export function SettingsSyncSection() {
     [t]
   );
 
+  const mergeRef = useRef<HostInstance>(null);
+  const deleteCopyRef = useRef<HostInstance>(null);
+
   const failed = useCallback(() => toastError(t("settings.sync.error")), [t]);
 
   const handleSignIn = useCallback(() => {
@@ -56,15 +59,21 @@ export function SettingsSyncSection() {
   }, [syncNow, failed]);
 
   const handleMerge = useCallback(async () => {
-    const merge = await ask(p("mergeTitle"), p("mergeBody"), [
-      { label: t("settings.sync.mergeConfirm"), value: true, role: "main" },
-      { label: t("settings.sync.notNow"), value: false, role: "cancel" },
-    ]);
+    const merge = await ask(
+      p("mergeTitle"),
+      p("mergeBody"),
+      [
+        { label: t("settings.sync.mergeConfirm"), value: true, role: "main" },
+        { label: t("settings.sync.notNow"), value: false, role: "cancel" },
+      ],
+      { returnFocus: mergeRef }
+    );
     if (merge) adoptAccount().then(hapticSuccess, failed);
   }, [adoptAccount, failed, p, t]);
 
   const handleDeleteCopy = useCallback(async () => {
-    if (await confirmDestructive(p("deleteCopyTitle"), p("deleteCopyBody"), t("common.delete"))) {
+    const options = { returnFocus: deleteCopyRef };
+    if (await confirmDestructive(p("deleteCopyTitle"), p("deleteCopyBody"), t("common.delete"), options)) {
       signOut({ deleteCloudCopy: true }).then(hapticSuccess, failed);
     }
   }, [signOut, failed, p, t]);
@@ -98,12 +107,12 @@ export function SettingsSyncSection() {
       {ANDROID && state === "signedOut" ? (
         <SettingsLinkRow label={t("settings.sync.android.signIn")} onPress={handleSignIn} />
       ) : null}
-      {state === "accountChanged" ? <SettingsLinkRow label={p("merge")} onPress={handleMerge} /> : null}
+      {state === "accountChanged" ? <SettingsLinkRow ref={mergeRef} label={p("merge")} onPress={handleMerge} /> : null}
       {ANDROID && SIGNED_IN.includes(state) ? (
         <SettingsLinkRow label={t("settings.sync.android.signOut")} onPress={handleSignOut} />
       ) : null}
       {HAS_CLOUD_COPY.includes(state) ? (
-        <SettingsLinkRow label={p("deleteCopy")} destructive onPress={handleDeleteCopy} />
+        <SettingsLinkRow ref={deleteCopyRef} label={p("deleteCopy")} destructive onPress={handleDeleteCopy} />
       ) : null}
     </>
   );

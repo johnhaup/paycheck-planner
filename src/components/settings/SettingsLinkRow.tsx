@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import { Pressable, StyleSheet, View } from "react-native";
+import { useMemo, type Ref } from "react";
+import { Pressable, StyleSheet, View, type HostInstance } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useColors } from "@/hooks/useColors";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
@@ -19,9 +19,11 @@ interface Props {
   /** Pro-only row: shows the badge; the caller routes the press to the paywall */
   pro?: boolean;
   onPress: () => void;
+  /** The row's Pressable: what a question asked from this row returns screen reader focus to */
+  ref?: Ref<HostInstance>;
 }
 
-export function SettingsLinkRow({ label, value, destructive, pro, onPress }: Props) {
+export function SettingsLinkRow({ label, value, destructive, pro, onPress, ref }: Props) {
   const colors = useColors();
   const stacked = useAccessibilityTextSize();
 
@@ -34,7 +36,7 @@ export function SettingsLinkRow({ label, value, destructive, pro, onPress }: Pro
   // side by side the value squeezed the label to a few letters per line and was cut with "…"
   if (stacked) {
     return (
-      <Pressable style={rowStyle} onPress={onPress} accessibilityRole="button">
+      <Pressable ref={ref} style={rowStyle} onPress={onPress} accessibilityRole="button">
         <View style={styles.stack}>
           <AppWordWrapText variant="body" color={destructive ? "destructive" : undefined}>
             {label}
@@ -52,7 +54,7 @@ export function SettingsLinkRow({ label, value, destructive, pro, onPress }: Pro
   }
 
   return (
-    <Pressable style={rowStyle} onPress={onPress} accessibilityRole="button">
+    <Pressable ref={ref} style={rowStyle} onPress={onPress} accessibilityRole="button">
       <AppText variant="body" color={destructive ? "destructive" : undefined} style={styles.label}>
         {label}
       </AppText>

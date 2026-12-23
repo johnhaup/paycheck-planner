@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo } from "react";
-import { I18nManager, Pressable, StyleSheet } from "react-native";
+import { useCallback, useEffect, useMemo, type Ref } from "react";
+import { I18nManager, Pressable, StyleSheet, type HostInstance } from "react-native";
 import Animated, {
   interpolateColor,
   useAnimatedStyle,
@@ -19,6 +19,7 @@ interface Props {
   /** Dimmed and ignores taps */
   disabled?: boolean;
   testID?: string;
+  ref?: Ref<HostInstance>;
 }
 
 const TRACK_WIDTH = 48;
@@ -29,7 +30,7 @@ const THUMB_SIZE = 22;
 /** Transforms do not mirror in RTL, so the thumb travels the other way there */
 const THUMB_TRAVEL = (TRACK_WIDTH - THUMB_SIZE - 6) * (I18nManager.isRTL ? -1 : 1);
 
-export function AppToggle({ value, onValueChange, disabled, testID }: Props) {
+export function AppToggle({ value, onValueChange, disabled, testID, ref }: Props) {
   const colors = useColors();
 
   const handlePress = useCallback(() => {
@@ -59,6 +60,7 @@ export function AppToggle({ value, onValueChange, disabled, testID }: Props) {
 
   return (
     <Pressable
+      ref={ref}
       style={disabled ? styles.disabled : DIM_ON_PRESS}
       onPress={handlePress}
       disabled={disabled}
