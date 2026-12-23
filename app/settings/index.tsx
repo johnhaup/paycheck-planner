@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Platform, Pressable, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
+import { Platform, Pressable, ScrollView, StyleSheet, View, type HostInstance, type ScrollViewInstance } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { useIsFocused, useNavigation, useRouter } from "expo-router";
 import { Tour, useTourTarget, type TourStep } from "@johnhaup/app-kit/tour";
@@ -60,6 +60,10 @@ export default function SettingsScreen() {
   const db = useSQLiteContext();
   const colors = useColors();
   const scrollRef = useRef<ScrollViewInstance>(null);
+  const remindersRef = useRef<HostInstance>(null);
+  const unpaidRef = useRef<HostInstance>(null);
+  const restoreRef = useRef<HostInstance>(null);
+  const eraseRef = useRef<HostInstance>(null);
   const keptScroll = useScrollKeptOnResize(scrollRef);
   const gutters = useGutters();
   const bottomPadding = useBottomPadding();
@@ -139,7 +143,7 @@ export default function SettingsScreen() {
         toast.success(t("toasts.remindersOn"));
       } else {
         hapticWarning();
-        tell(t("settings.permissionDeniedTitle"), t("settings.permissionDeniedBody"));
+        tell(t("settings.permissionDeniedTitle"), t("settings.permissionDeniedBody"), { returnFocus: remindersRef });
       }
     },
     [setRemindersEnabled, locked, openPaywall, t, refreshNotificationsDenied]
@@ -162,7 +166,7 @@ export default function SettingsScreen() {
         toast.success(t("toasts.unpaidOn"));
       } else {
         hapticWarning();
-        tell(t("settings.permissionDeniedTitle"), t("settings.permissionDeniedBody"));
+        tell(t("settings.permissionDeniedTitle"), t("settings.permissionDeniedBody"), { returnFocus: unpaidRef });
       }
     },
     [setUnpaidEnabled, locked, openPaywall, t, refreshNotificationsDenied]
@@ -192,7 +196,8 @@ export default function SettingsScreen() {
     const restore = await confirmDestructive(
       t("settings.data.restoreTitle"),
       t("settings.data.restoreBody"),
-      t("settings.data.restoreConfirm")
+      t("settings.data.restoreConfirm"),
+      { returnFocus: restoreRef }
     );
     if (!restore) return;
     // Stamped, or rows the restore left unchanged could lose to an older copy from another device
@@ -206,7 +211,8 @@ export default function SettingsScreen() {
     const erase = await confirmDestructive(
       t("settings.data.eraseTitle"),
       t("settings.data.eraseBody", { cloud: Platform.OS === "ios" ? "iCloud" : "Google Drive" }),
-      t("common.delete")
+      t("common.delete"),
+      { returnFocus: eraseRef }
     );
     if (erase) eraseAllData();
   }, [t]);
@@ -336,6 +342,7 @@ export default function SettingsScreen() {
                 onValueChange={handleToggleReminders}
                 pro={locked && !remindersEnabled}
                 testID="payday-reminder-switch"
+                ref={remindersRef}
               />
               {remindersEnabled ? (
                 <AppFormSection>
@@ -361,6 +368,7 @@ export default function SettingsScreen() {
                   value={unpaidEnabled}
                   onValueChange={handleToggleUnpaid}
                   pro={locked && !unpaidEnabled}
+                  ref={unpaidRef}
                 />
               </AppFormSection>
               </View>
@@ -411,10 +419,10 @@ export default function SettingsScreen() {
               </View>
               <View {...dataTarget}>
                 <SettingsLinkRow label={t("settings.data.backup")} onPress={handleBackup} />
-                <SettingsLinkRow label={t("settings.data.restore")} onPress={handleRestore} />
+                <SettingsLinkRow ref={restoreRef} label={t("settings.data.restore")} onPress={handleRestore} />
                 <SettingsLinkRow label={t("settings.data.exportCsv")} onPress={handleExportCsv} pro={locked} />
               </View>
-              <SettingsLinkRow label={t("settings.data.erase")} destructive onPress={handleErase} />
+              <SettingsLinkRow ref={eraseRef} label={t("settings.data.erase")} destructive onPress={handleErase} />
               <AppText variant="caption" style={styles.hint}>
                 {t("settings.data.hint")}
               </AppText>

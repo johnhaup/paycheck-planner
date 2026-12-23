@@ -12,14 +12,19 @@ export function ask<T>(title: string, message: string | undefined, choices: AskC
 }
 
 /** A message with only OK, which a tap outside does not dismiss (as the alert could not be) */
-export async function tell(title: string, message?: string) {
-  await ask(title, message, [{ label: t("common.ok"), value: undefined, role: "main" }]);
+export async function tell(title: string, message?: string, options?: AskOptions) {
+  await ask(title, message, [{ label: t("common.ok"), value: undefined, role: "main" }], options);
 }
 
 /** A destructive confirmation: Cancel and the destructive choice. True when confirmed */
-export function confirmDestructive(title: string, message: string, confirm: string) {
-  return ask(title, message, [
-    { label: confirm, value: true, role: "destructive" },
-    { label: t("common.cancel"), value: false, role: "cancel" },
-  ]);
+export function confirmDestructive(title: string, message: string, confirm: string, options?: AskOptions) {
+  return ask(
+    title,
+    message,
+    [
+      { label: confirm, value: true, role: "destructive" },
+      { label: t("common.cancel"), value: false, role: "cancel" },
+    ],
+    options
+  );
 }
