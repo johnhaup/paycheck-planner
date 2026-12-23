@@ -4,7 +4,7 @@ import * as Clipboard from "expo-clipboard";
 import { useIsFocused, useNavigation, useRouter } from "expo-router";
 import { Tour, useTourTarget, type TourStep } from "@johnhaup/app-kit/tour";
 import { useSQLiteContext } from "expo-sqlite";
-import { toast } from "sonner-native";
+import { toast } from "@/utils/toast";
 import { useStore } from "@/store";
 import { stampBudget } from "@/db/budget";
 import { restoreProPurchases } from "@/services/pro";
@@ -201,10 +201,15 @@ export default function SettingsScreen() {
     );
     if (!restore) return;
     // Stamped, or rows the restore left unchanged could lose to an older copy from another device
-    withUndo(t("toasts.restored"), () => {
-      useStore.setState(result.data);
-      stampBudget(db);
-    });
+    withUndo(
+      t("toasts.restored"),
+      () => {
+        useStore.setState(result.data);
+        stampBudget(db);
+      },
+      undefined,
+      restoreRef
+    );
   }, [db, t]);
 
   const handleErase = useCallback(async () => {
@@ -214,7 +219,7 @@ export default function SettingsScreen() {
       t("common.delete"),
       { returnFocus: eraseRef }
     );
-    if (erase) eraseAllData();
+    if (erase) eraseAllData(eraseRef);
   }, [t]);
 
   const handleRestorePurchases = useCallback(async () => {

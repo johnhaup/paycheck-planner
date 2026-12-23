@@ -25,6 +25,10 @@ name: expenses
 - extendedWaitUntil:
     visible: ".* paychecks"
     timeout: 10000
+# The toast covers the gear and is not modal for accessibility (#491): let it leave first
+- extendedWaitUntil:
+    notVisible: "Sample data loaded.*"
+    timeout: 10000
 - runFlow:
     when:
       platform: Android

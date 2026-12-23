@@ -1,4 +1,4 @@
-import { toast } from "sonner-native";
+import { toast } from "@/utils/toast";
 import { hapticWarning } from "@/utils/haptics";
 
 /** An error toast with the warning haptic, so every refused save feels the same. */

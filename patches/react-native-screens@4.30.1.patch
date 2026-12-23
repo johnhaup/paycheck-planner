@@ -213,3 +213,24 @@ index 4e0e1118e1aca72354dbb92d6b1bef43c3605510..60637c5cc974e3f68fa9b32a12232b51
  #if RNS_UITAB_API_SDK_AVAILABLE
  
  #pragma mark UITabBarControllerDelegate (UITab API)
+diff --git a/ios/RNSFullWindowOverlay.mm b/ios/RNSFullWindowOverlay.mm
+--- a/ios/RNSFullWindowOverlay.mm
++++ b/ios/RNSFullWindowOverlay.mm
+@@ -121,9 +121,16 @@
+     if (_container != nil) {
+       [_container removeFromSuperview];
+       [_touchHandler detachFromView:_container];
++      // paycheck-planner#491: a modal overlay took the VoiceOver cursor when it came. Say that it has gone,
++      // or the cursor stays on nothing, where the overlay's content was.
++      if (_accessibilityContainerViewIsModal) {
++        UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, nil);
++      }
+     }
+   } else {
+-    if (_container != nil) {
++    // paycheck-planner#491: only an overlay that is modal for VoiceOver takes its cursor. A toast with
++    // nothing to tap is not modal and must leave the cursor where it is.
++    if (_container != nil && _accessibilityContainerViewIsModal) {
+       UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, _container);
+     }
+     if (_touchHandler == nil) {
