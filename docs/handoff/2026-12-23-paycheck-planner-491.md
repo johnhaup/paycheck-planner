@@ -27,8 +27,7 @@ Not specific to Settings: the same over the tabs (control run on the old code) !
 - Erase all data → Delete: cursor on the toast, then on the Erase all data row ![](491/vo-erase-delete.jpg).
 - Tabs: sample-data toast leaves the cursor alone ![](491/vo-tabs-after.jpg); Mark all paid's Undo toast takes
   it and it lands on Back when the toast goes ![](491/vo-tabs-undo.jpg). Light mode ![](491/light-toast.jpg).
-- typecheck, lint, tests (new `toast.test.ts`); Maestro suite on the dev build: result in the PR.
-Not verified: spoken output by ear, a physical iPhone, Restore from backup with VoiceOver, Android.
+- typecheck, lint, tests (new `toast.test.ts`); Maestro suite on the dev build: 6/6 (pro and expenses only after un-minimizing the pool simulator's keyboard, brain `qa.md`). Not verified: spoken output by ear, a physical iPhone, Restore from backup with VoiceOver, Android.
 
 ## Pitfalls
 - A non-modal overlay over a native modal (Settings) is invisible to Maestro and to VoiceOver's swipe order:

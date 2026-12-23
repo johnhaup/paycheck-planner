@@ -189,11 +189,11 @@ function RootNavigator({ launched }: { launched: boolean }) {
 
   // iOS draws the toasts in an overlay window that leaves the VoiceOver cursor
   // alone (ToastOverlay). Android draws them in the app's own window, so they
-  // start under the 56dp toolbar instead of covering its buttons for four seconds. sonner-native's positioner is a
-  // zero-height box with the toasts overflowing it, which Android accessibility
-  // reports as not visible, children included (TalkBack and Maestro could not
-  // reach Undo): stretching it to the bottom gives it a size, and it passes
-  // touches through.
+  // start under the 56dp toolbar instead of covering its buttons for four
+  // seconds. sonner-native's positioner is a zero-height box with the toasts
+  // overflowing it, which Android accessibility reports as not visible,
+  // children included (TalkBack and Maestro could not reach Undo): stretching
+  // it to the bottom gives it a size, and it passes touches through.
   const { top: topInset } = useSafeAreaInsets();
   const toasterProps = useMemo(
     () =>
