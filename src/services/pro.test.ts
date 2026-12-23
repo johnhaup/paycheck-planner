@@ -10,6 +10,7 @@ mock.module("react-native", () => ({
   Platform: platform,
   AppState: { addEventListener: () => ({ remove() {} }) },
   Keyboard: { dismiss: () => {} },
+  AccessibilityInfo: { sendAccessibilityEvent: () => {} },
 }));
 mock.module("expo-iap", () => ({
   finishTransaction,
