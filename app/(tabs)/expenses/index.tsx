@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState, useRef } from "react";
+import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import {
   BackHandler,
   Platform,
@@ -50,6 +50,7 @@ import {
 } from "@/components/AppAnimatedListCell";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 import { hapticSelection } from "@/utils/haptics";
+import { focusBarButton } from "@/utils/barButtonFocus";
 
 /**
  * One item of the list: a bill, or on a regular-width screen (iPhone Duo or Pixel 9 Pro Fold unfolded)
@@ -225,6 +226,8 @@ export default function ExpensesScreen() {
   );
 
   const sortButtonRef = useRef<HostInstance>(null);
+  // iOS: a new object each time the Sort sheet is answered or cancelled
+  const [sortFocus, setSortFocus] = useState<{ label: string }>();
 
   const applySort = useCallback(
     (next: ExpenseSort) => {
@@ -243,9 +246,10 @@ export default function ExpensesScreen() {
         ...sorts.map((s) => ({ label: t(`expenses.sort.${s}`), value: s })),
         { label: t("common.cancel"), value: undefined, role: "cancel" as const },
       ],
-      // Android only: on iOS Sort is a native bar button item, which has no React ref to return to
+      // Android: the header Pressable. iOS: a native bar button item has no ref; `focusBarButton` below returns focus
       { returnFocus: sortButtonRef }
     );
+    if (Platform.OS === "ios") setSortFocus({ label: t("expenses.sort.title") });
     if (next) applySort(next);
   }, [t, applySort]);
 
@@ -401,6 +405,12 @@ export default function ExpensesScreen() {
         : [styles.emptyContent, emptyGutters, LARGE_TITLE_LIST_CONTENT],
     [hasExpenses, gutters, emptyGutters]
   );
+
+  // An effect, as App Kit's own `returnFocus`: it runs after the commit in which the Ask provider
+  // un-hides the screen from VoiceOver; a call right after the `await` can reach UIKit before that
+  useEffect(() => {
+    if (sortFocus) focusBarButton(sortFocus.label);
+  }, [sortFocus]);
 
   // The list is the screen's root view so iOS collapses the large title on scroll
   return (
