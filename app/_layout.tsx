@@ -28,6 +28,7 @@ import { LaunchAnimation } from "@/components/LaunchAnimation";
 import { AppAskProvider } from "@/components/AppAskProvider";
 import { renderModalCloseButton } from "@/components/ModalCloseButton";
 import { SyncedStores } from "@/components/SyncedStores";
+import { ToastOverlay } from "@/components/ToastOverlay";
 import { setAppNightMode } from "@/utils/themeTransition";
 
 // sonner-native 0.27.0 passes dependency arrays to useDerivedValue/useAnimatedStyle,
@@ -186,9 +187,9 @@ function RootNavigator({ launched }: { launched: boolean }) {
     [colors]
   );
 
-  // Android only. The toasts are drawn in the app's own window there (iOS puts
-  // them in an overlay window), so they start under the 56dp toolbar instead
-  // of covering its buttons for four seconds. sonner-native's positioner is a
+  // iOS draws the toasts in an overlay window that leaves the VoiceOver cursor
+  // alone (ToastOverlay). Android draws them in the app's own window, so they
+  // start under the 56dp toolbar instead of covering its buttons for four seconds. sonner-native's positioner is a
   // zero-height box with the toasts overflowing it, which Android accessibility
   // reports as not visible, children included (TalkBack and Maestro could not
   // reach Undo): stretching it to the bottom gives it a size, and it passes
@@ -198,7 +199,7 @@ function RootNavigator({ launched }: { launched: boolean }) {
     () =>
       Platform.OS === "android"
         ? { offset: topInset + ANDROID_TOOLBAR_HEIGHT + 8, positionerStyle: styles.androidToasts }
-        : undefined,
+        : { ToasterOverlayWrapper: ToastOverlay },
     [topInset]
   );
 

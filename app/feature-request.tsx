@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewInstance } from "react-native";
 import { useRouter } from "expo-router";
-import { toast } from "sonner-native";
+import { toast } from "@/utils/toast";
 import { useLocale, useT } from "@/hooks/useLocale";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
 import { useKeyboardSheetStyle } from "@/hooks/useKeyboardSheetStyle";

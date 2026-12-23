@@ -5,7 +5,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaFrame, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useRouter, useSegments } from "expo-router";
 import { startOfDay } from "date-fns";
-import { toast } from "sonner-native";
+import { toast } from "@/utils/toast";
 import { Tour, type StepRect, type TourStep } from "@johnhaup/app-kit/tour";
 import { useStore } from "@/store";
 import { useColors } from "@/hooks/useColors";

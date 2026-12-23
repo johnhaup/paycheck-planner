@@ -1,3 +1,5 @@
+import type { RefObject } from "react";
+import type { HostInstance } from "react-native";
 import { useStore } from "@/store";
 import { useLocaleStore } from "@/stores/localeStore";
 import { useNotificationStore } from "@/stores/notificationStore";
@@ -9,9 +11,9 @@ import { withUndo } from "@/utils/undo";
 /**
  * Settings › Erase all data: back to a fresh install. The budget is tombstoned (so sync erases it on
  * the other devices too) and the settings go back to their defaults; Pro stays, it belongs to the
- * store account. Undo in the toast puts both back.
+ * store account. Undo in the toast puts both back. `returnFocus`: see `withUndo`.
  */
-export function eraseAllData() {
+export function eraseAllData(returnFocus?: RefObject<HostInstance | null>) {
   const theme = useThemeStore.getState();
   const notifications = useNotificationStore.getState();
   const { language, currency } = useLocaleStore.getState();
@@ -30,7 +32,8 @@ export function eraseAllData() {
       useNotificationStore.setState(notifications);
       useLocaleStore.getState().setCurrency(currency);
       useLocaleStore.getState().setLanguage(language);
-    }
+    },
+    returnFocus
   );
 }
 

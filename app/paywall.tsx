@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type ComponentProps, type Re
 import { ActivityIndicator, Platform, ScrollView, StyleSheet, View, type ScrollViewInstance } from "react-native";
 import { useRouter } from "expo-router";
 import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
-import { toast } from "sonner-native";
+import { toast } from "@/utils/toast";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import Animated, { FadeInDown, LayoutAnimationConfig } from "react-native-reanimated";
 import { PaywallIcon, useBalancedText } from "@johnhaup/app-kit/paywall";
