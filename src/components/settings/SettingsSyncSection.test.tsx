@@ -15,7 +15,9 @@ mock.module("react-native", () => ({
   Platform: { OS: "android" },
   AppState: { addEventListener: () => ({ remove() {} }) },
   Keyboard: { dismiss: () => {} },
+  AccessibilityInfo: { sendAccessibilityEvent: () => {} },
 }));
+globalThis.requestAnimationFrame = () => 0;
 mock.module("@johnhaup/expo-cloud-sync", () => ({
   useCloudSync: () => ({ state: "idle", lastSyncedAt: null, setEnabled, signOut }),
 }));
