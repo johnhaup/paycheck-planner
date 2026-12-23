@@ -1,5 +1,5 @@
-import { useCallback, useMemo } from "react";
-import { StyleSheet, View, type TextLayoutEvent } from "react-native";
+import { useCallback, useMemo, type RefObject } from "react";
+import { StyleSheet, View, type HostInstance, type TextLayoutEvent } from "react-native";
 import { useColors } from "@/hooks/useColors";
 import { useMoneyFormat } from "@/hooks/useMoneyFormat";
 import Animated, { useSharedValue } from "react-native-reanimated";
@@ -20,16 +20,24 @@ export function useHeroAmount(amount: number) {
   return { amount, money, large, count };
 }
 
+/** The element a screen reader reads the amount from: the screen can send its cursor there */
+export type HeroAmountRef = RefObject<HostInstance | null>;
+
 interface Props {
   amount: number;
+  amountRef?: HeroAmountRef;
 }
 
-export function AppHeroAmount({ amount }: Props) {
+export function AppHeroAmount({ amount, amountRef }: Props) {
   const hero = useHeroAmount(amount);
-  return <AppHeroBalance {...hero} />;
+  return <AppHeroBalance {...hero} amountRef={amountRef} />;
 }
 
-export function AppHeroBalance({ amount, money, large, count }: ReturnType<typeof useHeroAmount>) {
+interface BalanceProps extends ReturnType<typeof useHeroAmount> {
+  amountRef?: HeroAmountRef;
+}
+
+export function AppHeroBalance({ amount, money, large, count, amountRef }: BalanceProps) {
   const colors = useColors();
   const { split, format, pattern } = money;
   // TextInput measures its previous string for one frame. Reserve the current tabular
@@ -65,7 +73,7 @@ export function AppHeroBalance({ amount, money, large, count }: ReturnType<typeo
         </AppText>
       ) : null}
       {count.counting ? (
-        <View style={styles.row} accessible accessibilityLabel={format(amount)}>
+        <View ref={amountRef} style={styles.row} accessible accessibilityLabel={format(amount)}>
           <AppCountingText count={count} pattern={pattern} part="whole" initialText={whole} finalText={final.whole}
             widths={widths} style={heroStyle} negativeColor={colors.destructive} numberOfLines={1} />
           {final.cents ? (
@@ -75,6 +83,7 @@ export function AppHeroBalance({ amount, money, large, count }: ReturnType<typeo
         </View>
       ) : (
         <AppText
+          ref={amountRef}
           variant="hero"
           style={wholeStyle}
           numberOfLines={1}

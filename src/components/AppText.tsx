@@ -1,6 +1,7 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type Ref } from "react";
 import {
   Platform,
+  type HostInstance,
   StyleSheet,
   Text,
   View,
@@ -39,6 +40,7 @@ interface Props extends TextProps {
   variant?: Variant;
   color?: PaletteColor;
   center?: boolean;
+  ref?: Ref<HostInstance>;
 }
 
 /** A variant's look as one style, for text the app does not draw itself (the ask sheet's title and message) */
