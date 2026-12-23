@@ -1,5 +1,5 @@
 import { type ComponentRef, useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
-import { I18nManager, View, Platform, StyleSheet } from "react-native";
+import { AccessibilityInfo, I18nManager, View, Platform, StyleSheet } from "react-native";
 import Animated, { measure, useAnimatedRef, useAnimatedReaction, useAnimatedStyle, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { useSafeAreaFrame, useSafeAreaInsets } from "react-native-safe-area-context";
@@ -31,6 +31,7 @@ import { useProGate } from "@/hooks/useProGate";
 import { welcomeOverlayTop, welcomeTransition } from "@/utils/welcomeTransition";
 import { buildDemoData } from "@/utils/demoData";
 import { DURATION, FADE } from "@/constants/motion";
+import type { HeroAmountRef } from "@/components/AppHeroAmount";
 import type { PaycheckRow } from "@/components/paychecks/types";
 import type { IncomeSource } from "@/types";
 
@@ -257,7 +258,26 @@ export default function PaychecksScreen() {
     }
   );
   const welcomeHoldStyle = useAnimatedStyle(() => ({ opacity: WELCOME_DIM * (1 - swapFade.value) }));
-  const endSwap = useCallback(() => setSwapTop(null), []);
+  // A Welcome button that brings the first income removes itself and tells the screen reader nothing, so its
+  // cursor stays where the button was (#494): once the budget is shown the cursor goes to the left-over amount.
+  // Under the income form that waits for the form to close; income added from another tab leaves the cursor alone.
+  const heroRef: HeroAmountRef = useRef(null);
+  const focusOwed = useRef(false);
+  const segments: string[] = useSegments();
+  const tab = segments[0] === "(tabs)" ? segments[1] : undefined;
+  const onTop = segments.length === 2 && tab === PAYCHECKS_TAB;
+  const focusHero = useCallback(() => {
+    if (tab && tab !== PAYCHECKS_TAB) focusOwed.current = false;
+    if (!focusOwed.current || !onTop || !heroRef.current) return;
+    focusOwed.current = false;
+    AccessibilityInfo.sendAccessibilityEvent(heroRef.current, "focus");
+  }, [tab, onTop]);
+  const endSwap = useCallback(() => {
+    setSwapTop(null);
+    focusOwed.current = true;
+    focusHero();
+  }, [focusHero]);
+  useEffect(() => focusHero(), [focusHero]);
   useAnimatedReaction(
     () => swapFade.value >= 1,
     (shown, was) => {
@@ -275,8 +295,6 @@ export default function PaychecksScreen() {
   // Coming back from another tab opens on the current paycheck again. Closing a sheet or the pay date
   // screen does not. The list goes home as the tab is left, unseen, so the tab comes back already there
   // (paycheck-planner-197).
-  const segments: string[] = useSegments();
-  const tab = segments[0] === "(tabs)" ? segments[1] : undefined;
   const lastTab = useRef(tab);
   useEffect(() => {
     if (!tab) return;
@@ -394,6 +412,7 @@ export default function PaychecksScreen() {
           homeTarget={homeTarget}
           paddingLeft={gutters.paddingLeft}
           paddingRight={contentPaddingRight}
+          heroRef={heroRef}
         />
       ) : null}
       {showsPaycheck ? (

@@ -18,7 +18,7 @@ import { useProGate } from "@/hooks/useProGate";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { DIM_ON_PRESS } from "@/constants/press";
 import { AppText } from "@/components/AppText";
-import { AppHeroAmount } from "@/components/AppHeroAmount";
+import { AppHeroAmount, type HeroAmountRef } from "@/components/AppHeroAmount";
 import { AppCountUpText } from "@/components/AppCountUpText";
 import { MonthBarChart } from "@/components/paychecks/MonthBarChart";
 import { ShortfallLine } from "@/components/paychecks/ShortfallLine";
@@ -38,6 +38,8 @@ interface Props {
   /** Physical side padding, the list content's own, so the header lines up with the rows */
   paddingLeft: number;
   paddingRight: number;
+  /** The left-over amount, for the screen reader's cursor when Welcome gives way to the budget */
+  heroRef: HeroAmountRef;
 }
 
 /**
@@ -54,6 +56,7 @@ export function PaychecksHeader({
   homeTarget,
   paddingLeft,
   paddingRight,
+  heroRef,
 }: Props) {
   const colors = useColors();
   const t = useT();
@@ -232,7 +235,7 @@ export function PaychecksHeader({
                 ) : null}
               </View>
               <View pointerEvents="none">
-                <AppHeroAmount amount={selectedMonth.remaining} />
+                <AppHeroAmount amount={selectedMonth.remaining} amountRef={heroRef} />
                 <AppCountUpText
                   variant="meta"
                   style={styles.heroMeta}
