@@ -190,7 +190,7 @@ export default function SettingsScreen() {
     const result = await pickBackup();
     if (result.status === "canceled") return;
     if (result.status === "invalid") {
-      // A sheet, not a toast: a toast raised while the system picker is still closing never shows
+      // A sheet, not a toast: a toast raised while the system picker is still closing never draws
       hapticWarning();
       tell(t("settings.data.invalidBackup"), undefined, { returnFocus: restoreRef });
       return;
