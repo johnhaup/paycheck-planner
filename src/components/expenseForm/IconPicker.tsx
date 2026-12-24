@@ -8,6 +8,7 @@ import { dimOnPress } from "@/constants/press";
 import { EXPENSE_ICONS, type ExpenseIcon } from "@/constants/expenseIcons";
 import { AppText } from "@/components/AppText";
 import { hapticSelection } from "@/utils/haptics";
+import { initial } from "@/utils/initial";
 
 const TILE_SIZE = 44;
 // The tile is fixed-size, so the letter scales only a little, to about the glyph icons' 20pt.
@@ -95,7 +96,7 @@ function IconTile({ value, selected, letter, accessibilityLabel, onSelect }: Ico
           style={letterStyle}
           maxFontSizeMultiplier={LETTER_MAX_FONT_MULTIPLIER}
         >
-          {letter?.trim().charAt(0).toUpperCase() || "?"}
+          {initial(letter ?? "")}
         </AppText>
       )}
     </Pressable>

@@ -5,6 +5,7 @@ import { useIsDark } from "@/hooks/useColors";
 import { TILE_TINTS } from "@/constants/palette";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
+import { initial } from "@/utils/initial";
 import type { ExpenseIcon } from "@/constants/expenseIcons";
 
 /** The tile is a fixed-size badge: its letter stops growing at the size that still fits */
@@ -43,7 +44,7 @@ export function AppLetterTile({ label, tintIndex, size = 40, icon }: Props) {
         <Ionicons name={icon} size={Math.round(size / 2)} color={tint.foreground} />
       ) : (
         <AppText variant="rowTitle" style={textStyle} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
-          {label.trim().charAt(0).toUpperCase() || "?"}
+          {initial(label)}
         </AppText>
       )}
     </View>
