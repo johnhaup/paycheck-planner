@@ -27,6 +27,7 @@ import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 import { askForReview, isSetUp } from "@/services/reviewPrompt";
 import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
 import { parseAmount } from "@/utils/parseAmount";
+import { currencyDecimals } from "@/utils/money";
 
 type Field = "name" | "payAmount" | "semiDay1" | "semiDay2";
 
@@ -102,7 +103,7 @@ function IncomeForm() {
       refuse("name", t("income.form.nameRequired"));
       return;
     }
-    const amount = parseAmount(payAmount);
+    const amount = parseAmount(payAmount, currencyDecimals());
     if (isNaN(amount) || amount <= 0) {
       refuse("payAmount", t("income.form.invalidAmount"));
       return;

@@ -20,6 +20,7 @@ import {
 import { toastError } from "@/utils/toastError";
 import { hapticSuccess } from "@/utils/haptics";
 import { parseAmount } from "@/utils/parseAmount";
+import { currencyDecimals } from "@/utils/money";
 
 interface Props {
   payDate: string;
@@ -125,7 +126,7 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
       toastError(t("expenses.form.payeeRequired"));
       return;
     }
-    const parsed = parseAmount(amount);
+    const parsed = parseAmount(amount, currencyDecimals());
     if (isNaN(parsed) || parsed <= 0) {
       toastError(t("expenses.form.invalidAmount"));
       return;
