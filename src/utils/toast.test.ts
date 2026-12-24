@@ -1,5 +1,7 @@
 import { beforeEach, expect, mock, test } from "bun:test";
 
+import { reactNativeMock } from "@/testing/reactNativeMock";
+
 type Finished = (event: { announcement: string; success: boolean }) => void;
 
 const spoken: string[] = [];
@@ -7,18 +9,18 @@ const focused: [unknown, string][] = [];
 let finished: Finished = () => {};
 const shown = mock((_message: string, _options?: object) => 1);
 
-mock.module("react-native", () => ({
-  Platform: { OS: "ios" },
-  AppState: { addEventListener: () => ({ remove() {} }) },
-  Keyboard: { dismiss: () => {} },
-  AccessibilityInfo: {
-    announceForAccessibilityWithOptions: (message: string) => spoken.push(message),
-    addEventListener: (_event: string, handler: Finished) => {
-      finished = handler;
+mock.module("react-native", () =>
+  reactNativeMock({
+    Platform: { OS: "ios" },
+    AccessibilityInfo: {
+      announceForAccessibilityWithOptions: (message: string) => spoken.push(message),
+      addEventListener: (_event: string, handler: Finished) => {
+        finished = handler;
+      },
+      sendAccessibilityEvent: (control: unknown, event: string) => focused.push([control, event]),
     },
-    sendAccessibilityEvent: (control: unknown, event: string) => focused.push([control, event]),
-  },
-}));
+  })
+);
 mock.module("sonner-native", () => ({
   toast: Object.assign(shown, { success: shown, error: shown, dismiss: () => {} }),
 }));

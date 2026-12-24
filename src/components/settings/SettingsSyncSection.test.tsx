@@ -1,6 +1,8 @@
 import { beforeEach, expect, mock, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { reactNativeMock } from "@/testing/reactNativeMock";
+
 // The section signed in with Drive sync on; the rows only record what they were given
 const signOut = mock(async (_options: { deleteCloudCopy: boolean }) => {});
 const setEnabled = mock(async (_enabled: boolean) => {});
@@ -11,11 +13,7 @@ const askSheet = mock(async (_title: string, _message: string, choices: { label:
   return choices.find((choice) => choice.role === choose)?.value;
 });
 
-mock.module("react-native", () => ({
-  Platform: { OS: "android" },
-  AppState: { addEventListener: () => ({ remove() {} }) },
-  Keyboard: { dismiss: () => {} },
-}));
+mock.module("react-native", () => reactNativeMock());
 mock.module("@johnhaup/expo-cloud-sync", () => ({
   useCloudSync: () => ({ state: "idle", lastSyncedAt: null, setEnabled, signOut }),
 }));
