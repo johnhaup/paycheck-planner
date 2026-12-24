@@ -200,7 +200,10 @@ function ExpenseForm() {
     return (match ?? startOptions[0]).value;
   }, [selectedSource, startOptions, repeatStart, schedule, repeatMonths]);
 
+  // The sheet takes taps while it animates out: a second one saved the same entry again (#504)
+  const saved = useRef(false);
   const handleSave = useCallback(() => {
+    if (saved.current) return;
     if (!payee.trim()) {
       refuse("payee", t(isSetAside ? "expenses.form.nameRequired" : "expenses.form.payeeRequired"));
       return;
@@ -228,6 +231,7 @@ function ExpenseForm() {
       return;
     }
 
+    saved.current = true;
     const data = {
       kind: isSetAside ? kind : undefined,
       payee: payee.trim(),

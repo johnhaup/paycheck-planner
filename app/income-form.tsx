@@ -98,7 +98,10 @@ function IncomeForm() {
     []
   );
 
+  // The sheet takes taps while it animates out: a second one saved the same entry again (#504)
+  const saved = useRef(false);
   const handleSave = useCallback(() => {
+    if (saved.current) return;
     if (!name.trim()) {
       refuse("name", t("income.form.nameRequired"));
       return;
@@ -118,6 +121,7 @@ function IncomeForm() {
       return;
     }
 
+    saved.current = true;
     const data = incomeSourceData(
       { name: name.trim(), payAmount: amount, frequency, firstPayDate, semiMonthlyDays, adjustToWorkday },
       existing,
