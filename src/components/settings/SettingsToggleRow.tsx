@@ -17,7 +17,7 @@ interface Props {
   /** Pro-only toggle: shows the badge; the caller routes the change to the paywall */
   pro?: boolean;
   disabled?: boolean;
-  /** Id for UI tests: the switch has no text of its own */
+  /** Id for UI tests: the switch's label is the same text as the row's */
   testID?: string;
   /** The switch: what a question asked from this row returns screen reader focus to */
   ref?: Ref<HostInstance>;
@@ -44,14 +44,14 @@ export function SettingsToggleRow({ label, hint, value, onValueChange, pro, disa
           <AppWordWrapText variant="body">{label}</AppWordWrapText>
           <View style={styles.controls}>
             {pro ? <ProBadge /> : <View />}
-            <AppToggle value={value} onValueChange={onValueChange} disabled={disabled} testID={testID} ref={ref} />
+            <AppToggle accessibilityLabel={label} value={value} onValueChange={onValueChange} disabled={disabled} testID={testID} ref={ref} />
           </View>
         </AppCard>
       ) : (
         <AppCard style={cardStyle}>
           <AppText variant="body" style={styles.label}>{label}</AppText>
           {pro ? <ProBadge /> : null}
-          <AppToggle value={value} onValueChange={onValueChange} disabled={disabled} testID={testID} ref={ref} />
+          <AppToggle accessibilityLabel={label} value={value} onValueChange={onValueChange} disabled={disabled} testID={testID} ref={ref} />
         </AppCard>
       )}
       {hint ? (

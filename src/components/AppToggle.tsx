@@ -16,6 +16,8 @@ import { FADE, SPRING } from "@/constants/motion";
 interface Props {
   value: boolean;
   onValueChange: (value: boolean) => void;
+  /** The setting's name: the switch draws no text, so this is all a screen reader has to read */
+  accessibilityLabel: string;
   /** Dimmed and ignores taps */
   disabled?: boolean;
   testID?: string;
@@ -30,7 +32,7 @@ const THUMB_SIZE = 22;
 /** Transforms do not mirror in RTL, so the thumb travels the other way there */
 const THUMB_TRAVEL = (TRACK_WIDTH - THUMB_SIZE - 6) * (I18nManager.isRTL ? -1 : 1);
 
-export function AppToggle({ value, onValueChange, disabled, testID, ref }: Props) {
+export function AppToggle({ value, onValueChange, accessibilityLabel, disabled, testID, ref }: Props) {
   const colors = useColors();
 
   const handlePress = useCallback(() => {
@@ -52,6 +54,7 @@ export function AppToggle({ value, onValueChange, disabled, testID, ref }: Props
     () => [styles.thumb, { backgroundColor: colors.onPrimary }, thumbAnimatedStyle],
     [colors, thumbAnimatedStyle]
   );
+  const accessibilityState = useMemo(() => ({ checked: value, disabled: !!disabled }), [value, disabled]);
 
   useEffect(() => {
     thumbX.set(withSpring(value ? THUMB_TRAVEL : 0, SPRING.snap));
@@ -65,6 +68,9 @@ export function AppToggle({ value, onValueChange, disabled, testID, ref }: Props
       onPress={handlePress}
       disabled={disabled}
       testID={testID}
+      accessibilityRole="switch"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={accessibilityState}
       hitSlop={MEASUREMENTS.hitSlop}
     >
       <Animated.View style={trackStyle}>

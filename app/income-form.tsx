@@ -252,7 +252,11 @@ function IncomeForm() {
 
                   <View style={styles.toggleRow}>
                     <AppText variant="body">{t("income.form.adjustToWorkday")}</AppText>
-                    <AppToggle value={adjustToWorkday} onValueChange={setAdjustToWorkday} />
+                    <AppToggle
+                      accessibilityLabel={t("income.form.adjustToWorkday")}
+                      value={adjustToWorkday}
+                      onValueChange={setAdjustToWorkday}
+                    />
                   </View>
                   <AppText variant="caption" style={styles.toggleHint}>
                     {t("income.form.adjustHint")}
