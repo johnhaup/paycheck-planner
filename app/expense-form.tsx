@@ -1,7 +1,8 @@
 import { useState, useCallback, useMemo, useRef } from "react";
-import { View, StyleSheet, type TextInputInstance } from "react-native";
+import { Platform, View, StyleSheet, type TextInputInstance } from "react-native";
 import { KeyboardAwareScrollView, type KeyboardAwareScrollViewRef } from "react-native-keyboard-controller";
 import { useRouter, useLocalSearchParams } from "expo-router";
+import { useHeaderHeight } from "expo-router/react-navigation";
 import { useStore } from "@/store";
 import { useGutters } from "@/hooks/useGutters";
 import { useBottomPadding } from "@/hooks/useBottomPadding";
@@ -38,6 +39,7 @@ import { normalizeLink } from "@/utils/links";
 import type { ExpenseKind, LinkSchedule, PaycheckSlot } from "@/types";
 import { useProGate } from "@/hooks/useProGate";
 import { hapticSuccess, hapticWarning } from "@/utils/haptics";
+import { revealField } from "@/utils/revealField";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 import { askForReview, isSetUp } from "@/services/reviewPrompt";
 import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
@@ -105,12 +107,18 @@ function ExpenseForm() {
   const [error, setError] = useState<{ field: Field; message: string } | undefined>();
   const inputRefs = useRef<Partial<Record<Field, TextInputInstance | null>>>({});
   const fieldError = (field: Field) => (error?.field === field ? error.message : undefined);
+  // The header is see-through on iOS only, so only there does the form scroll under it (app/_layout.tsx)
+  const headerHeight = useHeaderHeight();
+  const topInset = Platform.OS === "ios" ? headerHeight : 0;
   const refuse = useCallback((field: Field, message: string) => {
     hapticWarning();
     setError({ field, message });
-    // Focusing scrolls the field into view above the keyboard
-    inputRefs.current[field]?.focus();
-  }, []);
+    // Focusing scrolls the field into view above the keyboard; a field that already has focus is asked for (#505)
+    const input = inputRefs.current[field];
+    if (!input) return;
+    if (!input.isFocused()) input.focus();
+    else if (scrollRef.current) revealField(scrollRef.current, input, topInset);
+  }, [topInset]);
   const editField = useCallback(
     (field: Field, set: (value: string) => void) => (value: string) => {
       set(value);

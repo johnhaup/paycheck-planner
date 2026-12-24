@@ -23,6 +23,7 @@ import { parseLocalDate } from "@/utils/payDates";
 import { incomeSourceData } from "@/utils/incomeSourceData";
 import type { PayFrequency } from "@/types";
 import { hapticSuccess, hapticWarning } from "@/utils/haptics";
+import { revealField } from "@/utils/revealField";
 import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 import { askForReview, isSetUp } from "@/services/reviewPrompt";
 import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
@@ -87,8 +88,11 @@ function IncomeForm() {
   const refuse = useCallback((field: Field, message: string) => {
     hapticWarning();
     setError({ field, message });
-    // Focusing scrolls the field into view above the keyboard
-    inputRefs.current[field]?.focus();
+    // Focusing scrolls the field into view above the keyboard; a field that already has focus is asked for (#505)
+    const input = inputRefs.current[field];
+    if (!input) return;
+    if (!input.isFocused()) input.focus();
+    else if (scrollRef.current) revealField(scrollRef.current, input, 0);
   }, []);
   const editField = useCallback(
     (field: Field, set: (value: string) => void) => (value: string) => {
