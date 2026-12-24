@@ -27,6 +27,11 @@ export function formatMoneyIn(amount: number, currency: string): string {
   return closeAmount(formatter(false, currency).format(amount));
 }
 
+/** The current currency's minor unit as decimal places: 2 for USD, 0 for JPY, 3 for KWD. */
+export function currencyDecimals(): number {
+  return formatter(false).resolvedOptions().maximumFractionDigits ?? 2;
+}
+
 // Hermes on iOS lacks formatToParts, so the decimal separator is sniffed from a sample
 const DIGITS = /\p{Nd}/gu;
 

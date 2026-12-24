@@ -42,6 +42,7 @@ import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 import { askForReview, isSetUp } from "@/services/reviewPrompt";
 import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
 import { parseAmount } from "@/utils/parseAmount";
+import { currencyDecimals } from "@/utils/money";
 
 type Field = "payee" | "amount" | "goal" | "link" | "dueDay";
 
@@ -204,12 +205,12 @@ function ExpenseForm() {
       refuse("payee", t(isSetAside ? "expenses.form.nameRequired" : "expenses.form.payeeRequired"));
       return;
     }
-    const parsedAmount = parseAmount(amount);
+    const parsedAmount = parseAmount(amount, currencyDecimals());
     if (isNaN(parsedAmount) || parsedAmount <= 0) {
       refuse("amount", t("expenses.form.invalidAmount"));
       return;
     }
-    const parsedGoal = goal.trim() ? parseAmount(goal) : undefined;
+    const parsedGoal = goal.trim() ? parseAmount(goal, currencyDecimals()) : undefined;
     if (isSetAside && parsedGoal !== undefined && (isNaN(parsedGoal) || parsedGoal <= 0)) {
       refuse("goal", t("expenses.form.invalidGoal"));
       return;
