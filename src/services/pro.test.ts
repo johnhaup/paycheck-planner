@@ -1,16 +1,14 @@
 import { beforeEach, expect, mock, test } from "bun:test";
 import type { Purchase } from "expo-iap";
 
+import { reactNativeMock } from "@/testing/reactNativeMock";
+
 // A stand-in store: what getAvailablePurchases returns, and every finishTransaction it receives
 let storePurchases: Purchase[] = [];
 const finishTransaction = mock(async (_args: { purchase: Purchase; isConsumable: boolean }) => {});
 const platform = { OS: "android" as "android" | "ios" };
 
-mock.module("react-native", () => ({
-  Platform: platform,
-  AppState: { addEventListener: () => ({ remove() {} }) },
-  Keyboard: { dismiss: () => {} },
-}));
+mock.module("react-native", () => reactNativeMock({ Platform: platform }));
 mock.module("expo-iap", () => ({
   finishTransaction,
   getAvailablePurchases: async () => storePurchases,
