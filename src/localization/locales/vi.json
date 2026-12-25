@@ -92,7 +92,8 @@
       "updateButton": "Cập nhật nguồn thu nhập",
       "nameRequired": "Vui lòng nhập tên.",
       "invalidAmount": "Nhập số tiền lương hợp lệ.",
-      "payDaysRange": "Ngày trả lương phải từ 1 đến 31."
+      "payDaysRange": "Ngày trả lương phải từ 1 đến 31.",
+      "payDaysDistinct": "Ngày trả lương phải là hai ngày khác nhau."
     }
   },
   "expenses": {

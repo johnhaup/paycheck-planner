@@ -92,7 +92,8 @@
       "updateButton": "Perbarui sumber pemasukan",
       "nameRequired": "Nama wajib diisi.",
       "invalidAmount": "Masukkan jumlah gaji yang valid.",
-      "payDaysRange": "Tanggal gajian harus antara 1 dan 31."
+      "payDaysRange": "Tanggal gajian harus antara 1 dan 31.",
+      "payDaysDistinct": "Tanggal gajian harus dua tanggal yang berbeda."
     }
   },
   "expenses": {

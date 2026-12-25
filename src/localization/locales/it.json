@@ -93,7 +93,8 @@
       "updateButton": "Aggiorna fonte di reddito",
       "nameRequired": "Il nome è obbligatorio.",
       "invalidAmount": "Inserisci un importo valido.",
-      "payDaysRange": "I giorni di paga devono essere compresi tra 1 e 31."
+      "payDaysRange": "I giorni di paga devono essere compresi tra 1 e 31.",
+      "payDaysDistinct": "I giorni di paga devono essere due giorni diversi."
     }
   },
   "expenses": {

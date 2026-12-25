@@ -92,7 +92,8 @@
       "updateButton": "Päivitä tulonlähde",
       "nameRequired": "Nimi on pakollinen.",
       "invalidAmount": "Anna kelvollinen palkkasumma.",
-      "payDaysRange": "Palkkapäivien on oltava välillä 1–31."
+      "payDaysRange": "Palkkapäivien on oltava välillä 1–31.",
+      "payDaysDistinct": "Palkkapäivien on oltava kaksi eri päivää."
     }
   },
   "expenses": {

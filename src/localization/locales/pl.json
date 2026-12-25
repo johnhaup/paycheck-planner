@@ -92,7 +92,8 @@
       "updateButton": "Aktualizuj źródło dochodu",
       "nameRequired": "Nazwa jest wymagana.",
       "invalidAmount": "Wpisz prawidłową kwotę wypłaty.",
-      "payDaysRange": "Dni wypłaty muszą być z zakresu od 1 do 31."
+      "payDaysRange": "Dni wypłaty muszą być z zakresu od 1 do 31.",
+      "payDaysDistinct": "Dni wypłaty muszą być dwoma różnymi dniami."
     }
   },
   "expenses": {

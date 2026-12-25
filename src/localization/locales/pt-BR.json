@@ -92,7 +92,8 @@
       "updateButton": "Atualizar fonte de renda",
       "nameRequired": "O nome é obrigatório.",
       "invalidAmount": "Informe um valor válido.",
-      "payDaysRange": "Os dias de pagamento devem estar entre 1 e 31."
+      "payDaysRange": "Os dias de pagamento devem estar entre 1 e 31.",
+      "payDaysDistinct": "Os dias de pagamento devem ser dois dias diferentes."
     }
   },
   "expenses": {

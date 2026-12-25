@@ -60,9 +60,18 @@ function generatePaychecks(
     while (true) {
       // Ordinal follows the scheduled day, so a weekend shift into the previous
       // month doesn't change which "slot" the paycheck fills.
-      for (const [ordinal, day] of days.entries()) {
+      const dates = days.map((day) => {
         const nominal = setDate(current, Math.min(day, daysInMonth(current)));
-        const adjusted = source.adjustToWorkday ? shiftToFriday(nominal) : nominal;
+        return source.adjustToWorkday ? shiftToFriday(nominal) : nominal;
+      });
+      // Two days can land on one date (30 and 31 in February, or a weekend shifted to its Friday).
+      // A paycheck is its source and date, so the earlier one moves a day back to stay its own.
+      for (let i = dates.length - 2; i >= 0; i--) {
+        if (isBefore(dates[i], dates[i + 1])) continue;
+        const dayBefore = subDays(dates[i + 1], 1);
+        dates[i] = source.adjustToWorkday ? shiftToFriday(dayBefore) : dayBefore;
+      }
+      for (const [ordinal, adjusted] of dates.entries()) {
         if (isBefore(adjusted, start)) continue;
         if (!accept(adjusted, paychecks.length)) return paychecks;
         paychecks.push({ date: adjusted, ordinal, isLast: ordinal === days.length - 1 });

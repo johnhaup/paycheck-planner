@@ -92,7 +92,8 @@
       "updateButton": "Inkomstenbron bijwerken",
       "nameRequired": "Naam is verplicht.",
       "invalidAmount": "Voer een geldig salarisbedrag in.",
-      "payDaysRange": "Betaaldagen moeten tussen 1 en 31 liggen."
+      "payDaysRange": "Betaaldagen moeten tussen 1 en 31 liggen.",
+      "payDaysDistinct": "Betaaldagen moeten twee verschillende dagen zijn."
     }
   },
   "expenses": {

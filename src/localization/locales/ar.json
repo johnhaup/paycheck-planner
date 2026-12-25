@@ -92,7 +92,8 @@
       "updateButton": "تحديث مصدر الدخل",
       "nameRequired": "الاسم مطلوب.",
       "invalidAmount": "أدخل مبلغ راتب صالحًا.",
-      "payDaysRange": "يجب أن تكون أيام الراتب بين 1 و31."
+      "payDaysRange": "يجب أن تكون أيام الراتب بين 1 و31.",
+      "payDaysDistinct": "يجب أن يكون يوما الراتب مختلفين."
     }
   },
   "expenses": {

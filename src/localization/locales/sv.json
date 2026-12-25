@@ -93,7 +93,8 @@
       "updateButton": "Uppdatera inkomstkälla",
       "nameRequired": "Namn krävs.",
       "invalidAmount": "Ange ett giltigt lönebelopp.",
-      "payDaysRange": "Lönedagar måste vara mellan 1 och 31."
+      "payDaysRange": "Lönedagar måste vara mellan 1 och 31.",
+      "payDaysDistinct": "Lönedagar måste vara två olika dagar."
     }
   },
   "expenses": {
