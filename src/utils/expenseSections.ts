@@ -41,8 +41,8 @@ function monthlyCost(expense: Expense, source: IncomeSource | undefined): number
   return source ? getMonthlyCost(expense, source) : expense.amount;
 }
 
-/** Every paycheck this set-aside was marked set aside on. */
-function savedSoFar(expense: Expense, assignments: ExpenseAssignment[]): number {
+/** Every mark of this set-aside as set aside, including marks whose paycheck a schedule change or a deleted source took away. */
+export function savedSoFar(expense: Expense, assignments: ExpenseAssignment[]): number {
   return assignments
     .filter((a) => a.expenseId === expense.id && a.paid && !a.skipped)
     .reduce((sum, a) => sum + (a.amount ?? expense.amount), 0);

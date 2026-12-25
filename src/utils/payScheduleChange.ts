@@ -19,13 +19,20 @@ export interface ScheduleBudget {
 /** How far from its old pay date a recurring bill's mark or a pay amount may move, in days */
 const NEAR_DAYS = 15;
 
+/** A recurring set-aside's "set aside" mark: money already saved, so it is never dropped */
+export function isSavedMark(expense: Expense | undefined, a: ExpenseAssignment): boolean {
+  return !!expense && expense.kind === "set-aside" && expense.isRecurring && !!a.paid && !a.skipped;
+}
+
 /**
  * After a source's pay schedule changes, moves each assignment and pay amount that sat on one of its
  * old paychecks and is on none of the new ones to a paycheck of the new schedule, keeping its id,
  * paid mark and amount. A one-time expense always moves (to the paycheck on or before its old date,
  * else the next one) and its due date follows. A recurring bill's row or a pay amount moves to the
  * nearest paycheck within NEAR_DAYS and otherwise stays where it was. Rows still on a paycheck are
- * never touched, so a save with no schedule change returns the arrays it was given.
+ * never touched, so a save with no schedule change returns the arrays it was given. A recurring
+ * set-aside's paid mark whose target paycheck already holds one stays on its old date, on no paycheck,
+ * so the goal keeps counting it.
  */
 export function moveToNewSchedule(
   oldSource: IncomeSource,
@@ -93,7 +100,7 @@ export function moveToNewSchedule(
     if (!target) continue;
     const taken = occupant.get(key(a.expenseId, target));
     if (taken && !(taken.skipped && !a.skipped)) {
-      dropped.add(a.id);
+      if (!isSavedMark(expenses.get(a.expenseId), a)) dropped.add(a.id);
       continue;
     }
     // A bill that lands here replaces the marker that kept it off this paycheck
