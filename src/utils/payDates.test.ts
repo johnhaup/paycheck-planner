@@ -43,3 +43,72 @@ test("Paychecks (and the payday reminders built from it) start in the first pay 
     ]);
   }
 });
+
+const semiMonthly = (days: [number, number], adjustToWorkday = false): IncomeSource => ({
+  id: "retainer",
+  name: "Retainer",
+  payAmount: 2000,
+  payFrequency: "semi-monthly",
+  firstPayDate: "2026-12-01",
+  semiMonthlyDays: days,
+  adjustToWorkday,
+});
+
+test("two pay days that clamp to one date in a short month stay two paychecks on two dates", () => {
+  const february = (source: IncomeSource) =>
+    getPaychecksThrough(source, new Date(2027, 1, 1), new Date(2027, 1, 28)).map((p) => [
+      formatPayDate(p.date),
+      p.ordinal,
+      p.isLast,
+    ]);
+  expect(february(semiMonthly([30, 31]))).toEqual([
+    ["2027-02-27", 0, false],
+    ["2027-02-28", 1, true],
+  ]);
+  // Feb 28, 2027 is a Sunday: the last paycheck moves to Friday the 26th, the other to the day before
+  expect(february(semiMonthly([30, 31], true))).toEqual([
+    ["2027-02-25", 0, false],
+    ["2027-02-26", 1, true],
+  ]);
+  expect(dates(getPaychecksThrough(semiMonthly([30, 31]), new Date(2027, 2, 1), new Date(2027, 3, 30)))).toEqual([
+    "2027-03-30",
+    "2027-03-31",
+    "2027-04-29",
+    "2027-04-30",
+  ]);
+});
+
+test("no semi-monthly source ever has two paychecks on one date", () => {
+  const sources = [
+    semiMonthly([30, 31]),
+    semiMonthly([30, 31], true),
+    semiMonthly([29, 30], true),
+    // A Saturday and its Sunday both shift to the Friday before
+    semiMonthly([14, 15], true),
+    // Saved before the form refused two equal days
+    semiMonthly([15, 15]),
+    semiMonthly([1, 1], true),
+  ];
+  for (const source of sources) {
+    const all = dates(getPaychecksThrough(source, today, new Date(2031, 11, 31)));
+    expect(new Set(all).size).toBe(all.length);
+    expect(all).toEqual([...all].sort());
+    const months = buildMonthGroups([source], [], [], [], today, 12);
+    for (const month of months) {
+      const keys = month.paychecks.map((p) => p.key);
+      expect(new Set(keys).size).toBe(keys.length);
+    }
+  }
+});
+
+test("a one-time expense on a paycheck comes out of the month once", () => {
+  const source = semiMonthly([15, 15]);
+  const laptop = { id: "laptop", payee: "Laptop", amount: 500, isRecurring: false };
+  const assignment = { id: "a1", expenseId: "laptop", payDate: "2027-01-15", employerId: source.id };
+  const january = buildMonthGroups([source], [laptop], [assignment], [], today, 12).find((m) => m.key === "2027-01");
+  expect(january?.paychecks.map((p) => [p.payDate, p.totalExpenses])).toEqual([
+    ["2027-01-14", 0],
+    ["2027-01-15", 500],
+  ]);
+  expect(january?.remaining).toBe(3500);
+});

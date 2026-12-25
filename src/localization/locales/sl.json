@@ -92,7 +92,8 @@
       "updateButton": "Posodobi vir prihodka",
       "nameRequired": "Ime je obvezno.",
       "invalidAmount": "Vnesite veljaven znesek plače.",
-      "payDaysRange": "Dnevi izplačila morajo biti med 1 in 31."
+      "payDaysRange": "Dnevi izplačila morajo biti med 1 in 31.",
+      "payDaysDistinct": "Dneva izplačila morata biti različna."
     }
   },
   "expenses": {

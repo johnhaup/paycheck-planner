@@ -92,7 +92,8 @@
       "updateButton": "Einkommensquelle aktualisieren",
       "nameRequired": "Name ist erforderlich.",
       "invalidAmount": "Gib einen gültigen Gehaltsbetrag ein.",
-      "payDaysRange": "Zahltage müssen zwischen 1 und 31 liegen."
+      "payDaysRange": "Zahltage müssen zwischen 1 und 31 liegen.",
+      "payDaysDistinct": "Zahltage müssen zwei verschiedene Tage sein."
     }
   },
   "expenses": {

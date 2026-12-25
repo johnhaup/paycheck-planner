@@ -95,7 +95,8 @@
       "updateButton": "Actualitza la font d'ingressos",
       "nameRequired": "El nom és obligatori.",
       "invalidAmount": "Introdueix un import vàlid.",
-      "payDaysRange": "Els dies de cobrament han d'estar entre 1 i 31."
+      "payDaysRange": "Els dies de cobrament han d'estar entre 1 i 31.",
+      "payDaysDistinct": "Els dies de cobrament han de ser dos dies diferents."
     }
   },
   "expenses": {

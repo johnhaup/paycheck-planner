@@ -92,7 +92,8 @@
       "updateButton": "Kemas kini sumber pendapatan",
       "nameRequired": "Nama diperlukan.",
       "invalidAmount": "Masukkan jumlah gaji yang sah.",
-      "payDaysRange": "Hari gaji mesti antara 1 hingga 31."
+      "payDaysRange": "Hari gaji mesti antara 1 hingga 31.",
+      "payDaysDistinct": "Hari gaji mesti dua hari yang berbeza."
     }
   },
   "expenses": {

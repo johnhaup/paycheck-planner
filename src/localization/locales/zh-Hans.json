@@ -92,7 +92,8 @@
       "updateButton": "更新收入来源",
       "nameRequired": "请输入名称。",
       "invalidAmount": "请输入有效的发薪金额。",
-      "payDaysRange": "发薪日必须在 1 到 31 之间。"
+      "payDaysRange": "发薪日必须在 1 到 31 之间。",
+      "payDaysDistinct": "发薪日必须是两个不同的日期。"
     }
   },
   "expenses": {

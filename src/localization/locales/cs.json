@@ -92,7 +92,8 @@
       "updateButton": "Aktualizovat zdroj příjmu",
       "nameRequired": "Název je povinný.",
       "invalidAmount": "Zadejte platnou částku výplaty.",
-      "payDaysRange": "Dny výplaty musí být v rozsahu 1 až 31."
+      "payDaysRange": "Dny výplaty musí být v rozsahu 1 až 31.",
+      "payDaysDistinct": "Dny výplaty musí být dva různé dny."
     }
   },
   "expenses": {

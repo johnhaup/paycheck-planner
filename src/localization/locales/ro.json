@@ -93,7 +93,8 @@
       "updateButton": "Actualizează sursa de venit",
       "nameRequired": "Numele este obligatoriu.",
       "invalidAmount": "Introdu o sumă validă pentru salariu.",
-      "payDaysRange": "Zilele de plată trebuie să fie între 1 și 31."
+      "payDaysRange": "Zilele de plată trebuie să fie între 1 și 31.",
+      "payDaysDistinct": "Zilele de plată trebuie să fie două zile diferite."
     }
   },
   "expenses": {

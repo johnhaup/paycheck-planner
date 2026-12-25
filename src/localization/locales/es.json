@@ -92,7 +92,8 @@
       "updateButton": "Actualizar fuente de ingresos",
       "nameRequired": "El nombre es obligatorio.",
       "invalidAmount": "Escribe un importe válido.",
-      "payDaysRange": "Los días de cobro deben estar entre 1 y 31."
+      "payDaysRange": "Los días de cobro deben estar entre 1 y 31.",
+      "payDaysDistinct": "Los días de cobro deben ser dos días distintos."
     }
   },
   "expenses": {
