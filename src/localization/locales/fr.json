@@ -93,7 +93,8 @@
       "updateButton": "Mettre à jour la source",
       "nameRequired": "Le nom est obligatoire.",
       "invalidAmount": "Saisissez un montant valide.",
-      "payDaysRange": "Les jours de paie doivent être compris entre 1 et 31."
+      "payDaysRange": "Les jours de paie doivent être compris entre 1 et 31.",
+      "payDaysDistinct": "Les jours de paie doivent être deux jours différents."
     }
   },
   "expenses": {
@@ -378,7 +379,8 @@
     "toPaycheck": "Vers le salaire",
     "noBills": "Aucune facture impayée à déplacer.",
     "noPaychecks": "Aucun autre salaire à venir.",
-    "fromPaycheck": "Depuis le %{date} · %{source}"
+    "fromPaycheck": "Depuis le %{date} · %{source}",
+    "alreadyHasBill": "Les salaires qui ont déjà « %{payee} » ne sont pas affichés."
   },
   "toasts": {
     "expenseDeleted": "« %{payee} » supprimé",

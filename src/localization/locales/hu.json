@@ -93,7 +93,8 @@
       "updateButton": "Bevételi forrás frissítése",
       "nameRequired": "A név megadása kötelező.",
       "invalidAmount": "Adj meg egy érvényes fizetési összeget.",
-      "payDaysRange": "A fizetésnapoknak 1 és 31 között kell lenniük."
+      "payDaysRange": "A fizetésnapoknak 1 és 31 között kell lenniük.",
+      "payDaysDistinct": "A fizetésnapoknak két különböző napnak kell lenniük."
     }
   },
   "expenses": {
@@ -378,7 +379,8 @@
     "toPaycheck": "Erre a fizetésre",
     "noBills": "Nincs áthelyezhető kifizetetlen számla.",
     "noPaychecks": "Nincs több közeli fizetés.",
-    "fromPaycheck": "Innen: %{date} · %{source}"
+    "fromPaycheck": "Innen: %{date} · %{source}",
+    "alreadyHasBill": "Azok a fizetések, amelyeken már szerepel a(z) „%{payee}”, nem jelennek meg."
   },
   "toasts": {
     "expenseDeleted": "„%{payee}” törölve",

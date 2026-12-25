@@ -92,7 +92,8 @@
       "updateButton": "Ažuriraj izvor prihoda",
       "nameRequired": "Naziv je obavezan.",
       "invalidAmount": "Unesite valjan iznos plaće.",
-      "payDaysRange": "Dani isplate moraju biti između 1 i 31."
+      "payDaysRange": "Dani isplate moraju biti između 1 i 31.",
+      "payDaysDistinct": "Dani isplate moraju biti dva različita dana."
     }
   },
   "expenses": {
@@ -379,7 +380,8 @@
     "toPaycheck": "Na plaću",
     "noBills": "Nema neplaćenih računa za premještanje.",
     "noPaychecks": "Nema drugih nadolazećih plaća.",
-    "fromPaycheck": "Od %{date} · %{source}"
+    "fromPaycheck": "Od %{date} · %{source}",
+    "alreadyHasBill": "Plaće koje već imaju „%{payee}” nisu navedene."
   },
   "toasts": {
     "expenseDeleted": "Izbrisano „%{payee}”",

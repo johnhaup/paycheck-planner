@@ -92,7 +92,8 @@
       "updateButton": "Oppdater inntektskilde",
       "nameRequired": "Navn er påkrevd.",
       "invalidAmount": "Skriv inn et gyldig lønnsbeløp.",
-      "payDaysRange": "Lønningsdager må være mellom 1 og 31."
+      "payDaysRange": "Lønningsdager må være mellom 1 og 31.",
+      "payDaysDistinct": "Lønningsdager må være to forskjellige dager."
     }
   },
   "expenses": {
@@ -377,7 +378,8 @@
     "toPaycheck": "Til lønn",
     "noBills": "Ingen ubetalte regninger å flytte.",
     "noPaychecks": "Ingen andre kommende lønninger.",
-    "fromPaycheck": "Fra %{date} · %{source}"
+    "fromPaycheck": "Fra %{date} · %{source}",
+    "alreadyHasBill": "Lønninger som allerede har «%{payee}», vises ikke."
   },
   "toasts": {
     "expenseDeleted": "Slettet «%{payee}»",

@@ -92,7 +92,8 @@
       "updateButton": "Päivitä tulonlähde",
       "nameRequired": "Nimi on pakollinen.",
       "invalidAmount": "Anna kelvollinen palkkasumma.",
-      "payDaysRange": "Palkkapäivien on oltava välillä 1–31."
+      "payDaysRange": "Palkkapäivien on oltava välillä 1–31.",
+      "payDaysDistinct": "Palkkapäivien on oltava kaksi eri päivää."
     }
   },
   "expenses": {
@@ -377,7 +378,8 @@
     "toPaycheck": "Palkalle",
     "noBills": "Ei siirrettäviä maksamattomia laskuja.",
     "noPaychecks": "Ei muita tulevia palkkoja.",
-    "fromPaycheck": "Päivältä %{date} · %{source}"
+    "fromPaycheck": "Päivältä %{date} · %{source}",
+    "alreadyHasBill": "Palkkoja, joissa on jo ”%{payee}”, ei näytetä."
   },
   "toasts": {
     "expenseDeleted": "”%{payee}” poistettiin",

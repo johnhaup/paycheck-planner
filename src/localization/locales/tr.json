@@ -92,7 +92,8 @@
       "updateButton": "Gelir kaynağını güncelle",
       "nameRequired": "Ad gerekli.",
       "invalidAmount": "Geçerli bir maaş tutarı gir.",
-      "payDaysRange": "Maaş günleri 1 ile 31 arasında olmalı."
+      "payDaysRange": "Maaş günleri 1 ile 31 arasında olmalı.",
+      "payDaysDistinct": "Maaş günleri iki farklı gün olmalı."
     }
   },
   "expenses": {
@@ -377,7 +378,8 @@
     "toPaycheck": "Şu maaşa",
     "noBills": "Taşınacak ödenmemiş fatura yok.",
     "noPaychecks": "Yaklaşan başka maaş yok.",
-    "fromPaycheck": "%{date} · %{source} tarihinden"
+    "fromPaycheck": "%{date} · %{source} tarihinden",
+    "alreadyHasBill": "Zaten \"%{payee}\" içeren maaşlar listelenmez."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" silindi",

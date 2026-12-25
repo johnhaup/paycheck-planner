@@ -92,7 +92,8 @@
       "updateButton": "تحديث مصدر الدخل",
       "nameRequired": "الاسم مطلوب.",
       "invalidAmount": "أدخل مبلغ راتب صالحًا.",
-      "payDaysRange": "يجب أن تكون أيام الراتب بين 1 و31."
+      "payDaysRange": "يجب أن تكون أيام الراتب بين 1 و31.",
+      "payDaysDistinct": "يجب أن يكون يوما الراتب مختلفين."
     }
   },
   "expenses": {
@@ -385,7 +386,8 @@
     "toPaycheck": "إلى الراتب",
     "noBills": "لا توجد فواتير غير مدفوعة لنقلها.",
     "noPaychecks": "لا توجد رواتب قادمة أخرى.",
-    "fromPaycheck": "من %{date} · %{source}"
+    "fromPaycheck": "من %{date} · %{source}",
+    "alreadyHasBill": "الرواتب التي تتضمن \"%{payee}\" بالفعل غير مدرجة."
   },
   "toasts": {
     "expenseDeleted": "تم حذف \"%{payee}\"",

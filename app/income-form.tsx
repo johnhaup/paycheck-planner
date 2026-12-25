@@ -124,6 +124,10 @@ function IncomeForm() {
       refuse(validDay(day1) ? "semiDay2" : "semiDay1", t("income.form.payDaysRange"));
       return;
     }
+    if (frequency === "semi-monthly" && day1 === day2) {
+      refuse("semiDay2", t("income.form.payDaysDistinct"));
+      return;
+    }
 
     saved.current = true;
     const data = incomeSourceData(

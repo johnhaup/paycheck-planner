@@ -96,7 +96,8 @@
       "updateButton": "आय स्रोत अपडेट करें",
       "nameRequired": "नाम ज़रूरी है।",
       "invalidAmount": "सही सैलरी राशि डालें।",
-      "payDaysRange": "सैलरी तारीख़ें 1 से 31 के बीच होनी चाहिए।"
+      "payDaysRange": "सैलरी तारीख़ें 1 से 31 के बीच होनी चाहिए।",
+      "payDaysDistinct": "सैलरी तारीख़ें दो अलग दिन होनी चाहिए।"
     }
   },
   "expenses": {
@@ -381,7 +382,8 @@
     "toPaycheck": "इस सैलरी पर",
     "noBills": "मूव करने के लिए कोई बकाया बिल नहीं।",
     "noPaychecks": "आगे कोई और सैलरी नहीं।",
-    "fromPaycheck": "%{date} · %{source} से"
+    "fromPaycheck": "%{date} · %{source} से",
+    "alreadyHasBill": "जिन सैलरी में पहले से \"%{payee}\" है, वे सूची में नहीं हैं।"
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" हटाया गया",

@@ -92,7 +92,8 @@
       "updateButton": "Обновить источник дохода",
       "nameRequired": "Укажите название.",
       "invalidAmount": "Введите корректную сумму зарплаты.",
-      "payDaysRange": "Дни выплат должны быть от 1 до 31."
+      "payDaysRange": "Дни выплат должны быть от 1 до 31.",
+      "payDaysDistinct": "Дни выплат должны быть двумя разными днями."
     }
   },
   "expenses": {
@@ -381,7 +382,8 @@
     "toPaycheck": "На зарплату",
     "noBills": "Нет неоплаченных счетов для переноса.",
     "noPaychecks": "Других предстоящих зарплат нет.",
-    "fromPaycheck": "С %{date} · %{source}"
+    "fromPaycheck": "С %{date} · %{source}",
+    "alreadyHasBill": "Зарплаты, в которых уже есть «%{payee}», не показаны."
   },
   "toasts": {
     "expenseDeleted": "«%{payee}» удалено",

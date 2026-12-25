@@ -92,7 +92,8 @@
       "updateButton": "อัปเดตแหล่งรายรับ",
       "nameRequired": "กรุณาใส่ชื่อ",
       "invalidAmount": "กรุณาใส่จำนวนเงินเดือนที่ถูกต้อง",
-      "payDaysRange": "วันที่จ่ายต้องอยู่ระหว่าง 1 ถึง 31"
+      "payDaysRange": "วันที่จ่ายต้องอยู่ระหว่าง 1 ถึง 31",
+      "payDaysDistinct": "วันที่จ่ายต้องเป็นสองวันที่ไม่ซ้ำกัน"
     }
   },
   "expenses": {
@@ -375,7 +376,8 @@
     "toPaycheck": "ไปยังเงินเดือนงวด",
     "noBills": "ไม่มีบิลที่ยังไม่จ่ายให้ย้าย",
     "noPaychecks": "ไม่มีเงินเดือนงวดอื่นที่กำลังจะถึง",
-    "fromPaycheck": "จาก %{date} · %{source}"
+    "fromPaycheck": "จาก %{date} · %{source}",
+    "alreadyHasBill": "เงินเดือนงวดที่มี \"%{payee}\" อยู่แล้วจะไม่แสดง"
   },
   "toasts": {
     "expenseDeleted": "ลบ \"%{payee}\" แล้ว",

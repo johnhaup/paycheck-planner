@@ -92,7 +92,8 @@
       "updateButton": "ಆದಾಯ ಮೂಲ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ",
       "nameRequired": "ಹೆಸರು ಅಗತ್ಯ.",
       "invalidAmount": "ಸರಿಯಾದ ಸಂಬಳದ ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ.",
-      "payDaysRange": "ಸಂಬಳದ ದಿನಗಳು 1 ರಿಂದ 31 ರ ನಡುವೆ ಇರಬೇಕು."
+      "payDaysRange": "ಸಂಬಳದ ದಿನಗಳು 1 ರಿಂದ 31 ರ ನಡುವೆ ಇರಬೇಕು.",
+      "payDaysDistinct": "ಸಂಬಳದ ದಿನಗಳು ಎರಡು ಬೇರೆ ಬೇರೆ ದಿನಗಳಾಗಿರಬೇಕು."
     }
   },
   "expenses": {
@@ -377,7 +378,8 @@
     "toPaycheck": "ಈ ಸಂಬಳಕ್ಕೆ",
     "noBills": "ಸರಿಸಲು ಪಾವತಿಸದ ಬಿಲ್‌ಗಳಿಲ್ಲ.",
     "noPaychecks": "ಮುಂಬರುವ ಬೇರೆ ಸಂಬಳಗಳಿಲ್ಲ.",
-    "fromPaycheck": "%{date} · %{source} ನಿಂದ"
+    "fromPaycheck": "%{date} · %{source} ನಿಂದ",
+    "alreadyHasBill": "ಈಗಾಗಲೇ \"%{payee}\" ಇರುವ ಸಂಬಳಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿಲ್ಲ."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" ಅಳಿಸಲಾಗಿದೆ",

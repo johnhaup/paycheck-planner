@@ -92,7 +92,8 @@
       "updateButton": "更新收入来源",
       "nameRequired": "请输入名称。",
       "invalidAmount": "请输入有效的发薪金额。",
-      "payDaysRange": "发薪日必须在 1 到 31 之间。"
+      "payDaysRange": "发薪日必须在 1 到 31 之间。",
+      "payDaysDistinct": "发薪日必须是两个不同的日期。"
     }
   },
   "expenses": {
@@ -375,7 +376,8 @@
     "toPaycheck": "移至工资",
     "noBills": "没有可移动的未付账单。",
     "noPaychecks": "没有其他即将到来的工资。",
-    "fromPaycheck": "来自%{date} · %{source}"
+    "fromPaycheck": "来自%{date} · %{source}",
+    "alreadyHasBill": "已包含“%{payee}”的工资不会列出。"
   },
   "toasts": {
     "expenseDeleted": "已删除“%{payee}”",

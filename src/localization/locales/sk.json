@@ -92,7 +92,8 @@
       "updateButton": "Aktualizovať zdroj príjmu",
       "nameRequired": "Názov je povinný.",
       "invalidAmount": "Zadajte platnú sumu výplaty.",
-      "payDaysRange": "Dni výplaty musia byť v rozsahu 1 až 31."
+      "payDaysRange": "Dni výplaty musia byť v rozsahu 1 až 31.",
+      "payDaysDistinct": "Dni výplaty musia byť dva rôzne dni."
     }
   },
   "expenses": {
@@ -381,7 +382,8 @@
     "toPaycheck": "K výplate",
     "noBills": "Žiadne nezaplatené účty na presunutie.",
     "noPaychecks": "Žiadne ďalšie nadchádzajúce výplaty.",
-    "fromPaycheck": "Z %{date} · %{source}"
+    "fromPaycheck": "Z %{date} · %{source}",
+    "alreadyHasBill": "Výplaty, ktoré už obsahujú „%{payee}“, nie sú uvedené."
   },
   "toasts": {
     "expenseDeleted": "Odstránené „%{payee}“",

@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { randomUUID } from "expo-crypto";
 import { getPaycheck, isExpenseLinkedToPaycheck } from "@/utils/payDates";
 import { isSavedMark, moveToNewSchedule } from "@/utils/payScheduleChange";
+import { paycheckHasBill } from "@/utils/paycheckBills";
 import type {
   IncomeSource,
   Expense,
@@ -184,6 +185,8 @@ export const useStore = create<AppState>()(
 
     moveExpense: (expenseId, from, to) =>
       set((s) => {
+        // A paycheck holds one occurrence of a bill: moving onto one that has it would drop an amount from the plan
+        if (paycheckHasBill(s, expenseId, to)) return s;
         const expense = s.expenses.find((e) => e.id === expenseId);
         const source = s.incomeSources.find((src) => src.id === from.sourceId);
         const isAt = (a: ExpenseAssignment, ref: PaycheckRef) =>

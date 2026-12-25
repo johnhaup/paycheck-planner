@@ -14,7 +14,7 @@ function leaves(value: unknown, prefix = ""): Record<string, string> {
 }
 
 // Only the keys checked so far: older ones are missing in some locales and fall back to English
-const CHECKED = ["tour.", "settings.showTipsAgain"];
+const CHECKED = ["tour.", "settings.showTipsAgain", "moveBillSheet.alreadyHasBill"];
 const en = Object.fromEntries(
   Object.entries(leaves(JSON.parse(readFileSync(join(DIR, "en.json"), "utf8")))).filter(([key]) =>
     CHECKED.some((prefix) => key.startsWith(prefix))

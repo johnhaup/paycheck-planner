@@ -95,7 +95,8 @@
       "updateButton": "उत्पन्नाचा स्रोत अपडेट करा",
       "nameRequired": "नाव आवश्यक आहे.",
       "invalidAmount": "योग्य पगार रक्कम टाका.",
-      "payDaysRange": "पगाराच्या तारखा 1 ते 31 मध्ये असाव्यात."
+      "payDaysRange": "पगाराच्या तारखा 1 ते 31 मध्ये असाव्यात.",
+      "payDaysDistinct": "पगाराच्या तारखा दोन वेगवेगळ्या असाव्यात."
     }
   },
   "expenses": {
@@ -380,7 +381,8 @@
     "toPaycheck": "या पगारावर",
     "noBills": "हलवण्यासाठी न भरलेली बिले नाहीत.",
     "noPaychecks": "पुढे इतर पगार नाहीत.",
-    "fromPaycheck": "%{date} · %{source} पासून"
+    "fromPaycheck": "%{date} · %{source} पासून",
+    "alreadyHasBill": "ज्या पगारांमध्ये आधीच \"%{payee}\" आहे ते सूचीत नाहीत."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" हटवले",

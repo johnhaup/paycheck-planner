@@ -92,7 +92,8 @@
       "updateButton": "수입원 업데이트",
       "nameRequired": "이름을 입력하세요.",
       "invalidAmount": "올바른 급여액을 입력하세요.",
-      "payDaysRange": "급여일은 1에서 31 사이여야 합니다."
+      "payDaysRange": "급여일은 1에서 31 사이여야 합니다.",
+      "payDaysDistinct": "급여일은 서로 다른 두 날이어야 합니다."
     }
   },
   "expenses": {
@@ -375,7 +376,8 @@
     "toPaycheck": "이동할 급여",
     "noBills": "이동할 미납 청구서가 없습니다.",
     "noPaychecks": "다른 예정된 급여가 없습니다.",
-    "fromPaycheck": "%{date} · %{source}에서"
+    "fromPaycheck": "%{date} · %{source}에서",
+    "alreadyHasBill": "이미 \"%{payee}\"이(가) 있는 급여는 표시되지 않습니다."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" 삭제됨",

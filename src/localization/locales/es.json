@@ -92,7 +92,8 @@
       "updateButton": "Actualizar fuente de ingresos",
       "nameRequired": "El nombre es obligatorio.",
       "invalidAmount": "Escribe un importe válido.",
-      "payDaysRange": "Los días de cobro deben estar entre 1 y 31."
+      "payDaysRange": "Los días de cobro deben estar entre 1 y 31.",
+      "payDaysDistinct": "Los días de cobro deben ser dos días distintos."
     }
   },
   "expenses": {
@@ -377,7 +378,8 @@
     "toPaycheck": "Al sueldo",
     "noBills": "No hay facturas pendientes que mover.",
     "noPaychecks": "No hay otros sueldos próximos.",
-    "fromPaycheck": "Desde el %{date} · %{source}"
+    "fromPaycheck": "Desde el %{date} · %{source}",
+    "alreadyHasBill": "Los sueldos que ya tienen \"%{payee}\" no aparecen."
   },
   "toasts": {
     "expenseDeleted": "Se eliminó \"%{payee}\"",

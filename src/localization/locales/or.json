@@ -92,7 +92,8 @@
       "updateButton": "ଆୟ ଉତ୍ସ ଅପଡେଟ୍ କରନ୍ତୁ",
       "nameRequired": "ନାମ ଆବଶ୍ୟକ।",
       "invalidAmount": "ସଠିକ୍ ଦରମା ରାଶି ଦିଅନ୍ତୁ।",
-      "payDaysRange": "ଦରମା ତାରିଖ 1 ରୁ 31 ମଧ୍ୟରେ ହେବା ଆବଶ୍ୟକ।"
+      "payDaysRange": "ଦରମା ତାରିଖ 1 ରୁ 31 ମଧ୍ୟରେ ହେବା ଆବଶ୍ୟକ।",
+      "payDaysDistinct": "ଦରମା ତାରିଖ ଦୁଇଟି ଅଲଗା ଦିନ ହେବା ଆବଶ୍ୟକ।"
     }
   },
   "expenses": {
@@ -377,7 +378,8 @@
     "toPaycheck": "ଏହି ଦରମାକୁ",
     "noBills": "ଘୁଞ୍ଚାଇବାକୁ କୌଣସି ବାକି ବିଲ୍ ନାହିଁ।",
     "noPaychecks": "ଆଗକୁ ଅନ୍ୟ କୌଣସି ଦରମା ନାହିଁ।",
-    "fromPaycheck": "%{date} · %{source} ରୁ"
+    "fromPaycheck": "%{date} · %{source} ରୁ",
+    "alreadyHasBill": "ଯେଉଁ ଦରମାରେ ଆଗରୁ \"%{payee}\" ଅଛି ସେଗୁଡ଼ିକ ତାଲିକାରେ ନାହିଁ।"
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" ଡିଲିଟ୍ ହେଲା",

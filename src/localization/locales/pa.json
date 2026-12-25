@@ -92,7 +92,8 @@
       "updateButton": "ਆਮਦਨ ਸਰੋਤ ਅੱਪਡੇਟ ਕਰੋ",
       "nameRequired": "ਨਾਮ ਜ਼ਰੂਰੀ ਹੈ।",
       "invalidAmount": "ਸਹੀ ਤਨਖ਼ਾਹ ਰਕਮ ਭਰੋ।",
-      "payDaysRange": "ਤਨਖ਼ਾਹ ਤਾਰੀਖ਼ਾਂ 1 ਤੋਂ 31 ਵਿਚਕਾਰ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ।"
+      "payDaysRange": "ਤਨਖ਼ਾਹ ਤਾਰੀਖ਼ਾਂ 1 ਤੋਂ 31 ਵਿਚਕਾਰ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ।",
+      "payDaysDistinct": "ਤਨਖ਼ਾਹ ਤਾਰੀਖ਼ਾਂ ਦੋ ਵੱਖ-ਵੱਖ ਦਿਨ ਹੋਣੀਆਂ ਚਾਹੀਦੀਆਂ ਹਨ।"
     }
   },
   "expenses": {
@@ -377,7 +378,8 @@
     "toPaycheck": "ਇਸ ਤਨਖ਼ਾਹ 'ਤੇ",
     "noBills": "ਮੂਵ ਕਰਨ ਲਈ ਕੋਈ ਬਕਾਇਆ ਬਿੱਲ ਨਹੀਂ।",
     "noPaychecks": "ਅੱਗੇ ਕੋਈ ਹੋਰ ਤਨਖ਼ਾਹ ਨਹੀਂ।",
-    "fromPaycheck": "%{date} · %{source} ਤੋਂ"
+    "fromPaycheck": "%{date} · %{source} ਤੋਂ",
+    "alreadyHasBill": "ਜਿਨ੍ਹਾਂ ਤਨਖ਼ਾਹਾਂ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ \"%{payee}\" ਹੈ, ਉਹ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹਨ।"
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" ਮਿਟਾਇਆ ਗਿਆ",

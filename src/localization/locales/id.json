@@ -92,7 +92,8 @@
       "updateButton": "Perbarui sumber pemasukan",
       "nameRequired": "Nama wajib diisi.",
       "invalidAmount": "Masukkan jumlah gaji yang valid.",
-      "payDaysRange": "Tanggal gajian harus antara 1 dan 31."
+      "payDaysRange": "Tanggal gajian harus antara 1 dan 31.",
+      "payDaysDistinct": "Tanggal gajian harus dua tanggal yang berbeda."
     }
   },
   "expenses": {
@@ -375,7 +376,8 @@
     "toPaycheck": "Ke gaji",
     "noBills": "Tidak ada tagihan belum dibayar untuk dipindahkan.",
     "noPaychecks": "Tidak ada gaji mendatang lainnya.",
-    "fromPaycheck": "Dari %{date} · %{source}"
+    "fromPaycheck": "Dari %{date} · %{source}",
+    "alreadyHasBill": "Gaji yang sudah memiliki \"%{payee}\" tidak ditampilkan."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" dihapus",

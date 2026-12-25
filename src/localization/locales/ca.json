@@ -95,7 +95,8 @@
       "updateButton": "Actualitza la font d'ingressos",
       "nameRequired": "El nom és obligatori.",
       "invalidAmount": "Introdueix un import vàlid.",
-      "payDaysRange": "Els dies de cobrament han d'estar entre 1 i 31."
+      "payDaysRange": "Els dies de cobrament han d'estar entre 1 i 31.",
+      "payDaysDistinct": "Els dies de cobrament han de ser dos dies diferents."
     }
   },
   "expenses": {
@@ -380,7 +381,8 @@
     "toPaycheck": "Al sou",
     "noBills": "No hi ha factures pendents per moure.",
     "noPaychecks": "No hi ha altres sous pròxims.",
-    "fromPaycheck": "Des del %{date} · %{source}"
+    "fromPaycheck": "Des del %{date} · %{source}",
+    "alreadyHasBill": "Els sous que ja tenen \"%{payee}\" no es mostren."
   },
   "toasts": {
     "expenseDeleted": "S'ha suprimit \"%{payee}\"",

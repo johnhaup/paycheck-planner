@@ -93,7 +93,8 @@
       "updateButton": "Aggiorna fonte di reddito",
       "nameRequired": "Il nome è obbligatorio.",
       "invalidAmount": "Inserisci un importo valido.",
-      "payDaysRange": "I giorni di paga devono essere compresi tra 1 e 31."
+      "payDaysRange": "I giorni di paga devono essere compresi tra 1 e 31.",
+      "payDaysDistinct": "I giorni di paga devono essere due giorni diversi."
     }
   },
   "expenses": {
@@ -378,7 +379,8 @@
     "toPaycheck": "Allo stipendio",
     "noBills": "Nessuna bolletta da pagare da spostare.",
     "noPaychecks": "Nessun altro stipendio in arrivo.",
-    "fromPaycheck": "Dal %{date} · %{source}"
+    "fromPaycheck": "Dal %{date} · %{source}",
+    "alreadyHasBill": "Gli stipendi che hanno già \"%{payee}\" non sono elencati."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" eliminato",

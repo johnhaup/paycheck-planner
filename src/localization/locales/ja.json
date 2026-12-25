@@ -92,7 +92,8 @@
       "updateButton": "収入源を更新",
       "nameRequired": "名前を入力してください。",
       "invalidAmount": "有効な支給額を入力してください。",
-      "payDaysRange": "支給日は1〜31の範囲で指定してください。"
+      "payDaysRange": "支給日は1〜31の範囲で指定してください。",
+      "payDaysDistinct": "支給日は異なる2つの日を指定してください。"
     }
   },
   "expenses": {
@@ -375,7 +376,8 @@
     "toPaycheck": "移動先の給料",
     "noBills": "移動できる未払いの支払いはありません。",
     "noPaychecks": "他に今後の給料はありません。",
-    "fromPaycheck": "%{date} · %{source}から"
+    "fromPaycheck": "%{date} · %{source}から",
+    "alreadyHasBill": "すでに「%{payee}」がある給料は表示されません。"
   },
   "toasts": {
     "expenseDeleted": "「%{payee}」を削除しました",

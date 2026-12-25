@@ -96,7 +96,8 @@
       "updateButton": "Update income source",
       "nameRequired": "Name is required.",
       "invalidAmount": "Enter a valid pay amount.",
-      "payDaysRange": "Pay days must be between 1 and 31."
+      "payDaysRange": "Pay days must be between 1 and 31.",
+      "payDaysDistinct": "Pay days must be two different days."
     }
   },
   "expenses": {
@@ -381,7 +382,8 @@
     "toPaycheck": "To paycheck",
     "noBills": "No unpaid bills to move.",
     "noPaychecks": "No other upcoming paychecks.",
-    "fromPaycheck": "From %{date} · %{source}"
+    "fromPaycheck": "From %{date} · %{source}",
+    "alreadyHasBill": "Paychecks that already have \"%{payee}\" are not listed."
   },
   "toasts": {
     "expenseDeleted": "Deleted \"%{payee}\"",

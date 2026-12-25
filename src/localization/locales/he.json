@@ -92,7 +92,8 @@
       "updateButton": "עדכון מקור הכנסה",
       "nameRequired": "יש להזין שם.",
       "invalidAmount": "הזינו סכום משכורת תקין.",
-      "payDaysRange": "ימי התשלום חייבים להיות בין 1 ל-31."
+      "payDaysRange": "ימי התשלום חייבים להיות בין 1 ל-31.",
+      "payDaysDistinct": "ימי התשלום חייבים להיות שני ימים שונים."
     }
   },
   "expenses": {
@@ -381,7 +382,8 @@
     "toPaycheck": "למשכורת",
     "noBills": "אין חשבונות שלא שולמו להעברה.",
     "noPaychecks": "אין משכורות קרובות אחרות.",
-    "fromPaycheck": "מ-%{date} · %{source}"
+    "fromPaycheck": "מ-%{date} · %{source}",
+    "alreadyHasBill": "משכורות שכבר כוללות את \"%{payee}\" אינן מוצגות."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" נמחק",

@@ -31,3 +31,4 @@ paycheck already held one, and `deleteIncomeSource` removed every row of the sou
 - `app/expense-form.tsx` preselects an expense's first assignment for the one-time paycheck picker; a
   set-aside switched to one-time could preselect a kept row with no paycheck. Left alone here.
 - Scratch flows: iOS's rating prompt comes up after the first and third mark; tap "Not Now" (optional).
+- 2026-12-24: merged `main` in (512, 514). Conflicts in `src/store.ts` and `src/store.test.ts` were imports and adjacent new tests only; both sides kept.

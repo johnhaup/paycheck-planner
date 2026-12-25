@@ -92,7 +92,8 @@
       "updateButton": "Atualizar fonte de rendimento",
       "nameRequired": "O nome é obrigatório.",
       "invalidAmount": "Introduza um valor válido.",
-      "payDaysRange": "Os dias de pagamento têm de estar entre 1 e 31."
+      "payDaysRange": "Os dias de pagamento têm de estar entre 1 e 31.",
+      "payDaysDistinct": "Os dias de pagamento têm de ser dois dias diferentes."
     }
   },
   "expenses": {
@@ -377,7 +378,8 @@
     "toPaycheck": "Para o ordenado",
     "noBills": "Não há faturas por pagar para mover.",
     "noPaychecks": "Não há outros ordenados próximos.",
-    "fromPaycheck": "De %{date} · %{source}"
+    "fromPaycheck": "De %{date} · %{source}",
+    "alreadyHasBill": "Os ordenados que já têm \"%{payee}\" não são apresentados."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" eliminado",

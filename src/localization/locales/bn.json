@@ -96,7 +96,8 @@
       "updateButton": "আয়ের উৎস আপডেট করুন",
       "nameRequired": "নাম দেওয়া আবশ্যক।",
       "invalidAmount": "সঠিক বেতনের পরিমাণ দিন।",
-      "payDaysRange": "বেতনের দিন 1 থেকে 31-এর মধ্যে হতে হবে।"
+      "payDaysRange": "বেতনের দিন 1 থেকে 31-এর মধ্যে হতে হবে।",
+      "payDaysDistinct": "বেতনের দিন দুটি আলাদা হতে হবে।"
     }
   },
   "expenses": {
@@ -381,7 +382,8 @@
     "toPaycheck": "যে বেতনে",
     "noBills": "সরানোর মতো কোনো অপরিশোধিত বিল নেই।",
     "noPaychecks": "সামনে অন্য কোনো বেতন নেই।",
-    "fromPaycheck": "%{date} · %{source} থেকে"
+    "fromPaycheck": "%{date} · %{source} থেকে",
+    "alreadyHasBill": "যে বেতনগুলোতে আগে থেকেই \"%{payee}\" আছে সেগুলো তালিকায় নেই।"
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" মুছে ফেলা হয়েছে",

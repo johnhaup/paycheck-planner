@@ -93,7 +93,8 @@
       "updateButton": "Actualizează sursa de venit",
       "nameRequired": "Numele este obligatoriu.",
       "invalidAmount": "Introdu o sumă validă pentru salariu.",
-      "payDaysRange": "Zilele de plată trebuie să fie între 1 și 31."
+      "payDaysRange": "Zilele de plată trebuie să fie între 1 și 31.",
+      "payDaysDistinct": "Zilele de plată trebuie să fie două zile diferite."
     }
   },
   "expenses": {
@@ -380,7 +381,8 @@
     "toPaycheck": "La salariul",
     "noBills": "Nicio factură neplătită de mutat.",
     "noPaychecks": "Niciun alt salariu viitor.",
-    "fromPaycheck": "Din %{date} · %{source}"
+    "fromPaycheck": "Din %{date} · %{source}",
+    "alreadyHasBill": "Salariile care au deja „%{payee}” nu sunt afișate."
   },
   "toasts": {
     "expenseDeleted": "„%{payee}” a fost șters",

@@ -6,7 +6,8 @@ mock.module("@/localization/i18n", () => ({ t: (key: string) => key, formatOrdin
 mock.module("@/stores/localeStore", () => ({ getLocaleTag: () => "en-US" }));
 mock.module("expo-crypto", () => ({ randomUUID: () => crypto.randomUUID() }));
 const { useStore } = await import("@/store");
-const { buildMonthGroups } = await import("@/utils/paycheckMonths");
+const { buildMonthGroups, buildPaycheckItem } = await import("@/utils/paycheckMonths");
+const { getPaycheck } = await import("@/utils/payDates");
 const { savedSoFar } = await import("@/utils/expenseSections");
 
 // Weekly from Fri 2026-12-18: Dec 18, 25, Jan 1, ...
@@ -149,4 +150,40 @@ test("deleting a source still removes a bill's rows and a set-aside's unpaid and
   });
   useStore.getState().deleteIncomeSource("gig");
   expect(useStore.getState().assignments).toEqual(taxRows);
+});
+
+const dinerRef = (payDate: string) => ({ payDate, sourceId: "diner" });
+function assignedOn(payDate: string) {
+  const s = useStore.getState();
+  const paycheck = getPaycheck(diner, payDate);
+  return paycheck ? buildPaycheckItem(diner, paycheck, s.expenses, s.assignments, s.paycheckOverrides).totalExpenses : 0;
+}
+
+test("moving an every-paycheck bill to another paycheck of its source is refused: the total assigned stays", () => {
+  const before = useStore.getState().assignments;
+  const total = assignedOn("2026-12-18") + assignedOn("2027-01-01");
+  expect(total).toBe(200);
+  useStore.getState().moveExpense("rent", dinerRef("2026-12-18"), dinerRef("2027-01-01"));
+  expect(useStore.getState().assignments).toEqual(before);
+  expect(assignedOn("2026-12-18") + assignedOn("2027-01-01")).toBe(total);
+});
+
+test("a paid mark and custom amount on the target's occurrence survive a move onto it", () => {
+  useStore.getState().moveExpense("rent", dinerRef("2026-12-18"), dinerRef("2026-12-25"));
+  expect(row("a-rent")).toEqual(rentRow);
+  expect(useStore.getState().assignments.filter((a) => a.skipped)).toEqual([]);
+});
+
+test("a linked bill still moves to a paycheck without it, and back onto the one it left", () => {
+  const otherRef = { payDate: "2026-12-18", sourceId: "other" };
+  const rentRows = () => useStore.getState().assignments.filter((a) => a.expenseId === "rent" && a.payDate === "2026-12-18");
+  useStore.getState().moveExpense("rent", dinerRef("2026-12-18"), otherRef);
+  expect(rentRows().map(({ employerId, skipped }) => ({ employerId, skipped }))).toEqual([
+    { employerId: "diner", skipped: true },
+    { employerId: "other", skipped: undefined },
+  ]);
+  useStore.getState().moveExpense("rent", otherRef, dinerRef("2026-12-18"));
+  expect(rentRows().map(({ employerId, skipped }) => ({ employerId, skipped }))).toEqual([
+    { employerId: "diner", skipped: undefined },
+  ]);
 });

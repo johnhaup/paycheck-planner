@@ -92,7 +92,8 @@
       "updateButton": "Opdater indkomstkilde",
       "nameRequired": "Navn er påkrævet.",
       "invalidAmount": "Indtast et gyldigt lønbeløb.",
-      "payDaysRange": "Lønningsdage skal være mellem 1 og 31."
+      "payDaysRange": "Lønningsdage skal være mellem 1 og 31.",
+      "payDaysDistinct": "Lønningsdage skal være to forskellige dage."
     }
   },
   "expenses": {
@@ -377,7 +378,8 @@
     "toPaycheck": "Til lønudbetaling",
     "noBills": "Ingen ubetalte regninger at flytte.",
     "noPaychecks": "Ingen andre kommende lønudbetalinger.",
-    "fromPaycheck": "Fra %{date} · %{source}"
+    "fromPaycheck": "Fra %{date} · %{source}",
+    "alreadyHasBill": "Lønudbetalinger, der allerede har \"%{payee}\", vises ikke."
   },
   "toasts": {
     "expenseDeleted": "Slettede \"%{payee}\"",

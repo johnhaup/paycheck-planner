@@ -96,7 +96,8 @@
       "updateButton": "આવકનો સ્રોત અપડેટ કરો",
       "nameRequired": "નામ જરૂરી છે.",
       "invalidAmount": "માન્ય પગાર રકમ દાખલ કરો.",
-      "payDaysRange": "પગાર તારીખો 1 થી 31 વચ્ચે હોવી જોઈએ."
+      "payDaysRange": "પગાર તારીખો 1 થી 31 વચ્ચે હોવી જોઈએ.",
+      "payDaysDistinct": "પગાર તારીખો બે અલગ દિવસ હોવી જોઈએ."
     }
   },
   "expenses": {
@@ -381,7 +382,8 @@
     "toPaycheck": "આ પગાર પર",
     "noBills": "ખસેડવા માટે કોઈ બાકી બિલ નથી.",
     "noPaychecks": "આગળ બીજો કોઈ પગાર નથી.",
-    "fromPaycheck": "%{date} · %{source} માંથી"
+    "fromPaycheck": "%{date} · %{source} માંથી",
+    "alreadyHasBill": "જે પગારમાં પહેલેથી \"%{payee}\" છે તે સૂચિમાં નથી."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" ડિલીટ કર્યું",
