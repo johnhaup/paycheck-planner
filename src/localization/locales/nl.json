@@ -377,7 +377,8 @@
     "toPaycheck": "Naar salaris",
     "noBills": "Geen onbetaalde rekeningen om te verplaatsen.",
     "noPaychecks": "Geen andere komende salarissen.",
-    "fromPaycheck": "Van %{date} · %{source}"
+    "fromPaycheck": "Van %{date} · %{source}",
+    "alreadyHasBill": "Salarissen die '%{payee}' al hebben, staan er niet bij."
   },
   "toasts": {
     "expenseDeleted": "'%{payee}' verwijderd",

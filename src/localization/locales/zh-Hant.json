@@ -375,7 +375,8 @@
     "toPaycheck": "移至薪水",
     "noBills": "沒有可移動的未付帳單。",
     "noPaychecks": "沒有其他即將到來的薪水。",
-    "fromPaycheck": "來自%{date} · %{source}"
+    "fromPaycheck": "來自%{date} · %{source}",
+    "alreadyHasBill": "已包含「%{payee}」的薪水不會列出。"
   },
   "toasts": {
     "expenseDeleted": "已刪除「%{payee}」",

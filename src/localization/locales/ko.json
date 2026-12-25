@@ -375,7 +375,8 @@
     "toPaycheck": "이동할 급여",
     "noBills": "이동할 미납 청구서가 없습니다.",
     "noPaychecks": "다른 예정된 급여가 없습니다.",
-    "fromPaycheck": "%{date} · %{source}에서"
+    "fromPaycheck": "%{date} · %{source}에서",
+    "alreadyHasBill": "이미 \"%{payee}\"이(가) 있는 급여는 표시되지 않습니다."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" 삭제됨",

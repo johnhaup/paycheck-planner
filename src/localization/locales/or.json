@@ -377,7 +377,8 @@
     "toPaycheck": "ଏହି ଦରମାକୁ",
     "noBills": "ଘୁଞ୍ଚାଇବାକୁ କୌଣସି ବାକି ବିଲ୍ ନାହିଁ।",
     "noPaychecks": "ଆଗକୁ ଅନ୍ୟ କୌଣସି ଦରମା ନାହିଁ।",
-    "fromPaycheck": "%{date} · %{source} ରୁ"
+    "fromPaycheck": "%{date} · %{source} ରୁ",
+    "alreadyHasBill": "ଯେଉଁ ଦରମାରେ ଆଗରୁ \"%{payee}\" ଅଛି ସେଗୁଡ଼ିକ ତାଲିକାରେ ନାହିଁ।"
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" ଡିଲିଟ୍ ହେଲା",

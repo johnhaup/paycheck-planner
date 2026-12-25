@@ -381,7 +381,8 @@
     "toPaycheck": "K výplatě",
     "noBills": "Žádné nezaplacené účty k přesunutí.",
     "noPaychecks": "Žádné další nadcházející výplaty.",
-    "fromPaycheck": "Z %{date} · %{source}"
+    "fromPaycheck": "Z %{date} · %{source}",
+    "alreadyHasBill": "Výplaty, které už obsahují „%{payee}“, nejsou uvedeny."
   },
   "toasts": {
     "expenseDeleted": "Smazáno „%{payee}“",

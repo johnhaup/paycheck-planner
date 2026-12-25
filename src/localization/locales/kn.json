@@ -377,7 +377,8 @@
     "toPaycheck": "ಈ ಸಂಬಳಕ್ಕೆ",
     "noBills": "ಸರಿಸಲು ಪಾವತಿಸದ ಬಿಲ್‌ಗಳಿಲ್ಲ.",
     "noPaychecks": "ಮುಂಬರುವ ಬೇರೆ ಸಂಬಳಗಳಿಲ್ಲ.",
-    "fromPaycheck": "%{date} · %{source} ನಿಂದ"
+    "fromPaycheck": "%{date} · %{source} ನಿಂದ",
+    "alreadyHasBill": "ಈಗಾಗಲೇ \"%{payee}\" ಇರುವ ಸಂಬಳಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡಿಲ್ಲ."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" ಅಳಿಸಲಾಗಿದೆ",

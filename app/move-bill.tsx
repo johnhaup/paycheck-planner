@@ -21,6 +21,7 @@ import {
 } from "@/components/expenseForm/PaycheckPicker";
 import { getPaycheck, parseLocalDate } from "@/utils/payDates";
 import { buildPaycheckItem } from "@/utils/paycheckMonths";
+import { paycheckHasBill } from "@/utils/paycheckBills";
 import { formatShortDate } from "@/utils/dates";
 import { withUndo } from "@/utils/undo";
 
@@ -59,19 +60,48 @@ export default function MoveBillScreen() {
   const [expenseId, setExpenseId] = useState<string | undefined>(
     () => bills.find((b) => b.expenseId === initialExpenseId)?.expenseId ?? bills[0]?.expenseId
   );
-  const [target, setTarget] = useState<PaycheckChoice | undefined>(
-    () => getUpcomingPaycheckChoices(incomeSources, new Date(), from)[0]
+  const [target, setTarget] = useState<PaycheckChoice | undefined>();
+
+  const isFrom = useCallback(
+    (choice: PaycheckChoice) => choice.payDate === payDate && choice.sourceId === sourceId,
+    [payDate, sourceId]
+  );
+  const hasBill = useCallback(
+    (choice: PaycheckChoice) =>
+      !!expenseId && paycheckHasBill({ incomeSources, expenses, assignments }, expenseId, choice),
+    [expenseId, incomeSources, expenses, assignments]
+  );
+  // A paycheck holds one occurrence of a bill, so one that already has it is no target
+  const excludeTarget = useCallback(
+    (choice: PaycheckChoice) => isFrom(choice) || hasBill(choice),
+    [isFrom, hasBill]
   );
 
+  const choices = useMemo(
+    () => getUpcomingPaycheckChoices(incomeSources, new Date(), excludeTarget),
+    [incomeSources, excludeTarget]
+  );
+  const someHidden = useMemo(
+    () => getUpcomingPaycheckChoices(incomeSources, new Date(), isFrom).some(hasBill),
+    [incomeSources, isFrom, hasBill]
+  );
+  const selectedTarget = useMemo(
+    () =>
+      choices.find((c) => c.payDate === target?.payDate && c.sourceId === target?.sourceId) ?? choices[0],
+    [choices, target]
+  );
+  const payee = bills.find((b) => b.expenseId === expenseId)?.payee ?? "";
+
   const handleMove = useCallback(() => {
-    if (!expenseId || !target) {
+    if (!expenseId || !selectedTarget) {
       return;
     }
-    const payee = bills.find((b) => b.expenseId === expenseId)?.payee ?? "";
-    const targetDate = formatShortDate(parseLocalDate(target.payDate));
-    withUndo(t("toasts.billMoved", { payee, date: targetDate }), () => moveExpense(expenseId, from, target));
+    const targetDate = formatShortDate(parseLocalDate(selectedTarget.payDate));
+    withUndo(t("toasts.billMoved", { payee, date: targetDate }), () =>
+      moveExpense(expenseId, from, selectedTarget)
+    );
     router.back();
-  }, [expenseId, target, bills, moveExpense, from, router, t]);
+  }, [expenseId, selectedTarget, payee, moveExpense, from, router, t]);
 
   const bottomPadding = useBottomPadding();
   const gutters = useGutters();
@@ -99,7 +129,7 @@ export default function MoveBillScreen() {
     : item.remaining < 0
       ? t("moveBillSheet.subtitle", { amount: formatMoney(-item.remaining), date })
       : t("moveBillSheet.fromPaycheck", { date, source: item.sourceName });
-  const canMove = !!expenseId && !!target;
+  const canMove = !!expenseId && !!selectedTarget;
 
   return (
     // Never flattened, and an empty view ahead of the ScrollView: see AmountSheet
@@ -136,11 +166,16 @@ export default function MoveBillScreen() {
         )}
 
         <AppText variant="section" style={styles.label}>{t("moveBillSheet.toPaycheck")}</AppText>
-        {target ? (
-          <PaycheckPicker value={target} exclude={from} onChange={setTarget} />
+        {selectedTarget ? (
+          <PaycheckPicker value={selectedTarget} exclude={excludeTarget} onChange={setTarget} />
         ) : (
           <AppText variant="meta">{t("moveBillSheet.noPaychecks")}</AppText>
         )}
+        {someHidden ? (
+          <AppText variant="meta" style={styles.reason} testID="moveBill-alreadyHasBill">
+            {t("moveBillSheet.alreadyHasBill", { payee })}
+          </AppText>
+        ) : null}
       </ScrollView>
 
       <AppFloatingBar onLayout={bar.onLayout} contentStyle={barStyle}>
@@ -165,6 +200,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     flexWrap: "wrap",
     gap: MEASUREMENTS.spacing.md,
+  },
+  reason: {
+    marginTop: MEASUREMENTS.spacing.md,
   },
   bar: {
     paddingBottom: MEASUREMENTS.spacing.bottom,

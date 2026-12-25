@@ -381,7 +381,8 @@
     "toPaycheck": "આ પગાર પર",
     "noBills": "ખસેડવા માટે કોઈ બાકી બિલ નથી.",
     "noPaychecks": "આગળ બીજો કોઈ પગાર નથી.",
-    "fromPaycheck": "%{date} · %{source} માંથી"
+    "fromPaycheck": "%{date} · %{source} માંથી",
+    "alreadyHasBill": "જે પગારમાં પહેલેથી \"%{payee}\" છે તે સૂચિમાં નથી."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" ડિલીટ કર્યું",

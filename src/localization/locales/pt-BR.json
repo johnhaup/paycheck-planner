@@ -377,7 +377,8 @@
     "toPaycheck": "Para o pagamento",
     "noBills": "Nenhuma conta pendente para mover.",
     "noPaychecks": "Nenhum outro pagamento em breve.",
-    "fromPaycheck": "De %{date} · %{source}"
+    "fromPaycheck": "De %{date} · %{source}",
+    "alreadyHasBill": "Os pagamentos que já têm \"%{payee}\" não são listados."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" excluído",

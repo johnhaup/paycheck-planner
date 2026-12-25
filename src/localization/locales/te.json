@@ -377,7 +377,8 @@
     "toPaycheck": "ఈ జీతానికి",
     "noBills": "తరలించడానికి చెల్లించని బిల్లులు లేవు.",
     "noPaychecks": "రాబోయే ఇతర జీతాలు లేవు.",
-    "fromPaycheck": "%{date} · %{source} నుండి"
+    "fromPaycheck": "%{date} · %{source} నుండి",
+    "alreadyHasBill": "ఇప్పటికే \"%{payee}\" ఉన్న జీతాలు జాబితాలో లేవు."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" తొలగించబడింది",

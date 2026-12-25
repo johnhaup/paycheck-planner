@@ -377,7 +377,8 @@
     "toPaycheck": "Al sueldo",
     "noBills": "No hay facturas pendientes que mover.",
     "noPaychecks": "No hay otros sueldos próximos.",
-    "fromPaycheck": "Desde el %{date} · %{source}"
+    "fromPaycheck": "Desde el %{date} · %{source}",
+    "alreadyHasBill": "Los sueldos que ya tienen \"%{payee}\" no aparecen."
   },
   "toasts": {
     "expenseDeleted": "Se eliminó \"%{payee}\"",

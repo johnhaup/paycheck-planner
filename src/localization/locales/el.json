@@ -377,7 +377,8 @@
     "toPaycheck": "Στον μισθό",
     "noBills": "Δεν υπάρχουν απλήρωτοι λογαριασμοί για μετακίνηση.",
     "noPaychecks": "Δεν υπάρχουν άλλοι επερχόμενοι μισθοί.",
-    "fromPaycheck": "Από %{date} · %{source}"
+    "fromPaycheck": "Από %{date} · %{source}",
+    "alreadyHasBill": "Οι μισθοί που έχουν ήδη το \"%{payee}\" δεν εμφανίζονται."
   },
   "toasts": {
     "expenseDeleted": "Το \"%{payee}\" διαγράφηκε",

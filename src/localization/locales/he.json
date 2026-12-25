@@ -381,7 +381,8 @@
     "toPaycheck": "למשכורת",
     "noBills": "אין חשבונות שלא שולמו להעברה.",
     "noPaychecks": "אין משכורות קרובות אחרות.",
-    "fromPaycheck": "מ-%{date} · %{source}"
+    "fromPaycheck": "מ-%{date} · %{source}",
+    "alreadyHasBill": "משכורות שכבר כוללות את \"%{payee}\" אינן מוצגות."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" נמחק",

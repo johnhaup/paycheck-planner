@@ -375,7 +375,8 @@
     "toPaycheck": "Ke gaji",
     "noBills": "Tiada bil belum dibayar untuk dialihkan.",
     "noPaychecks": "Tiada gaji akan datang yang lain.",
-    "fromPaycheck": "Dari %{date} · %{source}"
+    "fromPaycheck": "Dari %{date} · %{source}",
+    "alreadyHasBill": "Gaji yang sudah mempunyai \"%{payee}\" tidak disenaraikan."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" dipadam",

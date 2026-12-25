@@ -380,7 +380,8 @@
     "toPaycheck": "Al sou",
     "noBills": "No hi ha factures pendents per moure.",
     "noPaychecks": "No hi ha altres sous pròxims.",
-    "fromPaycheck": "Des del %{date} · %{source}"
+    "fromPaycheck": "Des del %{date} · %{source}",
+    "alreadyHasBill": "Els sous que ja tenen \"%{payee}\" no es mostren."
   },
   "toasts": {
     "expenseDeleted": "S'ha suprimit \"%{payee}\"",

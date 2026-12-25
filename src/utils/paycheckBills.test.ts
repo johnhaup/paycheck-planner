@@ -4,7 +4,7 @@ import type { Expense, ExpenseAssignment, IncomeSource } from "@/types";
 // The pay date helpers import the app's i18n and locale store, which load React Native; these tests need no strings
 mock.module("@/localization/i18n", () => ({ t: (key: string) => key, formatOrdinal: String }));
 mock.module("@/stores/localeStore", () => ({ getLocaleTag: () => "en-US" }));
-const { getPaycheckBills } = await import("@/utils/paycheckBills");
+const { getPaycheckBills, paycheckHasBill } = await import("@/utils/paycheckBills");
 
 const PAY_DATE = "2026-11-27";
 const source: IncomeSource = {
@@ -75,4 +75,13 @@ test("a due day on or after the first pay date still lands on the first paycheck
 test("after the first month, a due day before every paycheck still falls back to the month's first one", () => {
   // Jan 9 and Jan 23; nothing on or before the 3rd
   expect(dueDayBills(3, "2027-01-09")).toEqual(["rent"]);
+});
+
+test("a paycheck has a bill that is linked or assigned to it, not one moved off it or never on it", () => {
+  const budget = (assignments: ExpenseAssignment[]) => ({ incomeSources: [source], expenses: [linked, loose], assignments });
+  const ref = { payDate: PAY_DATE, sourceId: "job" };
+  expect(paycheckHasBill(budget([]), "rent", ref)).toBe(true);
+  expect(paycheckHasBill(budget([assignment("gym")]), "gym", ref)).toBe(true);
+  expect(paycheckHasBill(budget([assignment("rent", { skipped: true })]), "rent", ref)).toBe(false);
+  expect(paycheckHasBill(budget([]), "gym", ref)).toBe(false);
 });

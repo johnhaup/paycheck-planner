@@ -377,7 +377,8 @@
     "toPaycheck": "Til lønudbetaling",
     "noBills": "Ingen ubetalte regninger at flytte.",
     "noPaychecks": "Ingen andre kommende lønudbetalinger.",
-    "fromPaycheck": "Fra %{date} · %{source}"
+    "fromPaycheck": "Fra %{date} · %{source}",
+    "alreadyHasBill": "Lønudbetalinger, der allerede har \"%{payee}\", vises ikke."
   },
   "toasts": {
     "expenseDeleted": "Slettede \"%{payee}\"",

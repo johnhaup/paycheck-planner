@@ -381,7 +381,8 @@
     "toPaycheck": "Do wypłaty",
     "noBills": "Brak nieopłaconych rachunków do przeniesienia.",
     "noPaychecks": "Brak innych nadchodzących wypłat.",
-    "fromPaycheck": "Z %{date} · %{source}"
+    "fromPaycheck": "Z %{date} · %{source}",
+    "alreadyHasBill": "Wypłaty, które mają już „%{payee}”, nie są wyświetlane."
   },
   "toasts": {
     "expenseDeleted": "Usunięto „%{payee}”",

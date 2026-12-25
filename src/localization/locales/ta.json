@@ -377,7 +377,8 @@
     "toPaycheck": "இந்தச் சம்பளத்திற்கு",
     "noBills": "நகர்த்த செலுத்தப்படாத பில்கள் இல்லை.",
     "noPaychecks": "வரவிருக்கும் வேறு சம்பளங்கள் இல்லை.",
-    "fromPaycheck": "%{date} · %{source} இலிருந்து"
+    "fromPaycheck": "%{date} · %{source} இலிருந்து",
+    "alreadyHasBill": "ஏற்கனவே \"%{payee}\" உள்ள சம்பளங்கள் பட்டியலில் இல்லை."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" நீக்கப்பட்டது",

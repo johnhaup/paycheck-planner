@@ -377,7 +377,8 @@
     "toPaycheck": "Para o ordenado",
     "noBills": "Não há faturas por pagar para mover.",
     "noPaychecks": "Não há outros ordenados próximos.",
-    "fromPaycheck": "De %{date} · %{source}"
+    "fromPaycheck": "De %{date} · %{source}",
+    "alreadyHasBill": "Os ordenados que já têm \"%{payee}\" não são apresentados."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" eliminado",
