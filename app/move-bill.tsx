@@ -11,6 +11,7 @@ import { useGutters } from "@/hooks/useGutters";
 import { useSheetColumn } from "@/hooks/useSheetColumn";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
+import { InvalidLink } from "@/components/InvalidLink";
 import { AppChip } from "@/components/AppChip";
 import { AppButton } from "@/components/AppButton";
 import { AppFloatingBar, useFloatingBar } from "@/components/AppFloatingBar";
@@ -19,7 +20,7 @@ import {
   getUpcomingPaycheckChoices,
   type PaycheckChoice,
 } from "@/components/expenseForm/components/PaycheckPicker";
-import { getPaycheck, parseLocalDate } from "@/utils/payDates";
+import { getPaycheck, isLocalDate, parseLocalDate } from "@/utils/payDates";
 import { buildPaycheckItem } from "@/utils/paycheckMonths";
 import { billKey, paycheckHasBill } from "@/utils/paycheckBills";
 import { formatMonthDay, formatShortDate } from "@/utils/dates";
@@ -47,7 +48,7 @@ export default function MoveBillScreen() {
 
   const item = useMemo(() => {
     const source = incomeSources.find((s) => s.id === sourceId);
-    const paycheck = source ? getPaycheck(source, payDate) : undefined;
+    const paycheck = source && isLocalDate(payDate) ? getPaycheck(source, payDate) : undefined;
     return source && paycheck
       ? buildPaycheckItem(source, paycheck, expenses, assignments, paycheckOverrides)
       : undefined;
@@ -134,10 +135,14 @@ export default function MoveBillScreen() {
   );
   const barStyle = useMemo(() => [styles.bar, gutters, bottomPadding], [gutters, bottomPadding]);
 
+  // Nothing in the app opens this sheet without a paycheck: a link from outside is ignored (#523)
+  if (!item) {
+    return <InvalidLink />;
+  }
+
   const date = formatShortDate(parseLocalDate(payDate));
-  const subtitle = !item
-    ? ""
-    : item.remaining < 0
+  const subtitle =
+    item.remaining < 0
       ? t("moveBillSheet.subtitle", { amount: formatMoney(-item.remaining), date })
       : t("moveBillSheet.fromPaycheck", { date, source: item.sourceName });
   const canMove = !!expenseId && !!selectedTarget;

@@ -4,7 +4,8 @@ import { useStore } from "@/store";
 import { useMoneyFormat } from "@/hooks/useMoneyFormat";
 import { useT } from "@/hooks/useLocale";
 import { AmountSheet } from "@/components/AmountSheet";
-import { parseLocalDate } from "@/utils/payDates";
+import { InvalidLink } from "@/components/InvalidLink";
+import { isLocalDate, parseLocalDate } from "@/utils/payDates";
 import { formatShortDate } from "@/utils/dates";
 import { toastError } from "@/utils/toastError";
 import { hapticSuccess } from "@/utils/haptics";
@@ -24,6 +25,7 @@ export default function ExpenseAmountScreen() {
     dueDate?: string;
   }>();
   const expense = useStore((s) => s.expenses.find((e) => e.id === expenseId));
+  const hasSource = useStore((s) => s.incomeSources.some((e) => e.id === sourceId));
   const assignment = useStore((s) =>
     s.assignments.find((a) =>
       dueDate
@@ -61,16 +63,18 @@ export default function ExpenseAmountScreen() {
     router.back();
   }, [writeOnClose, assignment, setAssignmentAmount, router]);
 
-  const subtitle = payDate
-    ? t("amountSheet.subtitle", { date: formatShortDate(parseLocalDate(payDate)) })
-    : "";
   const isCustom = assignment?.amount !== undefined;
+
+  // Nothing in the app opens this sheet without a bill on a paycheck: a link from outside is ignored (#523)
+  if (!expense || !hasSource || !isLocalDate(payDate) || (dueDate !== undefined && !isLocalDate(dueDate))) {
+    return <InvalidLink />;
+  }
 
   return (
     <AmountSheet
-      title={expense?.payee ?? t("screens.expense")}
-      subtitle={subtitle}
-      hint={t("amountSheet.hint", { amount: formatMoney(expense?.amount ?? 0) })}
+      title={expense.payee}
+      subtitle={t("amountSheet.subtitle", { date: formatShortDate(parseLocalDate(payDate)) })}
+      hint={t("amountSheet.hint", { amount: formatMoney(expense.amount) })}
       amount={amount}
       onChangeAmount={setAmount}
       onSave={handleSave}
