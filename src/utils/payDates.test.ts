@@ -9,6 +9,7 @@ const {
   getPaychecksThrough,
   formatPayDate,
   getPaycheck,
+  isLocalDate,
   getTwoWeekDueDates,
   getTwoWeekPaycheckDate,
   getNextTwoWeekDue,
@@ -189,4 +190,13 @@ test("every 2 weeks: with a due day the bill goes by month, and set-asides and o
   expect(dueOn(loanJob, "2027-04-15", withDueDay)).toEqual([]);
   expect(dueOn(loanJob, "2027-04-15", { ...loan, kind: "set-aside" })).toEqual([]);
   expect(dueOn({ ...loanJob, id: "other" }, "2027-04-15")).toEqual([]);
+});
+
+test("a pay date from a link counts only when it is a real day written YYYY-MM-DD (#523)", () => {
+  for (const payDate of ["2026-12-25", "2028-02-29", "2026-01-01"]) {
+    expect(isLocalDate(payDate)).toBe(true);
+  }
+  for (const payDate of ["abc", "2026-12-25\\", "2026-13-45", "2026-02-30", "2027-02-29", "2026-1-5", "", " 2026-12-25", undefined, ["2026-12-25", "2026-12-26"]]) {
+    expect(isLocalDate(payDate)).toBe(false);
+  }
 });

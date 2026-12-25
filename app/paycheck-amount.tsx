@@ -4,7 +4,8 @@ import { useStore } from "@/store";
 import { useMoneyFormat } from "@/hooks/useMoneyFormat";
 import { useT } from "@/hooks/useLocale";
 import { AmountSheet } from "@/components/AmountSheet";
-import { parseLocalDate } from "@/utils/payDates";
+import { InvalidLink } from "@/components/InvalidLink";
+import { isLocalDate, parseLocalDate } from "@/utils/payDates";
 import { formatShortDate } from "@/utils/dates";
 import { toastError } from "@/utils/toastError";
 import { hapticSuccess } from "@/utils/haptics";
@@ -46,15 +47,16 @@ export default function PaycheckAmountScreen() {
     router.back();
   }, [writeOnClose, setPaycheckAmount, sourceId, payDate, router]);
 
-  const subtitle = payDate
-    ? t("payAmountSheet.subtitle", { date: formatShortDate(parseLocalDate(payDate)) })
-    : "";
+  // Nothing in the app opens this sheet without a paycheck: a link from outside is ignored (#523)
+  if (!source || !isLocalDate(payDate)) {
+    return <InvalidLink />;
+  }
 
   return (
     <AmountSheet
-      title={source?.name ?? t("screens.incomeSource")}
-      subtitle={subtitle}
-      hint={t("payAmountSheet.hint", { amount: formatMoney(source?.payAmount ?? 0) })}
+      title={source.name}
+      subtitle={t("payAmountSheet.subtitle", { date: formatShortDate(parseLocalDate(payDate)) })}
+      hint={t("payAmountSheet.hint", { amount: formatMoney(source.payAmount) })}
       amount={amount}
       onChangeAmount={setAmount}
       onSave={handleSave}

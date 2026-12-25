@@ -33,6 +33,13 @@ export function parseLocalDate(dateStr: string): Date {
   return new Date(y, m - 1, d);
 }
 
+const LOCAL_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Whether a value is a real calendar day written YYYY-MM-DD. A route's params come from a link, so anything can arrive. */
+export function isLocalDate(value: unknown): value is string {
+  return typeof value === "string" && LOCAL_DATE.test(value) && formatPayDate(parseLocalDate(value)) === value;
+}
+
 /** Upcoming paychecks for an income source, starting on or after `from`. */
 export function getPaychecks(source: IncomeSource, from: Date, count: number): Paycheck[] {
   return generatePaychecks(source, from, (_date, taken) => taken < count);
