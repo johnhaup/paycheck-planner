@@ -18,7 +18,7 @@ import {
   PaycheckPicker,
   getUpcomingPaycheckChoices,
   type PaycheckChoice,
-} from "@/components/expenseForm/PaycheckPicker";
+} from "@/components/expenseForm/components/PaycheckPicker";
 import { getPaycheck, parseLocalDate } from "@/utils/payDates";
 import { buildPaycheckItem } from "@/utils/paycheckMonths";
 import { billKey, paycheckHasBill } from "@/utils/paycheckBills";
