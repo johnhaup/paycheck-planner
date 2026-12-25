@@ -12,6 +12,7 @@ import { AppWordWrapText } from "@/components/AppWordWrapText";
 import { AppCheckCircle } from "@/components/AppCheckCircle";
 import { AppSetAsideIcon } from "@/components/AppSetAsideIcon";
 import { formatDueDay, parseLocalDate } from "@/utils/payDates";
+import { formatMonthDay } from "@/utils/dates";
 import type { Expense } from "@/types";
 import { DIM_ON_PRESS, dimOnPress } from "@/constants/press";
 import { hapticTap } from "@/utils/haptics";
@@ -30,6 +31,8 @@ interface Props {
   expense: Expense;
   /** This paycheck's date (YYYY-MM-DD), for the due day in its month */
   payDate: string;
+  /** Every-2-weeks bills: the due date this row is for, handed back to the handlers */
+  dueDate?: string;
   /** This paycheck's amount, which may differ from the expense default */
   amount: number;
   isAssigned: boolean;
@@ -38,16 +41,17 @@ interface Props {
   isLinkedPreload: boolean;
   isFirst: boolean;
   isLast: boolean;
-  onTogglePaid: (expenseId: string) => void;
-  onOpenLink: (link: string, expenseId: string) => void;
+  onTogglePaid: (expenseId: string, dueDate?: string) => void;
+  onOpenLink: (link: string, expenseId: string, dueDate?: string) => void;
   onAssign: (expenseId: string) => void;
-  onUnassign: (expenseId: string) => void;
-  onEditAmount: (expenseId: string) => void;
+  onUnassign: (expenseId: string, dueDate?: string) => void;
+  onEditAmount: (expenseId: string, dueDate?: string) => void;
 }
 
 export function PayDateExpenseRow({
   expense,
   payDate,
+  dueDate,
   amount,
   isAssigned,
   isPaid,
@@ -72,27 +76,27 @@ export function PayDateExpenseRow({
     : TOGGLE_SIZE;
 
   const handleTogglePaid = useCallback(() => {
-    onTogglePaid(expense.id);
-  }, [onTogglePaid, expense.id]);
+    onTogglePaid(expense.id, dueDate);
+  }, [onTogglePaid, expense.id, dueDate]);
 
   const handleOpenLink = useCallback(() => {
     if (expense.link) {
-      onOpenLink(expense.link, expense.id);
+      onOpenLink(expense.link, expense.id, dueDate);
     }
-  }, [onOpenLink, expense.link, expense.id]);
+  }, [onOpenLink, expense.link, expense.id, dueDate]);
 
   const handleEditAmount = useCallback(() => {
-    onEditAmount(expense.id);
-  }, [onEditAmount, expense.id]);
+    onEditAmount(expense.id, dueDate);
+  }, [onEditAmount, expense.id, dueDate]);
 
   const handleToggleAssigned = useCallback(() => {
     hapticTap();
     if (isAssigned) {
-      onUnassign(expense.id);
+      onUnassign(expense.id, dueDate);
     } else {
       onAssign(expense.id);
     }
-  }, [isAssigned, onAssign, onUnassign, expense.id]);
+  }, [isAssigned, onAssign, onUnassign, expense.id, dueDate]);
 
   const titleRowStyle = useMemo(() => dimOnPress(styles.titleRow), []);
 
@@ -200,7 +204,11 @@ export function PayDateExpenseRow({
             </Pressable>
             {stacked ? toggle : null}
           </View>
-          {expense.dueDay !== undefined && expense.isRecurring ? (
+          {dueDate ? (
+            <AppText variant="caption">
+              {t("expenses.meta.due", { date: formatMonthDay(parseLocalDate(dueDate)) })}
+            </AppText>
+          ) : expense.dueDay !== undefined && expense.isRecurring ? (
             <AppText variant="caption">
               {formatDueDay(expense.dueDay, parseLocalDate(payDate))}
             </AppText>

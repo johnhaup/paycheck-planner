@@ -15,6 +15,7 @@ import { AppInput } from "@/components/AppInput";
 import { AppButton } from "@/components/AppButton";
 import { KeyboardBackdrop } from "@/components/KeyboardBackdrop";
 import { AppChip } from "@/components/AppChip";
+import { AppDatePicker } from "@/components/AppDatePicker";
 import { AppFormSection } from "@/components/AppFormSection";
 import { AppColumns } from "@/components/AppColumns";
 import { LayoutAnimationConfig } from "react-native-reanimated";
@@ -22,15 +23,17 @@ import { AppSegmentedControl, type SegmentOption } from "@/components/AppSegment
 import { PaycheckPicker, type PaycheckChoice } from "@/components/expenseForm/PaycheckPicker";
 import { IconPicker } from "@/components/expenseForm/IconPicker";
 import type { ExpenseIcon } from "@/constants/expenseIcons";
-import { addMonths, startOfMonth } from "date-fns";
+import { addMonths, startOfDay, startOfMonth } from "date-fns";
 import {
   formatPayDate,
   getMonthlySlotCount,
+  getNextTwoWeekDue,
   getPaychecks,
   getPaycheckSlotLabel,
   getRepeatMonths,
   hasExtraPaychecks,
   isAlternatePaycheck,
+  isEveryTwoWeeks,
   isRepeatMonth,
   parseLocalDate,
 } from "@/utils/payDates";
@@ -44,6 +47,7 @@ import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 import { askForReview, isSetUp } from "@/services/reviewPrompt";
 import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
 import { parseAmount } from "@/utils/parseAmount";
+import { withUndo } from "@/utils/undo";
 import { currencyDecimals } from "@/utils/money";
 
 type Field = "payee" | "amount" | "goal" | "link" | "dueDay";
@@ -98,6 +102,11 @@ function ExpenseForm() {
   const [paycheckSlot, setPaycheckSlot] = useState<PaycheckSlot>(existing?.paycheckOrdinal ?? 0);
   const [repeatStart, setRepeatStart] = useState<string | undefined>(existing?.repeatStart);
   const [dueDay, setDueDay] = useState(existing?.dueDay ? String(existing.dueDay) : "");
+  // Every 2 weeks: the next due date; the bill is due every 14 days from it, in both directions
+  const [twoWeekDue, setTwoWeekDue] = useState(() => {
+    const today = startOfDay(new Date());
+    return existing && isEveryTwoWeeks(existing) ? getNextTwoWeekDue(existing, today) : today;
+  });
   const [paycheck, setPaycheck] = useState<PaycheckChoice | undefined>(() => {
     const assignment = existing ? assignments.find((a) => a.expenseId === existing.id) : undefined;
     return assignment ? { payDate: assignment.payDate, sourceId: assignment.employerId } : undefined;
@@ -157,17 +166,21 @@ function ExpenseForm() {
     paycheckSlot === "last" ? "last" : Math.min(paycheckSlot, Math.max(slotCount - 1, 0));
   // Linked recurring bills can carry a due day, which picks the paycheck in place of the schedule
   const canHaveDueDay = !isOneTime && !isSetAside && !!selectedSource;
-  const hasDueDay = canHaveDueDay && dueDay.trim() !== "";
+  // Every 2 weeks has its own due dates, so it takes the place of the due day; set-asides go by paycheck
+  const isTwoWeeks = canHaveDueDay && linkSchedule === "every-2-weeks";
+  const hasDueDay = canHaveDueDay && !isTwoWeeks && dueDay.trim() !== "";
 
   // A due day picks the paycheck within a month, so with one the schedule goes by month. Without
   // one, Monthly is every paycheck for a source paid once a month, so that source doesn't offer it.
-  const schedule: LinkSchedule = hasDueDay
-    ? getRepeatMonths(linkSchedule) === undefined
-      ? "monthly"
-      : linkSchedule
-    : linkSchedule === "monthly" && slotCount < 2
-      ? "every-paycheck"
-      : linkSchedule;
+  const schedule: LinkSchedule = isTwoWeeks
+    ? "every-2-weeks"
+    : hasDueDay
+      ? getRepeatMonths(linkSchedule) === undefined
+        ? "monthly"
+        : linkSchedule
+      : (linkSchedule === "monthly" && slotCount < 2) || linkSchedule === "every-2-weeks"
+        ? "every-paycheck"
+        : linkSchedule;
   const repeatMonths = getRepeatMonths(schedule);
   const isMonthly = !hasDueDay && slotCount > 1 && repeatMonths !== undefined;
   // Saved under a due day too (the due day wins while set), so clearing it brings the old schedule
@@ -251,14 +264,19 @@ function ExpenseForm() {
       linkSchedule:
         selectedSource && (hasDueDay || savedSchedule !== "every-paycheck") ? savedSchedule : undefined,
       paycheckOrdinal: keepsSlot ? effectiveSlot : undefined,
-      repeatStart: effectiveStart ?? (hasDueDay ? repeatStart : undefined),
+      repeatStart: isTwoWeeks ? formatPayDate(twoWeekDue) : (effectiveStart ?? (hasDueDay ? repeatStart : undefined)),
       dueDay: parsedDueDay,
       icon,
       goal: isSetAside ? parsedGoal : undefined,
     };
 
     if (existing) {
-      updateExpense(existing.id, data);
+      // Leaving every 2 weeks takes its rows off the paychecks, paid marks included: offer the way back
+      if (isEveryTwoWeeks(existing) && !isTwoWeeks) {
+        withUndo(t("toasts.scheduleChanged", { payee: data.payee }), () => updateExpense(existing.id, data));
+      } else {
+        updateExpense(existing.id, data);
+      }
       if (isOneTime && paycheck) {
         rescheduleExpense(existing.id, paycheck.payDate, paycheck.sourceId);
       }
@@ -284,6 +302,8 @@ function ExpenseForm() {
     effectiveStart,
     repeatStart,
     hasDueDay,
+    isTwoWeeks,
+    twoWeekDue,
     dueDay,
     paycheck,
     icon,
@@ -313,14 +333,18 @@ function ExpenseForm() {
     const options: { value: LinkSchedule; label: string }[] = [
       { value: "every-paycheck", label: t("expenses.form.everyPaycheck") },
       { value: "every-other-paycheck", label: t("expenses.form.everyOtherPaycheck") },
+      { value: "every-2-weeks", label: t("expenses.form.everyTwoWeeks") },
       { value: "monthly", label: t("expenses.form.monthly") },
       { value: "quarterly", label: t("expenses.form.quarterly") },
       { value: "semiannual", label: t("expenses.form.semiannual") },
       { value: "yearly", label: t("expenses.form.yearly") },
     ];
-    if (hasDueDay) return options.filter((o) => getRepeatMonths(o.value) !== undefined);
-    return slotCount > 1 ? options : options.filter((o) => o.value !== "monthly");
-  }, [hasDueDay, slotCount, t]);
+    return options.filter((o) => {
+      if (o.value === "every-2-weeks") return canHaveDueDay;
+      if (hasDueDay) return getRepeatMonths(o.value) !== undefined;
+      return slotCount > 1 || o.value !== "monthly";
+    });
+  }, [canHaveDueDay, hasDueDay, slotCount, t]);
 
   const slotOptions = useMemo<SegmentOption<PaycheckSlot>[]>(() => {
     if (!selectedSource) return [];
@@ -474,8 +498,8 @@ function ExpenseForm() {
                 </AppFormSection>
               ) : null}
 
-              {canHaveDueDay ? (
-                <AppFormSection>
+              {canHaveDueDay && !isTwoWeeks ? (
+                <AppFormSection key="due-day">
                   <AppText variant="section" style={styles.label}>{t("expenses.form.dueDay")}</AppText>
                   <AppInput
                     ref={(el) => { inputRefs.current.dueDay = el; }}
@@ -506,6 +530,16 @@ function ExpenseForm() {
                       />
                     ))}
                   </View>
+                </AppFormSection>
+              ) : null}
+
+              {isTwoWeeks ? (
+                <AppFormSection key="next-due-date">
+                  <AppText variant="section" style={styles.label}>{t("expenses.form.nextDueDate")}</AppText>
+                  <AppDatePicker value={twoWeekDue} onChange={setTwoWeekDue} />
+                  <AppText variant="caption" style={styles.hint}>
+                    {t("expenses.form.everyTwoWeeksHint")}
+                  </AppText>
                 </AppFormSection>
               ) : null}
 

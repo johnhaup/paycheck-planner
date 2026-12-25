@@ -26,7 +26,7 @@ import { PayDateExpenseRow } from "@/components/payDateDetail/PayDateExpenseRow"
 import { OneTimeExpenseForm } from "@/components/payDateDetail/OneTimeExpenseForm";
 import { MarkAllPaidButton, markAllPaidHeaderOptions } from "@/components/payDateDetail/MarkAllPaidButton";
 import { usePaycheckBills } from "@/hooks/usePaycheckBills";
-import { billsFirst } from "@/utils/paycheckBills";
+import { billKey, billsFirst } from "@/utils/paycheckBills";
 import { getRecentOneTimeExpenses } from "@/utils/recentOneTimeExpenses";
 import { getPayAmount } from "@/utils/paycheckMonths";
 import { askForReview, isAssignmentPaid } from "@/services/reviewPrompt";
@@ -42,6 +42,8 @@ type ListItem =
       key: string;
       type: "assigned" | "unassigned" | "recent";
       expense: Expense;
+      /** Assigned rows of an every-2-weeks bill: the due date the row is for */
+      dueDate?: string;
       /** Recent rows: the amount it is added again with */
       amount?: number;
       isFirst: boolean;
@@ -95,8 +97,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   // Changing one paycheck's bill or pay amount is Pro
   const { gate } = useProGate();
 
-  const { incomeSource, assignedExpenseIds, linkedExpenseIds, assignedExpenses, unpaidExpenseIds } =
-    usePaycheckBills(payDate, sourceId);
+  const { incomeSource, bills, assignedByKey, unpaid } = usePaycheckBills(payDate, sourceId);
 
   const handleAssign = useCallback(
     (expenseId: string) => {
@@ -106,31 +107,31 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   );
 
   const handleUnassign = useCallback(
-    (expenseId: string) => {
-      const entry = assignedExpenseIds.get(expenseId);
+    (expenseId: string, dueDate?: string) => {
+      const entry = assignedByKey.get(billKey(expenseId, dueDate));
       if (entry) {
         unassignExpense(entry.assignmentId);
       }
     },
-    [unassignExpense, assignedExpenseIds]
+    [unassignExpense, assignedByKey]
   );
 
   const handleTogglePaid = useCallback(
-    (expenseId: string) => {
-      const entry = assignedExpenseIds.get(expenseId);
-      const id = entry?.assignmentId ?? assignExpense(expenseId, payDate, sourceId);
+    (expenseId: string, dueDate?: string) => {
+      const entry = assignedByKey.get(billKey(expenseId, dueDate));
+      const id = entry?.assignmentId ?? assignExpense(expenseId, payDate, sourceId, dueDate);
       togglePaid(id);
       if (!entry?.paid) askForReview("bill-paid", () => isAssignmentPaid(id));
     },
-    [assignedExpenseIds, togglePaid, assignExpense, payDate, sourceId]
+    [assignedByKey, togglePaid, assignExpense, payDate, sourceId]
   );
 
   const handleEditAmount = useMemo(
     () =>
-      gate((expenseId: string) => {
+      gate((expenseId: string, dueDate?: string) => {
         router.push({
           pathname: "/expense-amount",
-          params: { expenseId, payDate, sourceId },
+          params: { expenseId, payDate, sourceId, ...(dueDate ? { dueDate } : {}) },
         });
       }),
     [gate, router, payDate, sourceId]
@@ -155,19 +156,19 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   }, [router, payDate, sourceId]);
 
   const handleOpenLink = useCallback(
-    (link: string, expenseId: string) => {
+    (link: string, expenseId: string, dueDate?: string) => {
       openPaymentLink(link);
       if (autoMarkPaid) {
-        const entry = assignedExpenseIds.get(expenseId);
+        const entry = assignedByKey.get(billKey(expenseId, dueDate));
         if (entry && !entry.paid) {
           togglePaid(entry.assignmentId);
         } else if (!entry) {
-          const id = assignExpense(expenseId, payDate, sourceId);
+          const id = assignExpense(expenseId, payDate, sourceId, dueDate);
           togglePaid(id);
         }
       }
     },
-    [autoMarkPaid, assignedExpenseIds, togglePaid, assignExpense, payDate, sourceId]
+    [autoMarkPaid, assignedByKey, togglePaid, assignExpense, payDate, sourceId]
   );
 
   // One-time bills live on a single paycheck; they're moved from the expense form, not added twice
@@ -180,18 +181,10 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
     );
   }, [expenses, assignments, payDate, sourceId]);
 
-  const unassignedExpenses = useMemo(
-    () =>
-      expenses
-        .filter(
-          (e) =>
-            !assignedExpenseIds.has(e.id) &&
-            !linkedExpenseIds.has(e.id) &&
-            !scheduledElsewhereIds.has(e.id)
-        )
-        .sort(billsFirst),
-    [expenses, assignedExpenseIds, linkedExpenseIds, scheduledElsewhereIds]
-  );
+  const unassignedExpenses = useMemo(() => {
+    const onPaycheck = new Set(bills.map((b) => b.expense.id));
+    return expenses.filter((e) => !onPaycheck.has(e.id) && !scheduledElsewhereIds.has(e.id)).sort(billsFirst);
+  }, [expenses, bills, scheduledElsewhereIds]);
 
   const recentExpenses = useMemo(
     () => getRecentOneTimeExpenses(expenses, assignments, sourceId, payDate).slice(0, RECENT_LIMIT),
@@ -225,11 +218,8 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
 
   const totalAssigned = useMemo(
     () =>
-      assignedExpenses.reduce(
-        (sum, e) => sum + (assignedExpenseIds.get(e.id)?.amount ?? e.amount),
-        0
-      ),
-    [assignedExpenses, assignedExpenseIds]
+      bills.reduce((sum, b) => sum + (assignedByKey.get(b.key)?.amount ?? b.expense.amount), 0),
+    [bills, assignedByKey]
   );
 
   const payAmount = useMemo(
@@ -239,7 +229,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
 
   const remaining = useMemo(() => payAmount - totalAssigned, [payAmount, totalAssigned]);
 
-  const canMoveBill = unpaidExpenseIds.length > 0;
+  const canMoveBill = unpaid.length > 0;
 
   // The route's options (app/(tabs)/(paychecks)/_layout.tsx) put "Mark all paid" in the bar at push time,
   // so this only follows a later change (#191), or a theme change, which recolours the native item.
@@ -288,20 +278,21 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
         key: "assigned-title",
         type: "section-title",
         title: t("payDate.thisPaycheck"),
-        trailing: String(assignedExpenses.length),
+        trailing: String(bills.length),
       },
     ];
 
-    if (assignedExpenses.length === 0) {
+    if (bills.length === 0) {
       items.push({ key: "empty", type: "empty" });
     }
-    assignedExpenses.forEach((expense, i) => {
+    bills.forEach((bill, i) => {
       items.push({
-        key: `assigned-${expense.id}`,
+        key: `assigned-${bill.key}`,
         type: "assigned",
-        expense,
+        expense: bill.expense,
+        dueDate: bill.dueDate,
         isFirst: i === 0,
-        isLast: i === assignedExpenses.length - 1,
+        isLast: i === bills.length - 1,
       });
     });
 
@@ -335,7 +326,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
     items.push({ key: "one-time-form", type: "one-time-form" });
 
     return items;
-  }, [assignedExpenses, recentExpenses, unassignedExpenses, t]);
+  }, [bills, recentExpenses, unassignedExpenses, t]);
 
   const listStyle = useMemo(
     () => ({ backgroundColor: colors.screenBackground }),
@@ -374,12 +365,13 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
         case "assigned":
         case "unassigned": {
           const isAssigned = item.type === "assigned";
-          const entry = assignedExpenseIds.get(item.expense.id);
+          const entry = isAssigned ? assignedByKey.get(billKey(item.expense.id, item.dueDate)) : undefined;
           return (
             <PayDateExpenseRow
               expense={item.expense}
               payDate={payDate}
-              amount={(isAssigned ? entry?.amount : undefined) ?? item.expense.amount}
+              dueDate={item.dueDate}
+              amount={entry?.amount ?? item.expense.amount}
               isAssigned={isAssigned}
               isPaid={isAssigned && !!entry?.paid}
               isLinkedPreload={isAssigned && !entry}
@@ -424,7 +416,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
       handleEditPayAmount,
       handleMoveBill,
       embedded,
-      assignedExpenseIds,
+      assignedByKey,
       handleAssign,
       handleUnassign,
       handleTogglePaid,

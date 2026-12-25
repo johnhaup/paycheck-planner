@@ -37,7 +37,8 @@ export interface Expense {
   /**
    * Where the repeat starts (YYYY-MM-DD). Every other paycheck: the pay date it lands on, counting
    * every other one from there in both directions. Every 3 or 6 months and yearly: the 1st of a
-   * month it lands in; it repeats in both directions from there.
+   * month it lands in; it repeats in both directions from there. Every 2 weeks: one of its due
+   * dates; it is due every 14 days from there in both directions.
    */
   repeatStart?: string;
   /**
@@ -57,6 +58,7 @@ export interface Expense {
 export type LinkSchedule =
   | "every-paycheck"
   | "every-other-paycheck"
+  | "every-2-weeks"
   | "monthly"
   | "quarterly"
   | "semiannual"
@@ -84,6 +86,8 @@ export interface ExpenseAssignment {
   amount?: number;
   /** A linked bill moved off this paycheck; the marker keeps it from reappearing */
   skipped?: boolean;
+  /** Every-2-weeks bills: the due date this row is for; at most one row per bill and due date */
+  dueDate?: string;
 }
 
 export interface PaycheckRef {

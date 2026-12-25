@@ -9,6 +9,8 @@ export interface PaycheckExpense {
   isSetAside?: boolean;
   /** Recurring bills with a due day: the day in this paycheck's month */
   dueDay?: number;
+  /** Every-2-weeks bills: the due date this row is for (YYYY-MM-DD) */
+  dueDate?: string;
 }
 
 export interface PaycheckItem {
@@ -49,15 +51,17 @@ export type TogglePaidHandler = (
   assignmentId: string,
   expenseId: string,
   payDate: string,
-  sourceId: string
+  sourceId: string,
+  dueDate?: string
 ) => void;
 
-export type EditAmountHandler = (expenseId: string, payDate: string, sourceId: string) => void;
+export type EditAmountHandler = (expenseId: string, payDate: string, sourceId: string, dueDate?: string) => void;
 
 export type LinkTapHandler = (
   link: string,
   assignmentId: string,
   expenseId: string,
   payDate: string,
-  sourceId: string
+  sourceId: string,
+  dueDate?: string
 ) => void;

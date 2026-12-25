@@ -13,7 +13,8 @@ import { AppCheckCircle } from "@/components/AppCheckCircle";
 import { AppSetAsideIcon } from "@/components/AppSetAsideIcon";
 import { AppSwipeActions, type SwipeAction } from "@/components/AppSwipeActions";
 import { AppWordWrapText } from "@/components/AppWordWrapText";
-import { formatDueDay } from "@/utils/payDates";
+import { formatDueDay, parseLocalDate } from "@/utils/payDates";
+import { formatMonthDay } from "@/utils/dates";
 import type {
   EditAmountHandler,
   LinkTapHandler,
@@ -59,22 +60,22 @@ export function PaycheckExpenseRow({
   const iconSize = stacked ? ICON_SIZE * fontScale : ICON_SIZE;
 
   const handleTogglePaid = useCallback(() => {
-    onTogglePaid(expense.assignmentId, expense.expenseId, payDate, sourceId);
-  }, [onTogglePaid, expense.assignmentId, expense.expenseId, payDate, sourceId]);
+    onTogglePaid(expense.assignmentId, expense.expenseId, payDate, sourceId, expense.dueDate);
+  }, [onTogglePaid, expense.assignmentId, expense.expenseId, payDate, sourceId, expense.dueDate]);
 
   const handleLinkTap = useCallback(() => {
     if (expense.link) {
-      onLinkTap(expense.link, expense.assignmentId, expense.expenseId, payDate, sourceId);
+      onLinkTap(expense.link, expense.assignmentId, expense.expenseId, payDate, sourceId, expense.dueDate);
     }
-  }, [onLinkTap, expense.link, expense.assignmentId, expense.expenseId, payDate, sourceId]);
+  }, [onLinkTap, expense.link, expense.assignmentId, expense.expenseId, payDate, sourceId, expense.dueDate]);
 
   const handleEditAmount = useCallback(() => {
-    onEditAmount(expense.expenseId, payDate, sourceId);
-  }, [onEditAmount, expense.expenseId, payDate, sourceId]);
+    onEditAmount(expense.expenseId, payDate, sourceId, expense.dueDate);
+  }, [onEditAmount, expense.expenseId, payDate, sourceId, expense.dueDate]);
 
   const handleMove = useCallback(() => {
-    onMove(expense.expenseId, payDate, sourceId);
-  }, [onMove, expense.expenseId, payDate, sourceId]);
+    onMove(expense.expenseId, payDate, sourceId, expense.dueDate);
+  }, [onMove, expense.expenseId, payDate, sourceId, expense.dueDate]);
 
   const rowStyle = useMemo(
     () => [
@@ -170,7 +171,11 @@ export function PaycheckExpenseRow({
                   </>
                 )}
               </Pressable>
-              {expense.dueDay !== undefined ? (
+              {expense.dueDate ? (
+                <AppText variant="caption">
+                  {t("expenses.meta.due", { date: formatMonthDay(parseLocalDate(expense.dueDate)) })}
+                </AppText>
+              ) : expense.dueDay !== undefined ? (
                 <AppText variant="caption">{formatDueDay(expense.dueDay)}</AppText>
               ) : null}
             </View>

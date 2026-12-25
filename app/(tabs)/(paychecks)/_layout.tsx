@@ -95,7 +95,7 @@ export default function PaychecksLayout() {
   const payDateDetailOptions = useCallback(
     ({ route }: { route: { params?: object } }) => {
       const { payDate = "", sourceId = "" }: PayDateParams = route.params ?? {};
-      const hasUnpaid = getPaycheckBills(useStore.getState(), payDate, sourceId).unpaidExpenseIds.length > 0;
+      const hasUnpaid = getPaycheckBills(useStore.getState(), payDate, sourceId).unpaid.length > 0;
       return {
         title: t("screens.payDate"),
         headerLargeTitle: false,

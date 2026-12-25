@@ -66,6 +66,7 @@ const assignments: TableSpec<"assignments"> = {
     ["paid", "paid", "bool"],
     ["amount", "amount", "number"],
     ["skipped", "skipped", "bool"],
+    ["due_date", "dueDate", "text"],
   ],
 };
 

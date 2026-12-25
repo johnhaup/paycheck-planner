@@ -101,3 +101,12 @@ test("a paycheck override is one row per paycheck, keyed source|date", () => {
   expect(rows("paycheck_overrides")).toEqual([{ id: "job|2026-11-15", created_at: 1005, updated_at: 3000, deleted_at: 3000 }]);
   expect(loadBudget(db).paycheckOverrides).toEqual([]);
 });
+
+test("an assignment's due date loads back, and one without it has none", () => {
+  const withDueDate: BudgetData = {
+    ...BUDGET,
+    assignments: [...BUDGET.assignments, { id: "a3", expenseId: "rent", payDate: "2026-12-01", employerId: "job", dueDate: "2026-12-11", paid: true }],
+  };
+  saveBudgetChanges(db, BUDGET, withDueDate, 2000);
+  expect(loadBudget(db).assignments).toEqual(withDueDate.assignments);
+});

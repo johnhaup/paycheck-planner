@@ -4,10 +4,12 @@ import {
   getPaycheck,
   getPaychecks,
   getPaychecksThrough,
+  getTwoWeekPaycheckDate,
   isExpenseLinkedToPaycheck,
   parseLocalDate,
   type Paycheck,
 } from "@/utils/payDates";
+import { billKey, isLiveAssignment } from "@/utils/paycheckBills";
 import type { Expense, ExpenseAssignment, IncomeSource, PaycheckOverride } from "@/types";
 
 export interface ScheduleBudget {
@@ -32,7 +34,8 @@ export function isSavedMark(expense: Expense | undefined, a: ExpenseAssignment):
  * nearest paycheck within NEAR_DAYS and otherwise stays where it was. Rows still on a paycheck are
  * never touched, so a save with no schedule change returns the arrays it was given. A recurring
  * set-aside's paid mark whose target paycheck already holds one stays on its old date, on no paycheck,
- * so the goal keeps counting it.
+ * so the goal keeps counting it. A row for an every-2-weeks due date goes to the new schedule's
+ * last paycheck on or before that date.
  */
 export function moveToNewSchedule(
   oldSource: IncomeSource,
@@ -66,6 +69,10 @@ export function moveToNewSchedule(
   const assignmentTarget = (a: ExpenseAssignment): string | undefined => {
     const expense = expenses.get(a.expenseId);
     if (!expense) return undefined;
+    if (a.dueDate !== undefined) {
+      const target = isLiveAssignment(expense, a) ? getTwoWeekPaycheckDate(newSource, a.dueDate) : undefined;
+      return target && formatPayDate(target);
+    }
     const date = parseLocalDate(a.payDate);
     if (!expense.isRecurring && !a.skipped) {
       const before = getPaychecksThrough(newSource, max([subDays(date, 31), first]), date).at(-1);
@@ -84,9 +91,9 @@ export function moveToNewSchedule(
   // A paycheck holds one row per bill: the rows still in place come first
   const strandedIds = new Set(strandedAssignments.map((a) => a.id));
   const occupant = new Map<string, ExpenseAssignment>();
-  const key = (expenseId: string, payDate: string) => `${expenseId}|${payDate}`;
+  const key = (a: ExpenseAssignment, payDate: string) => `${billKey(a.expenseId, a.dueDate)}|${payDate}`;
   for (const a of budget.assignments) {
-    if (a.employerId === oldSource.id && !strandedIds.has(a.id)) occupant.set(key(a.expenseId, a.payDate), a);
+    if (a.employerId === oldSource.id && !strandedIds.has(a.id)) occupant.set(key(a, a.payDate), a);
   }
 
   const moved = new Map<string, string>(); // assignment id → new pay date
@@ -98,14 +105,14 @@ export function moveToNewSchedule(
   for (const a of byDate(strandedAssignments)) {
     const target = assignmentTarget(a);
     if (!target) continue;
-    const taken = occupant.get(key(a.expenseId, target));
+    const taken = occupant.get(key(a, target));
     if (taken && !(taken.skipped && !a.skipped)) {
       if (!isSavedMark(expenses.get(a.expenseId), a)) dropped.add(a.id);
       continue;
     }
     // A bill that lands here replaces the marker that kept it off this paycheck
     if (taken) dropped.add(taken.id);
-    occupant.set(key(a.expenseId, target), { ...a, payDate: target });
+    occupant.set(key(a, target), { ...a, payDate: target });
     moved.set(a.id, target);
     const expense = expenses.get(a.expenseId);
     if (expense && !expense.isRecurring && !a.skipped) dueDates.set(expense.id, target);

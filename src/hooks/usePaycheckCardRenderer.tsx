@@ -25,8 +25,8 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
   const { gate } = useProGate();
 
   const handleTogglePaid = useCallback(
-    (assignmentId: string, expenseId: string, payDate: string, sourceId: string) => {
-      const id = assignmentId || assignExpense(expenseId, payDate, sourceId);
+    (assignmentId: string, expenseId: string, payDate: string, sourceId: string, dueDate?: string) => {
+      const id = assignmentId || assignExpense(expenseId, payDate, sourceId, dueDate);
       togglePaid(id);
       if (isAssignmentPaid(id)) askForReview("bill-paid", () => isAssignmentPaid(id));
     },
@@ -34,10 +34,10 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
   );
 
   const handleLinkTap = useCallback(
-    (link: string, assignmentId: string, expenseId: string, payDate: string, sourceId: string) => {
+    (link: string, assignmentId: string, expenseId: string, payDate: string, sourceId: string, dueDate?: string) => {
       openPaymentLink(link);
       if (autoMarkPaid) {
-        const id = assignmentId || assignExpense(expenseId, payDate, sourceId);
+        const id = assignmentId || assignExpense(expenseId, payDate, sourceId, dueDate);
         const assignment = useStore.getState().assignments.find((a) => a.id === id);
         if (!assignment?.paid) {
           togglePaid(id);
@@ -61,8 +61,11 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
   // Changing one paycheck's bill or pay amount is Pro; amounts already changed still show
   const handleEditAmount = useMemo(
     () =>
-      gate((expenseId: string, payDate: string, sourceId: string) => {
-        router.push({ pathname: "/expense-amount", params: { expenseId, payDate, sourceId } });
+      gate((expenseId: string, payDate: string, sourceId: string, dueDate?: string) => {
+        router.push({
+          pathname: "/expense-amount",
+          params: { expenseId, payDate, sourceId, ...(dueDate ? { dueDate } : {}) },
+        });
       }),
     [gate, router]
   );
@@ -83,8 +86,11 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
   );
 
   const handleMoveExpense = useCallback(
-    (expenseId: string, payDate: string, sourceId: string) => {
-      router.push({ pathname: "/move-bill", params: { payDate, sourceId, expenseId } });
+    (expenseId: string, payDate: string, sourceId: string, dueDate?: string) => {
+      router.push({
+        pathname: "/move-bill",
+        params: { payDate, sourceId, expenseId, ...(dueDate ? { dueDate } : {}) },
+      });
     },
     [router]
   );

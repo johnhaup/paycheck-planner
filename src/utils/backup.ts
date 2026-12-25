@@ -4,7 +4,7 @@ import * as Sharing from "expo-sharing";
 import { format } from "date-fns";
 import { t } from "@/localization/i18n";
 import { cadenceLabel, describeLinkSchedule } from "@/utils/expenseSections";
-import { getRepeatMonths } from "@/utils/payDates";
+import { getRepeatMonths, isEveryTwoWeeks } from "@/utils/payDates";
 import type { Expense, ExpenseAssignment, IncomeSource, PaycheckOverride } from "@/types";
 
 const BACKUP_APP = "paycheck-planner";
@@ -43,11 +43,11 @@ function csvField(value: string | number): string {
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
 
-/** "Every paycheck", "2nd paycheck each month", "yearly · 1st paycheck in March" */
+/** "Every paycheck", "2nd paycheck each month", "yearly · 1st paycheck in March", "every 2 weeks · Due Jan 9" */
 function linkedScheduleText(expense: Expense, source: IncomeSource): string {
   const meta = describeLinkSchedule(expense, source);
   const months = getRepeatMonths(expense.linkSchedule);
-  return months !== undefined && months > 1 ? `${cadenceLabel(expense, source)} · ${meta}` : meta;
+  return isEveryTwoWeeks(expense) || (months !== undefined && months > 1) ? `${cadenceLabel(expense, source)} · ${meta}` : meta;
 }
 
 /** One row per bill or set-aside, for opening in a spreadsheet. */
