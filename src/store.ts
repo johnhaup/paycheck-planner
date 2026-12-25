@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { randomUUID } from "expo-crypto";
 import { getPaycheck, isExpenseLinkedToPaycheck } from "@/utils/payDates";
-import { moveToNewSchedule } from "@/utils/payScheduleChange";
+import { isSavedMark, moveToNewSchedule } from "@/utils/payScheduleChange";
 import { paycheckHasBill } from "@/utils/paycheckBills";
 import type {
   IncomeSource,
@@ -64,16 +64,20 @@ export const useStore = create<AppState>()(
       }),
 
     deleteIncomeSource: (id) =>
-      set((s) => ({
-        incomeSources: s.incomeSources.filter((e) => e.id !== id),
-        assignments: s.assignments.filter((a) => a.employerId !== id),
-        paycheckOverrides: s.paycheckOverrides.filter((o) => o.sourceId !== id),
-        expenses: s.expenses.map((e) =>
-          e.incomeSourceId === id
-            ? { ...e, incomeSourceId: undefined, linkSchedule: undefined, paycheckOrdinal: undefined, repeatStart: undefined, dueDay: undefined }
-            : e
-        ),
-      })),
+      set((s) => {
+        const expensesById = new Map(s.expenses.map((e) => [e.id, e]));
+        return {
+          incomeSources: s.incomeSources.filter((e) => e.id !== id),
+          // A set-aside's paid marks are money already saved: they outlive the source so the goal keeps its progress
+          assignments: s.assignments.filter((a) => a.employerId !== id || isSavedMark(expensesById.get(a.expenseId), a)),
+          paycheckOverrides: s.paycheckOverrides.filter((o) => o.sourceId !== id),
+          expenses: s.expenses.map((e) =>
+            e.incomeSourceId === id
+              ? { ...e, incomeSourceId: undefined, linkSchedule: undefined, paycheckOrdinal: undefined, repeatStart: undefined, dueDay: undefined }
+              : e
+          ),
+        };
+      }),
 
     addExpense: (expense) => {
       const id = randomUUID();

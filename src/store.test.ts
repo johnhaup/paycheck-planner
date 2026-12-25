@@ -8,6 +8,7 @@ mock.module("expo-crypto", () => ({ randomUUID: () => crypto.randomUUID() }));
 const { useStore } = await import("@/store");
 const { buildMonthGroups, buildPaycheckItem } = await import("@/utils/paycheckMonths");
 const { getPaycheck } = await import("@/utils/payDates");
+const { savedSoFar } = await import("@/utils/expenseSections");
 
 // Weekly from Fri 2026-12-18: Dec 18, 25, Jan 1, ...
 const diner: IncomeSource = { id: "diner", name: "Diner", payAmount: 800, payFrequency: "weekly", firstPayDate: "2026-12-18" };
@@ -96,6 +97,59 @@ test("a name or amount change moves nothing", () => {
   expect(after.assignments).toBe(before.assignments);
   expect(after.paycheckOverrides).toBe(before.paycheckOverrides);
   expect(after.expenses).toBe(before.expenses);
+});
+
+// Weekly from Thu 2026-12-24: Dec 24, 31, Jan 7, ...
+const gig: IncomeSource = { id: "gig", name: "Gig", payAmount: 300, payFrequency: "weekly", firstPayDate: "2026-12-24" };
+const tax: Expense = { id: "tax", kind: "set-aside", payee: "Tax fund", amount: 50, isRecurring: true, incomeSourceId: "gig", goal: 600 };
+const taxRows: ExpenseAssignment[] = ["2026-12-24", "2026-12-31", "2027-01-07"].map((payDate) => ({
+  id: `a-tax-${payDate}`,
+  expenseId: "tax",
+  payDate,
+  employerId: "gig",
+  paid: true,
+}));
+
+function seedGoal(extra: { expenses?: Expense[]; assignments?: ExpenseAssignment[] } = {}) {
+  useStore.setState({
+    incomeSources: [gig],
+    expenses: [tax, ...(extra.expenses ?? [])],
+    assignments: [...taxRows, ...(extra.assignments ?? [])],
+    paycheckOverrides: [{ sourceId: "gig", payDate: "2026-12-31", payAmount: 350 }],
+  });
+}
+
+test("weekly to bi-weekly keeps a goal's saved amount", () => {
+  seedGoal();
+  // Bi-weekly from Dec 24: Dec 24, Jan 7. Dec 31 goes away and both neighbours already hold a mark
+  useStore.getState().updateIncomeSource("gig", { payFrequency: "biweekly" });
+  const { assignments } = useStore.getState();
+  expect(savedSoFar(tax, assignments)).toBe(150);
+  expect(assignments).toHaveLength(3);
+  expect(row("a-tax-2026-12-31")).toEqual(taxRows[1]);
+});
+
+test("deleting the linked source keeps a goal's saved amount", () => {
+  seedGoal();
+  useStore.getState().deleteIncomeSource("gig");
+  const s = useStore.getState();
+  expect(savedSoFar(tax, s.assignments)).toBe(150);
+  expect(s.expenses.find((e) => e.id === "tax")?.incomeSourceId).toBeUndefined();
+  expect(s.paycheckOverrides).toEqual([]);
+});
+
+test("deleting a source still removes a bill's rows and a set-aside's unpaid and skipped rows", () => {
+  const bill: Expense = { id: "power", payee: "Power", amount: 80, isRecurring: true, incomeSourceId: "gig" };
+  seedGoal({
+    expenses: [bill],
+    assignments: [
+      { id: "a-power", expenseId: "power", payDate: "2026-12-24", employerId: "gig", paid: true },
+      { id: "a-tax-unpaid", expenseId: "tax", payDate: "2027-01-14", employerId: "gig" },
+      { id: "a-tax-skipped", expenseId: "tax", payDate: "2027-01-21", employerId: "gig", skipped: true },
+    ],
+  });
+  useStore.getState().deleteIncomeSource("gig");
+  expect(useStore.getState().assignments).toEqual(taxRows);
 });
 
 const dinerRef = (payDate: string) => ({ payDate, sourceId: "diner" });
