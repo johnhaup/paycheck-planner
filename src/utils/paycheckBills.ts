@@ -1,5 +1,5 @@
 import { getPaycheck, isExpenseLinkedToPaycheck } from "@/utils/payDates";
-import type { Expense, ExpenseAssignment, IncomeSource } from "@/types";
+import type { Expense, ExpenseAssignment, IncomeSource, PaycheckRef } from "@/types";
 
 interface Budget {
   incomeSources: IncomeSource[];
@@ -42,4 +42,10 @@ export function getPaycheckBills({ incomeSources, expenses, assignments }: Budge
   const unpaidExpenseIds = assignedExpenses.filter((e) => !assignedExpenseIds.get(e.id)?.paid).map((e) => e.id);
 
   return { incomeSource, assignedExpenseIds, linkedExpenseIds, assignedExpenses, unpaidExpenseIds };
+}
+
+/** Whether the paycheck already carries this bill, assigned or linked; one moved off it does not count. */
+export function paycheckHasBill(budget: Budget, expenseId: string, ref: PaycheckRef) {
+  const { assignedExpenseIds, linkedExpenseIds } = getPaycheckBills(budget, ref.payDate, ref.sourceId);
+  return assignedExpenseIds.has(expenseId) || linkedExpenseIds.has(expenseId);
 }

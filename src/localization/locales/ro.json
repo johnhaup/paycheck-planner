@@ -380,7 +380,8 @@
     "toPaycheck": "La salariul",
     "noBills": "Nicio factură neplătită de mutat.",
     "noPaychecks": "Niciun alt salariu viitor.",
-    "fromPaycheck": "Din %{date} · %{source}"
+    "fromPaycheck": "Din %{date} · %{source}",
+    "alreadyHasBill": "Salariile care au deja „%{payee}” nu sunt afișate."
   },
   "toasts": {
     "expenseDeleted": "„%{payee}” a fost șters",

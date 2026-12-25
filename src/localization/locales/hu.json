@@ -378,7 +378,8 @@
     "toPaycheck": "Erre a fizetésre",
     "noBills": "Nincs áthelyezhető kifizetetlen számla.",
     "noPaychecks": "Nincs több közeli fizetés.",
-    "fromPaycheck": "Innen: %{date} · %{source}"
+    "fromPaycheck": "Innen: %{date} · %{source}",
+    "alreadyHasBill": "Azok a fizetések, amelyeken már szerepel a(z) „%{payee}”, nem jelennek meg."
   },
   "toasts": {
     "expenseDeleted": "„%{payee}” törölve",

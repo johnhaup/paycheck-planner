@@ -378,7 +378,8 @@
     "toPaycheck": "Till lön",
     "noBills": "Inga obetalda räkningar att flytta.",
     "noPaychecks": "Inga andra kommande löner.",
-    "fromPaycheck": "Från %{date} · %{source}"
+    "fromPaycheck": "Från %{date} · %{source}",
+    "alreadyHasBill": "Löner som redan har \"%{payee}\" visas inte."
   },
   "toasts": {
     "expenseDeleted": "Tog bort \"%{payee}\"",

@@ -377,7 +377,8 @@
     "toPaycheck": "ਇਸ ਤਨਖ਼ਾਹ 'ਤੇ",
     "noBills": "ਮੂਵ ਕਰਨ ਲਈ ਕੋਈ ਬਕਾਇਆ ਬਿੱਲ ਨਹੀਂ।",
     "noPaychecks": "ਅੱਗੇ ਕੋਈ ਹੋਰ ਤਨਖ਼ਾਹ ਨਹੀਂ।",
-    "fromPaycheck": "%{date} · %{source} ਤੋਂ"
+    "fromPaycheck": "%{date} · %{source} ਤੋਂ",
+    "alreadyHasBill": "ਜਿਨ੍ਹਾਂ ਤਨਖ਼ਾਹਾਂ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ \"%{payee}\" ਹੈ, ਉਹ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹਨ।"
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" ਮਿਟਾਇਆ ਗਿਆ",

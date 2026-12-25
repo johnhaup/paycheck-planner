@@ -377,7 +377,8 @@
     "toPaycheck": "اس تنخواہ میں",
     "noBills": "منتقل کرنے کے لیے کوئی غیر ادا شدہ بل نہیں۔",
     "noPaychecks": "کوئی اور آنے والی تنخواہ نہیں۔",
-    "fromPaycheck": "%{date} · %{source} سے"
+    "fromPaycheck": "%{date} · %{source} سے",
+    "alreadyHasBill": "جن تنخواہوں میں پہلے سے \"%{payee}\" ہے وہ فہرست میں نہیں ہیں۔"
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" حذف کر دیا گیا",

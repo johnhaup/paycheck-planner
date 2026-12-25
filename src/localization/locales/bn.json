@@ -381,7 +381,8 @@
     "toPaycheck": "যে বেতনে",
     "noBills": "সরানোর মতো কোনো অপরিশোধিত বিল নেই।",
     "noPaychecks": "সামনে অন্য কোনো বেতন নেই।",
-    "fromPaycheck": "%{date} · %{source} থেকে"
+    "fromPaycheck": "%{date} · %{source} থেকে",
+    "alreadyHasBill": "যে বেতনগুলোতে আগে থেকেই \"%{payee}\" আছে সেগুলো তালিকায় নেই।"
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" মুছে ফেলা হয়েছে",

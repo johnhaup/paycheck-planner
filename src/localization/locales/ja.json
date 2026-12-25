@@ -375,7 +375,8 @@
     "toPaycheck": "移動先の給料",
     "noBills": "移動できる未払いの支払いはありません。",
     "noPaychecks": "他に今後の給料はありません。",
-    "fromPaycheck": "%{date} · %{source}から"
+    "fromPaycheck": "%{date} · %{source}から",
+    "alreadyHasBill": "すでに「%{payee}」がある給料は表示されません。"
   },
   "toasts": {
     "expenseDeleted": "「%{payee}」を削除しました",

@@ -378,7 +378,8 @@
     "toPaycheck": "Allo stipendio",
     "noBills": "Nessuna bolletta da pagare da spostare.",
     "noPaychecks": "Nessun altro stipendio in arrivo.",
-    "fromPaycheck": "Dal %{date} · %{source}"
+    "fromPaycheck": "Dal %{date} · %{source}",
+    "alreadyHasBill": "Gli stipendi che hanno già \"%{payee}\" non sono elencati."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" eliminato",

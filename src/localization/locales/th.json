@@ -375,7 +375,8 @@
     "toPaycheck": "ไปยังเงินเดือนงวด",
     "noBills": "ไม่มีบิลที่ยังไม่จ่ายให้ย้าย",
     "noPaychecks": "ไม่มีเงินเดือนงวดอื่นที่กำลังจะถึง",
-    "fromPaycheck": "จาก %{date} · %{source}"
+    "fromPaycheck": "จาก %{date} · %{source}",
+    "alreadyHasBill": "เงินเดือนงวดที่มี \"%{payee}\" อยู่แล้วจะไม่แสดง"
   },
   "toasts": {
     "expenseDeleted": "ลบ \"%{payee}\" แล้ว",

@@ -377,7 +377,8 @@
     "toPaycheck": "Zu Gehalt",
     "noBills": "Keine unbezahlten Rechnungen zum Verschieben.",
     "noPaychecks": "Keine weiteren anstehenden Gehaltszahlungen.",
-    "fromPaycheck": "Vom %{date} · %{source}"
+    "fromPaycheck": "Vom %{date} · %{source}",
+    "alreadyHasBill": "Gehaltszahlungen, die „%{payee}“ bereits enthalten, werden nicht aufgeführt."
   },
   "toasts": {
     "expenseDeleted": "„%{payee}“ gelöscht",

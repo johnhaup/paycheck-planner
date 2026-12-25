@@ -375,7 +375,8 @@
     "toPaycheck": "Sang kỳ lương",
     "noBills": "Không có hóa đơn chưa trả để chuyển.",
     "noPaychecks": "Không có kỳ lương sắp tới nào khác.",
-    "fromPaycheck": "Từ %{date} · %{source}"
+    "fromPaycheck": "Từ %{date} · %{source}",
+    "alreadyHasBill": "Các kỳ lương đã có \"%{payee}\" không được liệt kê."
   },
   "toasts": {
     "expenseDeleted": "Đã xóa \"%{payee}\"",

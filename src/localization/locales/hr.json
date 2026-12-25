@@ -379,7 +379,8 @@
     "toPaycheck": "Na plaću",
     "noBills": "Nema neplaćenih računa za premještanje.",
     "noPaychecks": "Nema drugih nadolazećih plaća.",
-    "fromPaycheck": "Od %{date} · %{source}"
+    "fromPaycheck": "Od %{date} · %{source}",
+    "alreadyHasBill": "Plaće koje već imaju „%{payee}” nisu navedene."
   },
   "toasts": {
     "expenseDeleted": "Izbrisano „%{payee}”",

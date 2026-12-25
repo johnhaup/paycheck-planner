@@ -381,7 +381,8 @@
     "toPaycheck": "To paycheck",
     "noBills": "No unpaid bills to move.",
     "noPaychecks": "No other upcoming paychecks.",
-    "fromPaycheck": "From %{date} · %{source}"
+    "fromPaycheck": "From %{date} · %{source}",
+    "alreadyHasBill": "Paychecks that already have \"%{payee}\" are not listed."
   },
   "toasts": {
     "expenseDeleted": "Deleted \"%{payee}\"",

@@ -381,7 +381,8 @@
     "toPaycheck": "На зарплату",
     "noBills": "Нет неоплаченных счетов для переноса.",
     "noPaychecks": "Других предстоящих зарплат нет.",
-    "fromPaycheck": "С %{date} · %{source}"
+    "fromPaycheck": "С %{date} · %{source}",
+    "alreadyHasBill": "Зарплаты, в которых уже есть «%{payee}», не показаны."
   },
   "toasts": {
     "expenseDeleted": "«%{payee}» удалено",

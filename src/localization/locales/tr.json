@@ -377,7 +377,8 @@
     "toPaycheck": "Şu maaşa",
     "noBills": "Taşınacak ödenmemiş fatura yok.",
     "noPaychecks": "Yaklaşan başka maaş yok.",
-    "fromPaycheck": "%{date} · %{source} tarihinden"
+    "fromPaycheck": "%{date} · %{source} tarihinden",
+    "alreadyHasBill": "Zaten \"%{payee}\" içeren maaşlar listelenmez."
   },
   "toasts": {
     "expenseDeleted": "\"%{payee}\" silindi",

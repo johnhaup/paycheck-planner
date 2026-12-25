@@ -15,8 +15,8 @@ export type PaycheckChoice = PaycheckRef;
 
 interface Props {
   value?: PaycheckChoice;
-  /** Left out of the options, e.g. the paycheck a bill is being moved from */
-  exclude?: PaycheckChoice;
+  /** Left out of the options */
+  exclude?: (choice: PaycheckChoice) => boolean;
   onChange: (choice: PaycheckChoice) => void;
 }
 
@@ -28,9 +28,8 @@ function toKey(choice: PaycheckChoice) {
 export function getUpcomingPaycheckChoices(
   incomeSources: IncomeSource[],
   now: Date,
-  exclude?: PaycheckChoice
+  exclude?: (choice: PaycheckChoice) => boolean
 ): PaycheckChoice[] {
-  const excludeKey = exclude ? toKey(exclude) : undefined;
   return incomeSources
     .flatMap((source) =>
       getPaychecks(source, now, UPCOMING_COUNT).map(({ date }) => ({
@@ -38,7 +37,7 @@ export function getUpcomingPaycheckChoices(
         sourceId: source.id,
       }))
     )
-    .filter((choice) => toKey(choice) !== excludeKey)
+    .filter((choice) => !exclude?.(choice))
     .sort((a, b) => a.payDate.localeCompare(b.payDate))
     .slice(0, UPCOMING_COUNT);
 }

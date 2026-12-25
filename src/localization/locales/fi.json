@@ -377,7 +377,8 @@
     "toPaycheck": "Palkalle",
     "noBills": "Ei siirrettäviä maksamattomia laskuja.",
     "noPaychecks": "Ei muita tulevia palkkoja.",
-    "fromPaycheck": "Päivältä %{date} · %{source}"
+    "fromPaycheck": "Päivältä %{date} · %{source}",
+    "alreadyHasBill": "Palkkoja, joissa on jo ”%{payee}”, ei näytetä."
   },
   "toasts": {
     "expenseDeleted": "”%{payee}” poistettiin",
