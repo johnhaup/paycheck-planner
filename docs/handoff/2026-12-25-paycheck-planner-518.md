@@ -17,7 +17,7 @@
 - Form: chip after Every other paycheck, "Next due date" (`AppDatePicker`) with a hint, due day
   hidden while chosen. Leaving the schedule on save shows "Schedule changed for <payee>" with Undo.
 - Rows show "Due Jan 9"; Expenses shows "every 2 weeks" and the next due date; CSV too.
-- 5 strings in all 45 locales (machine-written, phrased after each locale's `dueDayHint`).
+- 5 strings in all 45 locales (machine-written). Form cleanup filed separately (split, inline refs).
 - `.maestro/qa/expenses.yaml`: three steps in the QA Water form (chip, "Next due date", due day gone),
   not saved, so the totals the flow asserts later are untouched. The plan asked for these.
 
@@ -37,6 +37,4 @@
 - A row without `dueDate` on an every-2-weeks bill (added by hand from Available, or left from before
   the schedule was chosen) is an extra row beside the due-date rows. Accepted.
 - Changing the next due date off the old grid hides earlier paid marks (kept in the data). Accepted.
-- Hermes: do not use `Map.groupBy` in app code. Maestro: `tapOn` by label with `index` counts
-  off-screen cards above (Pro shows past paychecks); a point with a fraction ("38.5%") crashes Maestro.
-- Filed the form's existing rule violations (600 lines, inline refs) as its own cleanup ticket.
+- Maestro: `tapOn` by label with `index` counts off-screen cards above (Pro shows past paychecks).
