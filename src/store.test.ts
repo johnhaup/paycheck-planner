@@ -187,3 +187,93 @@ test("a linked bill still moves to a paycheck without it, and back onto the one 
     { employerId: "diner", skipped: undefined },
   ]);
 });
+
+// Semi-monthly on the 1st and 15th; a loan due every 2 weeks from Fri 2027-01-08: ..., Apr 2, Apr 16, Apr 30, May 14
+const job: IncomeSource = { id: "job", name: "Job", payAmount: 2000, payFrequency: "semi-monthly", firstPayDate: "2026-11-01", semiMonthlyDays: [1, 15] };
+const loan: Expense = { id: "loan", payee: "Car loan", amount: 100, isRecurring: true, incomeSourceId: "job", linkSchedule: "every-2-weeks", repeatStart: "2027-01-08" };
+const jobRef = (payDate: string) => ({ payDate, sourceId: "job" });
+function seedLoan(assignments: ExpenseAssignment[] = []) {
+  useStore.setState({ incomeSources: [job], expenses: [loan], assignments, paycheckOverrides: [] });
+}
+function loanOn(payDate: string) {
+  const s = useStore.getState();
+  const source = s.incomeSources[0];
+  const paycheck = getPaycheck(source, payDate);
+  if (!paycheck) return undefined;
+  return buildPaycheckItem(source, paycheck, s.expenses, s.assignments, s.paycheckOverrides).expenses.map(
+    ({ dueDate, paid, amount }) => ({ dueDate, paid: !!paid, amount })
+  );
+}
+
+test("marking one due date of an every-2-weeks bill paid leaves the other unpaid; Mark all paid takes both", () => {
+  seedLoan();
+  const id = useStore.getState().assignExpense("loan", "2027-04-15", "job", "2027-04-30");
+  useStore.getState().togglePaid(id);
+  // The paid one has a row of its own now and still comes second
+  expect(loanOn("2027-04-15")).toEqual([
+    { dueDate: "2027-04-16", paid: false, amount: 100 },
+    { dueDate: "2027-04-30", paid: true, amount: 100 },
+  ]);
+  useStore.getState().markPaid(
+    [{ expenseId: "loan", dueDate: "2027-04-16" }, { expenseId: "loan", dueDate: "2027-04-30" }],
+    "2027-04-15",
+    "job"
+  );
+  expect(useStore.getState().assignments.map(({ dueDate, paid, payDate }) => ({ dueDate, paid, payDate }))).toEqual([
+    { dueDate: "2027-04-30", paid: true, payDate: "2027-04-15" },
+    { dueDate: "2027-04-16", paid: true, payDate: "2027-04-15" },
+  ]);
+});
+
+test("markPaid without a due date still marks and creates rows as before", () => {
+  useStore.getState().markPaid([{ expenseId: "rent" }, { expenseId: "car" }], "2026-12-18", "diner");
+  const rows = useStore.getState().assignments.filter((a) => a.payDate === "2026-12-18" && a.employerId === "diner");
+  expect(rows.map(({ expenseId, paid, dueDate }) => ({ expenseId, paid, dueDate }))).toEqual([
+    { expenseId: "rent", paid: true, dueDate: undefined },
+    { expenseId: "car", paid: true, dueDate: undefined },
+  ]);
+});
+
+test("moving one due date takes only that one, leaves no skip marker, and it can move back", () => {
+  seedLoan([{ id: "a-30", expenseId: "loan", payDate: "2027-04-15", employerId: "job", dueDate: "2027-04-30", amount: 80 }]);
+  useStore.getState().moveExpense("loan", jobRef("2027-04-15"), jobRef("2027-05-01"), "2027-04-30");
+  expect(useStore.getState().assignments.filter((a) => a.skipped)).toEqual([]);
+  expect(loanOn("2027-04-15")).toEqual([{ dueDate: "2027-04-16", paid: false, amount: 100 }]);
+  expect(loanOn("2027-05-01")).toEqual([
+    { dueDate: "2027-04-30", paid: false, amount: 80 },
+    { dueDate: "2027-05-14", paid: false, amount: 100 },
+  ]);
+  // Onto the paycheck it is already on: refused
+  const before = useStore.getState().assignments;
+  useStore.getState().moveExpense("loan", jobRef("2027-05-01"), jobRef("2027-05-01"), "2027-04-30");
+  expect(useStore.getState().assignments).toEqual(before);
+  useStore.getState().moveExpense("loan", jobRef("2027-05-01"), jobRef("2027-04-15"), "2027-04-30");
+  expect(loanOn("2027-04-15")).toEqual([
+    { dueDate: "2027-04-16", paid: false, amount: 100 },
+    { dueDate: "2027-04-30", paid: false, amount: 80 },
+  ]);
+  expect(loanOn("2027-05-01")).toEqual([{ dueDate: "2027-05-14", paid: false, amount: 100 }]);
+  expect(useStore.getState().assignments.length).toBe(1);
+});
+
+test("a pay schedule change puts a paid due date on the new schedule's last paycheck on or before it", () => {
+  seedLoan([{ id: "a-30", expenseId: "loan", payDate: "2027-04-15", employerId: "job", dueDate: "2027-04-30", paid: true }]);
+  // Paid on the 10th and 25th instead: Apr 30 now belongs to Apr 25
+  useStore.getState().updateIncomeSource("job", { semiMonthlyDays: [10, 25] });
+  expect(row("a-30")).toEqual({ id: "a-30", expenseId: "loan", payDate: "2027-04-25", employerId: "job", dueDate: "2027-04-30", paid: true });
+  expect(loanOn("2027-04-25")).toEqual([{ dueDate: "2027-04-30", paid: true, amount: 100 }]);
+  expect(loanOn("2027-04-10")).toEqual([{ dueDate: "2027-04-16", paid: false, amount: 100 }]);
+});
+
+test("an every-2-weeks bill changed to monthly loses its due date rows from the paychecks; the old state brings them back", () => {
+  seedLoan([{ id: "a-16", expenseId: "loan", payDate: "2027-04-15", employerId: "job", dueDate: "2027-04-16", paid: true }]);
+  const before = useStore.getState().expenses;
+  useStore.getState().updateExpense("loan", { linkSchedule: "monthly", repeatStart: undefined });
+  expect(loanOn("2027-04-15")).toEqual([]);
+  expect(loanOn("2027-04-01")).toEqual([{ dueDate: undefined, paid: false, amount: 100 }]);
+  useStore.setState({ expenses: before });
+  expect(loanOn("2027-04-15")).toEqual([
+    { dueDate: "2027-04-16", paid: true, amount: 100 },
+    { dueDate: "2027-04-30", paid: false, amount: 100 },
+  ]);
+});

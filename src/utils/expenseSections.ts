@@ -3,7 +3,9 @@ import {
   getLinkedSlot,
   getExpenseRepeatMonths,
   getMonthlyCost,
+  getNextTwoWeekDue,
   getPaycheckSlotLabel,
+  isEveryTwoWeeks,
   isRepeatMonth,
   parseLocalDate,
 } from "@/utils/payDates";
@@ -78,9 +80,12 @@ function repeatMonthList(expense: Expense, source: IncomeSource, months: number)
 
 /**
  * "Every paycheck", "2nd paycheck each month", "1st paycheck in Mar, Jun, Sep, Dec", "Due the 18th",
- * "Due the 15th in March"
+ * "Due the 15th in March"; every 2 weeks: "Due Jan 9", its next due date
  */
 export function describeLinkSchedule(expense: Expense, source: IncomeSource): string {
+  if (isEveryTwoWeeks(expense)) {
+    return t("expenses.meta.due", { date: formatMonthDay(getNextTwoWeekDue(expense, new Date())) });
+  }
   // A due day goes by month; the schedule under it is kept only for when the day is cleared
   if (expense.linkSchedule === "every-other-paycheck" && expense.dueDay === undefined) {
     return t("expenses.form.everyOtherPaycheck");
@@ -103,6 +108,7 @@ export function describeLinkSchedule(expense: Expense, source: IncomeSource): st
 }
 
 export function cadenceLabel(expense: Expense, source: IncomeSource) {
+  if (isEveryTwoWeeks(expense)) return t("expenses.cadence.everyTwoWeeks");
   // Under a due day every other paycheck is kept only for when the day is cleared; it goes by month
   const schedule =
     expense.dueDay !== undefined && expense.linkSchedule === "every-other-paycheck" ? undefined : expense.linkSchedule;

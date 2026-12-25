@@ -406,6 +406,12 @@ name: expenses
 - extendedWaitUntil:
     visible: "Yearly"
     timeout: 15000
+# Every 2 weeks (#518) asks for the next due date in place of the due day; Yearly takes it back
+- tapOn: "Every 2 weeks"
+- extendedWaitUntil:
+    visible: "Next due date"
+    timeout: 15000
+- assertNotVisible: "e.g. 18"
 - tapOn: "Yearly"
 - extendedWaitUntil:
     visible: "First month"

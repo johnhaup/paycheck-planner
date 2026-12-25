@@ -21,8 +21,8 @@ import {
 } from "@/components/expenseForm/PaycheckPicker";
 import { getPaycheck, parseLocalDate } from "@/utils/payDates";
 import { buildPaycheckItem } from "@/utils/paycheckMonths";
-import { paycheckHasBill } from "@/utils/paycheckBills";
-import { formatShortDate } from "@/utils/dates";
+import { billKey, paycheckHasBill } from "@/utils/paycheckBills";
+import { formatMonthDay, formatShortDate } from "@/utils/dates";
 import { withUndo } from "@/utils/undo";
 
 export default function MoveBillScreen() {
@@ -30,10 +30,12 @@ export default function MoveBillScreen() {
   const colors = useColors();
   const { format: formatMoney } = useMoneyFormat();
   const t = useT();
-  const { payDate, sourceId, expenseId: initialExpenseId } = useLocalSearchParams<{
+  const { payDate, sourceId, expenseId: initialExpenseId, dueDate: initialDueDate } = useLocalSearchParams<{
     payDate: string;
     sourceId: string;
     expenseId?: string;
+    /** With `expenseId`, for an every-2-weeks bill: which of its due dates */
+    dueDate?: string;
   }>();
   const incomeSources = useStore((s) => s.incomeSources);
   const expenses = useStore((s) => s.expenses);
@@ -53,13 +55,22 @@ export default function MoveBillScreen() {
 
   // Largest unpaid bill first: it's the one most likely to clear the shortfall
   const bills = useMemo(
-    () => (item?.expenses ?? []).filter((e) => !e.paid).sort((a, b) => b.amount - a.amount),
+    () =>
+      (item?.expenses ?? [])
+        .filter((e) => !e.paid)
+        .sort((a, b) => b.amount - a.amount)
+        .map((bill) => ({ ...bill, key: billKey(bill.expenseId, bill.dueDate) })),
     [item]
   );
 
-  const [expenseId, setExpenseId] = useState<string | undefined>(
-    () => bills.find((b) => b.expenseId === initialExpenseId)?.expenseId ?? bills[0]?.expenseId
-  );
+  // A paycheck can carry an every-2-weeks bill twice, so a bill is picked by bill and due date
+  const [selectedKey, setSelectedKey] = useState<string | undefined>(() => {
+    const initialKey = initialExpenseId ? billKey(initialExpenseId, initialDueDate) : undefined;
+    return (bills.find((b) => b.key === initialKey) ?? bills[0])?.key;
+  });
+  const selected = useMemo(() => bills.find((b) => b.key === selectedKey), [bills, selectedKey]);
+  const expenseId = selected?.expenseId;
+  const dueDate = selected?.dueDate;
   const [target, setTarget] = useState<PaycheckChoice | undefined>();
 
   const isFrom = useCallback(
@@ -68,8 +79,8 @@ export default function MoveBillScreen() {
   );
   const hasBill = useCallback(
     (choice: PaycheckChoice) =>
-      !!expenseId && paycheckHasBill({ incomeSources, expenses, assignments }, expenseId, choice),
-    [expenseId, incomeSources, expenses, assignments]
+      !!expenseId && paycheckHasBill({ incomeSources, expenses, assignments }, expenseId, choice, dueDate),
+    [expenseId, dueDate, incomeSources, expenses, assignments]
   );
   // A paycheck holds one occurrence of a bill, so one that already has it is no target
   const excludeTarget = useCallback(
@@ -90,7 +101,7 @@ export default function MoveBillScreen() {
       choices.find((c) => c.payDate === target?.payDate && c.sourceId === target?.sourceId) ?? choices[0],
     [choices, target]
   );
-  const payee = bills.find((b) => b.expenseId === expenseId)?.payee ?? "";
+  const payee = selected?.payee ?? "";
 
   const handleMove = useCallback(() => {
     if (!expenseId || !selectedTarget) {
@@ -98,10 +109,10 @@ export default function MoveBillScreen() {
     }
     const targetDate = formatShortDate(parseLocalDate(selectedTarget.payDate));
     withUndo(t("toasts.billMoved", { payee, date: targetDate }), () =>
-      moveExpense(expenseId, from, selectedTarget)
+      moveExpense(expenseId, from, selectedTarget, dueDate)
     );
     router.back();
-  }, [expenseId, selectedTarget, payee, moveExpense, from, router, t]);
+  }, [expenseId, dueDate, selectedTarget, payee, moveExpense, from, router, t]);
 
   const bottomPadding = useBottomPadding();
   const gutters = useGutters();
@@ -152,14 +163,16 @@ export default function MoveBillScreen() {
           <View style={styles.chipRow}>
             {bills.map((bill) => (
               <AppChip
-                key={bill.expenseId}
+                key={bill.key}
                 label={t("moveBillSheet.billLabel", {
-                  payee: bill.payee,
+                  payee: bill.dueDate
+                    ? `${bill.payee} · ${formatMonthDay(parseLocalDate(bill.dueDate))}`
+                    : bill.payee,
                   amount: formatMoney(bill.amount),
                 })}
-                value={bill.expenseId}
-                selected={bill.expenseId === expenseId}
-                onSelect={setExpenseId}
+                value={bill.key}
+                selected={bill.key === selectedKey}
+                onSelect={setSelectedKey}
               />
             ))}
           </View>

@@ -4,6 +4,7 @@ import { useNavigationContainerRef } from "expo-router";
 import * as StoreReview from "expo-store-review";
 import { IS_STORE_DEMO } from "@/services/pro";
 import { useStore } from "@/store";
+import { billKey, type BillRef } from "@/utils/paycheckBills";
 import { budgetSize, isBudgetSetUp } from "@/utils/reviewPrompt";
 
 /** Lets the success haptic and check mark land first, so the sheet never covers the tap that earned it. */
@@ -66,14 +67,14 @@ export function isAssignmentPaid(assignmentId: string): boolean {
 }
 
 /** For `stillHolds`: these bills are all still paid on this paycheck (Mark all paid not undone). */
-export function arePaidOnPaycheck(expenseIds: string[], payDate: string, sourceId: string): boolean {
+export function arePaidOnPaycheck(bills: BillRef[], payDate: string, sourceId: string): boolean {
   const paid = new Set(
     useStore
       .getState()
       .assignments.filter((a) => a.paid && !a.skipped && a.payDate === payDate && a.employerId === sourceId)
-      .map((a) => a.expenseId)
+      .map((a) => billKey(a.expenseId, a.dueDate))
   );
-  return expenseIds.every((id) => paid.has(id));
+  return bills.every((b) => paid.has(billKey(b.expenseId, b.dueDate)));
 }
 
 /** For `stillHolds`: income and bills are still set up. */

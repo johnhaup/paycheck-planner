@@ -1,5 +1,8 @@
 import {
+  addDays,
   addWeeks,
+  differenceInCalendarDays,
+  max,
   addMonths,
   setDate,
   startOfDay,
@@ -224,6 +227,55 @@ export function getDueDayPaycheckDate(source: IncomeSource, dueDay: number, date
   return (onOrBefore.at(-1) ?? (isFirstMonth ? undefined : paychecks[0]))?.date;
 }
 
+const TWO_WEEKS = 14;
+
+/** A linked bill due every 14 days on its own dates. A due day wins over it, and set-asides go by paycheck. */
+export function isEveryTwoWeeks(expense: Expense): boolean {
+  return (
+    expense.isRecurring &&
+    expense.kind !== "set-aside" &&
+    expense.linkSchedule === "every-2-weeks" &&
+    expense.dueDay === undefined &&
+    !!expense.repeatStart
+  );
+}
+
+/** Whether `dueDate` (YYYY-MM-DD) is one of an every-2-weeks bill's due dates. */
+export function isTwoWeekDueDate(expense: Expense, dueDate: string): boolean {
+  if (!isEveryTwoWeeks(expense) || !expense.repeatStart) return false;
+  return differenceInCalendarDays(parseLocalDate(dueDate), parseLocalDate(expense.repeatStart)) % TWO_WEEKS === 0;
+}
+
+/** An every-2-weeks bill's first due date on or after `from`. */
+export function getNextTwoWeekDue(expense: Expense, from: Date): Date {
+  const start = parseLocalDate(expense.repeatStart ?? formatPayDate(from));
+  const steps = Math.ceil(differenceInCalendarDays(startOfDay(from), start) / TWO_WEEKS);
+  return addDays(start, steps * TWO_WEEKS);
+}
+
+/**
+ * The due dates (YYYY-MM-DD) of an every-2-weeks bill that land on this paycheck of its source:
+ * those from the pay date up to the day before the next one, so each sits on the last paycheck on
+ * or before it.
+ */
+export function getTwoWeekDueDates(expense: Expense, source: IncomeSource, paycheck: Paycheck): string[] {
+  if (!isEveryTwoWeeks(expense) || expense.incomeSourceId !== source.id) return [];
+  const next = getPaychecks(source, addDays(paycheck.date, 1), 1)[0]?.date;
+  const dueDates: string[] = [];
+  for (let due = getNextTwoWeekDue(expense, paycheck.date); next && isBefore(due, next); due = addDays(due, TWO_WEEKS)) {
+    dueDates.push(formatPayDate(due));
+  }
+  return dueDates;
+}
+
+/** The paycheck a due date (YYYY-MM-DD) lands on: the source's last one on or before it, if it has started paying. */
+export function getTwoWeekPaycheckDate(source: IncomeSource, dueDate: string): Date | undefined {
+  const due = parseLocalDate(dueDate);
+  // Monthly and semi-monthly schedules would otherwise invent paychecks before the first one
+  const from = max([subDays(due, 31), parseLocalDate(source.firstPayDate)]);
+  return getPaychecksThrough(source, from, due).at(-1)?.date;
+}
+
 /** "Due the 18th"; pass the paycheck's date to clamp 31 to that month's last day. */
 export function formatDueDay(dueDay: number, date?: Date): string {
   return t("expenses.meta.dueDay", dayOfMonthOptions(date ? getDueDayInMonth(dueDay, date) : dueDay));
@@ -246,6 +298,7 @@ export function isExpenseLinkedToPaycheck(
     const target = getDueDayPaycheckDate(source, expense.dueDay, paycheck.date);
     return !!target && isEqual(target, paycheck.date);
   }
+  if (schedule === "every-2-weeks") return !!paycheck && getTwoWeekDueDates(expense, source, paycheck).length > 0;
   const target = getLinkedSlot(expense, source);
   if (schedule === "every-paycheck" || (schedule === "monthly" && target === undefined)) return true;
   if (!paycheck) return false;
@@ -259,6 +312,7 @@ export function isExpenseLinkedToPaycheck(
 
 /** What a linked expense costs per month on average, given how often it lands. */
 export function getMonthlyCost(expense: Expense, source: IncomeSource): number {
+  if (isEveryTwoWeeks(expense)) return (expense.amount * 26) / 12;
   const months = getExpenseRepeatMonths(expense);
   if (months !== undefined) return expense.amount / months;
   const perMonth = expense.amount * getPaychecksPerMonth(source);

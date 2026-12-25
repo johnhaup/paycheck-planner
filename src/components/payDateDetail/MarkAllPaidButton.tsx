@@ -4,7 +4,7 @@ import { useStore } from "@/store";
 import { useT } from "@/hooks/useLocale";
 import { t as translate } from "@/localization/i18n";
 import { FONT_FAMILY } from "@/constants/font";
-import { getPaycheckBills } from "@/utils/paycheckBills";
+import { getPaycheckBills, type BillRef } from "@/utils/paycheckBills";
 import { usePaycheckBills } from "@/hooks/usePaycheckBills";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { dimOnPress } from "@/constants/press";
@@ -30,11 +30,11 @@ interface Props {
   embedded?: boolean;
 }
 
-function markAllPaid(unpaidExpenseIds: string[], payDate: string, sourceId: string) {
+function markAllPaid(unpaid: BillRef[], payDate: string, sourceId: string) {
   const { markPaid } = useStore.getState();
-  withUndo(translate("toasts.markedAllPaid"), () => markPaid(unpaidExpenseIds, payDate, sourceId));
+  withUndo(translate("toasts.markedAllPaid"), () => markPaid(unpaid, payDate, sourceId));
   // After the Undo toast is gone: the sheet would cover Undo, and an Undo cancels the ask
-  askForReview("paycheck-paid", () => arePaidOnPaycheck(unpaidExpenseIds, payDate, sourceId), UNDO_TOAST_MS + 500);
+  askForReview("paycheck-paid", () => arePaidOnPaycheck(unpaid, payDate, sourceId), UNDO_TOAST_MS + 500);
 }
 
 /**
@@ -61,7 +61,7 @@ export function markAllPaidHeaderOptions(payDate: string, sourceId: string, show
             labelStyle: { fontFamily: FONT_FAMILY, fontWeight: "600", fontSize: MEASUREMENTS.font.body, color },
             tintColor: color,
             onPress: () =>
-              markAllPaid(getPaycheckBills(useStore.getState(), payDate, sourceId).unpaidExpenseIds, payDate, sourceId),
+              markAllPaid(getPaycheckBills(useStore.getState(), payDate, sourceId).unpaid, payDate, sourceId),
           },
         ]
       : undefined,
@@ -71,12 +71,12 @@ export function markAllPaidHeaderOptions(payDate: string, sourceId: string, show
 /** Marks every unpaid bill on one paycheck paid, with Undo. Renders nothing when none is unpaid. */
 export function MarkAllPaidButton({ payDate, sourceId, embedded }: Props) {
   const t = useT();
-  const { unpaidExpenseIds } = usePaycheckBills(payDate, sourceId);
+  const { unpaid } = usePaycheckBills(payDate, sourceId);
   const { width: windowWidth } = useWindowDimensions();
 
   const handlePress = useCallback(
-    () => markAllPaid(unpaidExpenseIds, payDate, sourceId),
-    [unpaidExpenseIds, payDate, sourceId]
+    () => markAllPaid(unpaid, payDate, sourceId),
+    [unpaid, payDate, sourceId]
   );
 
   const textStyle = useMemo(
@@ -84,7 +84,7 @@ export function MarkAllPaidButton({ payDate, sourceId, embedded }: Props) {
     [embedded, windowWidth]
   );
 
-  if (unpaidExpenseIds.length === 0) return null;
+  if (unpaid.length === 0) return null;
 
   return (
     <Pressable

@@ -1,8 +1,8 @@
 import { create } from "zustand";
 import { randomUUID } from "expo-crypto";
-import { getPaycheck, isExpenseLinkedToPaycheck } from "@/utils/payDates";
+import { getPaycheck, isEveryTwoWeeks, isExpenseLinkedToPaycheck } from "@/utils/payDates";
 import { isSavedMark, moveToNewSchedule } from "@/utils/payScheduleChange";
-import { paycheckHasBill } from "@/utils/paycheckBills";
+import { billKey, paycheckHasBill, type BillRef } from "@/utils/paycheckBills";
 import type {
   IncomeSource,
   Expense,
@@ -25,16 +25,17 @@ interface AppState {
   updateExpense: (id: string, updates: Partial<Omit<Expense, "id">>) => void;
   deleteExpense: (id: string) => void;
 
-  assignExpense: (expenseId: string, payDate: string, incomeSourceId: string) => string;
+  /** `dueDate`: the occurrence of an every-2-weeks bill the row is for */
+  assignExpense: (expenseId: string, payDate: string, incomeSourceId: string, dueDate?: string) => string;
   unassignExpense: (assignmentId: string) => void;
   togglePaid: (assignmentId: string) => void;
   /** Marks these bills paid on one paycheck, assigning any linked bill that isn't yet */
-  markPaid: (expenseIds: string[], payDate: string, incomeSourceId: string) => void;
+  markPaid: (bills: BillRef[], payDate: string, incomeSourceId: string) => void;
   setAssignmentAmount: (assignmentId: string, amount: number | undefined) => void;
   /** Moves a one-time expense to a single paycheck, keeping its paid state */
   rescheduleExpense: (expenseId: string, payDate: string, incomeSourceId: string) => void;
   /** Moves one paycheck's bill to another paycheck, keeping its amount and paid state */
-  moveExpense: (expenseId: string, from: PaycheckRef, to: PaycheckRef) => void;
+  moveExpense: (expenseId: string, from: PaycheckRef, to: PaycheckRef, dueDate?: string) => void;
   /** Overrides one paycheck's pay amount; undefined restores the source's usual amount */
   setPaycheckAmount: (sourceId: string, payDate: string, payAmount: number | undefined) => void;
 }
@@ -100,10 +101,11 @@ export const useStore = create<AppState>()(
         assignments: s.assignments.filter((a) => a.expenseId !== id),
       })),
 
-    assignExpense: (expenseId, payDate, incomeSourceId) => {
+    assignExpense: (expenseId, payDate, incomeSourceId, dueDate) => {
       // Re-adding a bill that was moved away revives its skip marker
       const skipped = get().assignments.find(
         (a) =>
+          !dueDate &&
           a.skipped &&
           a.expenseId === expenseId &&
           a.payDate === payDate &&
@@ -121,7 +123,7 @@ export const useStore = create<AppState>()(
       set((s) => ({
         assignments: [
           ...s.assignments,
-          { id, expenseId, payDate, employerId: incomeSourceId },
+          { id, expenseId, payDate, employerId: incomeSourceId, ...(dueDate ? { dueDate } : {}) },
         ],
       }));
       return id;
@@ -139,17 +141,25 @@ export const useStore = create<AppState>()(
         ),
       })),
 
-    markPaid: (expenseIds, payDate, incomeSourceId) =>
+    markPaid: (bills, payDate, incomeSourceId) =>
       set((s) => {
-        const ids = new Set(expenseIds);
+        const keyOf = (b: BillRef) => billKey(b.expenseId, b.dueDate);
+        const keys = new Set(bills.map(keyOf));
         const isTarget = (a: ExpenseAssignment) =>
-          !a.skipped && ids.has(a.expenseId) && a.payDate === payDate && a.employerId === incomeSourceId;
+          !a.skipped && keys.has(keyOf(a)) && a.payDate === payDate && a.employerId === incomeSourceId;
         const assignments = s.assignments.map((a) => (isTarget(a) ? { ...a, paid: true } : a));
-        const assigned = new Set(assignments.filter(isTarget).map((a) => a.expenseId));
-        for (const expenseId of ids) {
-          if (!assigned.has(expenseId)) {
-            assignments.push({ id: randomUUID(), expenseId, payDate, employerId: incomeSourceId, paid: true });
-          }
+        const assigned = new Set(assignments.filter(isTarget).map(keyOf));
+        for (const { expenseId, dueDate } of bills) {
+          if (assigned.has(billKey(expenseId, dueDate))) continue;
+          assigned.add(billKey(expenseId, dueDate));
+          assignments.push({
+            id: randomUUID(),
+            expenseId,
+            payDate,
+            employerId: incomeSourceId,
+            paid: true,
+            ...(dueDate ? { dueDate } : {}),
+          });
         }
         return { assignments };
       }),
@@ -183,19 +193,43 @@ export const useStore = create<AppState>()(
         };
       }),
 
-    moveExpense: (expenseId, from, to) =>
+    moveExpense: (expenseId, from, to, dueDate) =>
       set((s) => {
         // A paycheck holds one occurrence of a bill: moving onto one that has it would drop an amount from the plan
-        if (paycheckHasBill(s, expenseId, to)) return s;
+        if (paycheckHasBill(s, expenseId, to, dueDate)) return s;
+        if (dueDate) {
+          // An every-2-weeks occurrence lives where its row is, so the paycheck it left needs no marker
+          const isOccurrence = (a: ExpenseAssignment) => a.expenseId === expenseId && a.dueDate === dueDate;
+          const current = s.assignments.find(isOccurrence);
+          return {
+            assignments: [
+              ...s.assignments.filter((a) => !isOccurrence(a)),
+              {
+                id: randomUUID(),
+                expenseId,
+                payDate: to.payDate,
+                employerId: to.sourceId,
+                paid: current?.paid,
+                amount: current?.amount,
+                dueDate,
+              },
+            ],
+          };
+        }
         const expense = s.expenses.find((e) => e.id === expenseId);
         const source = s.incomeSources.find((src) => src.id === from.sourceId);
         const isAt = (a: ExpenseAssignment, ref: PaycheckRef) =>
-          a.expenseId === expenseId && a.payDate === ref.payDate && a.employerId === ref.sourceId;
+          a.dueDate === undefined &&
+          a.expenseId === expenseId &&
+          a.payDate === ref.payDate &&
+          a.employerId === ref.sourceId;
         const current = s.assignments.find((a) => isAt(a, from));
-        // A linked bill would reappear on the paycheck it left, so leave a skip marker behind
+        // A linked bill would reappear on the paycheck it left, so leave a skip marker behind.
+        // An every-2-weeks bill has no row without a due date unless it was added by hand.
         const leaveSkip =
           !!expense &&
           !!source &&
+          !isEveryTwoWeeks(expense) &&
           isExpenseLinkedToPaycheck(expense, from.sourceId, getPaycheck(source, from.payDate), source);
         const assignments = s.assignments.filter((a) => !isAt(a, from) && !isAt(a, to));
         if (leaveSkip) {

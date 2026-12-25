@@ -22,6 +22,7 @@ import type {
   TogglePaidHandler,
 } from "@/components/paychecks/types";
 import { DIM_ON_PRESS } from "@/constants/press";
+import { billKey } from "@/utils/paycheckBills";
 
 /** A pay amount too long for the card's width shrinks this far instead of breaking mid-number */
 const AMOUNT_MIN_FONT_SCALE = 0.5;
@@ -158,7 +159,7 @@ export const PaycheckCard = memo(function PaycheckCard({
       {billCount > 0 ? (
         item.expenses.map((expense) => (
           <PaycheckExpenseRow
-            key={expense.assignmentId || expense.expenseId}
+            key={expense.assignmentId || billKey(expense.expenseId, expense.dueDate)}
             expense={expense}
             payDate={item.payDate}
             sourceId={item.sourceId}

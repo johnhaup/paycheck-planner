@@ -5,10 +5,10 @@ import {
   getPaychecksThrough,
   formatPayDate,
   parseLocalDate,
-  isExpenseLinkedToPaycheck,
   getDueDayInMonth,
   type Paycheck,
 } from "@/utils/payDates";
+import { getLinkedBills, isLiveAssignment } from "@/utils/paycheckBills";
 import type { Expense, ExpenseAssignment, IncomeSource, PaycheckOverride } from "@/types";
 import type { MonthGroup, PaycheckExpense, PaycheckItem } from "@/components/paychecks/types";
 
@@ -44,11 +44,14 @@ export function buildPaycheckItem(
   const dueDay = (expense: Expense | undefined) =>
     expense?.dueDay !== undefined ? getDueDayInMonth(expense.dueDay, paycheck.date) : undefined;
   const payDate = formatPayDate(paycheck.date);
-  const matched = assignments.filter((a) => a.payDate === payDate && a.employerId === source.id);
-  // Skip markers hide a moved linked bill, so they count as assigned but add no row
-  const assignedIds = new Set(matched.map((a) => a.expenseId));
-  const items: PaycheckExpense[] = matched
-    .filter((a) => !a.skipped)
+  const rows: PaycheckExpense[] = assignments
+    .filter(
+      (a) =>
+        a.payDate === payDate &&
+        a.employerId === source.id &&
+        !a.skipped &&
+        isLiveAssignment(expensesById.get(a.expenseId), a)
+    )
     .map((a) => {
       const expense = expensesById.get(a.expenseId);
       return {
@@ -60,26 +63,34 @@ export function buildPaycheckItem(
         paid: a.paid,
         isSetAside: expense?.kind === "set-aside",
         dueDay: dueDay(expense),
+        dueDate: a.dueDate,
       };
     });
-  for (const expense of expenses) {
-    if (
-      !assignedIds.has(expense.id) &&
-      isExpenseLinkedToPaycheck(expense, source.id, paycheck, source)
-    ) {
-      items.push({
-        expenseId: expense.id,
-        payee: expense.payee,
-        amount: expense.amount,
-        assignmentId: "",
-        link: expense.link,
-        isSetAside: expense.kind === "set-aside",
-        dueDay: dueDay(expense),
-      });
-    }
+  for (const { expense, dueDate } of getLinkedBills(source, paycheck, payDate, expenses, assignments)) {
+    rows.push({
+      expenseId: expense.id,
+      payee: expense.payee,
+      amount: expense.amount,
+      assignmentId: "",
+      link: expense.link,
+      isSetAside: expense.kind === "set-aside",
+      dueDay: dueDay(expense),
+      dueDate,
+    });
   }
   // Bills first, then set-asides
-  items.sort((a, b) => Number(!!a.isSetAside) - Number(!!b.isSetAside));
+  rows.sort((a, b) => Number(!!a.isSetAside) - Number(!!b.isSetAside));
+  // An every-2-weeks bill's rows stay together where its first one is, oldest due date first:
+  // marking one paid gives it a row of its own, which would otherwise move it ahead of the other
+  const placed = new Set<string>();
+  const items = rows.flatMap((row) => {
+    if (!row.dueDate) return [row];
+    if (placed.has(row.expenseId)) return [];
+    placed.add(row.expenseId);
+    return rows
+      .filter((other) => other.dueDate && other.expenseId === row.expenseId)
+      .sort((a, b) => (a.dueDate ?? "").localeCompare(b.dueDate ?? ""));
+  });
   const totalExpenses = items.reduce((sum, e) => sum + e.amount, 0);
   const payAmount = getPayAmount(source, payDate, overrides);
 

@@ -16,15 +16,19 @@ export default function ExpenseAmountScreen() {
   const router = useRouter();
   const { format: formatMoney } = useMoneyFormat();
   const t = useT();
-  const { expenseId, payDate, sourceId } = useLocalSearchParams<{
+  const { expenseId, payDate, sourceId, dueDate } = useLocalSearchParams<{
     expenseId: string;
     payDate: string;
     sourceId: string;
+    /** Every-2-weeks bills: the occurrence whose amount this is */
+    dueDate?: string;
   }>();
   const expense = useStore((s) => s.expenses.find((e) => e.id === expenseId));
   const assignment = useStore((s) =>
-    s.assignments.find(
-      (a) => a.expenseId === expenseId && a.payDate === payDate && a.employerId === sourceId
+    s.assignments.find((a) =>
+      dueDate
+        ? a.expenseId === expenseId && a.dueDate === dueDate
+        : a.expenseId === expenseId && a.payDate === payDate && a.employerId === sourceId && a.dueDate === undefined
     )
   );
   const assignExpense = useStore((s) => s.assignExpense);
@@ -42,12 +46,12 @@ export default function ExpenseAmountScreen() {
     }
     // Linked bills have no assignment until something on this paycheck is changed
     writeOnClose(() => {
-      const id = assignment?.id || assignExpense(expenseId, payDate, sourceId);
+      const id = assignment?.id || assignExpense(expenseId, payDate, sourceId, dueDate);
       setAssignmentAmount(id, parsed === expense?.amount ? undefined : parsed);
     });
     hapticSuccess();
     router.back();
-  }, [amount, writeOnClose, assignment, assignExpense, expenseId, payDate, sourceId, setAssignmentAmount, expense, router, t]);
+  }, [amount, writeOnClose, assignment, assignExpense, expenseId, payDate, sourceId, dueDate, setAssignmentAmount, expense, router, t]);
 
   const handleReset = useCallback(() => {
     if (assignment) {
