@@ -348,7 +348,9 @@ name: settings
                 visible: ".*Erase all data.*"
                 timeout: 15000
 - assertTrue: ${output.undone}
-- assertVisible: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+# Brightline starts on the next Friday, which can fall in the next month.
+- assertVisible: "[A-Z]{3}, [0-9]+, (Brightline Co\\.|Mesa Health).*"
+- takeScreenshot: settings-restored-paychecks
 
 # Erase again and let it stand: Welcome comes back
 - tapOn: "Settings"
