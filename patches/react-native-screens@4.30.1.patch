@@ -47,7 +47,7 @@ index 10b64cfb1d78eab77198d8e6e9abfcacf9c04464..4fb09c55e66ba84a41fa272c4ba32e3f
  
          return coordinatorLayout
 diff --git a/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt b/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt
-index 337436ed618c9a526bb8a886441acbf88bc17d6e..04a0bacfb3f320b1ab20eda938ee76a95d3bdaad 100644
+index 337436ed618c9a526bb8a886441acbf88bc17d6e..3b791a100cca531c865f9854645cbf26e21220b3 100644
 --- a/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt
 +++ b/android/src/main/java/com/swmansion/rnscreens/bottomsheet/SheetAnimationCoordinator.kt
 @@ -5,6 +5,7 @@ import android.animation.AnimatorListenerAdapter
@@ -131,6 +131,50 @@ index 337436ed618c9a526bb8a886441acbf88bc17d6e..04a0bacfb3f320b1ab20eda938ee76a9
  
      private fun Screen.finalizeBottomSheetLayoutUpdates() {
          // Force a layout pass on the CoordinatorLayout to synchronize BottomSheetBehavior's
+@@ -356,6 +400,12 @@ internal class SheetAnimationCoordinator(
+         // Notify that ShadowTree state should be updated, as the positioning of pressables
+         // has changed due to the Y translation manipulation.
+         onSheetYTranslationChanged()
++
++        // paycheck-planner#522: a resize keeps the lift it started with, which was computed for the old height.
++        // A sheet capped above the keyboard only after it opened (large text) kept the smaller lift of its
++        // taller self, so its button sat behind the keyboard whenever the layout pass requested above never
++        // reached the global layout listener. Ask for the lift of the new height here, not through that pass.
++        requestKeyboardTranslationSettle()
+     }
+ 
+     private fun attachCommonListeners(
+@@ -390,6 +440,8 @@ internal class SheetAnimationCoordinator(
+                     isSheetAnimationInProgress = false
+ 
+                     screen.onSheetYTranslationChanged()
++                    // paycheck-planner#522: a settle asked for while the sheet slid in was dropped
++                    if (isEnter) requestKeyboardTranslationSettle()
+                 }
+             },
+         )
+diff --git a/ios/RNSFullWindowOverlay.mm b/ios/RNSFullWindowOverlay.mm
+index 1a820b450db9dc8fafe34ab231944efbcad4a62a..0b0e9ff68b142731f0d308abb7b93c5e9bc1380a 100644
+--- a/ios/RNSFullWindowOverlay.mm
++++ b/ios/RNSFullWindowOverlay.mm
+@@ -121,9 +121,16 @@
+     if (_container != nil) {
+       [_container removeFromSuperview];
+       [_touchHandler detachFromView:_container];
++      // paycheck-planner#491: a modal overlay took the VoiceOver cursor when it came. Say that it has gone,
++      // or the cursor stays on nothing, where the overlay's content was.
++      if (_accessibilityContainerViewIsModal) {
++        UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, nil);
++      }
+     }
+   } else {
+-    if (_container != nil) {
++    // paycheck-planner#491: only an overlay that is modal for VoiceOver takes its cursor. A toast with
++    // nothing to tap is not modal and must leave the cursor where it is.
++    if (_container != nil && _accessibilityContainerViewIsModal) {
+       UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, _container);
+     }
+     if (_touchHandler == nil) {
 diff --git a/ios/tabs/host/RNSTabBarController.mm b/ios/tabs/host/RNSTabBarController.mm
 index 4e0e1118e1aca72354dbb92d6b1bef43c3605510..60637c5cc974e3f68fa9b32a12232b51eee4625b 100644
 --- a/ios/tabs/host/RNSTabBarController.mm
@@ -213,24 +257,3 @@ index 4e0e1118e1aca72354dbb92d6b1bef43c3605510..60637c5cc974e3f68fa9b32a12232b51
  #if RNS_UITAB_API_SDK_AVAILABLE
  
  #pragma mark UITabBarControllerDelegate (UITab API)
-diff --git a/ios/RNSFullWindowOverlay.mm b/ios/RNSFullWindowOverlay.mm
---- a/ios/RNSFullWindowOverlay.mm
-+++ b/ios/RNSFullWindowOverlay.mm
-@@ -121,9 +121,16 @@
-     if (_container != nil) {
-       [_container removeFromSuperview];
-       [_touchHandler detachFromView:_container];
-+      // paycheck-planner#491: a modal overlay took the VoiceOver cursor when it came. Say that it has gone,
-+      // or the cursor stays on nothing, where the overlay's content was.
-+      if (_accessibilityContainerViewIsModal) {
-+        UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, nil);
-+      }
-     }
-   } else {
--    if (_container != nil) {
-+    // paycheck-planner#491: only an overlay that is modal for VoiceOver takes its cursor. A toast with
-+    // nothing to tap is not modal and must leave the cursor where it is.
-+    if (_container != nil && _accessibilityContainerViewIsModal) {
-       UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, _container);
-     }
-     if (_touchHandler == nil) {
