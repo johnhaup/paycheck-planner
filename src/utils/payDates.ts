@@ -72,20 +72,30 @@ function generatePaychecks(
     const days = getSemiMonthlyDays(source);
     let current = startOfDay(new Date(start.getFullYear(), start.getMonth(), 1));
 
-    while (true) {
-      // Ordinal follows the scheduled day, so a weekend shift into the previous
-      // month doesn't change which "slot" the paycheck fills.
+    // Ordinal follows the scheduled day, so a weekend shift into the previous
+    // month doesn't change which "slot" the paycheck fills.
+    const back = (date: Date) => {
+      const dayBefore = subDays(date, 1);
+      return source.adjustToWorkday ? shiftToFriday(dayBefore) : dayBefore;
+    };
+    // Two days can land on one date (30 and 31 in February, or a weekend shifted to its Friday),
+    // and so can a month's last day and the next month's first (Sat the 28th and Sun the 1st).
+    // A paycheck is its source and date, so the earlier one moves a day back to stay its own.
+    const monthDates = (month: Date, nextFirst?: Date) => {
       const dates = days.map((day) => {
-        const nominal = setDate(current, Math.min(day, daysInMonth(current)));
+        const nominal = setDate(month, Math.min(day, daysInMonth(month)));
         return source.adjustToWorkday ? shiftToFriday(nominal) : nominal;
       });
-      // Two days can land on one date (30 and 31 in February, or a weekend shifted to its Friday).
-      // A paycheck is its source and date, so the earlier one moves a day back to stay its own.
-      for (let i = dates.length - 2; i >= 0; i--) {
-        if (isBefore(dates[i], dates[i + 1])) continue;
-        const dayBefore = subDays(dates[i + 1], 1);
-        dates[i] = source.adjustToWorkday ? shiftToFriday(dayBefore) : dayBefore;
+      const last = dates.length - 1;
+      if (nextFirst && !isBefore(dates[last], nextFirst)) dates[last] = back(nextFirst);
+      for (let i = last - 1; i >= 0; i--) {
+        if (!isBefore(dates[i], dates[i + 1])) dates[i] = back(dates[i + 1]);
       }
+      return dates;
+    };
+
+    while (true) {
+      const dates = monthDates(current, monthDates(addMonths(current, 1))[0]);
       for (const [ordinal, adjusted] of dates.entries()) {
         if (isBefore(adjusted, start)) continue;
         if (!accept(adjusted, paychecks.length)) return paychecks;

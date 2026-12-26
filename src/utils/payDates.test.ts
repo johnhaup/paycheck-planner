@@ -101,6 +101,13 @@ test("no semi-monthly source ever has two paychecks on one date", () => {
     // Saved before the form refused two equal days
     semiMonthly([15, 15]),
     semiMonthly([1, 1], true),
+    // The last pay day and next month's 1st or 2nd both shift to the same Friday
+    semiMonthly([1, 28], true),
+    semiMonthly([1, 30], true),
+    semiMonthly([1, 31], true),
+    semiMonthly([2, 31], true),
+    semiMonthly([1, 2], true),
+    semiMonthly([1, 31]),
   ];
   for (const source of sources) {
     const all = dates(getPaychecksThrough(source, today, new Date(2031, 11, 31)));
@@ -112,6 +119,16 @@ test("no semi-monthly source ever has two paychecks on one date", () => {
       expect(new Set(keys).size).toBe(keys.length);
     }
   }
+});
+
+test("a month's last pay day moves back when next month's first shifts onto it", () => {
+  // Sat Feb 28 2026 and Sun Mar 1 2026 are both paid Fri Feb 27
+  const all = getPaychecksThrough(semiMonthly([1, 28], true), new Date(2026, 1, 1), new Date(2026, 2, 31));
+  expect(all.map((p) => [formatPayDate(p.date), formatPayDate(p.month).slice(0, 7), p.ordinal])).toEqual([
+    ["2026-02-26", "2026-02", 1],
+    ["2026-02-27", "2026-03", 0],
+    ["2026-03-27", "2026-03", 1],
+  ]);
 });
 
 test("a one-time expense on a paycheck comes out of the month once", () => {
