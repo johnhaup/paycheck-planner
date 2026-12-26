@@ -349,12 +349,14 @@ for (const [linkSchedule, next] of [
   });
 }
 
-test("an edit that leaves the schedule alone writes no rows", () => {
+test("a payee edit leaves assignments alone and a price edit updates only the paid row", () => {
   seedLease();
   useStore.getState().markPaid([{ expenseId: "lease" }], "2027-01-09", "work");
   const before = useStore.getState().assignments;
-  useStore.getState().updateExpense("lease", { amount: 1300 });
+  useStore.getState().updateExpense("lease", { payee: "New landlord" });
   expect(useStore.getState().assignments).toBe(before);
+  useStore.getState().updateExpense("lease", { amount: 1300 });
+  expect(useStore.getState().assignments).toEqual([{ ...before[0], amount: 1200 }]);
 });
 
 test("an every-paycheck bill given a due day gets no skip marker", () => {
@@ -363,4 +365,53 @@ test("an every-paycheck bill given a due day gets no skip marker", () => {
   useStore.getState().updateExpense("lease", { dueDay: 25 });
   expect(useStore.getState().assignments.filter((a) => a.skipped)).toEqual([]);
   expect(leaseOn("2027-01-23")).toEqual(UNPAID);
+});
+
+test("editing a linked bill preserves paid amounts and updates unpaid paycheck and month balances", () => {
+  const bakery: IncomeSource = { ...diner, id: "bakery", name: "Bakery payroll", payAmount: 625.5, firstPayDate: "2026-12-26" };
+  const power: Expense = { id: "power", payee: "Winter power", amount: 675.25, isRecurring: true, incomeSourceId: bakery.id };
+  useStore.setState({ incomeSources: [bakery], expenses: [power], assignments: [], paycheckOverrides: [] });
+  useStore.getState().markPaid([{ expenseId: power.id }], bakery.firstPayDate, bakery.id);
+  useStore.getState().updateExpense(power.id, { amount: 575.25 });
+
+  const s = useStore.getState();
+  const [december, january] = buildMonthGroups(
+    s.incomeSources, s.expenses, s.assignments, s.paycheckOverrides, new Date(2026, 11, 26), 1
+  );
+  expect(december.paychecks).toMatchObject([{
+    payDate: "2026-12-26", paidCount: 1, remaining: -49.75, expenses: [{ paid: true, amount: 675.25 }],
+  }]);
+  expect(december.remaining).toBe(-49.75);
+  expect(january.paychecks).toHaveLength(5);
+  for (const check of january.paychecks) {
+    expect(check.paidCount).toBe(0);
+    expect(check.expenses).toMatchObject([{ amount: 575.25 }]);
+    expect(check.expenses[0].paid).toBeFalsy();
+    expect(check.remaining).toBe(50.25);
+  }
+  expect(january.remaining).toBe(251.25);
+  expect(s.assignments).toHaveLength(1);
+});
+
+test("price edits preserve overrides, skips, unpaid rows and unrelated bills", () => {
+  seed({ assignments: [
+    { ...rentRow, id: "custom", payDate: "2027-01-01", paid: false },
+    { ...rentRow, id: "open", payDate: "2027-01-08", paid: false, amount: undefined },
+    { ...rentRow, id: "skip", payDate: "2027-01-15", skipped: true, amount: undefined },
+  ] });
+  const before = useStore.getState().assignments;
+  useStore.getState().updateExpense("rent", { amount: 110 });
+  expect(useStore.getState().assignments).toBe(before);
+});
+
+test("two due dates on one paycheck keep the price paid for each", () => {
+  seedLoan();
+  for (const [dueDate, amount] of [["2027-04-30", 90], ["2027-04-16", 80]] as const) {
+    useStore.getState().markPaid([{ expenseId: "loan", dueDate }], "2027-04-15", "job");
+    useStore.getState().updateExpense("loan", { amount });
+  }
+  expect(loanOn("2027-04-15")).toEqual([
+    { dueDate: "2027-04-16", paid: true, amount: 90 },
+    { dueDate: "2027-04-30", paid: true, amount: 100 },
+  ]);
 });
