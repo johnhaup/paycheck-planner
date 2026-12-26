@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { randomUUID } from "expo-crypto";
 import { getPaycheck, isEveryTwoWeeks, isExpenseLinkedToPaycheck } from "@/utils/payDates";
+import { getScheduleChangeSkips } from "@/utils/billScheduleChange";
 import { isSavedMark, moveToNewSchedule } from "@/utils/payScheduleChange";
 import { billKey, paycheckHasBill, type BillRef } from "@/utils/paycheckBills";
 import type {
@@ -89,11 +90,29 @@ export const useStore = create<AppState>()(
     },
 
     updateExpense: (id, updates) =>
-      set((s) => ({
-        expenses: s.expenses.map((e) =>
-          e.id === id ? { ...e, ...updates } : e
-        ),
-      })),
+      set((s) => {
+        const old = s.expenses.find((e) => e.id === id);
+        if (!old) return s;
+        const next = { ...old, ...updates };
+        const skips = getScheduleChangeSkips(old, next, s.incomeSources, s.assignments);
+        return {
+          expenses: s.expenses.map((e) => (e.id === id ? next : e)),
+          ...(skips.length > 0
+            ? {
+                assignments: [
+                  ...s.assignments,
+                  ...skips.map((ref) => ({
+                    id: randomUUID(),
+                    expenseId: id,
+                    payDate: ref.payDate,
+                    employerId: ref.sourceId,
+                    skipped: true,
+                  })),
+                ],
+              }
+            : {}),
+        };
+      }),
 
     deleteExpense: (id) =>
       set((s) => ({
