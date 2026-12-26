@@ -28,7 +28,7 @@ import { useScrollKeptOnResize } from "@/hooks/useScrollKeptOnResize";
 import { askForReview, isSetUp } from "@/services/reviewPrompt";
 import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
 import { parseAmount } from "@/utils/parseAmount";
-import { currencyDecimals } from "@/utils/money";
+import { amountDecimal, amountText, currencyDecimals } from "@/utils/money";
 
 type Field = "name" | "payAmount" | "semiDay1" | "semiDay2";
 
@@ -63,7 +63,7 @@ function IncomeForm() {
 
   const [name, setName] = useState(existing?.name ?? "");
   const [payAmount, setPayAmount] = useState(
-    existing ? String(existing.payAmount) : ""
+    existing ? amountText(existing.payAmount) : ""
   );
   const [frequency, setFrequency] = useState<PayFrequency>(
     existing?.payFrequency ?? "biweekly"
@@ -110,7 +110,7 @@ function IncomeForm() {
       refuse("name", t("income.form.nameRequired"));
       return;
     }
-    const amount = parseAmount(payAmount, currencyDecimals());
+    const amount = parseAmount(payAmount, currencyDecimals(), amountDecimal());
     if (isNaN(amount) || amount <= 0) {
       refuse("payAmount", t("income.form.invalidAmount"));
       return;

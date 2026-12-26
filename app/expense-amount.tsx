@@ -11,7 +11,7 @@ import { toastError } from "@/utils/toastError";
 import { hapticSuccess } from "@/utils/haptics";
 import { useWriteOnClose } from "@/hooks/useWriteOnClose";
 import { parseAmount } from "@/utils/parseAmount";
-import { currencyDecimals } from "@/utils/money";
+import { amountDecimal, amountText, currencyDecimals } from "@/utils/money";
 
 export default function ExpenseAmountScreen() {
   const router = useRouter();
@@ -37,11 +37,11 @@ export default function ExpenseAmountScreen() {
   const setAssignmentAmount = useStore((s) => s.setAssignmentAmount);
   const writeOnClose = useWriteOnClose();
   const [amount, setAmount] = useState(() =>
-    String(assignment?.amount ?? expense?.amount ?? "")
+    amountText(assignment?.amount ?? expense?.amount)
   );
 
   const handleSave = useCallback(() => {
-    const parsed = parseAmount(amount, currencyDecimals());
+    const parsed = parseAmount(amount, currencyDecimals(), amountDecimal());
     if (isNaN(parsed) || parsed < 0) {
       toastError(t("expenses.form.invalidAmount"));
       return;

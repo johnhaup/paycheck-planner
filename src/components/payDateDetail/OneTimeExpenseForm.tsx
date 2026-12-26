@@ -20,7 +20,7 @@ import {
 import { toastError } from "@/utils/toastError";
 import { hapticSuccess } from "@/utils/haptics";
 import { parseAmount } from "@/utils/parseAmount";
-import { currencyDecimals } from "@/utils/money";
+import { amountDecimal, amountText, currencyDecimals } from "@/utils/money";
 
 interface Props {
   payDate: string;
@@ -106,7 +106,7 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
   // Fills the form and leaves the amount to change before Add; it adds nothing itself
   const handlePick = useCallback((recent: RecentOneTimeExpense) => {
     setPayee(recent.expense.payee);
-    setAmount(String(recent.amount));
+    setAmount(amountText(recent.amount));
     amountRef.current?.focus();
   }, []);
 
@@ -126,7 +126,7 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
       toastError(t("expenses.form.payeeRequired"));
       return;
     }
-    const parsed = parseAmount(amount, currencyDecimals());
+    const parsed = parseAmount(amount, currencyDecimals(), amountDecimal());
     if (isNaN(parsed) || parsed <= 0) {
       toastError(t("expenses.form.invalidAmount"));
       return;
