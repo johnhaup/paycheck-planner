@@ -21,6 +21,11 @@ import type { Expense, IncomeSource, LinkSchedule, PaycheckSlot } from "@/types"
 
 export interface Paycheck {
   date: Date;
+  /**
+   * First day of the month this paycheck is scheduled in. A semi-monthly pay day on a weekend is paid
+   * the Friday before, which can be in the month before: bills that go by month follow this, not `date`.
+   */
+  month: Date;
   /** 0-based position of this paycheck within its month (see getMonthlySlotCount) */
   ordinal: number;
   /** True for the final paycheck of its month, including an extra 3rd/5th one */
@@ -84,7 +89,7 @@ function generatePaychecks(
       for (const [ordinal, adjusted] of dates.entries()) {
         if (isBefore(adjusted, start)) continue;
         if (!accept(adjusted, paychecks.length)) return paychecks;
-        paychecks.push({ date: adjusted, ordinal, isLast: ordinal === days.length - 1 });
+        paychecks.push({ date: adjusted, month: current, ordinal, isLast: ordinal === days.length - 1 });
       }
       current = addMonths(current, 1);
     }
@@ -100,7 +105,7 @@ function generatePaychecks(
       const date = setDate(month, Math.min(anchor.getDate(), daysInMonth(month)));
       if (!isBefore(date, first)) {
         if (!accept(date, paychecks.length)) return paychecks;
-        paychecks.push({ date, ordinal: 0, isLast: true });
+        paychecks.push({ date, month, ordinal: 0, isLast: true });
       }
       month = addMonths(month, 1);
     }
@@ -119,6 +124,7 @@ function generatePaychecks(
     const next = addWeeks(current, weekStep);
     paychecks.push({
       date: current,
+      month: startOfMonth(current),
       ordinal: Math.floor((current.getDate() - 1) / (7 * weekStep)),
       isLast: next.getMonth() !== current.getMonth(),
     });
@@ -218,21 +224,26 @@ export function getDueDayInMonth(dueDay: number, date: Date): number {
 }
 
 /**
- * The paycheck a bill due on `dueDay` lands on in the month of `date`: the source's last paycheck
- * on or before the due day, or the month's first paycheck when none is. In the source's first month
- * a bill due before the first paycheck was due before the budget starts, so it lands on none.
+ * The paycheck a bill due on `dueDay` lands on in the month of `date`: the last of that month's
+ * paychecks on or before the due day, or the month's first paycheck when none is. The month's
+ * paychecks are those scheduled in it, so one paid the Friday before the 1st counts and is early
+ * enough for a bill due on the 5th. In the source's first month a bill due before the first
+ * paycheck was due before the budget starts, so it lands on none.
  */
 export function getDueDayPaycheckDate(source: IncomeSource, dueDay: number, date: Date): Date | undefined {
   // Monthly and semi-monthly schedules would otherwise invent paychecks before the first one
   const firstPayDate = parseLocalDate(source.firstPayDate);
   const monthStart = startOfMonth(date);
   const isFirstMonth = isAfter(firstPayDate, monthStart);
-  const from = isFirstMonth ? firstPayDate : monthStart;
-  const paychecks = getPaychecksThrough(source, from, endOfMonth(date));
-  const due = getDueDayInMonth(dueDay, date);
-  const onOrBefore = paychecks.filter((p) => p.date.getDate() <= due);
+  const from = max([firstPayDate, subDays(monthStart, MAX_SHIFT_DAYS)]);
+  const paychecks = getPaychecksThrough(source, from, endOfMonth(date)).filter((p) => isEqual(p.month, monthStart));
+  const due = setDate(monthStart, getDueDayInMonth(dueDay, date));
+  const onOrBefore = paychecks.filter((p) => !isAfter(p.date, due));
   return (onOrBefore.at(-1) ?? (isFirstMonth ? undefined : paychecks[0]))?.date;
 }
+
+/** More days than a scheduled pay day can move back: a weekend, plus making room for a second pay day on the same date. */
+const MAX_SHIFT_DAYS = 7;
 
 const TWO_WEEKS = 14;
 
@@ -299,10 +310,10 @@ export function isExpenseLinkedToPaycheck(
   if (expense.dueDay !== undefined) {
     // A due day picks the paycheck in each month the bill lands in
     if (!paycheck) return false;
-    if (!isRepeatMonth(paycheck.date, getExpenseRepeatMonths(expense) ?? 1, getRepeatStart(expense, source))) {
+    if (!isRepeatMonth(paycheck.month, getExpenseRepeatMonths(expense) ?? 1, getRepeatStart(expense, source))) {
       return false;
     }
-    const target = getDueDayPaycheckDate(source, expense.dueDay, paycheck.date);
+    const target = getDueDayPaycheckDate(source, expense.dueDay, paycheck.month);
     return !!target && isEqual(target, paycheck.date);
   }
   if (schedule === "every-2-weeks") return !!paycheck && getTwoWeekDueDates(expense, source, paycheck).length > 0;
@@ -312,7 +323,8 @@ export function isExpenseLinkedToPaycheck(
   if (schedule === "every-other-paycheck") {
     return isAlternatePaycheck(source, paycheck.date, getRepeatStart(expense, source));
   }
-  if (!isRepeatMonth(paycheck.date, getRepeatMonths(schedule) ?? 1, getRepeatStart(expense, source))) return false;
+  // The scheduled month, like the slot: a 1st paid on Apr 30 is May's 1st
+  if (!isRepeatMonth(paycheck.month, getRepeatMonths(schedule) ?? 1, getRepeatStart(expense, source))) return false;
   if (target === undefined) return true;
   return target === "last" ? paycheck.isLast : target === paycheck.ordinal;
 }
