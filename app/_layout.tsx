@@ -53,6 +53,13 @@ SplashScreen.preventAutoHideAsync();
 // under it, so it drew the sheet as a page from the top of the screen, under the status bar (#525).
 export const unstable_settings = { anchor: "(tabs)" };
 
+const PAYCHECKS_TOUR_MOTION = {
+  spring: { duration: 350 },
+  fade: { duration: 150 },
+  pressScale: 0.96,
+  revealAfterGlide: true,
+};
+
 const TABS_OPTIONS = { headerShown: false };
 
 const ANDROID_TOOLBAR_HEIGHT = 56;
@@ -236,7 +243,7 @@ function RootNavigator({ launched }: { launched: boolean }) {
         {Platform.OS === "android" ? <NavigationBar style={isDark ? "light" : "dark"} /> : null}
         {/* Over the tabs' headers and tab bar; Settings is a native modal with its own providers. Questions above the tour */}
         <AppAskProvider>
-        <TourProvider theme={tourTheme}>
+        <TourProvider theme={tourTheme} motion={PAYCHECKS_TOUR_MOTION}>
         <Stack screenOptions={screenOptions}>
           <Stack.Screen name="(tabs)" options={TABS_OPTIONS} />
           <Stack.Screen name="income-form" options={incomeFormOptions} />
