@@ -17,6 +17,8 @@ interface Options {
   hasDueDay: boolean;
   /** The currency's minor unit (2 for USD, 0 for JPY) */
   decimals: number;
+  /** The locale's decimal separator */
+  decimal: "." | ",";
 }
 
 export type ExpenseFormCheck =
@@ -26,7 +28,7 @@ export type ExpenseFormCheck =
 /** The typed fields as an expense's values, or the first field that refuses the save and why. */
 export function checkExpenseForm(
   values: ExpenseFormValues,
-  { isSetAside, hasDueDay, decimals }: Options
+  { isSetAside, hasDueDay, decimals, decimal }: Options
 ): ExpenseFormCheck {
   const payee = values.payee.trim();
   if (!payee) {
@@ -36,11 +38,11 @@ export function checkExpenseForm(
       message: isSetAside ? "expenses.form.nameRequired" : "expenses.form.payeeRequired",
     };
   }
-  const amount = parseAmount(values.amount, decimals);
+  const amount = parseAmount(values.amount, decimals, decimal);
   if (isNaN(amount) || amount <= 0) {
     return { ok: false, field: "amount", message: "expenses.form.invalidAmount" };
   }
-  const goal = isSetAside && values.goal.trim() ? parseAmount(values.goal, decimals) : undefined;
+  const goal = isSetAside && values.goal.trim() ? parseAmount(values.goal, decimals, decimal) : undefined;
   if (goal !== undefined && (isNaN(goal) || goal <= 0)) {
     return { ok: false, field: "goal", message: "expenses.form.invalidGoal" };
   }

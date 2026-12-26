@@ -43,6 +43,16 @@ function decimalSeparator(): string {
   return sample.replace(DIGITS, "") || ".";
 }
 
+/** The separator `parseAmount` reads as the decimal one: the locale's comma, else a point. */
+export function amountDecimal(): "." | "," {
+  return decimalSeparator() === "," ? "," : ".";
+}
+
+/** A saved amount as an amount field holds it: 84.99 is "84,99" where the number pad types a comma, so "1.855" never reads as 1855 there. */
+export function amountText(amount: number | undefined): string {
+  return amount === undefined ? "" : String(amount).replace(".", amountDecimal());
+}
+
 /** "$1,284.50" → { whole: "$1,284", cents: ".50" } for the large-dollars, small-cents treatment. */
 export function splitMoney(amount: number, hideCents = false): { whole: string; cents: string } {
   const full = formatMoney(amount, hideCents);

@@ -35,7 +35,7 @@ import {
   type ExpenseFormValues,
 } from "@/utils/expenseForm";
 import { hapticSuccess, hapticWarning } from "@/utils/haptics";
-import { currencyDecimals } from "@/utils/money";
+import { amountDecimal, amountText, currencyDecimals } from "@/utils/money";
 import { formatPayDate, getNextTwoWeekDue, isEveryTwoWeeks } from "@/utils/payDates";
 import { revealField } from "@/utils/revealField";
 import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
@@ -71,8 +71,8 @@ export function ExpenseForm({ id }: Props) {
   const [kind, setKind] = useState<ExpenseKind>(existing?.kind ?? "bill");
   const [values, setValues] = useState<ExpenseFormValues>(() => ({
     payee: existing?.payee ?? "",
-    amount: existing ? String(existing.amount) : "",
-    goal: existing?.goal ? String(existing.goal) : "",
+    amount: existing ? amountText(existing.amount) : "",
+    goal: existing?.goal ? amountText(existing.goal) : "",
     link: existing?.link ?? "",
     dueDay: existing?.dueDay ? String(existing.dueDay) : "",
   }));
@@ -126,7 +126,7 @@ export function ExpenseForm({ id }: Props) {
 
   const handleSave = useCallback(() => {
     if (saved.current) return;
-    const checked = checkExpenseForm(values, { isSetAside, hasDueDay, decimals: currencyDecimals() });
+    const checked = checkExpenseForm(values, { isSetAside, hasDueDay, decimals: currencyDecimals(), decimal: amountDecimal() });
     if (!checked.ok) {
       hapticWarning();
       setError({ field: checked.field, message: t(checked.message) });

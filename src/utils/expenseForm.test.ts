@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 
 import { checkExpenseForm, type ExpenseFormValues } from "@/utils/expenseForm";
 
-const BILL = { isSetAside: false, hasDueDay: false, decimals: 2 };
+const BILL = { isSetAside: false, hasDueDay: false, decimals: 2, decimal: "." as const };
 const SET_ASIDE = { ...BILL, isSetAside: true };
 
 function values(over: Partial<ExpenseFormValues>): ExpenseFormValues {

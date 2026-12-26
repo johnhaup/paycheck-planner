@@ -11,7 +11,7 @@ import { toastError } from "@/utils/toastError";
 import { hapticSuccess } from "@/utils/haptics";
 import { useWriteOnClose } from "@/hooks/useWriteOnClose";
 import { parseAmount } from "@/utils/parseAmount";
-import { currencyDecimals } from "@/utils/money";
+import { amountDecimal, amountText, currencyDecimals } from "@/utils/money";
 
 export default function PaycheckAmountScreen() {
   const router = useRouter();
@@ -25,11 +25,11 @@ export default function PaycheckAmountScreen() {
   const setPaycheckAmount = useStore((s) => s.setPaycheckAmount);
   const writeOnClose = useWriteOnClose();
   const [amount, setAmount] = useState(() =>
-    String(override?.payAmount ?? source?.payAmount ?? "")
+    amountText(override?.payAmount ?? source?.payAmount)
   );
 
   const handleSave = useCallback(() => {
-    const parsed = parseAmount(amount, currencyDecimals());
+    const parsed = parseAmount(amount, currencyDecimals(), amountDecimal());
     if (isNaN(parsed) || parsed < 0) {
       toastError(t("payAmountSheet.invalidAmount"));
       return;
