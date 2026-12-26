@@ -48,6 +48,11 @@ void requireOptionalNativeModule<{ setRTL: (rtl: boolean) => Promise<void> }>("L
 // LaunchAnimation hides it and plays from the same picture.
 SplashScreen.preventAutoHideAsync();
 
+// A link that starts the app opens its screen over the tabs. Without this the linked screen is the
+// stack's only one: Back leaves the app, and Android cannot present a form sheet with nothing
+// under it, so it drew the sheet as a page from the top of the screen, under the status bar (#525).
+export const unstable_settings = { anchor: "(tabs)" };
+
 const TABS_OPTIONS = { headerShown: false };
 
 const ANDROID_TOOLBAR_HEIGHT = 56;
