@@ -277,3 +277,90 @@ test("an every-2-weeks bill changed to monthly loses its due date rows from the 
     { dueDate: "2027-04-30", paid: false, amount: 100 },
   ]);
 });
+
+// Bi-weekly from Sat 2026-12-26: Dec 26, Jan 9, Jan 23, Feb 6, Feb 20, ...
+const work: IncomeSource = { id: "work", name: "Job", payAmount: 2000, payFrequency: "biweekly", firstPayDate: "2026-12-26" };
+const lease: Expense = { id: "lease", payee: "Rent", amount: 1200, isRecurring: true, incomeSourceId: "work", linkSchedule: "monthly", dueDay: 10 };
+function seedLease(expense: Expense = lease, source: IncomeSource = work) {
+  useStore.setState({ incomeSources: [source], expenses: [expense], assignments: [], paycheckOverrides: [] });
+}
+function leaseOn(payDate: string) {
+  const s = useStore.getState();
+  const source = s.incomeSources[0];
+  const paycheck = getPaycheck(source, payDate);
+  if (!paycheck) throw new Error(`no paycheck on ${payDate}`);
+  const item = buildPaycheckItem(source, paycheck, s.expenses, s.assignments, s.paycheckOverrides);
+  return { paid: item.expenses.map((e) => !!e.paid), total: item.totalExpenses };
+}
+const NONE = { paid: [], total: 0 };
+const UNPAID = { paid: [false], total: 1200 };
+const PAID = { paid: [true], total: 1200 };
+
+test("a paid monthly bill whose due day moves to another paycheck of the month stays in that month once", () => {
+  seedLease();
+  useStore.getState().markPaid([{ expenseId: "lease" }], "2027-01-09", "work");
+  useStore.getState().updateExpense("lease", { dueDay: 25 });
+  expect(leaseOn("2027-01-09")).toEqual(PAID);
+  expect(leaseOn("2027-01-23")).toEqual(NONE);
+  expect(leaseOn("2027-02-06")).toEqual(NONE);
+  expect(leaseOn("2027-02-20")).toEqual(UNPAID);
+  // And back: January keeps its one paid row, February follows the due day again
+  useStore.getState().updateExpense("lease", { dueDay: 10 });
+  expect(leaseOn("2027-01-09")).toEqual(PAID);
+  expect(leaseOn("2027-01-23")).toEqual(NONE);
+  expect(leaseOn("2027-02-06")).toEqual(UNPAID);
+  expect(leaseOn("2027-02-20")).toEqual(NONE);
+});
+
+test("a paid monthly bill whose Which paycheck changes stays in that month once", () => {
+  seedLease({ ...lease, dueDay: undefined, paycheckOrdinal: 0 });
+  useStore.getState().markPaid([{ expenseId: "lease" }], "2027-01-09", "work");
+  useStore.getState().updateExpense("lease", { paycheckOrdinal: "last" });
+  expect(leaseOn("2027-01-09")).toEqual(PAID);
+  expect(leaseOn("2027-01-23")).toEqual(NONE);
+  expect(leaseOn("2027-02-06")).toEqual(NONE);
+  expect(leaseOn("2027-02-20")).toEqual(UNPAID);
+});
+
+test("a monthly bill moved by hand within its month stays there once after its due day changes", () => {
+  // Weekly from Fri 2026-12-18: due the 10th lands on Jan 8, due the 25th on Jan 22 and Feb 19
+  seedLease({ ...lease, incomeSourceId: "diner" }, diner);
+  useStore.getState().moveExpense("lease", dinerRef("2027-01-08"), dinerRef("2027-01-15"));
+  useStore.getState().updateExpense("lease", { dueDay: 25 });
+  expect(leaseOn("2027-01-08")).toEqual(NONE);
+  expect(leaseOn("2027-01-15")).toEqual(UNPAID);
+  expect(leaseOn("2027-01-22")).toEqual(NONE);
+  expect(leaseOn("2027-02-19")).toEqual(UNPAID);
+});
+
+for (const [linkSchedule, next] of [
+  ["quarterly", "2027-04-17"],
+  ["semiannual", "2027-07-24"],
+  ["yearly", "2028-01-22"],
+] as const) {
+  test(`a paid ${linkSchedule} bill whose due day changes stays in its month once`, () => {
+    seedLease({ ...lease, linkSchedule, repeatStart: "2027-01-01" });
+    useStore.getState().markPaid([{ expenseId: "lease" }], "2027-01-09", "work");
+    useStore.getState().updateExpense("lease", { dueDay: 25 });
+    expect(leaseOn("2027-01-09")).toEqual(PAID);
+    expect(leaseOn("2027-01-23")).toEqual(NONE);
+    expect(leaseOn("2027-02-20")).toEqual(NONE);
+    expect(leaseOn(next)).toEqual(UNPAID);
+  });
+}
+
+test("an edit that leaves the schedule alone writes no rows", () => {
+  seedLease();
+  useStore.getState().markPaid([{ expenseId: "lease" }], "2027-01-09", "work");
+  const before = useStore.getState().assignments;
+  useStore.getState().updateExpense("lease", { amount: 1300 });
+  expect(useStore.getState().assignments).toBe(before);
+});
+
+test("an every-paycheck bill given a due day gets no skip marker", () => {
+  seedLease({ ...lease, linkSchedule: undefined, dueDay: undefined });
+  useStore.getState().markPaid([{ expenseId: "lease" }], "2027-01-09", "work");
+  useStore.getState().updateExpense("lease", { dueDay: 25 });
+  expect(useStore.getState().assignments.filter((a) => a.skipped)).toEqual([]);
+  expect(leaseOn("2027-01-23")).toEqual(UNPAID);
+});
