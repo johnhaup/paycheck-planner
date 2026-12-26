@@ -200,3 +200,98 @@ test("a pay date from a link counts only when it is a real day written YYYY-MM-D
     expect(isLocalDate(payDate)).toBe(false);
   }
 });
+
+// 1 and 15 with Adjust to workday: 1 May 2027 is a Saturday, so May's 1st is paid Fri Apr 30 (#529)
+const clinic: IncomeSource = { ...semiMonthly([1, 15], true), id: "clinic", firstPayDate: "2026-12-01" };
+const onFirst = (linkSchedule: Expense["linkSchedule"], repeatStart: string, extra: Partial<Expense> = {}): Expense => ({
+  id: "bill",
+  payee: "Bill",
+  amount: 100,
+  isRecurring: true,
+  incomeSourceId: clinic.id,
+  linkSchedule,
+  paycheckOrdinal: 0,
+  repeatStart,
+  ...extra,
+});
+const landsOn = (expense: Expense, source: IncomeSource, from: Date, until: Date) =>
+  dates(getPaychecksThrough(source, from, until).filter((p) => isExpenseLinkedToPaycheck(expense, source.id, p, source)));
+const fridayOnOrBefore = (date: Date) => {
+  const back = date.getDay() === 6 ? 1 : date.getDay() === 0 ? 2 : 0;
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() - back);
+};
+
+test("a bill on the 1st slot lands once per month it repeats in when the 1st is paid the Friday before (#529)", () => {
+  const schedules = [["monthly", 1], ["quarterly", 3], ["semiannual", 6], ["yearly", 12]] as const;
+  for (const [schedule, every] of schedules) {
+    // First month April (the 1st is a Thursday) and May (paid Apr 30); August 2027 is paid Jul 30
+    for (const startMonth of [3, 4, 7]) {
+      const expected: string[] = [];
+      for (let i = 0; i < 24; i++) {
+        if ((((i - startMonth) % every) + every) % every === 0) {
+          expected.push(formatPayDate(fridayOnOrBefore(new Date(2027, i, 1))));
+        }
+      }
+      const start = formatPayDate(new Date(2027, startMonth, 1));
+      // From Thu Dec 31, 2026, so a 1st paid in the month before would not be cut off; Jan 2029's is Mon Jan 1
+      const landed = landsOn(onFirst(schedule, start), clinic, new Date(2026, 11, 31), new Date(2028, 11, 31));
+      expect([schedule, startMonth, landed]).toEqual([schedule, startMonth, expected]);
+    }
+  }
+});
+
+test("the ticket's yearly bills are each budgeted once in 2027 (#529)", () => {
+  const taxprep = onFirst("yearly", "2027-04-01", { id: "taxprep", amount: 240 });
+  const registration = onFirst("yearly", "2027-05-01", { id: "registration", amount: 180 });
+  const year = [new Date(2027, 0, 1), new Date(2027, 11, 31)] as const;
+  expect(landsOn(taxprep, clinic, ...year)).toEqual(["2027-04-01"]);
+  expect(landsOn(registration, clinic, ...year)).toEqual(["2027-04-30"]);
+  const months = buildMonthGroups([clinic], [taxprep, registration], [], [], new Date(2026, 11, 26), 12);
+  const april = months.find((m) => m.key === "2027-04");
+  expect(april?.paychecks.map((p) => [p.payDate, p.totalExpenses])).toEqual([
+    ["2027-04-01", 240],
+    ["2027-04-15", 0],
+    ["2027-04-30", 180],
+  ]);
+  expect(months.find((m) => m.key === "2027-05")?.paychecks.map((p) => [p.payDate, p.totalExpenses])).toEqual([
+    ["2027-05-14", 0],
+  ]);
+});
+
+test("a due day picks among the paychecks scheduled in its month (#529)", () => {
+  const dueOnDay = (dueDay: number) => onFirst("monthly", "2027-01-01", { dueDay, paycheckOrdinal: undefined });
+  const spring = [new Date(2027, 3, 1), new Date(2027, 4, 31)] as const;
+  // May's paychecks are Apr 30 and May 14: a bill due the 5th is paid from Apr 30, not after it is due
+  expect(landsOn(dueOnDay(5), clinic, ...spring)).toEqual(["2027-04-01", "2027-04-30"]);
+  expect(landsOn(dueOnDay(20), clinic, ...spring)).toEqual(["2027-04-15", "2027-05-14"]);
+  // Apr 30 is May's paycheck, so April's bill due the 30th stays on Apr 15
+  expect(landsOn(dueOnDay(30), clinic, ...spring)).toEqual(["2027-04-15", "2027-05-14"]);
+  // Paid from the first paycheck on: one that is itself the Friday before the 1st still counts
+  const startsShifted: IncomeSource = { ...clinic, firstPayDate: "2027-04-30" };
+  expect(landsOn(dueOnDay(5), startsShifted, ...spring)).toEqual(["2027-04-30"]);
+});
+
+test("without Adjust to workday, and weekly, bi-weekly and monthly, a paycheck's month is its date's month (#529)", () => {
+  const sources: IncomeSource[] = [
+    semiMonthly([1, 15]),
+    semiMonthly([30, 31]),
+    { ...loanJob, payFrequency: "weekly", firstPayDate: "2027-01-01", semiMonthlyDays: undefined },
+    { ...loanJob, payFrequency: "biweekly", firstPayDate: "2027-01-08", semiMonthlyDays: undefined },
+    monthly("2027-01-31"),
+  ];
+  for (const source of sources) {
+    const paychecks = getPaychecksThrough(source, new Date(2027, 0, 1), new Date(2028, 11, 31));
+    expect(paychecks.length).toBeGreaterThan(23);
+    for (const p of paychecks) {
+      expect(formatPayDate(p.month)).toBe(formatPayDate(new Date(p.date.getFullYear(), p.date.getMonth(), 1)));
+    }
+  }
+  // 1 and 15 unadjusted: the 1st slot is the 1st of each repeat month
+  const plain: IncomeSource = { ...semiMonthly([1, 15]), id: clinic.id };
+  expect(landsOn(onFirst("quarterly", "2027-05-01"), plain, new Date(2027, 0, 1), new Date(2027, 11, 31))).toEqual([
+    "2027-02-01",
+    "2027-05-01",
+    "2027-08-01",
+    "2027-11-01",
+  ]);
+});
