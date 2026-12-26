@@ -95,22 +95,26 @@ export const useStore = create<AppState>()(
         if (!old) return s;
         const next = { ...old, ...updates };
         const skips = getScheduleChangeSkips(old, next, s.incomeSources, s.assignments);
+        let assignments = s.assignments;
+        if (old.isRecurring && old.amount !== next.amount) {
+          s.assignments.forEach((row, index) => {
+            if (row.expenseId !== id || !row.paid || row.skipped || row.amount !== undefined) return;
+            if (assignments === s.assignments) assignments = [...s.assignments];
+            assignments[index] = { ...row, amount: old.amount };
+          });
+        }
+        if (skips.length > 0) {
+          assignments = assignments.concat(skips.map((ref) => ({
+            id: randomUUID(),
+            expenseId: id,
+            payDate: ref.payDate,
+            employerId: ref.sourceId,
+            skipped: true,
+          })));
+        }
         return {
           expenses: s.expenses.map((e) => (e.id === id ? next : e)),
-          ...(skips.length > 0
-            ? {
-                assignments: [
-                  ...s.assignments,
-                  ...skips.map((ref) => ({
-                    id: randomUUID(),
-                    expenseId: id,
-                    payDate: ref.payDate,
-                    employerId: ref.sourceId,
-                    skipped: true,
-                  })),
-                ],
-              }
-            : {}),
+          assignments,
         };
       }),
 

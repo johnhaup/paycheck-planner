@@ -110,3 +110,15 @@ test("an assignment's due date loads back, and one without it has none", () => {
   saveBudgetChanges(db, BUDGET, withDueDate, 2000);
   expect(loadBudget(db).assignments).toEqual(withDueDate.assignments);
 });
+
+test("a recurring price change and the paid installment amount reload together", () => {
+  const [rent, gift] = BUDGET.expenses;
+  const [paid, saving] = BUDGET.assignments;
+  const edited = {
+    ...BUDGET,
+    expenses: [{ ...rent, amount: 1300 }, gift],
+    assignments: [{ ...paid, amount: rent.amount }, saving],
+  };
+  saveBudgetChanges(db, BUDGET, edited, 2000);
+  expect(loadBudget(db)).toEqual(edited);
+});
