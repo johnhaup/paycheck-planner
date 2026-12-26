@@ -16,7 +16,7 @@ import { AppEmptyState } from "@/components/AppEmptyState";
 import { AppFab } from "@/components/AppFab";
 import { AppSectionHeader } from "@/components/AppSectionHeader";
 import { IncomeSourceRow } from "@/components/income/IncomeSourceRow";
-import { getPaychecks, getPaychecksPerMonth } from "@/utils/payDates";
+import { getPaychecks, getPaychecksPerMonth, hasPaySchedule } from "@/utils/payDates";
 import { formatMonthDay } from "@/utils/dates";
 import { withUndo } from "@/utils/undo";
 import { useProGate } from "@/hooks/useProGate";
@@ -96,11 +96,12 @@ export default function IncomeScreen() {
 
   const summary = useMemo(() => {
     const now = new Date();
-    const perMonth = incomeSources.reduce(
+    const scheduled = incomeSources.filter(hasPaySchedule);
+    const perMonth = scheduled.reduce(
       (sum, s) => sum + s.payAmount * getPaychecksPerMonth(s),
       0
     );
-    const nextDates = incomeSources.map((s) => getPaychecks(s, now, 1)[0].date);
+    const nextDates = scheduled.map((s) => getPaychecks(s, now, 1)[0].date);
     const next = nextDates.sort((a, b) => a.getTime() - b.getTime())[0];
     return {
       perMonth: [perMonth],

@@ -5,6 +5,7 @@ import type { Expense, IncomeSource } from "@/types";
 mock.module("@/localization/i18n", () => ({ t: (key: string) => key, formatOrdinal: String }));
 mock.module("@/stores/localeStore", () => ({ getLocaleTag: () => "en-US" }));
 const {
+  describePaySchedule,
   getPaychecks,
   getPaychecksThrough,
   formatPayDate,
@@ -65,6 +66,25 @@ const semiMonthly = (days: [number, number], adjustToWorkday = false): IncomeSou
   firstPayDate: "2026-12-01",
   semiMonthlyDays: days,
   adjustToWorkday,
+});
+
+test("a damaged saved schedule stays editable without creating paychecks or blocking other sources", () => {
+  const broken = { ...semiMonthly([1, 15]), semiMonthlyDays: JSON.parse("[]") };
+  expect(describePaySchedule(broken)).toBe("income.form.payDaysRange");
+  expect(getPaychecks(broken, today, 1)).toEqual([]);
+  expect(getPaychecksThrough(broken, today, new Date(2027, 0, 31))).toEqual([]);
+  const valid = monthly("2026-12-25");
+  expect(buildMonthGroups([broken, valid], [], [], [], today, 1, 0)).toEqual(
+    buildMonthGroups([valid], [], [], [], today, 1, 0)
+  );
+  expect(broken.semiMonthlyDays).toEqual([]);
+});
+
+test("invalid dates cannot keep a bounded paycheck search running", () => {
+  const invalid = new Date(NaN);
+  expect(getPaychecksThrough(monthly("bad date"), today, today)).toEqual([]);
+  expect(getPaychecksThrough(monthly("2026-01-01"), invalid, today)).toEqual([]);
+  expect(getPaychecksThrough(monthly("2026-01-01"), today, invalid)).toEqual([]);
 });
 
 test("two pay days that clamp to one date in a short month stay two paychecks on two dates", () => {
