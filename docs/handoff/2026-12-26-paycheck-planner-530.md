@@ -33,9 +33,6 @@
 ## Not done / follow-ups
 - Amounts pasted with a space, a narrow no-break space or an apostrophe as the group separator ("1 850,50"
   fr, "1’850.50" de-CH) are still refused, as before. Refused, not misread.
-- The amount placeholder reads "z. B. 150.00" in German (a point); copy, not touched here.
 
 ## Lessons
 - `inputText` in Maestro types a comma into the US decimal pad, so a pasted amount needs no pasteboard step.
-- A scratch flow's `inputText` after a refused save goes to the refused field only when that field got the
-  focus; tap the placeholder first when the first field was never focused.
