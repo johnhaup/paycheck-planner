@@ -49,7 +49,6 @@ function IncomeForm() {
   const keptScroll = useScrollKeptOnResize(scrollRef);
   const gutters = useGutters();
   const bottomPadding = useBottomPadding();
-  const contentStyle = useMemo(() => [styles.content, gutters, bottomPadding], [gutters, bottomPadding]);
   const t = useT();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const incomeSources = useStore((s) => s.incomeSources);
@@ -84,7 +83,21 @@ function IncomeForm() {
   // Errors sit under their field: a toast covered the sheet's title and X (HAU-772, as HAU-700)
   const [error, setError] = useState<{ field: Field; message: string } | undefined>();
   const inputRefs = useRef<Partial<Record<Field, TextInputInstance | null>>>({});
-  const fieldError = (field: Field) => (error?.field === field ? error.message : undefined);
+  // The sheet takes taps while it animates out: a second one saved the same entry again (#504)
+  const saved = useRef(false);
+
+  const bindName = useCallback((input: TextInputInstance | null) => {
+    inputRefs.current.name = input;
+  }, []);
+  const bindPayAmount = useCallback((input: TextInputInstance | null) => {
+    inputRefs.current.payAmount = input;
+  }, []);
+  const bindSemiDay1 = useCallback((input: TextInputInstance | null) => {
+    inputRefs.current.semiDay1 = input;
+  }, []);
+  const bindSemiDay2 = useCallback((input: TextInputInstance | null) => {
+    inputRefs.current.semiDay2 = input;
+  }, []);
   const refuse = useCallback((field: Field, message: string) => {
     hapticWarning();
     setError({ field, message });
@@ -95,15 +108,26 @@ function IncomeForm() {
     else if (scrollRef.current) revealField(scrollRef.current, input, 0);
   }, []);
   const editField = useCallback(
-    (field: Field, set: (value: string) => void) => (value: string) => {
+    (field: Field, set: (value: string) => void, value: string) => {
       set(value);
       setError((current) => (current?.field === field ? undefined : current));
     },
     []
   );
 
-  // The sheet takes taps while it animates out: a second one saved the same entry again (#504)
-  const saved = useRef(false);
+  const changeName = useCallback((value: string) => {
+    editField("name", setName, value);
+  }, [editField]);
+  const changePayAmount = useCallback((value: string) => {
+    editField("payAmount", setPayAmount, value);
+  }, [editField]);
+  const changeSemiDay1 = useCallback((value: string) => {
+    editField("semiDay1", setSemiDay1, value);
+  }, [editField]);
+  const changeSemiDay2 = useCallback((value: string) => {
+    editField("semiDay2", setSemiDay2, value);
+  }, [editField]);
+
   const handleSave = useCallback(() => {
     if (saved.current) return;
     if (!name.trim()) {
@@ -161,6 +185,11 @@ function IncomeForm() {
     refuse,
   ]);
 
+  const contentStyle = useMemo(() => [styles.content, gutters, bottomPadding], [gutters, bottomPadding]);
+  const nameError = error?.field === "name" ? error.message : undefined;
+  const amountError = error?.field === "payAmount" ? error.message : undefined;
+  const dayError = error?.field === "semiDay1" || error?.field === "semiDay2" ? error : undefined;
+
   const frequencies = useMemo<{ value: PayFrequency; label: string }[]>(
     () => [
       { value: "weekly", label: t("income.frequency.weekly") },
@@ -176,6 +205,116 @@ function IncomeForm() {
     [colors]
   );
 
+  const first = useMemo(() => (
+    <>
+      <AppText variant="section" style={styles.label}>{t("income.form.name")}</AppText>
+      <AppInput
+        ref={bindName}
+        value={name}
+        onChangeText={changeName}
+        error={nameError}
+        placeholder={t("income.form.namePlaceholder")}
+      />
+
+      <AppText variant="section" style={styles.label}>{t("income.form.payAmount")}</AppText>
+      <AppInput
+        ref={bindPayAmount}
+        value={payAmount}
+        onChangeText={changePayAmount}
+        error={amountError}
+        placeholder={t("income.form.payAmountPlaceholder")}
+        keyboardType="decimal-pad"
+      />
+    </>
+  ), [t, bindName, name, changeName, nameError, bindPayAmount, payAmount, changePayAmount, amountError]);
+
+  const second = useMemo(() => (
+    <>
+      <AppText variant="section" style={styles.label}>{t("income.form.payFrequency")}</AppText>
+      <View style={styles.chipRow}>
+        {frequencies.map((f) => (
+          <AppChip
+            key={f.value}
+            label={f.label}
+            value={f.value}
+            selected={frequency === f.value}
+            onSelect={setFrequency}
+          />
+        ))}
+      </View>
+
+      {frequency === "semi-monthly" ? (
+        <AppFormSection key="semi-monthly">
+          <AppText variant="section" style={styles.label}>{t("income.form.payDays")}</AppText>
+          <View style={styles.semiRow}>
+            <AppInput
+              style={styles.semiInput}
+              ref={bindSemiDay1}
+              value={semiDay1}
+              onChangeText={changeSemiDay1}
+              invalid={dayError?.field === "semiDay1"}
+              placeholder="1"
+              keyboardType="number-pad"
+            />
+            <AppText variant="meta">{t("common.and")}</AppText>
+            <AppInput
+              style={styles.semiInput}
+              ref={bindSemiDay2}
+              value={semiDay2}
+              onChangeText={changeSemiDay2}
+              invalid={dayError?.field === "semiDay2"}
+              placeholder="15"
+              keyboardType="number-pad"
+            />
+          </View>
+          {dayError ? (
+            <AppText
+              variant="caption"
+              color="destructive"
+              style={styles.hint}
+              accessibilityLiveRegion="polite"
+              accessibilityRole="alert"
+            >
+              {dayError.message}
+            </AppText>
+          ) : null}
+          <AppText variant="caption" style={styles.hint}>
+            {t("income.form.payDaysHint")}
+          </AppText>
+
+          <View style={styles.toggleRow}>
+            <AppText variant="body">{t("income.form.adjustToWorkday")}</AppText>
+            <AppToggle
+              accessibilityLabel={t("income.form.adjustToWorkday")}
+              value={adjustToWorkday}
+              onValueChange={setAdjustToWorkday}
+            />
+          </View>
+          <AppText variant="caption" style={styles.toggleHint}>
+            {t("income.form.adjustHint")}
+          </AppText>
+        </AppFormSection>
+      ) : (
+        <AppFormSection key="first-pay-date">
+          <AppText variant="section" style={styles.label}>{t("income.form.firstPayDate")}</AppText>
+          <AppDatePicker value={firstPayDate} onChange={setFirstPayDate} />
+        </AppFormSection>
+      )}
+
+      <AppFormSection>
+        <AppButton
+          title={existing ? t("income.form.updateButton") : t("income.form.addButton")}
+          onPress={handleSave}
+          style={styles.saveButton}
+        />
+      </AppFormSection>
+    </>
+  ), [
+    t, frequencies, frequency, bindSemiDay1, semiDay1, changeSemiDay1,
+    bindSemiDay2, semiDay2, changeSemiDay2, dayError, adjustToWorkday,
+    firstPayDate, existing, handleSave,
+  ]);
+
   return (
     <KeyboardAwareScrollView
       ref={scrollRef}
@@ -186,112 +325,7 @@ function IncomeForm() {
       bottomOffset={MEASUREMENTS.keyboardOffset}
     >
       <LayoutAnimationConfig skipEntering>
-        <AppColumns
-          first={
-            <>
-              <AppText variant="section" style={styles.label}>{t("income.form.name")}</AppText>
-              <AppInput
-                ref={(el) => { inputRefs.current.name = el; }}
-                value={name}
-                onChangeText={editField("name", setName)}
-                error={fieldError("name")}
-                placeholder={t("income.form.namePlaceholder")}
-              />
-
-              <AppText variant="section" style={styles.label}>{t("income.form.payAmount")}</AppText>
-              <AppInput
-                ref={(el) => { inputRefs.current.payAmount = el; }}
-                value={payAmount}
-                onChangeText={editField("payAmount", setPayAmount)}
-                error={fieldError("payAmount")}
-                placeholder={t("income.form.payAmountPlaceholder")}
-                keyboardType="decimal-pad"
-              />
-            </>
-          }
-          second={
-            <>
-              <AppText variant="section" style={styles.label}>{t("income.form.payFrequency")}</AppText>
-              <View style={styles.chipRow}>
-                {frequencies.map((f) => (
-                  <AppChip
-                    key={f.value}
-                    label={f.label}
-                    value={f.value}
-                    selected={frequency === f.value}
-                    onSelect={setFrequency}
-                  />
-                ))}
-              </View>
-
-              {frequency === "semi-monthly" ? (
-                <AppFormSection key="semi-monthly">
-                  <AppText variant="section" style={styles.label}>{t("income.form.payDays")}</AppText>
-                  <View style={styles.semiRow}>
-                    <AppInput
-                      style={styles.semiInput}
-                      ref={(el) => { inputRefs.current.semiDay1 = el; }}
-                      value={semiDay1}
-                      onChangeText={editField("semiDay1", setSemiDay1)}
-                      invalid={error?.field === "semiDay1"}
-                      placeholder="1"
-                      keyboardType="number-pad"
-                    />
-                    <AppText variant="meta">{t("common.and")}</AppText>
-                    <AppInput
-                      style={styles.semiInput}
-                      ref={(el) => { inputRefs.current.semiDay2 = el; }}
-                      value={semiDay2}
-                      onChangeText={editField("semiDay2", setSemiDay2)}
-                      invalid={error?.field === "semiDay2"}
-                      placeholder="15"
-                      keyboardType="number-pad"
-                    />
-                  </View>
-                  {error?.field === "semiDay1" || error?.field === "semiDay2" ? (
-                    <AppText
-                      variant="caption"
-                      color="destructive"
-                      style={styles.hint}
-                      accessibilityLiveRegion="polite"
-                      accessibilityRole="alert"
-                    >
-                      {error.message}
-                    </AppText>
-                  ) : null}
-                  <AppText variant="caption" style={styles.hint}>
-                    {t("income.form.payDaysHint")}
-                  </AppText>
-
-                  <View style={styles.toggleRow}>
-                    <AppText variant="body">{t("income.form.adjustToWorkday")}</AppText>
-                    <AppToggle
-                      accessibilityLabel={t("income.form.adjustToWorkday")}
-                      value={adjustToWorkday}
-                      onValueChange={setAdjustToWorkday}
-                    />
-                  </View>
-                  <AppText variant="caption" style={styles.toggleHint}>
-                    {t("income.form.adjustHint")}
-                  </AppText>
-                </AppFormSection>
-              ) : (
-                <AppFormSection key="first-pay-date">
-                  <AppText variant="section" style={styles.label}>{t("income.form.firstPayDate")}</AppText>
-                  <AppDatePicker value={firstPayDate} onChange={setFirstPayDate} />
-                </AppFormSection>
-              )}
-
-              <AppFormSection>
-                <AppButton
-                  title={existing ? t("income.form.updateButton") : t("income.form.addButton")}
-                  onPress={handleSave}
-                  style={styles.saveButton}
-                />
-              </AppFormSection>
-            </>
-          }
-        />
+        <AppColumns first={first} second={second} />
       </LayoutAnimationConfig>
     </KeyboardAwareScrollView>
   );
