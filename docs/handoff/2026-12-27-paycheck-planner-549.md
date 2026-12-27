@@ -1,5 +1,4 @@
 # #549 iOS store archive cache failure
-
 The full 78-line ship log in `~/runner/builds/paycheck-planner/2026-12-27-032554`
 on mbp-512 shows Fastlane/Xcode stopping on three missing LLVM CAS include-tree
 objects. The job directory retained the ship transcript and no separate raw
