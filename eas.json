@@ -17,7 +17,10 @@
       "environment": "production",
       "autoIncrement": true,
       "ios": {
-        "image": "latest"
+        "image": "latest",
+        "env": {
+          "GYM_XCARGS": "COMPILATION_CACHE_ENABLE_CACHING=NO"
+        }
       },
       "android": {
         "buildType": "app-bundle",
