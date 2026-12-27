@@ -57,7 +57,7 @@ name: smoke
 - extendedWaitUntil:
     visible: ".* paychecks"
     timeout: 10000
-- assertVisible: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+- assertVisible: "[A-Z]{3}, [0-9]+, (Brightline Co\\.|Mesa Health).*"
 - takeScreenshot: paychecks
 
 # The Paychecks tour (#260) starts once the sample toast has gone; this flow has no -skipTips.
@@ -137,7 +137,7 @@ name: smoke
 - extendedWaitUntil:
     visible: ".* paychecks"
     timeout: 60000
-- assertVisible: "[A-Z]{3}, [0-9]+, Brightline Co\\..*"
+- assertVisible: "[A-Z]{3}, [0-9]+, (Brightline Co\\.|Mesa Health).*"
 # Both tours ran once: neither comes back on a relaunch
 - tapOn: "Settings"
 - extendedWaitUntil:
