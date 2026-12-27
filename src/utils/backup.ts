@@ -4,7 +4,7 @@ import * as Sharing from "expo-sharing";
 import { format } from "date-fns";
 import { t } from "@/localization/i18n";
 import { cadenceLabel, describeLinkSchedule } from "@/utils/expenseSections";
-import { getRepeatMonths, isEveryTwoWeeks } from "@/utils/payDates";
+import { getRepeatMonths, hasPaySchedule, isEveryTwoWeeks } from "@/utils/payDates";
 import type { Expense, ExpenseAssignment, IncomeSource, PaycheckOverride } from "@/types";
 
 const BACKUP_APP = "paycheck-planner";
@@ -91,6 +91,7 @@ function isBackup(value: unknown): value is BudgetData {
     value.app === BACKUP_APP &&
     "incomeSources" in value &&
     Array.isArray(value.incomeSources) &&
+    value.incomeSources.every(hasPaySchedule) &&
     "expenses" in value &&
     Array.isArray(value.expenses) &&
     "assignments" in value &&

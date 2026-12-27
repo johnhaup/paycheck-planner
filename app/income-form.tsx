@@ -19,7 +19,7 @@ import { AppToggle } from "@/components/AppToggle";
 import { AppFormSection } from "@/components/AppFormSection";
 import { AppColumns } from "@/components/AppColumns";
 import { LayoutAnimationConfig } from "react-native-reanimated";
-import { parseLocalDate } from "@/utils/payDates";
+import { isLocalDate, parseLocalDate } from "@/utils/payDates";
 import { incomeSourceData } from "@/utils/incomeSourceData";
 import type { PayFrequency } from "@/types";
 import { hapticSuccess, hapticWarning } from "@/utils/haptics";
@@ -69,13 +69,13 @@ function IncomeForm() {
     existing?.payFrequency ?? "biweekly"
   );
   const [firstPayDate, setFirstPayDate] = useState(
-    existing?.firstPayDate ? parseLocalDate(existing.firstPayDate) : new Date()
+    isLocalDate(existing?.firstPayDate) ? parseLocalDate(existing.firstPayDate) : new Date()
   );
   const [semiDay1, setSemiDay1] = useState(
-    existing?.semiMonthlyDays ? String(existing.semiMonthlyDays[0]) : "1"
+    existing?.semiMonthlyDays ? String(existing.semiMonthlyDays[0] ?? "") : "1"
   );
   const [semiDay2, setSemiDay2] = useState(
-    existing?.semiMonthlyDays ? String(existing.semiMonthlyDays[1]) : "15"
+    existing?.semiMonthlyDays ? String(existing.semiMonthlyDays[1] ?? "") : "15"
   );
   const [adjustToWorkday, setAdjustToWorkday] = useState(
     existing?.adjustToWorkday ?? false

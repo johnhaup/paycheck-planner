@@ -1,4 +1,4 @@
-import { formatPayDate } from "@/utils/payDates";
+import { formatPayDate, isLocalDate } from "@/utils/payDates";
 import type { IncomeSource, PayFrequency } from "@/types";
 
 export interface IncomeSourceForm {
@@ -26,9 +26,9 @@ export function incomeSourceData(
     name: form.name,
     payAmount: form.payAmount,
     payFrequency: form.frequency,
-    firstPayDate: semiMonthly
-      ? existing?.firstPayDate ?? formatPayDate(today)
-      : formatPayDate(form.firstPayDate),
+    firstPayDate: semiMonthly && isLocalDate(existing?.firstPayDate)
+      ? existing.firstPayDate
+      : formatPayDate(semiMonthly ? today : form.firstPayDate),
     semiMonthlyDays: semiMonthly ? form.semiMonthlyDays : undefined,
     adjustToWorkday: semiMonthly ? form.adjustToWorkday : undefined,
   };

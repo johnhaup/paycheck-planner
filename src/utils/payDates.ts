@@ -45,6 +45,17 @@ export function isLocalDate(value: unknown): value is string {
   return typeof value === "string" && LOCAL_DATE.test(value) && formatPayDate(parseLocalDate(value)) === value;
 }
 
+/** Older backups can omit the two days (defaults to 1 and 15) or have two equal days. */
+export function hasPaySchedule(source: unknown): boolean {
+  if (typeof source !== "object" || !source || !("payFrequency" in source)) return false;
+  if (!("firstPayDate" in source) || !isLocalDate(source.firstPayDate)) return false;
+  const frequency = source.payFrequency;
+  if (frequency !== "semi-monthly") return frequency === "weekly" || frequency === "biweekly" || frequency === "monthly";
+  if (!("semiMonthlyDays" in source) || source.semiMonthlyDays === undefined) return true;
+  const days = source.semiMonthlyDays;
+  return Array.isArray(days) && days.length === 2 && days.every((day) => Number.isInteger(day) && day >= 1 && day <= 31);
+}
+
 /** Upcoming paychecks for an income source, starting on or after `from`. */
 export function getPaychecks(source: IncomeSource, from: Date, count: number): Paycheck[] {
   return generatePaychecks(source, from, (_date, taken) => taken < count);
@@ -52,7 +63,7 @@ export function getPaychecks(source: IncomeSource, from: Date, count: number): P
 
 /** Every paycheck for an income source from `from` through `until`, inclusive. */
 export function getPaychecksThrough(source: IncomeSource, from: Date, until: Date): Paycheck[] {
-  return generatePaychecks(source, from, (date) => !isAfter(date, until));
+  return generatePaychecks(source, from, (date) => date <= until);
 }
 
 /**
@@ -64,6 +75,8 @@ function generatePaychecks(
   from: Date,
   accept: (date: Date, taken: number) => boolean
 ): Paycheck[] {
+  // Old restores can leave an empty day list. The monthly loop then never reaches accept.
+  if (!hasPaySchedule(source) || !Number.isFinite(from.getTime())) return [];
   const paychecks: Paycheck[] = [];
   const anchor = startOfDay(parseLocalDate(source.firstPayDate));
   const start = startOfDay(from);
@@ -364,6 +377,9 @@ export function getPaychecksPerMonth(source: IncomeSource): number {
 
 /** "Semi-monthly · 15th & 30th", "Bi-weekly · Fridays", "Monthly · 2nd" */
 export function describePaySchedule(source: IncomeSource): string {
+  if (!hasPaySchedule(source)) {
+    return source.payFrequency === "semi-monthly" && isLocalDate(source.firstPayDate) ? t("income.form.payDaysRange") : "—";
+  }
   const anchor = parseLocalDate(source.firstPayDate);
   switch (source.payFrequency) {
     case "weekly":

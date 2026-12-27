@@ -36,6 +36,10 @@ test("a new semi-monthly source starts today", () => {
   expect(incomeSourceData(form(), undefined, TODAY).firstPayDate).toBe("2026-12-18");
 });
 
+test("saving a semi-monthly source repairs a damaged hidden first pay date", () => {
+  expect(incomeSourceData(form(), { ...mesa, firstPayDate: "broken" }, TODAY).firstPayDate).toBe("2026-12-18");
+});
+
 test("renaming or a raise keeps a semi-monthly source's first pay date", () => {
   const renamed = incomeSourceData(form({ name: "Mesa Health Inc" }), mesa, TODAY);
   expect({ ...renamed, id: mesa.id }).toEqual({ ...mesa, name: "Mesa Health Inc" });
