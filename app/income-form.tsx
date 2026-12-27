@@ -110,7 +110,7 @@ function IncomeForm() {
       refuse("name", t("income.form.nameRequired"));
       return;
     }
-    const amount = parseAmount(payAmount, currencyDecimals(), amountDecimal());
+    const amount = parseAmount(payAmount, currencyDecimals(), amountDecimal(), existing?.payAmount);
     if (isNaN(amount) || amount <= 0) {
       refuse("payAmount", t("income.form.invalidAmount"));
       return;

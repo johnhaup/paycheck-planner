@@ -111,3 +111,11 @@ test("a three-decimal currency keeps its third decimal", () => {
   expect(parseAmount("1.255", 3, ".")).toBe(1.255);
   expect(parseAmount("1.2555", 3, ".")).toBeNaN();
 });
+
+test("preserves an unchanged stored amount under a lower-precision currency", () => {
+  expect(parseAmount("480.25", 0, ".", 480.25)).toBe(480.25);
+  expect(parseAmount("480,25", 0, ",", 480.25)).toBe(480.25);
+  expect(parseAmount("480.5", 0, ".", 480.25)).toBeNaN();
+  expect(parseAmount("480.25", 0, ".")).toBeNaN();
+  expect(parseAmount("481", 0, ".", 480.25)).toBe(481);
+});

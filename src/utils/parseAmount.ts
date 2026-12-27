@@ -36,7 +36,16 @@ function isGrouped(whole: string, group: string): boolean {
  * "1,850" is 1850 in English and "1.850" is 1850 in German: read as a decimal with a spare zero, both were
  * saved as 1.85 (#530). With both in one amount the last one is the decimal separator in any locale.
  */
-export function parseAmount(text: string, decimals: number, decimal: "." | ","): number {
+export function parseAmount(
+  text: string,
+  decimals: number,
+  decimal: "." | ",",
+  storedAmount?: number,
+): number {
+  // An unchanged edit can retain precision from the currency it was saved under.
+  if (storedAmount !== undefined && text === String(storedAmount).replace(".", decimal)) {
+    return storedAmount;
+  }
   let latin = "";
   // Bidi marks and other invisible format characters
   for (const char of text.replace(/\p{Cf}/gu, "").trim()) {
