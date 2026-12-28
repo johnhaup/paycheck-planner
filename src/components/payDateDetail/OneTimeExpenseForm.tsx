@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useRef, useState } from "react";
-import { ScrollView, View, StyleSheet, type LayoutChangeEvent, type TextInputInstance } from "react-native";
+import { Keyboard, ScrollView, View, StyleSheet, type LayoutChangeEvent, type TextInputInstance } from "react-native";
 import Animated from "react-native-reanimated";
 import { useStore } from "@/store";
 import { useColors } from "@/hooks/useColors";
@@ -115,6 +115,7 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
   }, []);
 
   const handleCancel = useCallback(() => {
+    Keyboard.dismiss();
     setVisible(false);
     setPayee("");
     setAmount("");
@@ -147,77 +148,77 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
     [colors]
   );
 
-  if (!visible) {
-    return (
-      <AppFormSection key="button">
-        <AppButton
-          title={t("payDate.oneTime.addButton")}
-          variant="outline"
-          onPress={handleShow}
-          style={styles.showButton}
-        />
-      </AppFormSection>
-    );
-  }
-
   return (
-    <AppFormSection key="form" style={cardStyle} onLayout={handleCardLayout}>
-      <AppText variant="section" style={styles.label}>{t("payDate.oneTime.title")}</AppText>
-      <AppInput
-        value={payee}
-        onChangeText={setPayee}
-        placeholder={t("payDate.oneTime.payee")}
-        autoFocus
-        returnKeyType="next"
-        submitBehavior="submit"
-        onSubmitEditing={() => amountRef.current?.focus()}
-        onFocus={() => focusField("payee")}
-        onBlur={() => focusField(undefined)}
-        onLayout={fieldLayout("payee")}
-      />
-      {suggestions.length > 0 && (
-        <Animated.View entering={FADE_ENTERING} exiting={FADE_EXITING} style={styles.suggestions}>
-          <ScrollView
-            horizontal
-            keyboardShouldPersistTaps="handled"
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.suggestionsContent}
-          >
-            {suggestions.map((recent) => (
-              <AppChip
-                key={recent.key}
-                label={`${recent.expense.payee} · ${format(recent.amount)}`}
-                value={recent}
-                selected={false}
-                onSelect={handlePick}
-              />
-            ))}
-          </ScrollView>
-        </Animated.View>
-      )}
-      <Animated.View layout={LAYOUT_SPRING} onLayout={handleLowerLayout}>
-        <AppInput
-          ref={amountRef}
-          onFocus={() => focusField("amount")}
-          onBlur={() => focusField(undefined)}
-          onLayout={fieldLayout("amount")}
-          value={amount}
-          onChangeText={setAmount}
-          placeholder={t("payDate.oneTime.amount")}
-          keyboardType="decimal-pad"
-          style={styles.amountInput}
-        />
-        <View style={styles.actions}>
-          <AppButton
-            title={t("common.cancel")}
-            variant="outline"
-            onPress={handleCancel}
-            style={styles.actionButton}
+    <Animated.View layout={LAYOUT_SPRING} collapsable={false}>
+      {visible ? (
+        <AppFormSection key="form" style={cardStyle} onLayout={handleCardLayout}>
+          <AppText variant="section" style={styles.label}>{t("payDate.oneTime.title")}</AppText>
+          <AppInput
+            value={payee}
+            onChangeText={setPayee}
+            placeholder={t("payDate.oneTime.payee")}
+            autoFocus
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => amountRef.current?.focus()}
+            onFocus={() => focusField("payee")}
+            onBlur={() => focusField(undefined)}
+            onLayout={fieldLayout("payee")}
           />
-          <AppButton title={t("common.add")} onPress={handleAdd} style={styles.actionButton} />
-        </View>
-      </Animated.View>
-    </AppFormSection>
+          {suggestions.length > 0 && (
+            <Animated.View entering={FADE_ENTERING} exiting={FADE_EXITING} style={styles.suggestions}>
+              <ScrollView
+                horizontal
+                keyboardShouldPersistTaps="handled"
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.suggestionsContent}
+              >
+                {suggestions.map((recent) => (
+                  <AppChip
+                    key={recent.key}
+                    label={`${recent.expense.payee} · ${format(recent.amount)}`}
+                    value={recent}
+                    selected={false}
+                    onSelect={handlePick}
+                  />
+                ))}
+              </ScrollView>
+            </Animated.View>
+          )}
+          <Animated.View layout={LAYOUT_SPRING} onLayout={handleLowerLayout}>
+            <AppInput
+              ref={amountRef}
+              onFocus={() => focusField("amount")}
+              onBlur={() => focusField(undefined)}
+              onLayout={fieldLayout("amount")}
+              value={amount}
+              onChangeText={setAmount}
+              placeholder={t("payDate.oneTime.amount")}
+              keyboardType="decimal-pad"
+              style={styles.amountInput}
+            />
+            <View style={styles.actions}>
+              <AppButton
+                title={t("common.cancel")}
+                variant="outline"
+                onPress={handleCancel}
+                style={styles.actionButton}
+              />
+              <AppButton title={t("common.add")} onPress={handleAdd} style={styles.actionButton} />
+            </View>
+          </Animated.View>
+        </AppFormSection>
+      ) : (
+        <AppFormSection key="button">
+          <AppButton
+            title={t("payDate.oneTime.addButton")}
+            variant="outline"
+            onPress={handleShow}
+            style={styles.showButton}
+          />
+        </AppFormSection>
+      )}
+    </Animated.View>
   );
 }
 
