@@ -333,6 +333,11 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
     [colors]
   );
 
+  const summaryAction = useMemo(
+    () => embedded && canMoveBill ? <MarkAllPaidButton payDate={payDate} sourceId={sourceId} embedded /> : undefined,
+    [embedded, canMoveBill, payDate, sourceId]
+  );
+
   const renderItem = useCallback(
     ({ item }: { item: ListItem }) => {
       switch (item.type) {
@@ -347,7 +352,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
               canMoveBill={canMoveBill}
               onEditPayAmount={handleEditPayAmount}
               onMoveBill={handleMoveBill}
-              action={embedded && canMoveBill ? <MarkAllPaidButton payDate={payDate} sourceId={sourceId} embedded /> : undefined}
+              action={summaryAction}
             />
           );
         case "one-time-form":
@@ -415,7 +420,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
       canMoveBill,
       handleEditPayAmount,
       handleMoveBill,
-      embedded,
+      summaryAction,
       assignedByKey,
       handleAssign,
       handleUnassign,

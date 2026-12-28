@@ -81,13 +81,26 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
   );
 
   const fieldLayout = useCallback(
-    (field: Field) => (e: LayoutChangeEvent) => {
+    (field: Field, e: LayoutChangeEvent) => {
       const { y, height } = e.nativeEvent.layout;
       fieldBottoms.current[field] = y + height;
       reportOffset();
     },
     [reportOffset]
   );
+
+  const handlePayeeLayout = useCallback(
+    (e: LayoutChangeEvent) => fieldLayout("payee", e),
+    [fieldLayout]
+  );
+  const handleAmountLayout = useCallback(
+    (e: LayoutChangeEvent) => fieldLayout("amount", e),
+    [fieldLayout]
+  );
+  const handlePayeeFocus = useCallback(() => focusField("payee"), [focusField]);
+  const handleAmountFocus = useCallback(() => focusField("amount"), [focusField]);
+  const handleBlur = useCallback(() => focusField(undefined), [focusField]);
+  const focusAmount = useCallback(() => amountRef.current?.focus(), []);
 
   const handleLowerLayout = useCallback(
     (e: LayoutChangeEvent) => {
@@ -160,10 +173,10 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
             autoFocus
             returnKeyType="next"
             submitBehavior="submit"
-            onSubmitEditing={() => amountRef.current?.focus()}
-            onFocus={() => focusField("payee")}
-            onBlur={() => focusField(undefined)}
-            onLayout={fieldLayout("payee")}
+            onSubmitEditing={focusAmount}
+            onFocus={handlePayeeFocus}
+            onBlur={handleBlur}
+            onLayout={handlePayeeLayout}
           />
           {suggestions.length > 0 && (
             <Animated.View entering={FADE_ENTERING} exiting={FADE_EXITING} style={styles.suggestions}>
@@ -188,9 +201,9 @@ export function OneTimeExpenseForm({ payDate, sourceId, onKeyboardOffsetChange }
           <Animated.View layout={LAYOUT_SPRING} onLayout={handleLowerLayout}>
             <AppInput
               ref={amountRef}
-              onFocus={() => focusField("amount")}
-              onBlur={() => focusField(undefined)}
-              onLayout={fieldLayout("amount")}
+              onFocus={handleAmountFocus}
+              onBlur={handleBlur}
+              onLayout={handleAmountLayout}
               value={amount}
               onChangeText={setAmount}
               placeholder={t("payDate.oneTime.amount")}
