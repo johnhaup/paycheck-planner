@@ -57,6 +57,13 @@
         "svoje ciljeve"
       ],
       "subtitle": "Odvoji novac od svake plaće."
+    },
+    "schedule": {
+      "title": [
+        "Postavite raspored",
+        "tamnog načina"
+      ],
+      "subtitle": "Odaberite kada počinju svijetli i tamni način rada."
     }
   }
 }

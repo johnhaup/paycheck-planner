@@ -23,6 +23,8 @@ env:
   T_AMOUNT_SUBTITLE: ${T_AMOUNT_SUBTITLE || ".* paycheck only"}
   T_SAVE: ${T_SAVE || "Save"}
   T_CLOSE: ${T_CLOSE || "Close"}
+  T_TAB_PAYCHECKS: ${T_TAB_PAYCHECKS || "Paychecks"}
+  T_DARK: ${T_DARK || "Dark"}
   T_TAB_INCOME: ${T_TAB_INCOME || "Income"}
   T_TAB_EXPENSES: ${T_TAB_EXPENSES || "Expenses"}
   T_EMERGENCY_FUND: ${T_EMERGENCY_FUND || "Emergency fund"}
@@ -156,6 +158,13 @@ env:
     timeout: 5000
 - waitForAnimationToEnd
 - takeScreenshot: income
+- tapOn: ${T_CLOSE}
+
+- tapOn: ${T_TAB_PAYCHECKS}
+- runFlow: schedule.yaml
+- takeScreenshot: schedule
+- tapOn: ${T_DARK}
+- waitForAnimationToEnd
 - tapOn: ${T_CLOSE}
 
 # A surprise car repair leaves the next Mesa Health paycheck short

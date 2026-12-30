@@ -57,6 +57,13 @@
         "svoje cilje"
       ],
       "subtitle": "Od vsake plače odloži nekaj denarja."
+    },
+    "schedule": {
+      "title": [
+        "Nastavite urnik",
+        "temnega načina"
+      ],
+      "subtitle": "Izberite, kdaj se začneta svetli in temni način."
     }
   }
 }

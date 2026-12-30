@@ -259,6 +259,10 @@
     "light": "Chiaro",
     "dark": "Scuro",
     "system": "Sistema",
+    "scheduled": "Programmata",
+    "lightStart": "Modalità chiara dalle",
+    "darkStart": "Modalità scura dalle",
+    "differentTimes": "Scegli orari di inizio diversi.",
     "hideCents": "Nascondi centesimi",
     "hideCentsHint": "Mostra gli importi arrotondati all'unità.",
     "behavior": "Comportamento",
@@ -483,7 +487,7 @@
     },
     "settings": {
       "notifications": "Ricevi un promemoria il giorno di paga e per le bollette ancora da pagare.",
-      "appearance": "Passa da chiaro a scuro e nascondi i centesimi per importi arrotondati.",
+      "appearance": "Scegli “Programmata” per impostare quando iniziano le modalità chiara e scura ogni giorno.",
       "sync": "La sincronizzazione mantiene il budget uguale su tutti i tuoi dispositivi.",
       "data": "Salva il budget in un file, ripristinalo o esporta le bollette come foglio di calcolo."
     }

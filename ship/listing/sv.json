@@ -57,6 +57,13 @@
         "dina mål"
       ],
       "subtitle": "Lägg undan pengar från varje lön."
+    },
+    "schedule": {
+      "title": [
+        "Schemalägg",
+        "mörkt läge"
+      ],
+      "subtitle": "Välj när ljust och mörkt läge ska börja."
     }
   }
 }

@@ -57,6 +57,13 @@
         "tujuan Anda"
       ],
       "subtitle": "Sisihkan uang dari setiap gaji."
+    },
+    "schedule": {
+      "title": [
+        "Jadwalkan",
+        "mode gelap"
+      ],
+      "subtitle": "Pilih kapan mode terang dan gelap dimulai."
     }
   }
 }

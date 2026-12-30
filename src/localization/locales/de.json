@@ -258,6 +258,10 @@
     "light": "Hell",
     "dark": "Dunkel",
     "system": "System",
+    "scheduled": "Zeitplan",
+    "lightStart": "Hell ab",
+    "darkStart": "Dunkel ab",
+    "differentTimes": "Wähle unterschiedliche Startzeiten.",
     "hideCents": "Cent ausblenden",
     "hideCentsHint": "Beträge auf ganze Einheiten gerundet anzeigen.",
     "behavior": "Verhalten",
@@ -482,7 +486,7 @@
     },
     "settings": {
       "notifications": "Erhalte am Zahltag eine Erinnerung und für Rechnungen, die noch offen sind.",
-      "appearance": "Wechsle zwischen hell und dunkel und blende Cents für runde Beträge aus.",
+      "appearance": "Mit „Zeitplan“ legst du fest, wann der helle und der dunkle Modus jeden Tag beginnen.",
       "sync": "Sync hält dein Budget auf all deinen Geräten gleich.",
       "data": "Sichere dein Budget in einer Datei, stelle es wieder her oder exportiere deine Rechnungen als Tabelle."
     }

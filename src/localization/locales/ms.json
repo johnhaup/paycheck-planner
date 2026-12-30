@@ -257,6 +257,10 @@
     "light": "Cerah",
     "dark": "Gelap",
     "system": "Sistem",
+    "scheduled": "Berjadual",
+    "lightStart": "Mod cerah bermula",
+    "darkStart": "Mod gelap bermula",
+    "differentTimes": "Pilih waktu mula yang berbeza.",
     "hideCents": "Sembunyikan sen",
     "hideCentsHint": "Tunjukkan jumlah yang dibundarkan kepada unit terdekat.",
     "behavior": "Tingkah laku",
@@ -480,7 +484,7 @@
     },
     "settings": {
       "notifications": "Dapatkan peringatan pada hari gaji dan untuk bil yang belum dibayar.",
-      "appearance": "Tukar antara cerah dan gelap, dan sembunyikan sen untuk jumlah yang lebih bulat.",
+      "appearance": "Pilih Berjadual untuk menetapkan waktu mula mod cerah dan gelap setiap hari.",
       "sync": "Penyegerakan mengekalkan bajet yang sama pada semua peranti anda.",
       "data": "Sandarkan bajet ke fail, pulihkan, atau eksport bil sebagai hamparan."
     }

@@ -1,0 +1,16 @@
+appId: com.johnhaup.paycheckplanner
+env:
+  T_SETTINGS: ${T_SETTINGS || "Settings"}
+  T_SCHEDULED: ${T_SCHEDULED || "Scheduled"}
+  T_DARK_START: ${T_DARK_START || "Dark starts"}
+---
+- tapOn: ${T_SETTINGS}
+- scrollUntilVisible:
+    element: ${T_SCHEDULED}
+    direction: DOWN
+    centerElement: true
+- tapOn: ${T_SCHEDULED}
+- extendedWaitUntil:
+    visible: ${T_DARK_START}
+    timeout: 5000
+- waitForAnimationToEnd

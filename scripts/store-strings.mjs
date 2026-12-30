@@ -71,6 +71,10 @@ export function storeStrings(language) {
   return {
     T_MONTH_BAR: monthBar,
     T_NEXT_MONTH_INDEX: new RegExp(`^${monthBar}$`).test(currentBar) ? "1" : "0",
+    T_SETTINGS: pattern(get("screens.settings")),
+    T_SCHEDULED: pattern(get("settings.scheduled")),
+    T_DARK: pattern(get("settings.dark")),
+    T_DARK_START: pattern(get("settings.darkStart")),
     T_TRY_SAMPLE: pattern(get("welcome.trySample")),
     T_THIS_PAYCHECK: pattern(get("payDate.thisPaycheck")),
     T_CHANGE_INTERNET: pattern(get("paychecks.changeAmount"), { payee: demo("internet") }),

@@ -258,6 +258,10 @@
     "light": "Licht",
     "dark": "Donker",
     "system": "Systeem",
+    "scheduled": "Schema",
+    "lightStart": "Licht vanaf",
+    "darkStart": "Donker vanaf",
+    "differentTimes": "Kies verschillende begintijden.",
     "hideCents": "Centen verbergen",
     "hideCentsHint": "Bedragen afgerond op hele eenheden tonen.",
     "behavior": "Gedrag",
@@ -482,7 +486,7 @@
     },
     "settings": {
       "notifications": "Krijg een herinnering op betaaldag en voor rekeningen die nog open staan.",
-      "appearance": "Wissel tussen licht en donker en verberg centen voor ronde bedragen.",
+      "appearance": "Kies ‘Schema’ om in te stellen wanneer de lichte en donkere modus elke dag beginnen.",
       "sync": "Synchronisatie houdt je budget gelijk op al je apparaten.",
       "data": "Maak een back-up van je budget in een bestand, zet het terug of exporteer je rekeningen als spreadsheet."
     }

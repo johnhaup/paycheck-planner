@@ -57,6 +57,13 @@
         "mục tiêu của bạn"
       ],
       "subtitle": "Để dành tiền từ mỗi kỳ lương."
+    },
+    "schedule": {
+      "title": [
+        "Hẹn giờ",
+        "chế độ tối"
+      ],
+      "subtitle": "Chọn giờ bắt đầu chế độ sáng và tối."
     }
   }
 }

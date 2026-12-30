@@ -260,6 +260,10 @@
     "light": "Luminos",
     "dark": "Întunecat",
     "system": "Sistem",
+    "scheduled": "Programat",
+    "lightStart": "Mod luminos de la",
+    "darkStart": "Mod întunecat de la",
+    "differentTimes": "Alege ore de început diferite.",
     "hideCents": "Ascunde zecimalele",
     "hideCentsHint": "Afișează sumele rotunjite la cea mai apropiată unitate întreagă.",
     "behavior": "Comportament",
@@ -485,7 +489,7 @@
     },
     "settings": {
       "notifications": "Primește un memento în ziua de salariu și pentru facturile încă neplătite.",
-      "appearance": "Comută între luminos și întunecat și ascunde banii pentru sume rotunde.",
+      "appearance": "Alege Programat pentru a stabili când încep zilnic modurile luminos și întunecat.",
       "sync": "Sincronizarea păstrează bugetul la fel pe toate dispozitivele tale.",
       "data": "Salvează bugetul într-un fișier, restaurează-l sau exportă facturile ca foaie de calcul."
     }

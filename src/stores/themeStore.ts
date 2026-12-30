@@ -1,11 +1,14 @@
 import { create } from "zustand";
+import type { ThemeSchedule } from "@/utils/themeSchedule";
 import { crossFadeTheme } from "@/utils/themeTransition";
 
-export type ThemeMode = "light" | "dark" | "system";
+export type ThemeMode = "light" | "dark" | "system" | "scheduled";
 
 interface ThemeState {
   themeMode: ThemeMode;
   setThemeMode: (mode: ThemeMode) => void;
+  themeSchedule: ThemeSchedule;
+  setThemeSchedule: (schedule: ThemeSchedule) => void;
   autoMarkPaidOnLinkTap: boolean;
   setAutoMarkPaidOnLinkTap: (value: boolean) => void;
   hideCents: boolean;
@@ -19,6 +22,8 @@ export const useThemeStore = create<ThemeState>()(
   (set) => ({
     themeMode: "dark",
     setThemeMode: (mode) => void crossFadeTheme(() => set({ themeMode: mode })),
+    themeSchedule: { light: 7 * 60, dark: 19 * 60 },
+    setThemeSchedule: (themeSchedule) => void crossFadeTheme(() => set({ themeSchedule })),
     autoMarkPaidOnLinkTap: false,
     setAutoMarkPaidOnLinkTap: (value) => set({ autoMarkPaidOnLinkTap: value }),
     hideCents: false,

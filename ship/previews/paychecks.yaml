@@ -48,12 +48,11 @@ env:
 - tapOn:
     id: "BackButton"
 
-# The month ahead: the chart's next column. The list follows it, so wait for that before scrolling on.
+# The month ahead: the chart's next column. The list follows it, so wait for it to settle.
 - tapOn:
     text: ${T_MONTH_BAR}
     index: ${T_NEXT_MONTH_INDEX}
 - waitForAnimationToEnd
-- swipe:
-    start: 50%, 72%
-    end: 50%, 40%
-    duration: 1400
+
+# Finish with the daily switch between light and dark.
+- runFlow: ../schedule.yaml

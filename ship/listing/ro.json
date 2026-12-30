@@ -57,6 +57,13 @@
         "pentru obiective"
       ],
       "subtitle": "Pune bani deoparte din fiecare salariu."
+    },
+    "schedule": {
+      "title": [
+        "Programează",
+        "modul întunecat"
+      ],
+      "subtitle": "Alege când încep modurile luminos și întunecat."
     }
   }
 }

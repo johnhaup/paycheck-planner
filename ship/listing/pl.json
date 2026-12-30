@@ -57,6 +57,13 @@
         "na swoje cele"
       ],
       "subtitle": "Odkładaj pieniądze z każdej wypłaty."
+    },
+    "schedule": {
+      "title": [
+        "Zaplanuj",
+        "tryb ciemny"
+      ],
+      "subtitle": "Wybierz, kiedy włącza się tryb jasny i ciemny."
     }
   }
 }

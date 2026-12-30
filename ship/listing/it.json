@@ -57,6 +57,13 @@
         "i tuoi obiettivi"
       ],
       "subtitle": "Metti da parte qualcosa da ogni stipendio."
+    },
+    "schedule": {
+      "title": [
+        "Programma",
+        "la modalità scura"
+      ],
+      "subtitle": "Scegli quando iniziano le modalità chiara e scura."
     }
   }
 }

@@ -36,6 +36,7 @@ const PREVIEWS = {
     captions: [
       { shot: "paychecks", at: 0.4, seconds: 4 },
       { shot: "detail", at: 9.5, seconds: 6 },
+      { shot: "schedule", at: -3.8, seconds: 3.8 },
     ],
   },
   bills: {
@@ -144,13 +145,17 @@ function captionImage(shot, file) {
 }
 
 function encode(name, raw, { cuts, duration: uncut }, tmp) {
-  const duration = Math.min(MAX_SECONDS, uncut);
+  // Keep the time controls readable at the end, even when the simulator stops
+  // writing frames as soon as the motion settles.
+  const hold = name === "paychecks" ? 2 : 0;
+  const duration = Math.min(MAX_SECONDS, uncut + hold);
+  const speed = uncut / (duration - hold);
   if (duration < MIN_SECONDS) throw new Error(`${name} is ${duration.toFixed(1)} s; an App Preview is 15 to 30 seconds`);
 
   const inputs = ["-i", raw];
   const cut = cuts.map(([from, to]) => `between(t,${from.toFixed(3)},${to.toFixed(3)})`).join("+") || "0";
   // The simulator records at the screen's size, a hair taller than 886 × 1920 once scaled
-  const filters = [`[0:v]fps=30,select='not(${cut})',setpts=N/30/TB,scale=${WIDTH}:-2,crop=${WIDTH}:${HEIGHT},setsar=1[v0]`];
+  const filters = [`[0:v]fps=30,select='not(${cut})',setpts=N/30/TB/${speed},fps=30,tpad=stop_mode=clone:stop_duration=${hold},scale=${WIDTH}:-2,crop=${WIDTH}:${HEIGHT},setsar=1[v0]`];
   PREVIEWS[name].captions.forEach((caption, i) => {
     const shot = screenshots.shots.find((s) => s.raw === caption.shot);
     if (!shot) throw new Error(`ship.config.json has no screenshot "${caption.shot}" to take the caption from`);

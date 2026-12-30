@@ -57,6 +57,13 @@
         "suas metas"
       ],
       "subtitle": "Separe um valor de cada pagamento."
+    },
+    "schedule": {
+      "title": [
+        "Agende",
+        "o modo escuro"
+      ],
+      "subtitle": "Escolha quando os modos claro e escuro começam."
     }
   }
 }

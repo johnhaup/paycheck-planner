@@ -258,6 +258,10 @@
     "light": "Claro",
     "dark": "Escuro",
     "system": "Sistema",
+    "scheduled": "Agendado",
+    "lightStart": "Modo claro a partir de",
+    "darkStart": "Modo escuro a partir de",
+    "differentTimes": "Escolha horários de início diferentes.",
     "hideCents": "Ocultar centavos",
     "hideCentsHint": "Mostra os valores arredondados para a unidade mais próxima.",
     "behavior": "Comportamento",
@@ -482,7 +486,7 @@
     },
     "settings": {
       "notifications": "Receba um lembrete no dia do pagamento e para contas ainda não pagas.",
-      "appearance": "Alterne entre claro e escuro e oculte os centavos para valores redondos.",
+      "appearance": "Escolha Agendado para definir quando os modos claro e escuro começam a cada dia.",
       "sync": "A sincronização mantém seu orçamento igual em todos os seus aparelhos.",
       "data": "Faça backup do orçamento em um arquivo, restaure-o ou exporte suas contas como planilha."
     }

@@ -14,14 +14,14 @@ interface DemoData {
 }
 
 /** Sample budget for App Store screenshots and first-run "try it" data, anchored to `today` so it never looks stale */
-export function buildDemoData(today: Date): DemoData {
+export function buildDemoData(today: Date, firstPayday = isFriday(today) ? today : nextFriday(today)): DemoData {
   const start = startOfDay(today);
   const brightline: IncomeSource = {
     id: "demo-brightline",
     name: "Brightline Co.",
     payAmount: 1980,
     payFrequency: "biweekly",
-    firstPayDate: format(isFriday(start) ? start : nextFriday(start), ISO_DATE),
+    firstPayDate: format(firstPayday, ISO_DATE),
   };
   const mesa: IncomeSource = {
     id: "demo-mesa",
@@ -92,7 +92,8 @@ const STORE_ICONS: Record<string, ExpenseIcon> = {
  * paycheck short, for the "Move a bill" shot.
  */
 export function buildStoreDemoData(today: Date, short = false): DemoData {
-  const demo = buildDemoData(today);
+  // The store flows open Brightline in the current month, even when next Friday is next month.
+  const demo = buildDemoData(today, today);
   const [brightline, mesa] = demo.incomeSources;
   const firstBrightline = parseLocalDate(brightline.firstPayDate);
   const mesaDate = format(getPaychecks(mesa, startOfDay(today), 1)[0].date, ISO_DATE);

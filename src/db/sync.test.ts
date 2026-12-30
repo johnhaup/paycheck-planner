@@ -205,7 +205,8 @@ describe("two devices", () => {
     const { cloud, a, b } = await twoDevices();
     writeSetting(a, "pro", true, 2000);
     writeSetting(a, "language", "ar", 2000);
-    writeSetting(a, "themeMode", "light", 2000);
+    writeSetting(a, "themeMode", "scheduled", 2000);
+    writeSetting(a, "themeSchedule", { light: 420, dark: 1200 }, 2000);
     writeSetting(a, "currency", "EUR", 2000);
     writeSetting(a, "hideCents", true, 2000);
     await settle(cloud, a, b);

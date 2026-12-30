@@ -257,6 +257,10 @@
     "light": "Terang",
     "dark": "Gelap",
     "system": "Sistem",
+    "scheduled": "Terjadwal",
+    "lightStart": "Mode terang mulai",
+    "darkStart": "Mode gelap mulai",
+    "differentTimes": "Pilih waktu mulai yang berbeda.",
     "hideCents": "Sembunyikan sen",
     "hideCentsHint": "Tampilkan jumlah yang dibulatkan ke satuan terdekat.",
     "behavior": "Perilaku",
@@ -480,7 +484,7 @@
     },
     "settings": {
       "notifications": "Dapatkan pengingat saat hari gajian dan untuk tagihan yang belum dibayar.",
-      "appearance": "Beralih antara terang dan gelap, dan sembunyikan sen agar jumlah lebih bulat.",
+      "appearance": "Pilih Terjadwal untuk mengatur kapan mode terang dan gelap dimulai setiap hari.",
       "sync": "Sinkronisasi menjaga anggaran tetap sama di semua perangkat Anda.",
       "data": "Cadangkan anggaran ke file, pulihkan, atau ekspor tagihan sebagai spreadsheet."
     }

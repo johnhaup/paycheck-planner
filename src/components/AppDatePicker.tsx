@@ -16,10 +16,11 @@ import { AppText } from "@/components/AppText";
 interface Props {
   value: Date;
   mode?: DatePickerMode;
+  label?: string;
   onChange: (date: Date) => void;
 }
 
-export function AppDatePicker({ value, mode = "date", onChange }: Props) {
+export function AppDatePicker({ value, mode = "date", label, onChange }: Props) {
   const router = useRouter();
   const colors = useColors();
   const { localeTag } = useLocale();
@@ -91,7 +92,12 @@ export function AppDatePicker({ value, mode = "date", onChange }: Props) {
   );
 
   return (
-    <Pressable style={triggerStyle} onPress={handlePress}>
+    <Pressable
+      style={triggerStyle}
+      onPress={handlePress}
+      accessibilityRole="button"
+      accessibilityLabel={label ? `${label}, ${displayValue}` : undefined}
+    >
       <AppText variant="body">{displayValue}</AppText>
     </Pressable>
   );

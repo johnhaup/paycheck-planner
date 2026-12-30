@@ -57,6 +57,13 @@
         "dine mål"
       ],
       "subtitle": "Sæt penge til side fra hver løn."
+    },
+    "schedule": {
+      "title": [
+        "Planlæg",
+        "mørk tilstand"
+      ],
+      "subtitle": "Vælg, hvornår lys og mørk tilstand starter."
     }
   }
 }

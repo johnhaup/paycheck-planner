@@ -57,6 +57,13 @@
         "tus metas"
       ],
       "subtitle": "Aparta dinero de cada nómina."
+    },
+    "schedule": {
+      "title": [
+        "Programa",
+        "el modo oscuro"
+      ],
+      "subtitle": "Elige cuándo empiezan los modos claro y oscuro."
     }
   }
 }

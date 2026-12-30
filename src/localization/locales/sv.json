@@ -259,6 +259,10 @@
     "light": "Ljust",
     "dark": "Mörkt",
     "system": "System",
+    "scheduled": "Schema",
+    "lightStart": "Ljust läge från",
+    "darkStart": "Mörkt läge från",
+    "differentTimes": "Välj olika starttider.",
     "hideCents": "Dölj ören",
     "hideCentsHint": "Visa belopp avrundade till närmaste hela enhet.",
     "behavior": "Beteende",
@@ -483,7 +487,7 @@
     },
     "settings": {
       "notifications": "Få en påminnelse på lönedagen och för räkningar som inte är betalda.",
-      "appearance": "Växla mellan ljust och mörkt, och dölj ören för jämnare belopp.",
+      "appearance": "Välj Schema för att ange när ljust och mörkt läge ska börja varje dag.",
       "sync": "Synkronisering håller budgeten likadan på alla dina enheter.",
       "data": "Säkerhetskopiera budgeten till en fil, återställ den eller exportera räkningarna som kalkylark."
     }

@@ -57,6 +57,13 @@
         "je doelen"
       ],
       "subtitle": "Zet van elk salaris geld opzij."
+    },
+    "schedule": {
+      "title": [
+        "Donkere modus",
+        "op schema"
+      ],
+      "subtitle": "Kies wanneer de lichte en donkere modus beginnen."
     }
   }
 }

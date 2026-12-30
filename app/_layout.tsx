@@ -11,13 +11,12 @@ import { requireOptionalNativeModule } from "expo";
 import { StatusBar } from "expo-status-bar";
 import { NavigationBar } from "expo-navigation-bar";
 import { Toaster } from "sonner-native";
-import { useColors, useIsDark } from "@/hooks/useColors";
+import { ThemeContext, useColors, useEffectiveTheme, useIsDark } from "@/hooks/useColors";
 import { useStackScreenOptions } from "@/hooks/useStackScreenOptions";
 import { useT } from "@/hooks/useLocale";
 import { usePaydayReminders } from "@/hooks/usePaydayReminders";
-import { useThemeStore } from "@/stores/themeStore";
 import { useTourStore } from "@/stores/tourStore";
-import { useTourTheme } from "@/hooks/useTourConfig";
+import { TOUR_MOTION, useTourTheme } from "@/hooks/useTourConfig";
 import { useProEntitlement } from "@/services/pro";
 import { useWhatsNewStore } from "@/services/whatsNew";
 import { useReviewPromptNavigation } from "@/services/reviewPrompt";
@@ -53,13 +52,6 @@ SplashScreen.preventAutoHideAsync();
 // under it, so it drew the sheet as a page from the top of the screen, under the status bar (#525).
 export const unstable_settings = { anchor: "(tabs)" };
 
-const PAYCHECKS_TOUR_MOTION = {
-  spring: { duration: 350 },
-  fade: { duration: 150 },
-  pressScale: 0.96,
-  revealAfterGlide: true,
-};
-
 const TABS_OPTIONS = { headerShown: false };
 
 const ANDROID_TOOLBAR_HEIGHT = 56;
@@ -82,11 +74,29 @@ export default function RootLayout() {
         <DatabaseReady onReady={handleReady} />
         <CloudSyncProvider config={SYNC_CONFIG}>
           <SyncedStores />
-          <RootNavigator launched={launched} />
+          <ThemedNavigator launched={launched} />
         </CloudSyncProvider>
       </SQLiteProvider>
       <LaunchAnimation ready={ready} onDone={handleLaunched} />
     </>
+  );
+}
+
+function ThemedNavigator({ launched }: { launched: boolean }) {
+  const themeMode = useEffectiveTheme();
+
+  // Native chrome (tab bar, alerts, pickers) follows the OS-level scheme, so
+  // mirror the in-app choice there (and in Android's per-app night mode).
+  useEffect(() => {
+    const scheme = themeMode === "system" ? "unspecified" : themeMode;
+    Appearance.setColorScheme(scheme);
+    setAppNightMode(scheme);
+  }, [themeMode]);
+
+  return (
+    <ThemeContext value={themeMode}>
+      <RootNavigator launched={launched} />
+    </ThemeContext>
   );
 }
 
@@ -96,7 +106,6 @@ function RootNavigator({ launched }: { launched: boolean }) {
   const router = useRouter();
   const screenOptions = useStackScreenOptions();
   const t = useT();
-  const themeMode = useThemeStore((s) => s.themeMode);
   const whatsNewDue = useWhatsNewStore((s) => s.due);
   const tourTheme = useTourTheme();
   usePaydayReminders();
@@ -215,14 +224,6 @@ function RootNavigator({ launched }: { launched: boolean }) {
     [topInset]
   );
 
-  // Native chrome (tab bar, alerts, pickers) follows the OS-level scheme, so
-  // mirror the in-app choice there (and in Android's per-app night mode).
-  useEffect(() => {
-    const scheme = themeMode === "system" ? "unspecified" : themeMode;
-    Appearance.setColorScheme(scheme);
-    setAppNightMode(scheme);
-  }, [themeMode]);
-
   // The Paychecks tour waits for the launch animation too
   useEffect(() => {
     if (launched) useTourStore.setState({ launchDone: true });
@@ -243,7 +244,7 @@ function RootNavigator({ launched }: { launched: boolean }) {
         {Platform.OS === "android" ? <NavigationBar style={isDark ? "light" : "dark"} /> : null}
         {/* Over the tabs' headers and tab bar; Settings is a native modal with its own providers. Questions above the tour */}
         <AppAskProvider>
-        <TourProvider theme={tourTheme} motion={PAYCHECKS_TOUR_MOTION}>
+        <TourProvider theme={tourTheme} motion={TOUR_MOTION}>
         <Stack screenOptions={screenOptions}>
           <Stack.Screen name="(tabs)" options={TABS_OPTIONS} />
           <Stack.Screen name="income-form" options={incomeFormOptions} />

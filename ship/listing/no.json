@@ -57,6 +57,13 @@
         "dine mål"
       ],
       "subtitle": "Sett av penger fra hver lønn."
+    },
+    "schedule": {
+      "title": [
+        "Planlegg",
+        "mørk modus"
+      ],
+      "subtitle": "Velg når lys og mørk modus starter."
     }
   }
 }

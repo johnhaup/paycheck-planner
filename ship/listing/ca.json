@@ -57,6 +57,13 @@
         "teus objectius"
       ],
       "subtitle": "Reserva diners de cada nòmina."
+    },
+    "schedule": {
+      "title": [
+        "Programa",
+        "el mode fosc"
+      ],
+      "subtitle": "Tria quan comencen els modes clar i fosc."
     }
   }
 }

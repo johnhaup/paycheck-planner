@@ -259,6 +259,10 @@
     "light": "Clair",
     "dark": "Sombre",
     "system": "Système",
+    "scheduled": "Planifié",
+    "lightStart": "Mode clair dès",
+    "darkStart": "Mode sombre dès",
+    "differentTimes": "Choisissez des heures de début différentes.",
     "hideCents": "Masquer les centimes",
     "hideCentsHint": "Affiche les montants arrondis à l'unité.",
     "behavior": "Comportement",
@@ -483,7 +487,7 @@
     },
     "settings": {
       "notifications": "Recevez un rappel le jour de paie et pour les factures encore impayées.",
-      "appearance": "Passez du clair au sombre, et masquez les centimes pour des montants ronds.",
+      "appearance": "Choisissez « Planifié » pour régler l’heure de début des modes clair et sombre chaque jour.",
       "sync": "La synchronisation garde le même budget sur tous vos appareils.",
       "data": "Sauvegardez votre budget dans un fichier, restaurez-le ou exportez vos factures en tableur."
     }

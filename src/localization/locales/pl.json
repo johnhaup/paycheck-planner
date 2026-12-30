@@ -260,6 +260,10 @@
     "light": "Jasny",
     "dark": "Ciemny",
     "system": "Systemowy",
+    "scheduled": "Harmonogram",
+    "lightStart": "Tryb jasny od",
+    "darkStart": "Tryb ciemny od",
+    "differentTimes": "Wybierz różne godziny rozpoczęcia.",
     "hideCents": "Ukryj grosze",
     "hideCentsHint": "Pokazuj kwoty zaokrąglone do pełnych jednostek.",
     "behavior": "Działanie",
@@ -486,7 +490,7 @@
     },
     "settings": {
       "notifications": "Otrzymuj przypomnienie w dniu wypłaty i o nieopłaconych rachunkach.",
-      "appearance": "Przełączaj jasny i ciemny motyw oraz ukryj grosze, by kwoty były okrągłe.",
+      "appearance": "Wybierz Harmonogram, aby ustawić, kiedy każdego dnia włącza się tryb jasny i ciemny.",
       "sync": "Synchronizacja utrzymuje ten sam budżet na wszystkich Twoich urządzeniach.",
       "data": "Zapisz kopię budżetu w pliku, przywróć ją lub wyeksportuj rachunki jako arkusz."
     }

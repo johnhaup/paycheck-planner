@@ -127,6 +127,14 @@
           "you get paid"
         ],
         "subtitle": "Weekly, bi-weekly, twice a month, or monthly."
+      },
+      {
+        "raw": "schedule",
+        "title": [
+          "Schedule",
+          "dark mode"
+        ],
+        "subtitle": "Choose when light and dark mode start."
       }
     ]
   }
