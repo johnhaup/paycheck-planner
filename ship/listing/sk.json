@@ -57,6 +57,13 @@
         "svoje ciele"
       ],
       "subtitle": "Odložte si niečo z každej výplaty."
+    },
+    "schedule": {
+      "title": [
+        "Naplánujte si",
+        "tmavý režim"
+      ],
+      "subtitle": "Vyberte, kedy začne svetlý a tmavý režim."
     }
   }
 }

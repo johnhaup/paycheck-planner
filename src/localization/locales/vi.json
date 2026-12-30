@@ -257,6 +257,10 @@
     "light": "Sáng",
     "dark": "Tối",
     "system": "Hệ thống",
+    "scheduled": "Theo lịch",
+    "lightStart": "Chế độ sáng từ",
+    "darkStart": "Chế độ tối từ",
+    "differentTimes": "Chọn giờ bắt đầu khác nhau.",
     "hideCents": "Ẩn số lẻ",
     "hideCentsHint": "Hiển thị số tiền làm tròn đến đơn vị gần nhất.",
     "behavior": "Hành vi",
@@ -480,7 +484,7 @@
     },
     "settings": {
       "notifications": "Nhận nhắc nhở vào ngày lương và cho các hóa đơn chưa trả.",
-      "appearance": "Chuyển giữa sáng và tối, và ẩn số lẻ để số tiền tròn hơn.",
+      "appearance": "Chọn Theo lịch để đặt giờ bắt đầu chế độ sáng và tối mỗi ngày.",
       "sync": "Đồng bộ giữ ngân sách giống nhau trên mọi thiết bị của bạn.",
       "data": "Sao lưu ngân sách ra tệp, khôi phục, hoặc xuất hóa đơn thành bảng tính."
     }

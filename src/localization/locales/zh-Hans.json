@@ -257,6 +257,10 @@
     "light": "浅色",
     "dark": "深色",
     "system": "跟随系统",
+    "scheduled": "定时",
+    "lightStart": "浅色模式开始",
+    "darkStart": "深色模式开始",
+    "differentTimes": "请选择不同的开始时间。",
     "hideCents": "隐藏小数",
     "hideCentsHint": "金额四舍五入为整数显示。",
     "behavior": "行为",
@@ -480,7 +484,7 @@
     },
     "settings": {
       "notifications": "在发薪日以及有未付账单时收到提醒。",
-      "appearance": "在浅色和深色之间切换，并隐藏零头让金额更整齐。",
+      "appearance": "选择“定时”，设置每天切换到浅色和深色模式的时间。",
       "sync": "同步让你的预算在所有设备上保持一致。",
       "data": "将预算备份到文件、从文件恢复，或将账单导出为电子表格。"
     }

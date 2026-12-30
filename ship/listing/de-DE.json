@@ -57,6 +57,13 @@
         "sparen"
       ],
       "subtitle": "Leg von jedem Gehalt etwas zurück."
+    },
+    "schedule": {
+      "title": [
+        "Dunkelmodus",
+        "nach Zeitplan"
+      ],
+      "subtitle": "Bestimme, wann der helle und der dunkle Modus beginnen."
     }
   }
 }

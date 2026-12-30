@@ -60,6 +60,17 @@ name: settings
 - assertVisible:
     text: "Dark"
     selected: true
+- tapOn: "Scheduled"
+- extendedWaitUntil:
+    visible:
+      text: "Scheduled"
+      selected: true
+    timeout: 15000
+- scrollUntilVisible:
+    element: "Dark starts, .*"
+    direction: DOWN
+    centerElement: true
+- assertVisible: "Light starts, .*"
 - tapOn: "Light"
 - extendedWaitUntil:
     visible:
@@ -447,7 +458,7 @@ name: settings
           visible: "Settings"
           timeout: 15000
       # Appearance comes after Notifications and Behavior (#302): scroll to the segments.
-      # Scroll to the last one, System, so Light and Dark are on screen above it. No
+      # Scroll to System, so Light and Dark are on screen above it. No
       # centerElement: at XXXL each swipe takes about 4 s, and centring Light took one
       # swipe past the 20 s default (#369).
       - scrollUntilVisible:

@@ -103,7 +103,7 @@ name: smoke
 - tapOn:
     id: "tourNext"
 - extendedWaitUntil:
-    visible: "Switch between light and dark, and hide cents for rounder amounts."
+    visible: "Choose Scheduled to set when light and dark mode start each day."
     timeout: 5000
 - tapOn:
     id: "tourNext"

@@ -6,7 +6,7 @@ import { TourProvider } from "@johnhaup/app-kit/tour";
 import { useColors } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
 import { useStackScreenOptions } from "@/hooks/useStackScreenOptions";
-import { useTourTheme } from "@/hooks/useTourConfig";
+import { TOUR_MOTION, useTourTheme } from "@/hooks/useTourConfig";
 import { AppAskProvider } from "@/components/AppAskProvider";
 import { renderModalCloseButton } from "@/components/ModalCloseButton";
 
@@ -35,7 +35,7 @@ export default function SettingsLayout() {
   return (
     <SafeAreaProvider>
       <AppAskProvider>
-        <TourProvider theme={tourTheme}>
+        <TourProvider theme={tourTheme} motion={TOUR_MOTION}>
           <Stack screenOptions={screenOptions}>
             <Stack.Screen name="index" options={indexOptions} />
           </Stack>

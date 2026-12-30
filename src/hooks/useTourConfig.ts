@@ -4,6 +4,15 @@ import { FONT_FAMILY } from "@/constants/font";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { useColors, useIsDark } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
+import { hapticSelection } from "@/utils/haptics";
+
+export const TOUR_MOTION = {
+  spring: { duration: 350 },
+  fade: { duration: 150 },
+  onPressIn: hapticSelection,
+  pressScale: 0.96,
+  revealAfterGlide: true,
+};
 
 export function useTourTheme(): TourTheme {
   const colors = useColors();
@@ -11,7 +20,7 @@ export function useTourTheme(): TourTheme {
   return useMemo(
     () => ({
       dim: colors.tourDim,
-      outline: isDark ? colors.primary : undefined,
+      outline: colors.primary,
       cardBorder: isDark ? colors.border : undefined,
       dimOpacity: 0.72,
       card: colors.cardBackgroundElevated,

@@ -9,6 +9,7 @@ export const SETTINGS_STORES = {
     legacyKey: "paycheck-planner-theme",
     fields: {
       themeMode: "themeMode",
+      themeSchedule: "themeSchedule",
       autoMarkPaidOnLinkTap: "autoMarkPaidOnLinkTap",
       hideCents: "hideCents",
       showWhatsNew: "whatsNew.enabled",

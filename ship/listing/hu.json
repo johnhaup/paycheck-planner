@@ -57,6 +57,13 @@
         "a céljaidra"
       ],
       "subtitle": "Tegyél félre minden fizetésből."
+    },
+    "schedule": {
+      "title": [
+        "Időzítsd",
+        "a sötét módot"
+      ],
+      "subtitle": "Állítsd be a világos és a sötét mód kezdetét."
     }
   }
 }

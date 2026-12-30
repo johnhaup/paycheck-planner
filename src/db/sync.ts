@@ -16,6 +16,7 @@ export const DEVICE_SETTINGS = [
   "whatsNew.enabled",
   "language",
   "themeMode",
+  "themeSchedule",
   "reminders.enabled",
   "reminders.daysBefore",
   "reminders.hour",

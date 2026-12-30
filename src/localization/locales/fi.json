@@ -258,6 +258,10 @@
     "light": "Vaalea",
     "dark": "Tumma",
     "system": "Järjestelmä",
+    "scheduled": "Ajastettu",
+    "lightStart": "Vaalea tila alkaa",
+    "darkStart": "Tumma tila alkaa",
+    "differentTimes": "Valitse eri aloitusajat.",
     "hideCents": "Piilota sentit",
     "hideCentsHint": "Näytä summat pyöristettyinä kokonaisiin yksiköihin.",
     "behavior": "Toiminta",
@@ -482,7 +486,7 @@
     },
     "settings": {
       "notifications": "Saat muistutuksen palkkapäivänä ja maksamattomista laskuista.",
-      "appearance": "Vaihda vaalean ja tumman välillä ja piilota sentit pyöreämpiä summia varten.",
+      "appearance": "Valitse Ajastettu ja määritä, milloin vaalea ja tumma tila alkavat päivittäin.",
       "sync": "Synkronointi pitää budjettisi samana kaikilla laitteillasi.",
       "data": "Varmuuskopioi budjetti tiedostoon, palauta se tai vie laskut taulukkona."
     }

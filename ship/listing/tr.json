@@ -57,6 +57,13 @@
         "birikim yap"
       ],
       "subtitle": "Her maaştan bir miktar kenara ayır."
+    },
+    "schedule": {
+      "title": [
+        "Koyu modu",
+        "zamanlayın"
+      ],
+      "subtitle": "Açık ve koyu modun başlangıç saatlerini seçin."
     }
   }
 }

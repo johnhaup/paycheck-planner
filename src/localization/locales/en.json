@@ -262,6 +262,10 @@
     "light": "Light",
     "dark": "Dark",
     "system": "System",
+    "scheduled": "Scheduled",
+    "lightStart": "Light starts",
+    "darkStart": "Dark starts",
+    "differentTimes": "Choose different start times.",
     "hideCents": "Hide cents",
     "hideCentsHint": "Show amounts rounded to the nearest whole unit.",
     "behavior": "Behavior",
@@ -486,7 +490,7 @@
     },
     "settings": {
       "notifications": "Get a reminder on payday and for bills that are still unpaid.",
-      "appearance": "Switch between light and dark, and hide cents for rounder amounts.",
+      "appearance": "Choose Scheduled to set when light and dark mode start each day.",
       "sync": "Sync keeps your budget the same on all your devices.",
       "data": "Back up your budget to a file, restore it, or export your bills as a spreadsheet."
     }

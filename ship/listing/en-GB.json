@@ -57,6 +57,13 @@
         "your goals"
       ],
       "subtitle": "Set money aside from each pay."
+    },
+    "schedule": {
+      "title": [
+        "Schedule",
+        "dark mode"
+      ],
+      "subtitle": "Choose when light and dark mode start."
     }
   }
 }

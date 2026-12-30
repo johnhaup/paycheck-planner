@@ -261,6 +261,10 @@
     "light": "Clar",
     "dark": "Fosc",
     "system": "Sistema",
+    "scheduled": "Programat",
+    "lightStart": "Inici del mode clar",
+    "darkStart": "Inici del mode fosc",
+    "differentTimes": "Tria hores d’inici diferents.",
     "hideCents": "Amaga els cèntims",
     "hideCentsHint": "Mostra els imports arrodonits a la unitat.",
     "behavior": "Comportament",
@@ -485,7 +489,7 @@
     },
     "settings": {
       "notifications": "Rep un recordatori el dia de cobrament i per a les factures pendents.",
-      "appearance": "Canvia entre clar i fosc, i amaga els cèntims per veure xifres rodones.",
+      "appearance": "Tria «Programat» per decidir quan comencen els modes clar i fosc cada dia.",
       "sync": "La sincronització manté el pressupost igual a tots els teus dispositius.",
       "data": "Fes una còpia del pressupost en un fitxer, restaura-la o exporta les factures com a full de càlcul."
     }

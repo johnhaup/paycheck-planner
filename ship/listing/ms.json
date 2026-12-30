@@ -57,6 +57,13 @@
         "matlamat anda"
       ],
       "subtitle": "Asingkan wang daripada setiap gaji."
+    },
+    "schedule": {
+      "title": [
+        "Jadualkan",
+        "mod gelap"
+      ],
+      "subtitle": "Pilih waktu mula mod cerah dan gelap."
     }
   }
 }

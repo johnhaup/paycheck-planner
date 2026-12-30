@@ -258,6 +258,10 @@
     "light": "Açık",
     "dark": "Koyu",
     "system": "Sistem",
+    "scheduled": "Zamanlı",
+    "lightStart": "Açık mod başlangıcı",
+    "darkStart": "Koyu mod başlangıcı",
+    "differentTimes": "Farklı başlangıç saatleri seçin.",
     "hideCents": "Kuruşları gizle",
     "hideCentsHint": "Tutarları en yakın tam birime yuvarlayarak göster.",
     "behavior": "Davranış",
@@ -482,7 +486,7 @@
     },
     "settings": {
       "notifications": "Maaş gününde ve henüz ödenmemiş faturalar için hatırlatma alın.",
-      "appearance": "Açık ve koyu arasında geçiş yapın, yuvarlak tutarlar için kuruşları gizleyin.",
+      "appearance": "Açık ve koyu modun her gün ne zaman başlayacağını ayarlamak için Zamanlı’yı seçin.",
       "sync": "Eşzamanlama bütçenizi tüm cihazlarınızda aynı tutar.",
       "data": "Bütçenizi bir dosyaya yedekleyin, geri yükleyin ya da faturalarınızı tablo olarak dışa aktarın."
     }

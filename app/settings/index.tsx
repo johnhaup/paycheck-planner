@@ -46,6 +46,7 @@ import { AppChip } from "@/components/AppChip";
 import { AppDatePicker } from "@/components/AppDatePicker";
 import { AppSectionHeader } from "@/components/AppSectionHeader";
 import { AppSegmentedControl, type SegmentOption } from "@/components/AppSegmentedControl";
+import { ThemeScheduleFields } from "@/components/settings/ThemeScheduleFields";
 import { SettingsToggleRow } from "@/components/settings/SettingsToggleRow";
 import { SettingsLinkRow } from "@/components/settings/SettingsLinkRow";
 import { SettingsSyncSection } from "@/components/settings/SettingsSyncSection";
@@ -269,6 +270,7 @@ export default function SettingsScreen() {
       { value: "light", label: t("settings.light") },
       { value: "dark", label: t("settings.dark") },
       { value: "system", label: t("settings.system") },
+      { value: "scheduled", label: t("settings.scheduled") },
     ],
     [t]
   );
@@ -407,6 +409,7 @@ export default function SettingsScreen() {
                 <View {...appearanceTarget}>
                   <AppSectionHeader title={t("settings.appearance")} />
                   <AppSegmentedControl options={themeOptions} value={themeMode} onChange={setThemeMode} />
+                  {themeMode === "scheduled" ? <ThemeScheduleFields /> : null}
                   <SettingsToggleRow
                     label={t("settings.hideCents")}
                     hint={t("settings.hideCentsHint")}

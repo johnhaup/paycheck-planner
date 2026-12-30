@@ -220,7 +220,10 @@ async function phone() {
 }
 
 async function framePhone() {
-  await frameScreenshots(config, forAndroid(screenshots), { only: frameLocales() });
+  const phone = forAndroid(screenshots);
+  // Older Play captures predate the appearance schedule.
+  phone.shots = phone.shots.filter(({ raw }) => raw !== "schedule" || fs.existsSync(path.join(phone.dir, "raw", "schedule.png")));
+  await frameScreenshots(config, phone, { only: frameLocales() });
 }
 
 async function tablets(only) {

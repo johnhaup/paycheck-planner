@@ -260,6 +260,10 @@
     "light": "Svetlý",
     "dark": "Tmavý",
     "system": "Systémový",
+    "scheduled": "Podľa času",
+    "lightStart": "Svetlý režim od",
+    "darkStart": "Tmavý režim od",
+    "differentTimes": "Vyberte rôzne časy začiatku.",
     "hideCents": "Skryť centy",
     "hideCentsHint": "Zobrazovať sumy zaokrúhlené na celé jednotky.",
     "behavior": "Správanie",
@@ -486,7 +490,7 @@
     },
     "settings": {
       "notifications": "Pripomienka vo výplatný deň a pri účtoch, ktoré ešte nie sú zaplatené.",
-      "appearance": "Prepínajte medzi svetlým a tmavým vzhľadom a skryte centy pre zaokrúhlené sumy.",
+      "appearance": "Voľbou „Podľa času“ nastavíte, kedy každý deň začne svetlý a tmavý režim.",
       "sync": "Synchronizácia udržiava rozpočet rovnaký na všetkých vašich zariadeniach.",
       "data": "Zálohujte rozpočet do súboru, obnovte ho alebo exportujte účty ako tabuľku."
     }

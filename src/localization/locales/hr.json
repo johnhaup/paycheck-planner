@@ -259,6 +259,10 @@
     "light": "Svijetli",
     "dark": "Tamni",
     "system": "Sustav",
+    "scheduled": "Raspored",
+    "lightStart": "Svijetli način od",
+    "darkStart": "Tamni način od",
+    "differentTimes": "Odaberite različita vremena početka.",
     "hideCents": "Sakrij cente",
     "hideCentsHint": "Prikaži iznose zaokružene na cijele jedinice.",
     "behavior": "Ponašanje",
@@ -484,7 +488,7 @@
     },
     "settings": {
       "notifications": "Primite podsjetnik na dan plaće i za još neplaćene račune.",
-      "appearance": "Prebacujte između svijetlog i tamnog te sakrijte cente za okrugle iznose.",
+      "appearance": "Odaberite Raspored kako biste odredili kada svaki dan počinju svijetli i tamni način rada.",
       "sync": "Sinkronizacija drži proračun jednakim na svim vašim uređajima.",
       "data": "Spremite proračun u datoteku, vratite ga ili izvezite račune kao proračunsku tablicu."
     }

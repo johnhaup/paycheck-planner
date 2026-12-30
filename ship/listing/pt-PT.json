@@ -57,6 +57,13 @@
         "seus objetivos"
       ],
       "subtitle": "Reserve dinheiro de cada ordenado."
+    },
+    "schedule": {
+      "title": [
+        "Agende",
+        "o modo escuro"
+      ],
+      "subtitle": "Escolha quando começam os modos claro e escuro."
     }
   }
 }

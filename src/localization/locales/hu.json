@@ -259,6 +259,10 @@
     "light": "Világos",
     "dark": "Sötét",
     "system": "Rendszer",
+    "scheduled": "Időzített",
+    "lightStart": "Világos mód kezdete",
+    "darkStart": "Sötét mód kezdete",
+    "differentTimes": "Válassz eltérő kezdési időpontokat.",
     "hideCents": "Fillérek elrejtése",
     "hideCentsHint": "Az összegek egész egységre kerekítve jelennek meg.",
     "behavior": "Működés",
@@ -483,7 +487,7 @@
     },
     "settings": {
       "notifications": "Kapj emlékeztetőt fizetésnapon és a még ki nem fizetett számlákról.",
-      "appearance": "Válts világos és sötét között, és rejtsd el a filléreket a kerek összegekért.",
+      "appearance": "Az Időzített beállítással megadhatod, mikor kezdődjön naponta a világos és a sötét mód.",
       "sync": "A szinkronizálás minden eszközödön ugyanazon tartja a költségvetést.",
       "data": "Mentsd a költségvetést fájlba, állítsd vissza, vagy exportáld a számlákat táblázatként."
     }

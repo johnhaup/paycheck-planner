@@ -57,6 +57,13 @@
         "vos objectifs"
       ],
       "subtitle": "Mettez de l’argent de côté à chaque paye."
+    },
+    "schedule": {
+      "title": [
+        "Planifiez",
+        "le mode sombre"
+      ],
+      "subtitle": "Choisissez l’heure de début des modes clair et sombre."
     }
   }
 }

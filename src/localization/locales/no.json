@@ -258,6 +258,10 @@
     "light": "Lyst",
     "dark": "Mørkt",
     "system": "System",
+    "scheduled": "Tidsplan",
+    "lightStart": "Lys modus fra",
+    "darkStart": "Mørk modus fra",
+    "differentTimes": "Velg ulike starttider.",
     "hideCents": "Skjul øre",
     "hideCentsHint": "Vis beløp avrundet til nærmeste hele enhet.",
     "behavior": "Atferd",
@@ -482,7 +486,7 @@
     },
     "settings": {
       "notifications": "Få en påminnelse på lønningsdagen og for regninger som ikke er betalt.",
-      "appearance": "Bytt mellom lyst og mørkt, og skjul øre for rundere beløp.",
+      "appearance": "Velg Tidsplan for å angi når lys og mørk modus starter hver dag.",
       "sync": "Synkronisering holder budsjettet likt på alle enhetene dine.",
       "data": "Ta sikkerhetskopi av budsjettet til en fil, gjenopprett det, eller eksporter regningene som regneark."
     }

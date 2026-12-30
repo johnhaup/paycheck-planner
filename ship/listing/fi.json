@@ -57,6 +57,13 @@
         "tavoitteitasi"
       ],
       "subtitle": "Laita rahaa sivuun jokaisesta palkasta."
+    },
+    "schedule": {
+      "title": [
+        "Ajasta",
+        "tumma tila"
+      ],
+      "subtitle": "Valitse vaalean ja tumman tilan aloitusajat."
     }
   }
 }

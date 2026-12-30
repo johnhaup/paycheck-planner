@@ -258,6 +258,10 @@
     "light": "Claro",
     "dark": "Oscuro",
     "system": "Sistema",
+    "scheduled": "Programado",
+    "lightStart": "Modo claro desde",
+    "darkStart": "Modo oscuro desde",
+    "differentTimes": "Elige horas de inicio distintas.",
     "hideCents": "Ocultar decimales",
     "hideCentsHint": "Muestra los importes redondeados a la unidad.",
     "behavior": "Comportamiento",
@@ -482,7 +486,7 @@
     },
     "settings": {
       "notifications": "Recibe un aviso el día de cobro y por las facturas aún sin pagar.",
-      "appearance": "Cambia entre claro y oscuro, y oculta los céntimos para ver cifras redondas.",
+      "appearance": "Elige «Programado» para decidir a qué hora empiezan los modos claro y oscuro cada día.",
       "sync": "La sincronización mantiene tu presupuesto igual en todos tus dispositivos.",
       "data": "Guarda una copia del presupuesto en un archivo, restáurala o exporta tus facturas como hoja de cálculo."
     }

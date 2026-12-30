@@ -260,6 +260,10 @@
     "light": "Svetel",
     "dark": "Temen",
     "system": "Sistemski",
+    "scheduled": "Urnik",
+    "lightStart": "Svetli način od",
+    "darkStart": "Temni način od",
+    "differentTimes": "Izberite različna časa začetka.",
     "hideCents": "Skrij cente",
     "hideCentsHint": "Prikaži zneske zaokrožene na cele enote.",
     "behavior": "Delovanje",
@@ -486,7 +490,7 @@
     },
     "settings": {
       "notifications": "Prejmite opomnik na dan plače in za še neplačane račune.",
-      "appearance": "Preklapljajte med svetlim in temnim ter skrijte cente za okrogle zneske.",
+      "appearance": "Izberite Urnik in nastavite, kdaj se vsak dan začneta svetli in temni način.",
       "sync": "Sinhronizacija ohranja enak proračun na vseh vaših napravah.",
       "data": "Proračun shranite v datoteko, ga obnovite ali račune izvozite kot preglednico."
     }
