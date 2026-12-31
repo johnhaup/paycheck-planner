@@ -55,7 +55,8 @@ export function PaychecksList({
 }: Props) {
   const t = useT();
   const { isPro, openPaywall } = useProGate();
-  const { list, scrollHandler, handleScrollToTop, handleListLayout, handleContentSizeChange } = scroll;
+  const { list, scrollHandler, handleScrollToTop, handleTouchStart, handleTouchEnd, handleListLayout, handleContentSizeChange } =
+    scroll;
   // The Paychecks tour lights the first card
   const { ref: firstCardRef, onLayout: onFirstCardLayout } = useTourTarget("paychecksCard");
 
@@ -139,6 +140,8 @@ export function PaychecksList({
         // Android clipped every row away under the old sticky header; clipping buys little here
         removeClippedSubviews={false}
         onScrollToTop={handleScrollToTop}
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
         onLayout={handleListLayout}
         onContentSizeChange={handleContentSizeChange}
         contentInsetAdjustmentBehavior="automatic"

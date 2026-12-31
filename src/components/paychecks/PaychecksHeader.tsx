@@ -81,9 +81,10 @@ export function PaychecksHeader({
     [months],
   );
 
-  // A drag names the month at the top; a tapped scroll has named its month already and passes the rest
+  // A drag names the month at the top. A scroll the app runs names the month it is going to from its first
+  // frame, whoever started it (a tapped month, the tour's way to the top), and passes the rest
   useAnimatedReaction(
-    () => (glideMonth.value >= 0 ? -1 : topMonth.value),
+    () => (glideMonth.value >= 0 ? glideMonth.value : topMonth.value),
     (index, previous) => {
       if (index >= 0 && index !== previous) scheduleOnRN(handleTopMonth, index);
     },

@@ -377,6 +377,11 @@ env:
 
 # Recent (#354): a Mesa Health paycheck offers the sample data's Car Registration from Brightline's,
 # and one tap adds it there: it moves under This paycheck and leaves Recent.
+# From the top of the selected month: with the list left where it was, the nearest Mesa Health card can
+# be the one just above the screen, which Maestro then taps off screen (a Mesa payday, 2026-12-30).
+- tapOn:
+    text: ${MONTH}
+    selected: true
 - scrollUntilVisible:
     element:
       text: "[A-Z]{3}, [0-9]+, Mesa Health.*"
