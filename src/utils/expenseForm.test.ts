@@ -48,3 +48,12 @@ test("the due day counts only while its field is in use, and must be a day of th
   expect(checkExpenseForm(values({ dueDay: "1.5" }), withDueDay)).toMatchObject({ field: "dueDay" });
   expect(checkExpenseForm(values({ dueDay: " 18 " }), withDueDay)).toMatchObject({ ok: true, dueDay: 18 });
 });
+
+test("a set-aside that takes what is left needs no amount and saves as 0", () => {
+  const noAmount = { ...SET_ASIDE, noAmount: true };
+  expect(checkExpenseForm(values({ amount: "" }), SET_ASIDE)).toMatchObject({ field: "amount" });
+  expect(checkExpenseForm(values({ amount: "" }), noAmount)).toMatchObject({ ok: true, amount: 0 });
+  // Whatever was typed before the choice is not kept
+  expect(checkExpenseForm(values({ amount: "250", goal: "900" }), noAmount)).toMatchObject({ ok: true, amount: 0, goal: 900 });
+  expect(checkExpenseForm(values({ payee: "" }), noAmount)).toMatchObject({ field: "payee" });
+});

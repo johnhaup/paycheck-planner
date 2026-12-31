@@ -54,7 +54,8 @@
     "markSetAside": "將%{payee}標示為已預留",
     "markUnpaid": "將%{payee}標示為未付",
     "moveThis": "移動%{payee}",
-    "shortAhead": "%{date} · %{source}的薪資短少 %{amount}"
+    "shortAhead": "%{date} · %{source}的薪資短少 %{amount}",
+    "plannedOf": "計畫 %{amount}"
   },
   "income": {
     "emptyTitle": "還沒有收入",
@@ -196,6 +197,17 @@
       "bill": "帳單",
       "setAside": "預留"
     },
+    "flex": {
+      "label": "薪水變動時",
+      "fixed": "維持不變",
+      "shrink": "不足時減少",
+      "absorb": "吸收變動",
+      "remainder": "取剩餘金額",
+      "fixedHint": "一律為計畫金額。",
+      "shrinkHint": "這筆薪水不夠支付時會減少。",
+      "absorbHint": "帳單增加或薪水減少時調降，帳單減少時調升。",
+      "remainderHint": "這筆薪水扣除其他所有項目後剩下的金額。"
+    },
     "sort": {
       "title": "排序",
       "default": "分組",
@@ -250,7 +262,8 @@
   "amountSheet": {
     "subtitle": "僅限%{date}這筆薪水",
     "hint": "預設金額為 %{amount}。其他薪水維持預設。",
-    "useDefault": "使用預設金額"
+    "useDefault": "使用預設金額",
+    "flexHint": "此預留會自動調整。在這裡儲存的金額會在這筆薪水中固定不變。"
   },
   "settings": {
     "appearance": "外觀",

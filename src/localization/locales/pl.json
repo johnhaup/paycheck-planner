@@ -54,7 +54,8 @@
     "markSetAside": "Oznacz %{payee} jako odłożone",
     "markUnpaid": "Oznacz %{payee} jako nieopłacone",
     "moveThis": "Przenieś %{payee}",
-    "shortAhead": "Wypłacie %{date} · %{source} brakuje %{amount}"
+    "shortAhead": "Wypłacie %{date} · %{source} brakuje %{amount}",
+    "plannedOf": "z %{amount}"
   },
   "income": {
     "emptyTitle": "Brak dochodów",
@@ -199,6 +200,17 @@
       "bill": "Rachunek",
       "setAside": "Rezerwa"
     },
+    "flex": {
+      "label": "Gdy wypłata się zmienia",
+      "fixed": "Bez zmian",
+      "shrink": "Maleje, gdy brakuje",
+      "absorb": "Wyrównuje zmiany",
+      "remainder": "Bierze resztę",
+      "fixedHint": "Zawsze zaplanowana kwota.",
+      "shrinkHint": "Maleje, gdy ta wypłata jej nie pokrywa.",
+      "absorbHint": "Maleje, gdy rachunki są wyższe lub wypłata niższa, a rośnie, gdy rachunki są niższe.",
+      "remainderHint": "To, co zostaje z tej wypłaty po wszystkim innym."
+    },
     "sort": {
       "title": "Sortuj",
       "default": "Grupami",
@@ -253,7 +265,8 @@
   "amountSheet": {
     "subtitle": "Tylko wypłata %{date}",
     "hint": "Domyślnie %{amount}. Pozostałe wypłaty zachowują wartość domyślną.",
-    "useDefault": "Użyj kwoty domyślnej"
+    "useDefault": "Użyj kwoty domyślnej",
+    "flexHint": "Ta rezerwa dostosowuje się sama. Kwota zapisana tutaj pozostaje stała dla tej wypłaty."
   },
   "settings": {
     "appearance": "Wygląd",

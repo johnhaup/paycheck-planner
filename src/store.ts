@@ -3,7 +3,8 @@ import { randomUUID } from "expo-crypto";
 import { getPaycheck, isEveryTwoWeeks, isExpenseLinkedToPaycheck } from "@/utils/payDates";
 import { getScheduleChangeSkips } from "@/utils/billScheduleChange";
 import { isSavedMark, moveToNewSchedule } from "@/utils/payScheduleChange";
-import { billKey, paycheckHasBill, type BillRef } from "@/utils/paycheckBills";
+import { billKey, getPaycheckBills, paycheckHasBill, type BillRef } from "@/utils/paycheckBills";
+import { getFlex, plannedAmount, type PaycheckAmount } from "@/utils/paycheckAmounts";
 import type {
   IncomeSource,
   Expense,
@@ -39,6 +40,22 @@ interface AppState {
   moveExpense: (expenseId: string, from: PaycheckRef, to: PaycheckRef, dueDate?: string) => void;
   /** Overrides one paycheck's pay amount; undefined restores the source's usual amount */
   setPaycheckAmount: (sourceId: string, payDate: string, payAmount: number | undefined) => void;
+}
+
+/**
+ * The row marked paid. An adjusting set-aside (`Expense.flex`) with no amount of its own keeps the
+ * amount it shows at that moment (`amounts`: its paycheck's), so later changes to the paycheck do
+ * not rewrite money already saved.
+ */
+function markedPaid<T extends Omit<ExpenseAssignment, "id">>(
+  row: T,
+  expenses: Expense[],
+  amounts: () => Map<string, PaycheckAmount>
+): T {
+  const paid = { ...row, paid: true };
+  if (row.paid || row.amount !== undefined || !getFlex(expenses.find((e) => e.id === row.expenseId))) return paid;
+  const shown = amounts().get(billKey(row.expenseId, row.dueDate));
+  return shown ? { ...paid, amount: shown.amount, amountStored: true } : paid;
 }
 
 export const useStore = create<AppState>()(
@@ -96,11 +113,11 @@ export const useStore = create<AppState>()(
         const next = { ...old, ...updates };
         const skips = getScheduleChangeSkips(old, next, s.incomeSources, s.assignments);
         let assignments = s.assignments;
-        if (old.isRecurring && old.amount !== next.amount) {
+        if (old.isRecurring && (old.amount !== next.amount || getFlex(old) !== getFlex(next))) {
           s.assignments.forEach((row, index) => {
             if (row.expenseId !== id || !row.paid || row.skipped || row.amount !== undefined) return;
             if (assignments === s.assignments) assignments = [...s.assignments];
-            assignments[index] = { ...row, amount: old.amount };
+            assignments[index] = { ...row, amount: plannedAmount(old) };
           });
         }
         if (skips.length > 0) {
@@ -159,9 +176,12 @@ export const useStore = create<AppState>()(
 
     togglePaid: (assignmentId) =>
       set((s) => ({
-        assignments: s.assignments.map((a) =>
-          a.id === assignmentId ? { ...a, paid: !a.paid } : a
-        ),
+        assignments: s.assignments.map((a) => {
+          if (a.id !== assignmentId) return a;
+          // An amount stored by marking goes back to following the paycheck; one typed by hand stays
+          if (a.paid) return a.amountStored ? { ...a, paid: false, amount: undefined, amountStored: undefined } : { ...a, paid: false };
+          return markedPaid(a, s.expenses, () => getPaycheckBills(s, a.payDate, a.employerId).amounts);
+        }),
       })),
 
     markPaid: (bills, payDate, incomeSourceId) =>
@@ -170,18 +190,21 @@ export const useStore = create<AppState>()(
         const keys = new Set(bills.map(keyOf));
         const isTarget = (a: ExpenseAssignment) =>
           !a.skipped && keys.has(keyOf(a)) && a.payDate === payDate && a.employerId === incomeSourceId;
-        const assignments = s.assignments.map((a) => (isTarget(a) ? { ...a, paid: true } : a));
+        // Read once, before any of them is marked
+        let shown: Map<string, PaycheckAmount> | undefined;
+        const amounts = () => (shown ??= getPaycheckBills(s, payDate, incomeSourceId).amounts);
+        const assignments = s.assignments.map((a) => (isTarget(a) ? markedPaid(a, s.expenses, amounts) : a));
         const assigned = new Set(assignments.filter(isTarget).map(keyOf));
         for (const { expenseId, dueDate } of bills) {
           if (assigned.has(billKey(expenseId, dueDate))) continue;
           assigned.add(billKey(expenseId, dueDate));
           assignments.push({
             id: randomUUID(),
-            expenseId,
-            payDate,
-            employerId: incomeSourceId,
-            paid: true,
-            ...(dueDate ? { dueDate } : {}),
+            ...markedPaid(
+              { expenseId, payDate, employerId: incomeSourceId, ...(dueDate ? { dueDate } : {}) },
+              s.expenses,
+              amounts
+            ),
           });
         }
         return { assignments };
@@ -190,7 +213,7 @@ export const useStore = create<AppState>()(
     setAssignmentAmount: (assignmentId, amount) =>
       set((s) => ({
         assignments: s.assignments.map((a) =>
-          a.id === assignmentId ? { ...a, amount } : a
+          a.id === assignmentId ? { ...a, amount, amountStored: undefined } : a
         ),
       })),
 
@@ -211,6 +234,7 @@ export const useStore = create<AppState>()(
               employerId: incomeSourceId,
               paid: current?.paid,
               amount: current?.amount,
+              amountStored: current?.amountStored,
             },
           ],
         };
@@ -234,6 +258,7 @@ export const useStore = create<AppState>()(
                 employerId: to.sourceId,
                 paid: current?.paid,
                 amount: current?.amount,
+                amountStored: current?.amountStored,
                 dueDate,
               },
             ],
@@ -271,6 +296,7 @@ export const useStore = create<AppState>()(
           employerId: to.sourceId,
           paid: current?.paid,
           amount: current?.amount,
+          amountStored: current?.amountStored,
         });
         return {
           assignments,

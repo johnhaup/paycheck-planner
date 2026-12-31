@@ -16,6 +16,7 @@ import { AppSwipeActions, type SwipeAction } from "@/components/AppSwipeActions"
 import { AppWordWrapText } from "@/components/AppWordWrapText";
 import type { Expense } from "@/types";
 import { DIM_ON_PRESS } from "@/constants/press";
+import { getFlex } from "@/utils/paycheckAmounts";
 
 /** An amount too long for the row's width shrinks this far instead of breaking mid-number */
 const AMOUNT_MIN_FONT_SCALE = 0.5;
@@ -150,15 +151,22 @@ export function ExpenseRow({
           ) : null}
         </View>
         <View style={stacked ? styles.amountStacked : styles.amount}>
-          <AppText
-            variant="rowTitle"
-            numberOfLines={1}
-            adjustsFontSizeToFit
-            minimumFontScale={AMOUNT_MIN_FONT_SCALE}
-          >
-            {whole}
-            <AppText variant="rowTitle" color="textMuted">{cents}</AppText>
-          </AppText>
+          {getFlex(expense) === "remainder" ? (
+            // No planned amount: it is whatever each paycheck has left
+            <AppText variant="bodyStrong" style={stacked ? undefined : styles.amountLabel}>
+              {t("expenses.flex.remainder")}
+            </AppText>
+          ) : (
+            <AppText
+              variant="rowTitle"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={AMOUNT_MIN_FONT_SCALE}
+            >
+              {whole}
+              <AppText variant="rowTitle" color="textMuted">{cents}</AppText>
+            </AppText>
+          )}
           <AppText variant="caption">{cadence}</AppText>
         </View>
       </Pressable>
@@ -200,6 +208,10 @@ const styles = StyleSheet.create({
   amount: {
     alignItems: "flex-end",
     gap: MEASUREMENTS.spacing.xs,
+  },
+  amountLabel: {
+    maxWidth: 104,
+    textAlign: "right",
   },
   amountStacked: {
     gap: MEASUREMENTS.spacing.xs,

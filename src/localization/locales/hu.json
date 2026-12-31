@@ -55,7 +55,8 @@
     "markSetAside": "%{payee} megjelölése félretettként",
     "markUnpaid": "%{payee} megjelölése fizetetlenként",
     "moveThis": "%{payee} áthelyezése",
-    "shortAhead": "%{date} · %{source}: %{amount} hiányzik"
+    "shortAhead": "%{date} · %{source}: %{amount} hiányzik",
+    "plannedOf": "tervezett: %{amount}"
   },
   "income": {
     "emptyTitle": "Még nincs bevétel",
@@ -198,6 +199,17 @@
       "bill": "Számla",
       "setAside": "Félretett"
     },
+    "flex": {
+      "label": "Ha a fizetés változik",
+      "fixed": "Változatlan marad",
+      "shrink": "Hiány esetén csökken",
+      "absorb": "Követi a változást",
+      "remainder": "A maradékot kapja",
+      "fixedHint": "Mindig a tervezett összeg.",
+      "shrinkHint": "Csökken, ha ez a fizetés nem fedezi.",
+      "absorbHint": "Csökken, ha a számlák drágábbak vagy a fizetés kevesebb, és nő, ha olcsóbbak.",
+      "remainderHint": "Ami ebből a fizetésből minden más után megmarad."
+    },
     "sort": {
       "title": "Rendezés",
       "default": "Csoportosítva",
@@ -252,7 +264,8 @@
   "amountSheet": {
     "subtitle": "Csak a %{date} fizetésre",
     "hint": "Az alapértelmezett %{amount}. A többi fizetés az alapértelmezettet tartja.",
-    "useDefault": "Alapértelmezett összeg használata"
+    "useDefault": "Alapértelmezett összeg használata",
+    "flexHint": "Ez a félretett összeg magától igazodik. Az itt mentett összeg ennél a fizetésnél rögzített marad."
   },
   "settings": {
     "appearance": "Megjelenés",

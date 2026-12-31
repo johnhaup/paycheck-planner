@@ -415,3 +415,114 @@ test("two due dates on one paycheck keep the price paid for each", () => {
     { dueDate: "2027-04-30", paid: true, amount: 100 },
   ]);
 });
+
+// Weekly 800 from Dec 18. Rent 100 and power 200 are linked; savings planned at 500 gives way, so each paycheck is exactly budgeted.
+const power: Expense = { id: "power", payee: "Power", amount: 200, isRecurring: true, incomeSourceId: "diner" };
+const cushion: Expense = { id: "cushion", kind: "set-aside", payee: "Cushion", amount: 500, isRecurring: true, incomeSourceId: "diner", flex: "shrink", goal: 2000 };
+
+function seedCushion(flex?: Expense["flex"]) {
+  useStore.setState({
+    incomeSources: [diner],
+    expenses: [rent, power, { ...cushion, flex, amount: flex === "remainder" ? 0 : 500 }],
+    assignments: [],
+    paycheckOverrides: [],
+  });
+}
+
+function cushionOn(payDate: string) {
+  const s = useStore.getState();
+  const item = buildPaycheckItem(diner, getPaycheck(diner, payDate)!, s.expenses, s.assignments, s.paycheckOverrides);
+  const { amount, plannedAmount, paid } = item.expenses.find((e) => e.expenseId === "cushion")!;
+  return { amount, plannedAmount, paid: !!paid, left: item.remaining };
+}
+
+function setAmount(expenseId: string, payDate: string, amount: number | undefined) {
+  const id = useStore.getState().assignments.find((a) => a.expenseId === expenseId && a.payDate === payDate)?.id
+    ?? useStore.getState().assignExpense(expenseId, payDate, "diner");
+  useStore.getState().setAssignmentAmount(id, amount);
+  return id;
+}
+
+test("marking an adjusting set-aside set aside stores the amount it shows; later bill changes leave it and the goal counts it", () => {
+  seedCushion("shrink");
+  setAmount("power", "2026-12-18", 230);
+  expect(cushionOn("2026-12-18")).toEqual({ amount: 470, plannedAmount: 500, paid: false, left: 0 });
+  const id = useStore.getState().assignExpense("cushion", "2026-12-18", "diner");
+  useStore.getState().togglePaid(id);
+  expect(row(id)).toMatchObject({ paid: true, amount: 470, amountStored: true });
+
+  setAmount("power", "2026-12-18", 300);
+  useStore.getState().setPaycheckAmount("diner", "2026-12-18", 700);
+  expect(cushionOn("2026-12-18")).toEqual({ amount: 470, plannedAmount: 500, paid: true, left: -170 });
+  const saved = () => savedSoFar(useStore.getState().expenses.find((e) => e.id === "cushion")!, useStore.getState().assignments);
+  expect(saved()).toBe(470);
+  // Editing the set-aside itself does not rewrite it either
+  useStore.getState().updateExpense("cushion", { amount: 600, flex: "absorb" });
+  expect(saved()).toBe(470);
+
+  // Unmarking returns it to following the paycheck: 700 - 100 - 300
+  useStore.getState().updateExpense("cushion", { amount: 500, flex: "shrink" });
+  useStore.getState().togglePaid(id);
+  expect(row(id)).toEqual({ id, expenseId: "cushion", payDate: "2026-12-18", employerId: "diner", paid: false });
+  expect(cushionOn("2026-12-18")).toEqual({ amount: 300, plannedAmount: 500, paid: false, left: 0 });
+});
+
+test("an amount typed on an adjusting set-aside survives marking and unmarking", () => {
+  seedCushion("absorb");
+  const id = setAmount("cushion", "2026-12-18", 450);
+  useStore.getState().togglePaid(id);
+  expect(row(id)).toEqual({ id, expenseId: "cushion", payDate: "2026-12-18", employerId: "diner", paid: true, amount: 450 });
+  useStore.getState().togglePaid(id);
+  expect(row(id)).toMatchObject({ paid: false, amount: 450 });
+  expect(cushionOn("2026-12-18")).toEqual({ amount: 450, plannedAmount: undefined, paid: false, left: 50 });
+  // Typing over a stored amount makes it a typed one
+  useStore.getState().setAssignmentAmount(id, undefined);
+  useStore.getState().togglePaid(id);
+  expect(row(id)).toMatchObject({ paid: true, amount: 500, amountStored: true });
+  useStore.getState().setAssignmentAmount(id, 480);
+  useStore.getState().togglePaid(id);
+  expect(row(id)).toMatchObject({ paid: false, amount: 480 });
+  expect(row(id)?.amountStored).toBeUndefined();
+});
+
+test("Mark all paid stores the amount too, for a row it creates and for one already there", () => {
+  seedCushion("remainder");
+  setAmount("power", "2026-12-18", 150);
+  useStore.getState().markPaid([{ expenseId: "rent" }, { expenseId: "power" }, { expenseId: "cushion" }], "2026-12-18", "diner");
+  const made = useStore.getState().assignments.find((a) => a.expenseId === "cushion" && a.payDate === "2026-12-18");
+  expect(made).toMatchObject({ paid: true, amount: 550, amountStored: true });
+  // Bills get no stored amount
+  expect(useStore.getState().assignments.find((a) => a.expenseId === "rent" && a.payDate === "2026-12-18")?.amount).toBeUndefined();
+
+  const id = useStore.getState().assignExpense("cushion", "2026-12-25", "diner");
+  useStore.getState().markPaid([{ expenseId: "cushion" }], "2026-12-25", "diner");
+  expect(row(id)).toMatchObject({ paid: true, amount: 500, amountStored: true });
+  expect(savedSoFar(useStore.getState().expenses[2], useStore.getState().assignments)).toBe(1050);
+});
+
+test("a set-aside marked before it was made adjusting keeps the amount it was saved at", () => {
+  seedCushion();
+  const id = useStore.getState().assignExpense("cushion", "2026-12-18", "diner");
+  useStore.getState().togglePaid(id);
+  expect(row(id)?.amount).toBeUndefined();
+  setAmount("power", "2026-12-18", 300);
+  useStore.getState().updateExpense("cushion", { flex: "remainder", amount: 0 });
+  expect(row(id)).toMatchObject({ paid: true, amount: 500 });
+  expect(cushionOn("2026-12-18")).toMatchObject({ amount: 500, left: -100 });
+  // The paychecks not marked follow at once
+  expect(cushionOn("2026-12-25")).toEqual({ amount: 500, plannedAmount: undefined, paid: false, left: 0 });
+});
+
+test("moving an adjusting set-aside's stored amount to another paycheck keeps it stored", () => {
+  seedCushion("shrink");
+  const id = useStore.getState().assignExpense("cushion", "2026-12-18", "diner");
+  useStore.getState().togglePaid(id);
+  useStore.getState().moveExpense("cushion", { payDate: "2026-12-18", sourceId: "diner" }, { payDate: "2026-12-25", sourceId: "other" });
+  expect(useStore.getState().assignments.find((a) => a.expenseId === "cushion" && !a.skipped)).toMatchObject({
+    payDate: "2026-12-25",
+    employerId: "other",
+    paid: true,
+    amount: 500,
+    amountStored: true,
+  });
+});

@@ -54,7 +54,8 @@
     "markSetAside": "Marcar %{payee} como apartado",
     "markUnpaid": "Marcar %{payee} como no pagada",
     "moveThis": "Mover %{payee}",
-    "shortAhead": "Al cobro del %{date} · %{source} le faltan %{amount}"
+    "shortAhead": "Al cobro del %{date} · %{source} le faltan %{amount}",
+    "plannedOf": "de %{amount}"
   },
   "income": {
     "emptyTitle": "Aún no hay ingresos",
@@ -197,6 +198,17 @@
       "bill": "Factura",
       "setAside": "Apartado"
     },
+    "flex": {
+      "label": "Cuando cambia el sueldo",
+      "fixed": "Se mantiene igual",
+      "shrink": "Se reduce si falta",
+      "absorb": "Absorbe los cambios",
+      "remainder": "Se queda con el resto",
+      "fixedHint": "Siempre el importe que planificaste.",
+      "shrinkHint": "Baja cuando este sueldo no puede cubrirlo.",
+      "absorbHint": "Baja cuando las facturas cuestan más o el sueldo es menor, y sube cuando cuestan menos.",
+      "remainderHint": "Lo que le quede a este sueldo después de todo lo demás."
+    },
     "sort": {
       "title": "Ordenar",
       "default": "Agrupado",
@@ -251,7 +263,8 @@
   "amountSheet": {
     "subtitle": "Solo el sueldo del %{date}",
     "hint": "El importe predeterminado es %{amount}. Los demás sueldos lo mantienen.",
-    "useDefault": "Usar importe predeterminado"
+    "useDefault": "Usar importe predeterminado",
+    "flexHint": "Este apartado se ajusta solo. El importe que guardes aquí queda fijo para este sueldo."
   },
   "settings": {
     "appearance": "Apariencia",

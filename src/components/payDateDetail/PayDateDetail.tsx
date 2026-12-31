@@ -28,7 +28,6 @@ import { MarkAllPaidButton, markAllPaidHeaderOptions } from "@/components/payDat
 import { usePaycheckBills } from "@/hooks/usePaycheckBills";
 import { billKey, billsFirst } from "@/utils/paycheckBills";
 import { getRecentOneTimeExpenses } from "@/utils/recentOneTimeExpenses";
-import { getPayAmount } from "@/utils/paycheckMonths";
 import { askForReview, isAssignmentPaid } from "@/services/reviewPrompt";
 import { useProGate } from "@/hooks/useProGate";
 import type { Expense } from "@/types";
@@ -88,7 +87,6 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   const t = useT();
   const expenses = useStore((s) => s.expenses);
   const assignments = useStore((s) => s.assignments);
-  const paycheckOverrides = useStore((s) => s.paycheckOverrides);
   const assignExpense = useStore((s) => s.assignExpense);
   const addExpense = useStore((s) => s.addExpense);
   const unassignExpense = useStore((s) => s.unassignExpense);
@@ -97,7 +95,8 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   // Changing one paycheck's bill or pay amount is Pro
   const { gate } = useProGate();
 
-  const { incomeSource, bills, assignedByKey, unpaid } = usePaycheckBills(payDate, sourceId);
+  const { incomeSource, bills, assignedByKey, unpaid, payAmount, amounts, total: totalAssigned, remaining } =
+    usePaycheckBills(payDate, sourceId);
 
   const handleAssign = useCallback(
     (expenseId: string) => {
@@ -216,18 +215,6 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
     openPaymentLink(link);
   }, []);
 
-  const totalAssigned = useMemo(
-    () =>
-      bills.reduce((sum, b) => sum + (assignedByKey.get(b.key)?.amount ?? b.expense.amount), 0),
-    [bills, assignedByKey]
-  );
-
-  const payAmount = useMemo(
-    () => (incomeSource ? getPayAmount(incomeSource, payDate, paycheckOverrides) : 0),
-    [incomeSource, payDate, paycheckOverrides]
-  );
-
-  const remaining = useMemo(() => payAmount - totalAssigned, [payAmount, totalAssigned]);
 
   const canMoveBill = unpaid.length > 0;
 
@@ -370,13 +357,16 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
         case "assigned":
         case "unassigned": {
           const isAssigned = item.type === "assigned";
-          const entry = isAssigned ? assignedByKey.get(billKey(item.expense.id, item.dueDate)) : undefined;
+          const key = billKey(item.expense.id, item.dueDate);
+          const entry = isAssigned ? assignedByKey.get(key) : undefined;
+          const shown = isAssigned ? amounts.get(key) : undefined;
           return (
             <PayDateExpenseRow
               expense={item.expense}
               payDate={payDate}
               dueDate={item.dueDate}
-              amount={entry?.amount ?? item.expense.amount}
+              amount={shown?.amount ?? item.expense.amount}
+              plannedAmount={shown?.planned}
               isAssigned={isAssigned}
               isPaid={isAssigned && !!entry?.paid}
               isLinkedPreload={isAssigned && !entry}
@@ -422,6 +412,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
       handleMoveBill,
       summaryAction,
       assignedByKey,
+      amounts,
       handleAssign,
       handleUnassign,
       handleTogglePaid,

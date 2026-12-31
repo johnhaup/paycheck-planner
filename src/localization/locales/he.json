@@ -54,7 +54,8 @@
     "markSetAside": "סימון %{payee} כהפרשה",
     "markUnpaid": "סימון %{payee} כלא שולם",
     "moveThis": "העברת %{payee}",
-    "shortAhead": "במשכורת %{date} · %{source} חסרים %{amount}"
+    "shortAhead": "במשכורת %{date} · %{source} חסרים %{amount}",
+    "plannedOf": "מתוך %{amount}"
   },
   "income": {
     "emptyTitle": "אין עדיין הכנסות",
@@ -199,6 +200,17 @@
       "bill": "חשבון",
       "setAside": "הפרשה"
     },
+    "flex": {
+      "label": "כשהמשכורת משתנה",
+      "fixed": "נשארת זהה",
+      "shrink": "קטנה כשחסר",
+      "absorb": "סופגת שינויים",
+      "remainder": "לוקחת את היתרה",
+      "fixedHint": "תמיד הסכום שתכננתם.",
+      "shrinkHint": "יורדת כשהמשכורת הזו לא מספיקה לכסות אותה.",
+      "absorbHint": "יורדת כשהחשבונות עולים יותר או שהמשכורת נמוכה יותר, ועולה כשהם עולים פחות.",
+      "remainderHint": "מה שנשאר מהמשכורת הזו אחרי כל השאר."
+    },
     "sort": {
       "title": "מיון",
       "default": "מקובץ",
@@ -253,7 +265,8 @@
   "amountSheet": {
     "subtitle": "משכורת %{date} בלבד",
     "hint": "ברירת המחדל היא %{amount}. שאר המשכורות נשארות עם ברירת המחדל.",
-    "useDefault": "שימוש בסכום ברירת המחדל"
+    "useDefault": "שימוש בסכום ברירת המחדל",
+    "flexHint": "ההפרשה הזו מתעדכנת מעצמה. סכום שתשמרו כאן יישאר קבוע למשכורת הזו."
   },
   "settings": {
     "appearance": "מראה",

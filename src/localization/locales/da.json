@@ -54,7 +54,8 @@
     "markSetAside": "Markér %{payee} som afsat",
     "markUnpaid": "Markér %{payee} som ikke betalt",
     "moveThis": "Flyt %{payee}",
-    "shortAhead": "Lønnen %{date} · %{source} mangler %{amount}"
+    "shortAhead": "Lønnen %{date} · %{source} mangler %{amount}",
+    "plannedOf": "af %{amount}"
   },
   "income": {
     "emptyTitle": "Ingen indkomst endnu",
@@ -197,6 +198,17 @@
       "bill": "Regning",
       "setAside": "Afsat beløb"
     },
+    "flex": {
+      "label": "Når lønudbetalingen ændres",
+      "fixed": "Forbliver uændret",
+      "shrink": "Mindskes ved mangel",
+      "absorb": "Opfanger ændringer",
+      "remainder": "Tager resten",
+      "fixedHint": "Altid det beløb, du har planlagt.",
+      "shrinkHint": "Falder, når denne lønudbetaling ikke kan dække det.",
+      "absorbHint": "Falder, når regninger koster mere, eller lønnen er lavere, og stiger, når de koster mindre.",
+      "remainderHint": "Det, denne lønudbetaling har tilbage efter alt andet."
+    },
     "sort": {
       "title": "Sortér",
       "default": "Grupperet",
@@ -251,7 +263,8 @@
   "amountSheet": {
     "subtitle": "Kun lønudbetalingen %{date}",
     "hint": "Standard er %{amount}. Andre lønudbetalinger beholder standarden.",
-    "useDefault": "Brug standardbeløb"
+    "useDefault": "Brug standardbeløb",
+    "flexHint": "Dette afsatte beløb justerer sig selv. Et beløb, du gemmer her, ligger fast for denne lønudbetaling."
   },
   "settings": {
     "appearance": "Udseende",

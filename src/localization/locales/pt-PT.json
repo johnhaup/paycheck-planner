@@ -54,7 +54,8 @@
     "markSetAside": "Marcar %{payee} como reservada",
     "markUnpaid": "Marcar %{payee} como não paga",
     "moveThis": "Mover %{payee}",
-    "shortAhead": "Ao ordenado de %{date} · %{source} faltam %{amount}"
+    "shortAhead": "Ao ordenado de %{date} · %{source} faltam %{amount}",
+    "plannedOf": "de %{amount}"
   },
   "income": {
     "emptyTitle": "Ainda não há rendimentos",
@@ -197,6 +198,17 @@
       "bill": "Fatura",
       "setAside": "Reserva"
     },
+    "flex": {
+      "label": "Quando o ordenado muda",
+      "fixed": "Fica igual",
+      "shrink": "Diminui se faltar",
+      "absorb": "Absorve alterações",
+      "remainder": "Fica com o resto",
+      "fixedHint": "Sempre o valor que planeou.",
+      "shrinkHint": "Desce quando este ordenado não a consegue cobrir.",
+      "absorbHint": "Desce quando as faturas custam mais ou o ordenado é menor, e sobe quando custam menos.",
+      "remainderHint": "O que sobrar deste ordenado depois de tudo o resto."
+    },
     "sort": {
       "title": "Ordenar",
       "default": "Agrupado",
@@ -251,7 +263,8 @@
   "amountSheet": {
     "subtitle": "Apenas o ordenado de %{date}",
     "hint": "O valor predefinido é %{amount}. Os outros ordenados mantêm-no.",
-    "useDefault": "Usar valor predefinido"
+    "useDefault": "Usar valor predefinido",
+    "flexHint": "Esta reserva ajusta-se sozinha. Um valor guardado aqui fica fixo para este ordenado."
   },
   "settings": {
     "appearance": "Aspeto",

@@ -54,7 +54,8 @@
     "markSetAside": "Marcar %{payee} como reservada",
     "markUnpaid": "Marcar %{payee} como não paga",
     "moveThis": "Mover %{payee}",
-    "shortAhead": "O pagamento de %{date} · %{source} está faltando %{amount}"
+    "shortAhead": "O pagamento de %{date} · %{source} está faltando %{amount}",
+    "plannedOf": "de %{amount}"
   },
   "income": {
     "emptyTitle": "Nenhuma renda ainda",
@@ -197,6 +198,17 @@
       "bill": "Conta",
       "setAside": "Reserva"
     },
+    "flex": {
+      "label": "Quando o pagamento muda",
+      "fixed": "Fica igual",
+      "shrink": "Diminui se faltar",
+      "absorb": "Absorve mudanças",
+      "remainder": "Fica com o resto",
+      "fixedHint": "Sempre o valor que você planejou.",
+      "shrinkHint": "Cai quando este pagamento não consegue cobri-la.",
+      "absorbHint": "Cai quando as contas custam mais ou o pagamento é menor, e sobe quando custam menos.",
+      "remainderHint": "O que sobrar deste pagamento depois de todo o resto."
+    },
     "sort": {
       "title": "Ordenar",
       "default": "Agrupado",
@@ -251,7 +263,8 @@
   "amountSheet": {
     "subtitle": "Somente o pagamento de %{date}",
     "hint": "O valor padrão é %{amount}. Os outros pagamentos mantêm o padrão.",
-    "useDefault": "Usar valor padrão"
+    "useDefault": "Usar valor padrão",
+    "flexHint": "Esta reserva se ajusta sozinha. Um valor salvo aqui fica fixo para este pagamento."
   },
   "settings": {
     "appearance": "Aparência",

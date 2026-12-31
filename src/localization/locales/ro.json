@@ -55,7 +55,8 @@
     "markSetAside": "Marchează %{payee} ca pus deoparte",
     "markUnpaid": "Marchează %{payee} ca neplătit",
     "moveThis": "Mută %{payee}",
-    "shortAhead": "Salariului din %{date} · %{source} îi lipsesc %{amount}"
+    "shortAhead": "Salariului din %{date} · %{source} îi lipsesc %{amount}",
+    "plannedOf": "din %{amount}"
   },
   "income": {
     "emptyTitle": "Niciun venit încă",
@@ -199,6 +200,17 @@
       "bill": "Factură",
       "setAside": "Rezervă"
     },
+    "flex": {
+      "label": "Când salariul se schimbă",
+      "fixed": "Rămâne la fel",
+      "shrink": "Scade dacă nu ajunge",
+      "absorb": "Absoarbe schimbările",
+      "remainder": "Ia ce rămâne",
+      "fixedHint": "Mereu suma pe care ai planificat-o.",
+      "shrinkHint": "Scade când acest salariu nu o poate acoperi.",
+      "absorbHint": "Scade când facturile costă mai mult sau salariul e mai mic și crește când costă mai puțin.",
+      "remainderHint": "Ce îi rămâne acestui salariu după toate celelalte."
+    },
     "sort": {
       "title": "Sortează",
       "default": "Grupat",
@@ -253,7 +265,8 @@
   "amountSheet": {
     "subtitle": "Doar salariul din %{date}",
     "hint": "Suma implicită este %{amount}. Celelalte salarii păstrează suma implicită.",
-    "useDefault": "Folosește suma implicită"
+    "useDefault": "Folosește suma implicită",
+    "flexHint": "Această rezervă se ajustează singură. O sumă salvată aici rămâne fixă pentru acest salariu."
   },
   "settings": {
     "appearance": "Aspect",

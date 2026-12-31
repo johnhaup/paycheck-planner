@@ -55,7 +55,8 @@
     "markSetAside": "Marquer %{payee} comme mise de côté",
     "markUnpaid": "Marquer %{payee} comme non payée",
     "moveThis": "Déplacer %{payee}",
-    "shortAhead": "Il manque %{amount} sur la paie du %{date} · %{source}"
+    "shortAhead": "Il manque %{amount} sur la paie du %{date} · %{source}",
+    "plannedOf": "sur %{amount}"
   },
   "income": {
     "emptyTitle": "Aucun revenu",
@@ -198,6 +199,17 @@
       "bill": "Facture",
       "setAside": "Mise de côté"
     },
+    "flex": {
+      "label": "Quand le salaire change",
+      "fixed": "Reste identique",
+      "shrink": "Baisse s'il manque",
+      "absorb": "Absorbe les écarts",
+      "remainder": "Prend le reste",
+      "fixedHint": "Toujours le montant que vous avez prévu.",
+      "shrinkHint": "Baisse quand ce salaire ne peut pas la couvrir.",
+      "absorbHint": "Baisse quand les factures coûtent plus ou que le salaire est plus bas, et remonte quand elles coûtent moins.",
+      "remainderHint": "Ce qu'il reste sur ce salaire après tout le reste."
+    },
     "sort": {
       "title": "Trier",
       "default": "Groupé",
@@ -252,7 +264,8 @@
   "amountSheet": {
     "subtitle": "Salaire du %{date} uniquement",
     "hint": "Le montant par défaut est %{amount}. Les autres salaires le conservent.",
-    "useDefault": "Utiliser le montant par défaut"
+    "useDefault": "Utiliser le montant par défaut",
+    "flexHint": "Cette mise de côté s'ajuste toute seule. Un montant enregistré ici reste fixe pour ce salaire."
   },
   "settings": {
     "appearance": "Apparence",

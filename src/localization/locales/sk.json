@@ -54,7 +54,8 @@
     "markSetAside": "Označiť %{payee} ako odložené",
     "markUnpaid": "Označiť %{payee} ako nezaplatené",
     "moveThis": "Presunúť %{payee}",
-    "shortAhead": "Výplate %{date} · %{source} chýba %{amount}"
+    "shortAhead": "Výplate %{date} · %{source} chýba %{amount}",
+    "plannedOf": "z %{amount}"
   },
   "income": {
     "emptyTitle": "Zatiaľ žiadne príjmy",
@@ -199,6 +200,17 @@
       "bill": "Účet",
       "setAside": "Rezerva"
     },
+    "flex": {
+      "label": "Keď sa výplata zmení",
+      "fixed": "Zostáva rovnaká",
+      "shrink": "Zníži sa pri nedostatku",
+      "absorb": "Vyrovnáva zmeny",
+      "remainder": "Berie zvyšok",
+      "fixedHint": "Vždy suma, ktorú ste naplánovali.",
+      "shrinkHint": "Zníži sa, keď ju táto výplata nepokryje.",
+      "absorbHint": "Klesne, keď sú účty drahšie alebo výplata nižšia, a stúpne, keď sú lacnejšie.",
+      "remainderHint": "Všetko, čo z tejto výplaty zostane po všetkom ostatnom."
+    },
     "sort": {
       "title": "Zoradiť",
       "default": "Zoskupené",
@@ -253,7 +265,8 @@
   "amountSheet": {
     "subtitle": "Len výplata %{date}",
     "hint": "Predvolená suma je %{amount}. Ostatné výplaty si ju ponechajú.",
-    "useDefault": "Použiť predvolenú sumu"
+    "useDefault": "Použiť predvolenú sumu",
+    "flexHint": "Táto rezerva sa upravuje sama. Suma, ktorú tu uložíte, zostane pre túto výplatu pevná."
   },
   "settings": {
     "appearance": "Vzhľad",

@@ -55,7 +55,8 @@
     "markSetAside": "Markera %{payee} som avsatt",
     "markUnpaid": "Markera %{payee} som obetald",
     "moveThis": "Flytta %{payee}",
-    "shortAhead": "Lönen %{date} · %{source} saknar %{amount}"
+    "shortAhead": "Lönen %{date} · %{source} saknar %{amount}",
+    "plannedOf": "av %{amount}"
   },
   "income": {
     "emptyTitle": "Ingen inkomst än",
@@ -198,6 +199,17 @@
       "bill": "Räkning",
       "setAside": "Avsättning"
     },
+    "flex": {
+      "label": "När lönen ändras",
+      "fixed": "Oförändrad",
+      "shrink": "Minskar vid brist",
+      "absorb": "Fångar upp ändringar",
+      "remainder": "Tar resten",
+      "fixedHint": "Alltid det belopp du har planerat.",
+      "shrinkHint": "Minskar när den här lönen inte räcker till den.",
+      "absorbHint": "Minskar när räkningar kostar mer eller lönen är lägre, och ökar när de kostar mindre.",
+      "remainderHint": "Det som den här lönen har kvar efter allt annat."
+    },
     "sort": {
       "title": "Sortera",
       "default": "Grupperat",
@@ -252,7 +264,8 @@
   "amountSheet": {
     "subtitle": "Endast lönen %{date}",
     "hint": "Standard är %{amount}. Andra löner behåller standarden.",
-    "useDefault": "Använd standardbelopp"
+    "useDefault": "Använd standardbelopp",
+    "flexHint": "Den här avsättningen justerar sig själv. Ett belopp du sparar här ligger fast för den här lönen."
   },
   "settings": {
     "appearance": "Utseende",

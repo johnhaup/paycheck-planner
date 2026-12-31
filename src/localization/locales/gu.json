@@ -58,7 +58,8 @@
     "markSetAside": "%{payee} અલગ રાખેલ માર્ક કરો",
     "markUnpaid": "%{payee} ન ચૂકવેલ માર્ક કરો",
     "moveThis": "%{payee} ખસેડો",
-    "shortAhead": "%{date} · %{source}માં %{amount} ઘટે છે"
+    "shortAhead": "%{date} · %{source}માં %{amount} ઘટે છે",
+    "plannedOf": "%{amount}માંથી"
   },
   "income": {
     "emptyTitle": "હજી કોઈ આવક નથી",
@@ -201,6 +202,17 @@
       "bill": "બિલ",
       "setAside": "અલગ રકમ"
     },
+    "flex": {
+      "label": "પગાર બદલાય ત્યારે",
+      "fixed": "એ જ રહે છે",
+      "shrink": "ઘટ પડે તો ઘટે",
+      "absorb": "ફેરફાર સમાવે છે",
+      "remainder": "બાકીનું લે છે",
+      "fixedHint": "હંમેશા તમે આયોજિત કરેલી રકમ.",
+      "shrinkHint": "આ પગાર તેને પૂરી ન કરી શકે ત્યારે ઘટે છે.",
+      "absorbHint": "બિલ વધે કે પગાર ઓછો હોય ત્યારે ઘટે છે, અને બિલ ઘટે ત્યારે વધે છે.",
+      "remainderHint": "બીજું બધું બાદ કર્યા પછી આ પગારમાં જે બાકી રહે તે."
+    },
     "sort": {
       "title": "ગોઠવો",
       "default": "જૂથમાં",
@@ -255,7 +267,8 @@
   "amountSheet": {
     "subtitle": "ફક્ત %{date}નો પગાર",
     "hint": "ડિફોલ્ટ %{amount} છે. બીજા પગાર પર ડિફોલ્ટ જ રહે છે.",
-    "useDefault": "ડિફોલ્ટ રકમ વાપરો"
+    "useDefault": "ડિફોલ્ટ રકમ વાપરો",
+    "flexHint": "આ અલગ રકમ આપમેળે ગોઠવાય છે. તમે અહીં સાચવો તે રકમ આ પગાર માટે સ્થિર રહે છે."
   },
   "settings": {
     "appearance": "દેખાવ",

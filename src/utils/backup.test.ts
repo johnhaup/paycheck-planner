@@ -40,3 +40,15 @@ test("version 1 backups keep optional, equal and reversed pay days", async () =>
   }
   expect(await pick([])).toMatchObject({ status: "ok" });
 });
+
+test("a backup from before adjusting set-asides restores them as staying the same; a newer one keeps the choice", async () => {
+  const { getFlex } = await import("@/utils/paycheckAmounts");
+  const old = { id: "save", kind: "set-aside", payee: "Savings", amount: 500, isRecurring: true };
+  const row = { id: "a1", expenseId: "save", payDate: "2026-11-15", employerId: "job", paid: true, amount: 470, amountStored: true };
+  const data = { incomeSources: [job], expenses: [old, { ...old, id: "flex", flex: "absorb" }], assignments: [row], paycheckOverrides: [] };
+  contents = JSON.stringify({ app: "paycheck-planner", version: 1, ...data });
+  const result = await pickBackup();
+  if (result.status !== "ok") throw new Error(result.status);
+  expect(result.data.expenses.map(getFlex)).toEqual([undefined, "absorb"]);
+  expect(result.data.assignments).toEqual([row]);
+});

@@ -51,6 +51,7 @@ const expenses: TableSpec<"expenses"> = {
     ["due_day", "dueDay", "number"],
     ["icon", "icon", "text"],
     ["goal", "goal", "number"],
+    ["flex", "flex", "text"],
   ],
 };
 
@@ -67,6 +68,7 @@ const assignments: TableSpec<"assignments"> = {
     ["amount", "amount", "number"],
     ["skipped", "skipped", "bool"],
     ["due_date", "dueDate", "text"],
+    ["amount_stored", "amountStored", "bool"],
   ],
 };
 

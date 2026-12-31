@@ -1,6 +1,7 @@
 # The Pro journey on the mock store (launch argument -proStoreMock, src/services/proStoreMock.ts):
 # Restore with nothing bought, Buy, unlocked; after a relaunch the account still owns Pro and the
-# Pro features open (the 12-month chart, a paycheck's own pay amount, another income source); a
+# Pro features open (the 12-month chart, a paycheck's own pay amount, a set-aside that shrinks when
+# the paycheck is short, another income source); a
 # refund (-proStoreMockRevoke) locks it again and Restore finds nothing.
 # The free tier's gates are steps in the other flows. Never tap Buy on a launch without
 # -proStoreMock: the real sandbox sign-in alert would break every later flow.
@@ -133,6 +134,101 @@ name: pro
 - copyTextFrom: "-?\\$[0-9,]+\\.[0-9]{2}"
 - assertTrue: ${maestro.copiedText != output.leftOver}
 - takeScreenshot: pro-pay-amount
+- tapOn: "Back"
+- extendedWaitUntil:
+    visible: ".* · left over"
+    timeout: 10000
+
+# A set-aside that gives way (#564, Pro like every set-aside): "Shrinks if short", planned at
+# 500, added to the paycheck whose pay was set to 2100 above. The pay is then lowered to
+# what its bills cost plus about 100, so the set-aside drops to that 100 ("of $500.00"
+# beside it) and what is left is 0, not negative. The pay sheet and its number-pad keys
+# again: the one-time form's keyboard is not steady enough to type a computed amount.
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: "Add expense"
+    timeout: 10000
+- tapOn: "Add expense"
+- extendedWaitUntil:
+    visible: "e.g. Electric Company"
+    timeout: 10000
+- tapOn: "Set-aside.*"
+- extendedWaitUntil:
+    visible: "When the paycheck changes"
+    timeout: 10000
+- tapOn: "Shrinks if short"
+- tapOn: "e.g. Spending money"
+- inputText: "QA Cushion"
+- tapOn: "e.g. 150.00"
+- inputText: "500"
+# Drop the number pad without touching a key
+- tapOn: "Amount"
+- swipe:
+    start: 50%, 45%
+    end: 50%, 15%
+- swipe:
+    start: 50%, 45%
+    end: 50%, 15%
+- extendedWaitUntil:
+    visible: "Add set-aside"
+    timeout: 15000
+- tapOn: "Add set-aside"
+- extendedWaitUntil:
+    visible: ".*QA Cushion.*"
+    timeout: 15000
+- tapOn: "Paychecks"
+- extendedWaitUntil:
+    visible: ".* · left over"
+    timeout: 10000
+- tapOn:
+    text: "[A-Z]{3}, [0-9]+, .*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Mark all paid"
+    timeout: 15000
+- copyTextFrom: "-?\\$[0-9,]+\\.[0-9]{2}"
+- evalScript: ${output.shortPay = String(Math.ceil(2100 - parseFloat(maestro.copiedText.replace(/[^0-9.]/g, ''))) + 100).split('')}
+# The row is at the end of the list, where it cannot be centred
+- scrollUntilVisible:
+    element: "Add QA Cushion"
+    direction: DOWN
+    timeout: 10000
+- tapOn: "Add QA Cushion"
+- extendedWaitUntil:
+    visible: "Mark QA Cushion set aside"
+    timeout: 10000
+- scrollUntilVisible:
+    element: "Change .* pay amount for this paycheck"
+    direction: UP
+    timeout: 10000
+- tapOn:
+    text: "Change .* pay amount for this paycheck"
+    index: 0
+- extendedWaitUntil:
+    visible: "Save"
+    timeout: 15000
+- extendedWaitUntil:
+    visible: "Delete"
+    timeout: 15000
+- waitForAnimationToEnd
+- evalScript: ${output.key = 0}
+- repeat:
+    while:
+      true: ${output.key < output.shortPay.length}
+    commands:
+      - tapOn: ${output.shortPay[output.key]}
+      - evalScript: ${output.key = output.key + 1}
+- tapOn: "Save"
+- extendedWaitUntil:
+    notVisible: "Save"
+    timeout: 15000
+- copyTextFrom: "-?\\$[0-9,]+\\.[0-9]{2}"
+- assertTrue: ${maestro.copiedText == "$0.00"}
+- scrollUntilVisible:
+    element: "of \\$500\\.00"
+    direction: DOWN
+    timeout: 10000
+- takeScreenshot: pro-set-aside-shrinks
 - tapOn: "Back"
 - extendedWaitUntil:
     visible: ".* · left over"

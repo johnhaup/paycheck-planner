@@ -54,7 +54,8 @@
     "markSetAside": "%{payee} markeren als apart gezet",
     "markUnpaid": "%{payee} markeren als onbetaald",
     "moveThis": "%{payee} verplaatsen",
-    "shortAhead": "Salaris %{date} · %{source} komt %{amount} tekort"
+    "shortAhead": "Salaris %{date} · %{source} komt %{amount} tekort",
+    "plannedOf": "van %{amount}"
   },
   "income": {
     "emptyTitle": "Nog geen inkomen",
@@ -197,6 +198,17 @@
       "bill": "Rekening",
       "setAside": "Reservering"
     },
+    "flex": {
+      "label": "Als het salaris verandert",
+      "fixed": "Blijft gelijk",
+      "shrink": "Krimpt bij tekort",
+      "absorb": "Vangt wijzigingen op",
+      "remainder": "Neemt de rest",
+      "fixedHint": "Altijd het bedrag dat je hebt gepland.",
+      "shrinkHint": "Daalt als dit salaris de reservering niet kan dekken.",
+      "absorbHint": "Daalt als rekeningen duurder zijn of het salaris lager is, en stijgt als ze goedkoper zijn.",
+      "remainderHint": "Wat dit salaris overhoudt na al het andere."
+    },
     "sort": {
       "title": "Sorteren",
       "default": "Gegroepeerd",
@@ -251,7 +263,8 @@
   "amountSheet": {
     "subtitle": "Alleen salaris van %{date}",
     "hint": "Standaard is %{amount}. Andere salarissen behouden de standaard.",
-    "useDefault": "Standaardbedrag gebruiken"
+    "useDefault": "Standaardbedrag gebruiken",
+    "flexHint": "Deze reservering past zichzelf aan. Een bedrag dat je hier opslaat, blijft vast voor dit salaris."
   },
   "settings": {
     "appearance": "Weergave",

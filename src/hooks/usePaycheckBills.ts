@@ -7,9 +7,10 @@ export function usePaycheckBills(payDate: string, sourceId: string) {
   const incomeSources = useStore((s) => s.incomeSources);
   const expenses = useStore((s) => s.expenses);
   const assignments = useStore((s) => s.assignments);
+  const paycheckOverrides = useStore((s) => s.paycheckOverrides);
 
   return useMemo(
-    () => getPaycheckBills({ incomeSources, expenses, assignments }, payDate, sourceId),
-    [incomeSources, expenses, assignments, payDate, sourceId]
+    () => getPaycheckBills({ incomeSources, expenses, assignments, paycheckOverrides }, payDate, sourceId),
+    [incomeSources, expenses, assignments, paycheckOverrides, payDate, sourceId]
   );
 }

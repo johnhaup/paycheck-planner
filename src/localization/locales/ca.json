@@ -57,7 +57,8 @@
     "markSetAside": "Marca %{payee} com a reservada",
     "markUnpaid": "Marca %{payee} com a no pagada",
     "moveThis": "Mou %{payee}",
-    "shortAhead": "Al cobrament del %{date} · %{source} hi falten %{amount}"
+    "shortAhead": "Al cobrament del %{date} · %{source} hi falten %{amount}",
+    "plannedOf": "de %{amount}"
   },
   "income": {
     "emptyTitle": "Encara no hi ha ingressos",
@@ -200,6 +201,17 @@
       "bill": "Factura",
       "setAside": "Reserva"
     },
+    "flex": {
+      "label": "Quan canvia el sou",
+      "fixed": "Es manté igual",
+      "shrink": "Es redueix si falta",
+      "absorb": "Absorbeix els canvis",
+      "remainder": "Es queda la resta",
+      "fixedHint": "Sempre l'import que has previst.",
+      "shrinkHint": "Baixa quan aquest sou no la pot cobrir.",
+      "absorbHint": "Baixa quan les factures costen més o el sou és més baix, i puja quan costen menys.",
+      "remainderHint": "El que li queda a aquest sou després de tota la resta."
+    },
     "sort": {
       "title": "Ordena",
       "default": "Agrupat",
@@ -254,7 +266,8 @@
   "amountSheet": {
     "subtitle": "Només el sou del %{date}",
     "hint": "L'import per defecte és %{amount}. Els altres sous el mantenen.",
-    "useDefault": "Fes servir l'import per defecte"
+    "useDefault": "Fes servir l'import per defecte",
+    "flexHint": "Aquesta reserva s'ajusta sola. L'import que desis aquí queda fix per a aquest sou."
   },
   "settings": {
     "appearance": "Aparença",
