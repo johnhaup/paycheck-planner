@@ -220,10 +220,7 @@ async function phone() {
 }
 
 async function framePhone() {
-  const phone = forAndroid(screenshots);
-  // Older Play captures predate the appearance schedule.
-  phone.shots = phone.shots.filter(({ raw }) => raw !== "schedule" || fs.existsSync(path.join(phone.dir, "raw", "schedule.png")));
-  await frameScreenshots(config, phone, { only: frameLocales() });
+  await frameScreenshots(config, forAndroid(screenshots), { only: frameLocales() });
 }
 
 async function tablets(only) {
@@ -298,6 +295,7 @@ const PROMO_SCENES = [
   { flow: "2-detail", shot: "detail", link: "paycheck-planner://demo", holds: [[/This paycheck/, 0.6], [/unpaid/, 0.6]], tail: 1.2 },
   { flow: "3-move", shot: "move", link: "paycheck-planner://demo?short=1", holds: [[/short by/, 0.6], [/To paycheck/, 0.5], [/Brightline/, 0.8]], tail: 1.2 },
   { flow: "4-goals", shot: "goals", link: "paycheck-planner://demo", holds: [[/Emergency fund/, 0.6]], tail: 1 },
+  { flow: "5-schedule", shot: "schedule", link: "paycheck-planner://demo", holds: [], tail: 2 },
 ];
 
 /** Records one flow and returns when each Maestro step finished, in seconds from the recording's start */

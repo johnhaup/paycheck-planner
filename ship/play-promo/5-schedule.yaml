@@ -1,0 +1,7 @@
+# Play promo scene 5: Settings, Appearance set to Scheduled, then its two start times. The steps are the store
+# screenshot's (ship/schedule.yaml); scripts/play-assets.mjs holds on the times at the end.
+appId: ${APP_ID}
+env:
+  APP_ID: ${APP_ID || "com.johnhaup.paycheckplanner"}
+---
+- runFlow: ../schedule.yaml
