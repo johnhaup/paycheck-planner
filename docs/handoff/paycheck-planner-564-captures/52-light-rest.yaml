@@ -1,0 +1,26 @@
+appId: com.johnhaup.paycheckplanner
+# The form with Amount typed and the number pad up: drop the pad, save, then the paycheck screens.
+---
+- tapOn:
+    text: "(?i)savings goal.*"
+    optional: true
+- swipe:
+    start: 50%, 60%
+    end: 50%, 15%
+- swipe:
+    start: 50%, 60%
+    end: 50%, 15%
+- tapOn: "Update set-aside"
+- extendedWaitUntil:
+    visible: "Add expense"
+    timeout: 15000
+- tapOn: "Paychecks"
+- waitForAnimationToEnd
+- takeScreenshot: 52-light-card-470-of-500
+- tapOn:
+    text: "JAN, 1, .*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Mark all paid"
+    timeout: 15000
+- takeScreenshot: 53-light-detail-470-of-500
