@@ -162,3 +162,56 @@ test("rows without a due date on other schedules are untouched by the due date k
   expect(result.assignedByKey.get("loan")).toEqual({ assignmentId: "a-loan", paid: true, amount: undefined });
   expect(result.unpaid).toEqual([{ expenseId: "rent", dueDate: undefined }]);
 });
+
+test("the amounts, their total and the pay are the paycheck's own: a typed amount, a pay override, a set-aside that gives way", () => {
+  // 2000 pay: rent 900, gym 30, savings planned at 100
+  const cushion: Expense = { ...saving, flex: "shrink" };
+  const budget = (assignments: ExpenseAssignment[], payAmount?: number) =>
+    getPaycheckBills(
+      {
+        incomeSources: [source],
+        expenses: [cushion, linked, loose],
+        assignments,
+        paycheckOverrides: payAmount === undefined ? [] : [{ sourceId: "job", payDate: PAY_DATE, payAmount }],
+      },
+      PAY_DATE,
+      "job"
+    );
+  const plain = budget([assignment("gym")]);
+  expect({ payAmount: plain.payAmount, total: plain.total }).toEqual({ payAmount: 2000, total: 1030 });
+  expect(plain.amounts.get("save")).toEqual({ amount: 100 });
+
+  const short = budget([assignment("gym"), assignment("rent", { amount: 950 })], 1000);
+  expect({ payAmount: short.payAmount, total: short.total }).toEqual({ payAmount: 1000, total: 1000 });
+  expect(Object.fromEntries(short.amounts)).toEqual({
+    rent: { amount: 950 },
+    gym: { amount: 30 },
+    save: { amount: 20, planned: 100 },
+  });
+  // The same paycheck built for the Paychecks list agrees
+  const item = buildPaycheckItem(
+    source,
+    getPaycheck(source, PAY_DATE)!,
+    [cushion, linked, loose],
+    [assignment("gym"), assignment("rent", { amount: 950 })],
+    [{ sourceId: "job", payDate: PAY_DATE, payAmount: 1000 }]
+  );
+  expect(item.expenses.map(({ expenseId, amount, plannedAmount }) => ({ expenseId, amount, plannedAmount }))).toEqual([
+    { expenseId: "gym", amount: 30, plannedAmount: undefined },
+    { expenseId: "rent", amount: 950, plannedAmount: undefined },
+    { expenseId: "save", amount: 20, plannedAmount: 100 },
+  ]);
+  expect({ total: item.totalExpenses, remaining: item.remaining }).toEqual({ total: 1000, remaining: 0 });
+  // Cents that do not add up exactly in binary still leave exactly nothing, not a shortfall
+  const rest: Expense = { ...saving, flex: "remainder", amount: 0 };
+  const odd: Expense = { ...linked, amount: 1746.4 };
+  const exact = getPaycheckBills(
+    { incomeSources: [source], expenses: [rest, odd], assignments: [], paycheckOverrides: [{ sourceId: "job", payDate: PAY_DATE, payAmount: 2150 }] },
+    PAY_DATE,
+    "job"
+  );
+  expect({ total: exact.total, remaining: exact.remaining }).toEqual({ total: 2150, remaining: 0 });
+  expect(buildPaycheckItem(source, getPaycheck(source, PAY_DATE)!, [rest, odd], [], [{ sourceId: "job", payDate: PAY_DATE, payAmount: 2150 }]).remaining).toBe(0);
+  // Without overrides handed in, the usual pay counts
+  expect(getPaycheckBills({ incomeSources: [source], expenses: [cushion], assignments: [] }, PAY_DATE, "job").payAmount).toBe(2000);
+});

@@ -5,6 +5,7 @@ import { format } from "date-fns";
 import { t } from "@/localization/i18n";
 import { cadenceLabel, describeLinkSchedule } from "@/utils/expenseSections";
 import { getRepeatMonths, hasPaySchedule, isEveryTwoWeeks } from "@/utils/payDates";
+import { getFlex } from "@/utils/paycheckAmounts";
 import type { Expense, ExpenseAssignment, IncomeSource, PaycheckOverride } from "@/types";
 
 const BACKUP_APP = "paycheck-planner";
@@ -60,18 +61,22 @@ export async function shareExpensesCsv(expenses: Expense[], incomeSources: Incom
     t("expenses.form.howOften"),
     t("expenses.form.linkedSource"),
     t("expenses.form.paycheck"),
+    t("expenses.flex.label"),
   ];
   const rows = expenses.map((e) => {
     const source = e.incomeSourceId ? sourcesById.get(e.incomeSourceId) : undefined;
+    const flex = getFlex(e);
     return [
       e.payee,
-      e.amount,
+      // One that takes what is left has no planned amount
+      flex === "remainder" ? "" : e.amount,
       t(e.kind === "set-aside" ? "expenses.kind.setAside" : "expenses.kind.bill"),
       e.isRecurring && source
         ? linkedScheduleText(e, source)
         : t(e.isRecurring ? "expenses.filters.recurring" : "expenses.filters.oneTime"),
       source?.name ?? "",
       e.dueDate ?? "",
+      e.kind === "set-aside" ? t(`expenses.flex.${flex ?? "fixed"}`) : "",
     ];
   });
   const csv = [header, ...rows].map((row) => row.map(csvField).join(",")).join("\n");

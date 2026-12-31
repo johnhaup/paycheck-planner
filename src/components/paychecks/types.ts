@@ -2,6 +2,8 @@ export interface PaycheckExpense {
   expenseId: string;
   payee: string;
   amount: number;
+  /** An adjusting set-aside whose amount moved on this paycheck: the amount it was planned at */
+  plannedAmount?: number;
   /** Empty for a linked expense that has no assignment on this pay date yet */
   assignmentId: string;
   link?: string;

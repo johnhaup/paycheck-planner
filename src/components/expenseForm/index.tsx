@@ -40,7 +40,8 @@ import { formatPayDate, getNextTwoWeekDue, isEveryTwoWeeks } from "@/utils/payDa
 import { revealField } from "@/utils/revealField";
 import { budgetSize, finishesSetup } from "@/utils/reviewPrompt";
 import { withUndo } from "@/utils/undo";
-import type { ExpenseKind, LinkSchedule, PaycheckSlot } from "@/types";
+import { getFlex } from "@/utils/paycheckAmounts";
+import type { ExpenseFlex, ExpenseKind, LinkSchedule, PaycheckSlot } from "@/types";
 
 interface Props {
   /** The expense to edit; a new one without it */
@@ -71,11 +72,12 @@ export function ExpenseForm({ id }: Props) {
   const [kind, setKind] = useState<ExpenseKind>(existing?.kind ?? "bill");
   const [values, setValues] = useState<ExpenseFormValues>(() => ({
     payee: existing?.payee ?? "",
-    amount: existing ? amountText(existing.amount) : "",
+    amount: existing && getFlex(existing) !== "remainder" ? amountText(existing.amount) : "",
     goal: existing?.goal ? amountText(existing.goal) : "",
     link: existing?.link ?? "",
     dueDay: existing?.dueDay ? String(existing.dueDay) : "",
   }));
+  const [flex, setFlex] = useState<ExpenseFlex | undefined>(() => getFlex(existing));
   const [icon, setIcon] = useState<ExpenseIcon | undefined>(existing?.icon);
   const [selectedSourceId, setSelectedSourceId] = useState<string | undefined>(existing?.incomeSourceId);
   // A due-day bill saved before HAU-417 lost its schedule; it was monthly, so clearing the day keeps it monthly
@@ -126,7 +128,13 @@ export function ExpenseForm({ id }: Props) {
 
   const handleSave = useCallback(() => {
     if (saved.current) return;
-    const checked = checkExpenseForm(values, { isSetAside, hasDueDay, decimals: currencyDecimals(), decimal: amountDecimal() });
+    const checked = checkExpenseForm(values, {
+      isSetAside,
+      noAmount: isSetAside && flex === "remainder",
+      hasDueDay,
+      decimals: currencyDecimals(),
+      decimal: amountDecimal(),
+    });
     if (!checked.ok) {
       hapticWarning();
       setError({ field: checked.field, message: t(checked.message) });
@@ -154,6 +162,7 @@ export function ExpenseForm({ id }: Props) {
       dueDay: checked.dueDay,
       icon,
       goal: checked.goal,
+      flex: isSetAside ? flex : undefined,
     };
 
     if (existing) {
@@ -174,7 +183,7 @@ export function ExpenseForm({ id }: Props) {
     hapticSuccess();
     router.back();
   }, [
-    values, isSetAside, hasDueDay, t, headerHeight, kind, isOneTime, selectedSourceId, selectedSource,
+    values, isSetAside, flex, hasDueDay, t, headerHeight, kind, isOneTime, selectedSourceId, selectedSource,
     savedSchedule, keepsSlot, effectiveSlot, isTwoWeeks, twoWeekDue, effectiveStart, repeatStart, icon,
     existing, paycheck, addExpense, updateExpense, rescheduleExpense, router,
   ]);
@@ -190,14 +199,16 @@ export function ExpenseForm({ id }: Props) {
       <DetailFields
         kind={kind}
         setAsideLocked={setAsideLocked}
+        flex={flex}
         values={values}
         error={error}
         onChangeKind={handleChangeKind}
+        onChangeFlex={setFlex}
         onChangeField={handleChangeField}
         onInput={handleInput}
       />
     ),
-    [kind, setAsideLocked, values, error, handleChangeKind, handleChangeField, handleInput]
+    [kind, setAsideLocked, flex, values, error, handleChangeKind, handleChangeField, handleInput]
   );
 
   const scheduling = useMemo(

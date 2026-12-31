@@ -6,12 +6,15 @@ import {
   isTwoWeekDueDate,
   type Paycheck,
 } from "@/utils/payDates";
-import type { Expense, ExpenseAssignment, IncomeSource, PaycheckRef } from "@/types";
+import { getPayAmount, getPaycheckAmounts, roundCents, type PaycheckAmount } from "@/utils/paycheckAmounts";
+import type { Expense, ExpenseAssignment, IncomeSource, PaycheckOverride, PaycheckRef } from "@/types";
 
 interface Budget {
   incomeSources: IncomeSource[];
   expenses: Expense[];
   assignments: ExpenseAssignment[];
+  /** Left out where only the bills matter, not their amounts */
+  paycheckOverrides?: PaycheckOverride[];
 }
 
 /** One occurrence of a bill: the bill, and for an every-2-weeks bill the due date it is for. */
@@ -73,13 +76,23 @@ export function getLinkedBills(
   });
 }
 
-/** The bills on one paycheck: those assigned to it and those linked to its source, bills before set-asides. */
-export function getPaycheckBills({ incomeSources, expenses, assignments }: Budget, payDate: string, sourceId: string) {
+/**
+ * The bills on one paycheck: those assigned to it and those linked to its source, bills before
+ * set-asides, with the amount each shows there (`getPaycheckAmounts`), their total and the pay.
+ */
+export function getPaycheckBills(
+  { incomeSources, expenses, assignments, paycheckOverrides = [] }: Budget,
+  payDate: string,
+  sourceId: string
+) {
   const incomeSource = incomeSources.find((e) => e.id === sourceId);
   const paycheck = incomeSource ? getPaycheck(incomeSource, payDate) : undefined;
   const expensesById = new Map(expenses.map((e) => [e.id, e]));
 
-  const assignedByKey = new Map<string, { assignmentId: string; paid: boolean; amount?: number }>();
+  const assignedByKey = new Map<
+    string,
+    { assignmentId: string; paid: boolean; amount?: number; amountStored?: boolean }
+  >();
   const found: PaycheckBill[] = [];
   for (const a of assignments) {
     const expense = expensesById.get(a.expenseId);
@@ -88,7 +101,7 @@ export function getPaycheckBills({ incomeSources, expenses, assignments }: Budge
       continue;
     }
     const key = billKey(a.expenseId, a.dueDate);
-    assignedByKey.set(key, { assignmentId: a.id, paid: !!a.paid, amount: a.amount });
+    assignedByKey.set(key, { assignmentId: a.id, paid: !!a.paid, amount: a.amount, amountStored: a.amountStored });
     found.push({ key, expense, dueDate: a.dueDate });
   }
   for (const { expense, dueDate } of getLinkedBills(incomeSource, paycheck, payDate, expenses, assignments)) {
@@ -107,7 +120,25 @@ export function getPaycheckBills({ incomeSources, expenses, assignments }: Budge
     .filter((b) => !assignedByKey.get(b.key)?.paid)
     .map((b) => ({ expenseId: b.expense.id, dueDate: b.dueDate }));
 
-  return { incomeSource, bills, assignedByKey, unpaid };
+  const payAmount = incomeSource ? getPayAmount(incomeSource, payDate, paycheckOverrides) : 0;
+  const amounts = new Map<string, PaycheckAmount>();
+  let total = 0;
+  getPaycheckAmounts(
+    bills.map((b) => {
+      const entry = assignedByKey.get(b.key);
+      return { expense: b.expense, amount: entry?.amount, amountStored: entry?.amountStored, dueDate: b.dueDate };
+    }),
+    expenses,
+    payAmount,
+    incomeSource?.payAmount ?? 0
+  ).forEach((amount, index) => {
+    amounts.set(bills[index].key, amount);
+    total += amount.amount;
+  });
+
+  total = roundCents(total);
+
+  return { incomeSource, bills, assignedByKey, unpaid, payAmount, amounts, total, remaining: roundCents(payAmount - total) };
 }
 
 /** Whether the paycheck already carries this bill (for this due date), assigned or linked; one moved off it does not count. */

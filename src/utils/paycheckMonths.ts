@@ -9,6 +9,7 @@ import {
   type Paycheck,
 } from "@/utils/payDates";
 import { getLinkedBills, isLiveAssignment } from "@/utils/paycheckBills";
+import { getPayAmount, getPaycheckAmounts, roundCents, type AmountRow } from "@/utils/paycheckAmounts";
 import type { Expense, ExpenseAssignment, IncomeSource, PaycheckOverride } from "@/types";
 import type { MonthGroup, PaycheckExpense, PaycheckItem } from "@/components/paychecks/types";
 
@@ -19,18 +20,6 @@ import type { MonthGroup, PaycheckExpense, PaycheckItem } from "@/components/pay
 export const FULL_MONTHS_AHEAD = { pro: 11, free: 1 } as const;
 /** How far back the Paychecks list goes, in whole months before the current one; free stays within this month. */
 export const PAST_MONTHS = { pro: 6, free: 0 } as const;
-
-/** This paycheck's pay amount: its override if one was set, else the source's usual amount. */
-export function getPayAmount(
-  source: IncomeSource,
-  payDate: string,
-  overrides: PaycheckOverride[]
-): number {
-  return (
-    overrides.find((o) => o.sourceId === source.id && o.payDate === payDate)?.payAmount ??
-    source.payAmount
-  );
-}
 
 /** One paycheck with its bills: explicit assignments first, then linked bills not yet assigned. */
 export function buildPaycheckItem(
@@ -44,6 +33,7 @@ export function buildPaycheckItem(
   const dueDay = (expense: Expense | undefined) =>
     expense?.dueDay !== undefined ? getDueDayInMonth(expense.dueDay, paycheck.date) : undefined;
   const payDate = formatPayDate(paycheck.date);
+  const amountRows: AmountRow[] = [];
   const rows: PaycheckExpense[] = assignments
     .filter(
       (a) =>
@@ -54,10 +44,11 @@ export function buildPaycheckItem(
     )
     .map((a) => {
       const expense = expensesById.get(a.expenseId);
+      amountRows.push({ expense, amount: a.amount, amountStored: a.amountStored, dueDate: a.dueDate });
       return {
         expenseId: a.expenseId,
         payee: expense?.payee ?? "Unknown",
-        amount: a.amount ?? expense?.amount ?? 0,
+        amount: 0,
         assignmentId: a.id,
         link: expense?.link,
         paid: a.paid,
@@ -67,10 +58,11 @@ export function buildPaycheckItem(
       };
     });
   for (const { expense, dueDate } of getLinkedBills(source, paycheck, payDate, expenses, assignments)) {
+    amountRows.push({ expense, dueDate });
     rows.push({
       expenseId: expense.id,
       payee: expense.payee,
-      amount: expense.amount,
+      amount: 0,
       assignmentId: "",
       link: expense.link,
       isSetAside: expense.kind === "set-aside",
@@ -78,6 +70,12 @@ export function buildPaycheckItem(
       dueDate,
     });
   }
+  const payAmount = getPayAmount(source, payDate, overrides);
+  getPaycheckAmounts(amountRows, expenses, payAmount, source.payAmount).forEach(({ amount, planned }, index) => {
+    rows[index].amount = amount;
+    // Left out when nothing moved: `createPaycheckReuse` compares the rows as JSON
+    if (planned !== undefined) rows[index].plannedAmount = planned;
+  });
   // Bills first, then set-asides
   rows.sort((a, b) => Number(!!a.isSetAside) - Number(!!b.isSetAside));
   // An every-2-weeks bill's rows stay together where its first one is, oldest due date first:
@@ -91,8 +89,7 @@ export function buildPaycheckItem(
       .filter((other) => other.dueDate && other.expenseId === row.expenseId)
       .sort((a, b) => (a.dueDate ?? "").localeCompare(b.dueDate ?? ""));
   });
-  const totalExpenses = items.reduce((sum, e) => sum + e.amount, 0);
-  const payAmount = getPayAmount(source, payDate, overrides);
+  const totalExpenses = roundCents(items.reduce((sum, e) => sum + e.amount, 0));
 
   return {
     key: `${source.id}-${payDate}`,
@@ -104,7 +101,7 @@ export function buildPaycheckItem(
     expenses: items,
     paidCount: items.filter((e) => e.paid).length,
     totalExpenses,
-    remaining: payAmount - totalExpenses,
+    remaining: roundCents(payAmount - totalExpenses),
   };
 }
 

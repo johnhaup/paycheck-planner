@@ -13,6 +13,7 @@ import { AppCheckCircle } from "@/components/AppCheckCircle";
 import { AppSetAsideIcon } from "@/components/AppSetAsideIcon";
 import { formatDueDay, parseLocalDate } from "@/utils/payDates";
 import { formatMonthDay } from "@/utils/dates";
+import { getFlex } from "@/utils/paycheckAmounts";
 import type { Expense } from "@/types";
 import { DIM_ON_PRESS, dimOnPress } from "@/constants/press";
 import { hapticTap } from "@/utils/haptics";
@@ -35,6 +36,8 @@ interface Props {
   dueDate?: string;
   /** This paycheck's amount, which may differ from the expense default */
   amount: number;
+  /** An adjusting set-aside whose amount moved on this paycheck: the amount it was planned at */
+  plannedAmount?: number;
   isAssigned: boolean;
   isPaid: boolean;
   /** Linked to the income source but not yet explicitly assigned, so it can't be removed */
@@ -53,6 +56,7 @@ export function PayDateExpenseRow({
   payDate,
   dueDate,
   amount,
+  plannedAmount,
   isAssigned,
   isPaid,
   isLinkedPreload,
@@ -102,6 +106,8 @@ export function PayDateExpenseRow({
 
   const textColor = isPaid ? "textMuted" : "textDefault";
   const isSetAside = expense.kind === "set-aside";
+  // Not on this paycheck yet, so there is no amount to show: it is whatever the paycheck will have left
+  const takesWhatIsLeft = !isAssigned && getFlex(expense) === "remainder";
   const linkIcon = expense.link ? (
     <Ionicons name="open-outline" size={iconSize} color={colors.textMuted} />
   ) : null;
@@ -199,11 +205,14 @@ export function PayDateExpenseRow({
                 variant="meta"
                 color={isPaid ? "textMuted" : "textSecondary"}
               >
-                {formatMoney(amount)}
+                {takesWhatIsLeft ? t("expenses.flex.remainder") : formatMoney(amount)}
               </AppText>
             </Pressable>
             {stacked ? toggle : null}
           </View>
+          {plannedAmount !== undefined ? (
+            <AppText variant="caption">{t("paychecks.plannedOf", { amount: formatMoney(plannedAmount) })}</AppText>
+          ) : null}
           {dueDate ? (
             <AppText variant="caption">
               {t("expenses.meta.due", { date: formatMonthDay(parseLocalDate(dueDate)) })}

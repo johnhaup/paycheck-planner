@@ -21,7 +21,7 @@ import type {
   PaycheckExpense,
   TogglePaidHandler,
 } from "@/components/paychecks/types";
-import { DIM_ON_PRESS, dimOnPress } from "@/constants/press";
+import { dimOnPress } from "@/constants/press";
 import { hapticTap } from "@/utils/haptics";
 
 /** Size of the payee's icons at the default text size; they scale with the text where rows stack */
@@ -119,6 +119,7 @@ export function PaycheckExpenseRow({
   );
 
   const payeePressStyle = useMemo(() => dimOnPress(styles.payee), []);
+  const amountPressStyle = useMemo(() => dimOnPress(stacked ? styles.amountStacked : styles.amount), [stacked]);
 
   const payeeStyle = useMemo(
     () => [styles.payeeText, expense.paid ? styles.paid : undefined],
@@ -180,7 +181,7 @@ export function PaycheckExpenseRow({
               ) : null}
             </View>
             <Pressable
-              style={DIM_ON_PRESS}
+              style={amountPressStyle}
               onPress={handleEditAmount}
               hitSlop={MEASUREMENTS.hitSlop}
               accessibilityRole="button"
@@ -195,6 +196,11 @@ export function PaycheckExpenseRow({
               >
                 {formatMoney(expense.amount)}
               </AppText>
+              {expense.plannedAmount !== undefined ? (
+                <AppText variant="caption">
+                  {t("paychecks.plannedOf", { amount: formatMoney(expense.plannedAmount) })}
+                </AppText>
+              ) : null}
             </Pressable>
           </View>
         </View>
@@ -236,6 +242,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: MEASUREMENTS.spacing.sm + 2,
+  },
+  amount: {
+    alignItems: "flex-end",
+    gap: MEASUREMENTS.spacing.xs,
+  },
+  amountStacked: {
+    alignItems: "flex-start",
+    gap: MEASUREMENTS.spacing.xs,
   },
   payeeText: {
     flexShrink: 1,

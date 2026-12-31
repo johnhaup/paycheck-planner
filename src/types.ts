@@ -17,6 +17,9 @@ export interface IncomeSource {
 
 export type ExpenseKind = "bill" | "set-aside";
 
+/** How a set-aside's amount on a paycheck follows that paycheck's other amounts and its pay */
+export type ExpenseFlex = "shrink" | "absorb" | "remainder";
+
 export interface Expense {
   id: string;
   /** Set-asides are money kept from a paycheck (spending cash, savings); unset means a bill */
@@ -53,6 +56,11 @@ export interface Expense {
   icon?: ExpenseIcon;
   /** Set-asides only: the total to save, tracked by paychecks marked set aside */
   goal?: number;
+  /**
+   * Set-asides only: the amount adjusts itself on each paycheck (`getPaycheckAmounts`); unset means
+   * it stays as planned. "remainder" has no planned amount: `amount` is 0.
+   */
+  flex?: ExpenseFlex;
 }
 
 export type LinkSchedule =
@@ -84,6 +92,8 @@ export interface ExpenseAssignment {
   paid?: boolean;
   /** Overrides the expense's default amount for this paycheck only */
   amount?: number;
+  /** `amount` was written by marking an adjusting set-aside as set aside, not typed: unmarking clears it */
+  amountStored?: boolean;
   /** A linked bill moved off this paycheck; the marker keeps it from reappearing */
   skipped?: boolean;
   /** Every-2-weeks bills: the due date this row is for; at most one row per bill and due date */

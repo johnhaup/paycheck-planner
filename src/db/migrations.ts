@@ -62,6 +62,8 @@ export const MIGRATIONS: string[] = [
      updated_at INTEGER NOT NULL
    );`,
   `ALTER TABLE assignments ADD COLUMN due_date TEXT;`,
+  `ALTER TABLE expenses ADD COLUMN flex TEXT;
+   ALTER TABLE assignments ADD COLUMN amount_stored INTEGER;`,
 ];
 
 /** The schema version a database is at once every migration has run. */
