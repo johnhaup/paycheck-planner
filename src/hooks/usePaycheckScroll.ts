@@ -104,10 +104,12 @@ export function usePaycheckScroll({
   // A scroll the app runs: its offset this frame, applied by the reaction below
   const gliding = useSharedValue(false);
   const glideY = useSharedValue(0);
-  // The month a tapped scroll is going to; the header's text ignores the months it passes. -1 for none.
+  // The month a scroll the app runs is going to: the header's text names it and ignores the months it passes. -1 for none.
   const glideMonth = useSharedValue(-1);
   // The list's offset when a drag on the header took it over
   const dragFrom = useSharedValue(0);
+  // The touch on the list became a drag: iOS settles the header when that drag and its momentum end
+  const dragged = useSharedValue(false);
 
   const monthFirstKeys = useMemo(
     () => rows.filter((row) => row.monthStart).map((row) => row.paycheck.key),
@@ -306,6 +308,20 @@ export function usePaycheckScroll({
       glide(to, month);
     };
 
+    // A finger on the list stops a scroll the app is running, as it stops one the list is coasting through.
+    // The list reports only a drag, which starts some points later, with the glide still moving under the finger.
+    const touchBegin = () => {
+      "worklet";
+      dragged.set(false);
+      if (gliding.value) stop();
+    };
+
+    // Lifted without a drag, there is no drag end to settle a header the stopped glide left part way
+    const touchEnd = () => {
+      "worklet";
+      if (!dragged.value) settle();
+    };
+
     // A drag on the header scrolls the list as one on the list would, without its rubber band: the offset
     // follows the finger between the top and the end, and a flick coasts with UIScrollView's deceleration
     const bounds = () => {
@@ -377,6 +393,8 @@ export function usePaycheckScroll({
       stop,
       openAt,
       glideTo,
+      touchBegin,
+      touchEnd,
       dragBegin,
       dragStart,
       dragMove,
@@ -403,6 +421,7 @@ export function usePaycheckScroll({
     listHeight,
     bottom,
     dragFrom,
+    dragged,
   ]);
   const {
     holdAnchor,
@@ -410,6 +429,8 @@ export function usePaycheckScroll({
     stop,
     openAt,
     glideTo,
+    touchBegin,
+    touchEnd,
     dragBegin,
     dragStart,
     dragMove,
@@ -492,6 +513,7 @@ export function usePaycheckScroll({
       holdAnchor();
     },
     onBeginDrag: () => {
+      dragged.set(true);
       stop();
       scheduleOnRN(closeOpenSwipeRow);
     },
@@ -516,6 +538,9 @@ export function usePaycheckScroll({
   );
   /** A tap on the status bar scrolls to the top on its own */
   const handleScrollToTop = useCallback(() => scheduleOnUI(stop), [stop]);
+
+  const handleTouchStart = useCallback(() => scheduleOnUI(touchBegin), [touchBegin]);
+  const handleTouchEnd = useCallback(() => scheduleOnUI(touchEnd), [touchEnd]);
 
   const handleListLayout = useCallback(
     (event: LayoutChangeEvent) =>
@@ -589,6 +614,8 @@ export function usePaycheckScroll({
     glideTo,
     tourPosition,
     handleScrollToTop,
+    handleTouchStart,
+    handleTouchEnd,
     handleListLayout,
     handleContentSizeChange,
     handleHeaderLayout,
