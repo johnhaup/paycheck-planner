@@ -232,14 +232,17 @@ export function usePaycheckScroll({
       if (laidOut() && (swapFade.value >= 1 || (lastRow.value !== undefined && allRows()))) reveal();
     };
 
-    const endGlide = (to: number) => {
+    // A scroll to a row lands held there, as the opening position is. Under Reduce Motion the scroll is one
+    // jump, and iOS moves the list again after it when the jump brings the large title out.
+    const endGlide = (to: number, key?: string) => {
       "worklet";
       gliding.set(false);
       glideMonth.set(-1);
       scrollTo(list, 0, to, false);
+      if (key !== undefined) anchor.set(key);
     };
 
-    const glide = (to: number, month: number) => {
+    const glide = (to: number, month: number, key?: string) => {
       "worklet";
       const from = resolveY(scrollY.value, pin.value);
       if (from === null) return;
@@ -264,7 +267,7 @@ export function usePaycheckScroll({
           to,
           { duration, easing: GLIDE_EASING, reduceMotion: ReduceMotion.System },
           (finished) => {
-            if (finished) endGlide(to);
+            if (finished) endGlide(to, key);
           },
         ),
       );
@@ -305,7 +308,7 @@ export function usePaycheckScroll({
       const to = targetY(key);
       if (to === null) return;
       stop();
-      glide(to, month);
+      glide(to, month, key);
     };
 
     // A finger on the list stops a scroll the app is running, as it stops one the list is coasting through.
