@@ -1,0 +1,24 @@
+appId: com.johnhaup.paycheckplanner
+# Run with SIZE=UICTContentSizeCategoryAccessibilityXXXL. Shrinks if short, Power 430 on Jan 1.
+---
+- runFlow: launch.yaml
+- tapOn:
+    text: "JAN, 1, .*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Mark all paid"
+    timeout: 15000
+- swipe:
+    start: 50%, 70%
+    end: 50%, 25%
+- takeScreenshot: 61-xxxl-detail
+- tapOn: "Back"
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: "Add expense"
+    timeout: 15000
+- tapOn: ".*Savings.*"
+- extendedWaitUntil:
+    visible: "Set-aside"
+    timeout: 15000
+- runFlow: 62-xxxl-form.yaml
