@@ -210,7 +210,7 @@ const styles = StyleSheet.create({
     gap: MEASUREMENTS.spacing.xs,
   },
   amountLabel: {
-    maxWidth: 120,
+    maxWidth: 104,
     textAlign: "right",
   },
   amountStacked: {
