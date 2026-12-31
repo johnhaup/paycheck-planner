@@ -281,7 +281,7 @@ async function frame(only) {
 
 const [PROMO_WIDTH, PROMO_HEIGHT] = [1080, 1920];
 /** Seconds: a title card, the intro and outro cards, and the cross-fade between any two clips */
-const [CARD, END_CARD, FADE] = [1.3, 1.8, 0.4];
+const [CARD, END_CARD, FADE] = [1.2, 1.8, 0.4];
 /** Scene score under which a frame counts as still: the last traces of a fade score less */
 const STILL = 0.00005;
 
@@ -291,11 +291,11 @@ const STILL = 0.00005;
  * `tail`: after the last movement; `lead`: before the first one.
  */
 const PROMO_SCENES = [
-  { flow: "1-paychecks", shot: "paychecks", link: "paycheck-planner://demo", holds: [[/Swipe/, 0.5]], tail: 0.8, lead: 0.8 },
-  { flow: "2-detail", shot: "detail", link: "paycheck-planner://demo", holds: [[/This paycheck/, 0.6], [/unpaid/, 0.6]], tail: 1.2 },
-  { flow: "3-move", shot: "move", link: "paycheck-planner://demo?short=1", holds: [[/short by/, 0.6], [/To paycheck/, 0.5], [/Brightline/, 0.8]], tail: 1.2 },
-  { flow: "4-goals", shot: "goals", link: "paycheck-planner://demo", holds: [[/Emergency fund/, 0.6]], tail: 1 },
-  { flow: "5-schedule", shot: "schedule", link: "paycheck-planner://demo", holds: [], tail: 2 },
+  { flow: "1-paychecks", shot: "paychecks", link: "paycheck-planner://demo", holds: [[/Swipe/, 0.5]], tail: 0.8, lead: 0.6 },
+  { flow: "2-detail", shot: "detail", link: "paycheck-planner://demo", holds: [[/This paycheck/, 0.6], [/unpaid/, 0.6]], tail: 0.9 },
+  { flow: "3-move", shot: "move", link: "paycheck-planner://demo?short=1", holds: [[/short by/, 0.6], [/To paycheck/, 0.5], [/Brightline/, 0.8]], tail: 0.9 },
+  { flow: "4-goals", shot: "goals", link: "paycheck-planner://demo", holds: [[/Emergency fund/, 0.6]], tail: 0.8 },
+  { flow: "5-schedule", shot: "schedule", link: "paycheck-planner://demo", holds: [], tail: 1.7 },
 ];
 
 /** Records one flow and returns when each Maestro step finished, in seconds from the recording's start */
