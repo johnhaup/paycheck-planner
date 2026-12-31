@@ -37,5 +37,4 @@ branch, free tier sample data. Play media: `Pixel_9_Pro` AVD, store demo APK.
 - Play shots are dark when captured after 7 PM (Scheduled follows the real clock, not the 9:41 demo clock).
 
 ## Follow-ups
-- app-kit issue 113, then pin the new app-kit here.
-- Tablet sets and other locales' framed sets were not regenerated (slot 08 is phone only).
+- app-kit issue 113, then pin it here. Tablet sets were not recaptured (slot 08 is phone only).
