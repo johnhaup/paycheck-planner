@@ -55,7 +55,8 @@
     "markSetAside": "Segna %{payee} come accantonato",
     "markUnpaid": "Segna %{payee} come non pagata",
     "moveThis": "Sposta %{payee}",
-    "shortAhead": "Allo stipendio del %{date} · %{source} mancano %{amount}"
+    "shortAhead": "Allo stipendio del %{date} · %{source} mancano %{amount}",
+    "plannedOf": "di %{amount}"
   },
   "income": {
     "emptyTitle": "Nessuna entrata",
@@ -198,6 +199,17 @@
       "bill": "Bolletta",
       "setAside": "Accantonamento"
     },
+    "flex": {
+      "label": "Quando lo stipendio cambia",
+      "fixed": "Resta uguale",
+      "shrink": "Si riduce se manca",
+      "absorb": "Assorbe le variazioni",
+      "remainder": "Prende il resto",
+      "fixedHint": "Sempre l'importo che hai pianificato.",
+      "shrinkHint": "Scende quando questo stipendio non riesce a coprirlo.",
+      "absorbHint": "Scende quando le bollette costano di più o lo stipendio è più basso, e sale quando costano meno.",
+      "remainderHint": "Quello che resta di questo stipendio dopo tutto il resto."
+    },
     "sort": {
       "title": "Ordina",
       "default": "Raggruppato",
@@ -252,7 +264,8 @@
   "amountSheet": {
     "subtitle": "Solo stipendio del %{date}",
     "hint": "L'importo predefinito è %{amount}. Gli altri stipendi lo mantengono.",
-    "useDefault": "Usa importo predefinito"
+    "useDefault": "Usa importo predefinito",
+    "flexHint": "Questo accantonamento si adegua da solo. Un importo salvato qui resta fisso per questo stipendio."
   },
   "settings": {
     "appearance": "Aspetto",

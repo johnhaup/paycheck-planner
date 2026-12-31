@@ -54,7 +54,8 @@
     "markSetAside": "Merkitse %{payee} varatuksi",
     "markUnpaid": "Merkitse %{payee} maksamattomaksi",
     "moveThis": "Siirrä %{payee}",
-    "shortAhead": "Palkasta %{date} · %{source} puuttuu %{amount}"
+    "shortAhead": "Palkasta %{date} · %{source} puuttuu %{amount}",
+    "plannedOf": "suunniteltu: %{amount}"
   },
   "income": {
     "emptyTitle": "Ei vielä tuloja",
@@ -197,6 +198,17 @@
       "bill": "Lasku",
       "setAside": "Varaus"
     },
+    "flex": {
+      "label": "Kun palkka muuttuu",
+      "fixed": "Pysyy samana",
+      "shrink": "Pienenee vajeessa",
+      "absorb": "Tasaa muutokset",
+      "remainder": "Ottaa loput",
+      "fixedHint": "Aina suunnittelemasi summa.",
+      "shrinkHint": "Pienenee, kun tämä palkka ei riitä kattamaan sitä.",
+      "absorbHint": "Pienenee, kun laskut ovat suurempia tai palkka pienempi, ja kasvaa, kun laskut ovat pienempiä.",
+      "remainderHint": "Se, mitä tästä palkasta jää kaiken muun jälkeen."
+    },
     "sort": {
       "title": "Järjestä",
       "default": "Ryhmitelty",
@@ -251,7 +263,8 @@
   "amountSheet": {
     "subtitle": "Vain palkka %{date}",
     "hint": "Oletus on %{amount}. Muut palkat säilyttävät oletuksen.",
-    "useDefault": "Käytä oletussummaa"
+    "useDefault": "Käytä oletussummaa",
+    "flexHint": "Tämä varaus mukautuu itsestään. Tähän tallentamasi summa pysyy kiinteänä tässä palkassa."
   },
   "settings": {
     "appearance": "Ulkoasu",

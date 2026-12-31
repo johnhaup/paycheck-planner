@@ -54,7 +54,8 @@
     "markSetAside": "Tandakan %{payee} telah disimpan",
     "markUnpaid": "Tandakan %{payee} belum dibayar",
     "moveThis": "Alihkan %{payee}",
-    "shortAhead": "Gaji %{date} · %{source} kurang %{amount}"
+    "shortAhead": "Gaji %{date} · %{source} kurang %{amount}",
+    "plannedOf": "daripada %{amount}"
   },
   "income": {
     "emptyTitle": "Belum ada pendapatan",
@@ -196,6 +197,17 @@
       "bill": "Bil",
       "setAside": "Simpanan"
     },
+    "flex": {
+      "label": "Apabila gaji berubah",
+      "fixed": "Kekal sama",
+      "shrink": "Kurang jika tak cukup",
+      "absorb": "Serap perubahan",
+      "remainder": "Ambil bakinya",
+      "fixedHint": "Sentiasa jumlah yang anda rancang.",
+      "shrinkHint": "Turun apabila gaji ini tidak cukup untuk menampungnya.",
+      "absorbHint": "Turun apabila bil lebih mahal atau gaji lebih rendah, dan naik apabila bil lebih murah.",
+      "remainderHint": "Apa sahaja baki gaji ini selepas semua yang lain."
+    },
     "sort": {
       "title": "Isih",
       "default": "Dikumpulkan",
@@ -250,7 +262,8 @@
   "amountSheet": {
     "subtitle": "Gaji %{date} sahaja",
     "hint": "Lalai ialah %{amount}. Gaji lain kekal dengan nilai lalai.",
-    "useDefault": "Guna jumlah lalai"
+    "useDefault": "Guna jumlah lalai",
+    "flexHint": "Simpanan ini melaras sendiri. Jumlah yang anda simpan di sini kekal tetap untuk gaji ini."
   },
   "settings": {
     "appearance": "Penampilan",

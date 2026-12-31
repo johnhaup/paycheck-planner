@@ -54,7 +54,8 @@
     "markSetAside": "Označi %{payee} kao odvojeno",
     "markUnpaid": "Označi %{payee} kao neplaćeno",
     "moveThis": "Premjesti %{payee}",
-    "shortAhead": "Plaći %{date} · %{source} nedostaje %{amount}"
+    "shortAhead": "Plaći %{date} · %{source} nedostaje %{amount}",
+    "plannedOf": "od %{amount}"
   },
   "income": {
     "emptyTitle": "Još nema prihoda",
@@ -198,6 +199,17 @@
       "bill": "Račun",
       "setAside": "Odvojeno"
     },
+    "flex": {
+      "label": "Kad se plaća promijeni",
+      "fixed": "Ostaje isto",
+      "shrink": "Smanjuje se ako nedostaje",
+      "absorb": "Upija promjene",
+      "remainder": "Uzima ostatak",
+      "fixedHint": "Uvijek iznos koji ste planirali.",
+      "shrinkHint": "Smanjuje se kad ova plaća nije dovoljna.",
+      "absorbHint": "Smanjuje se kad su računi veći ili plaća manja, a raste kad su računi manji.",
+      "remainderHint": "Ono što od ove plaće ostane nakon svega ostalog."
+    },
     "sort": {
       "title": "Poredaj",
       "default": "Grupirano",
@@ -252,7 +264,8 @@
   "amountSheet": {
     "subtitle": "Samo plaća %{date}",
     "hint": "Zadani iznos je %{amount}. Ostale plaće zadržavaju zadani.",
-    "useDefault": "Koristi zadani iznos"
+    "useDefault": "Koristi zadani iznos",
+    "flexHint": "Ova se odvojena sredstva prilagođavaju sama. Iznos koji ovdje spremite ostaje fiksan za ovu plaću."
   },
   "settings": {
     "appearance": "Izgled",

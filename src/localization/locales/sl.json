@@ -54,7 +54,8 @@
     "markSetAside": "Označi %{payee} kot odloženo",
     "markUnpaid": "Označi %{payee} kot neplačano",
     "moveThis": "Premakni %{payee}",
-    "shortAhead": "Plači %{date} · %{source} manjka %{amount}"
+    "shortAhead": "Plači %{date} · %{source} manjka %{amount}",
+    "plannedOf": "od %{amount}"
   },
   "income": {
     "emptyTitle": "Ni še prihodkov",
@@ -199,6 +200,17 @@
       "bill": "Račun",
       "setAside": "Rezerva"
     },
+    "flex": {
+      "label": "Ko se plača spremeni",
+      "fixed": "Ostane enaka",
+      "shrink": "Manjša, če zmanjka",
+      "absorb": "Izravna spremembe",
+      "remainder": "Vzame preostanek",
+      "fixedHint": "Vedno znesek, ki ste ga načrtovali.",
+      "shrinkHint": "Zmanjša se, ko je ta plača ne more pokriti.",
+      "absorbHint": "Zmanjša se, ko so računi višji ali plača nižja, in poveča, ko so računi nižji.",
+      "remainderHint": "Kar od te plače ostane po vsem drugem."
+    },
     "sort": {
       "title": "Razvrsti",
       "default": "Združeno",
@@ -253,7 +265,8 @@
   "amountSheet": {
     "subtitle": "Samo plača %{date}",
     "hint": "Privzeti znesek je %{amount}. Druge plače ga obdržijo.",
-    "useDefault": "Uporabi privzeti znesek"
+    "useDefault": "Uporabi privzeti znesek",
+    "flexHint": "Ta rezerva se prilagaja sama. Znesek, ki ga shranite tukaj, ostane za to plačo nespremenjen."
   },
   "settings": {
     "appearance": "Videz",

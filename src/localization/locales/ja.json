@@ -54,7 +54,8 @@
     "markSetAside": "%{payee}を取り置き済みにする",
     "markUnpaid": "%{payee}を未払いにする",
     "moveThis": "%{payee}を移動",
-    "shortAhead": "%{date} · %{source}の給料が%{amount}不足"
+    "shortAhead": "%{date} · %{source}の給料が%{amount}不足",
+    "plannedOf": "予定 %{amount}"
   },
   "income": {
     "emptyTitle": "収入がまだありません",
@@ -196,6 +197,17 @@
       "bill": "支払い",
       "setAside": "取り置き"
     },
+    "flex": {
+      "label": "給料が変わったとき",
+      "fixed": "変えない",
+      "shrink": "不足時に減らす",
+      "absorb": "増減を吸収",
+      "remainder": "残り全部",
+      "fixedHint": "常に予定した金額のままです。",
+      "shrinkHint": "この給料でまかなえないときに減ります。",
+      "absorbHint": "支払いが増えたり給料が減ったりすると減り、支払いが減ると増えます。",
+      "remainderHint": "ほかのすべてを差し引いたあと、この給料に残る金額です。"
+    },
     "sort": {
       "title": "並べ替え",
       "default": "グループ別",
@@ -250,7 +262,8 @@
   "amountSheet": {
     "subtitle": "%{date}の給料のみ",
     "hint": "デフォルトは%{amount}です。他の給料はデフォルトのままです。",
-    "useDefault": "デフォルトの金額を使う"
+    "useDefault": "デフォルトの金額を使う",
+    "flexHint": "この取り置きは自動で調整されます。ここで保存した金額は、この給料では固定されます。"
   },
   "settings": {
     "appearance": "外観",

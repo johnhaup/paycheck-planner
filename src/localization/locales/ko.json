@@ -54,7 +54,8 @@
     "markSetAside": "%{payee} 따로 모음으로 표시",
     "markUnpaid": "%{payee} 미납으로 표시",
     "moveThis": "%{payee} 이동",
-    "shortAhead": "%{date} · %{source} 급여가 %{amount} 부족"
+    "shortAhead": "%{date} · %{source} 급여가 %{amount} 부족",
+    "plannedOf": "계획 %{amount}"
   },
   "income": {
     "emptyTitle": "아직 수입이 없습니다",
@@ -196,6 +197,17 @@
       "bill": "청구서",
       "setAside": "따로 모음"
     },
+    "flex": {
+      "label": "급여가 바뀔 때",
+      "fixed": "그대로 유지",
+      "shrink": "부족하면 줄임",
+      "absorb": "변동 흡수",
+      "remainder": "남은 금액 전부",
+      "fixedHint": "항상 계획한 금액 그대로입니다.",
+      "shrinkHint": "이 급여로 감당할 수 없을 때 줄어듭니다.",
+      "absorbHint": "청구서가 늘거나 급여가 줄면 내려가고, 청구서가 줄면 올라갑니다.",
+      "remainderHint": "다른 모든 항목을 뺀 뒤 이 급여에 남는 금액입니다."
+    },
     "sort": {
       "title": "정렬",
       "default": "그룹별",
@@ -250,7 +262,8 @@
   "amountSheet": {
     "subtitle": "%{date} 급여에만 적용",
     "hint": "기본값은 %{amount}입니다. 다른 급여는 기본값을 유지합니다.",
-    "useDefault": "기본 금액 사용"
+    "useDefault": "기본 금액 사용",
+    "flexHint": "이 따로 모음은 자동으로 조정됩니다. 여기서 저장한 금액은 이 급여에서 고정됩니다."
   },
   "settings": {
     "appearance": "화면 모드",

@@ -54,7 +54,8 @@
     "markSetAside": "Označit %{payee} jako odložené",
     "markUnpaid": "Označit %{payee} jako nezaplacené",
     "moveThis": "Přesunout %{payee}",
-    "shortAhead": "Výplatě %{date} · %{source} chybí %{amount}"
+    "shortAhead": "Výplatě %{date} · %{source} chybí %{amount}",
+    "plannedOf": "z %{amount}"
   },
   "income": {
     "emptyTitle": "Zatím žádné příjmy",
@@ -199,6 +200,17 @@
       "bill": "Účet",
       "setAside": "Rezerva"
     },
+    "flex": {
+      "label": "Když se výplata změní",
+      "fixed": "Zůstává stejná",
+      "shrink": "Sníží se při nedostatku",
+      "absorb": "Vyrovnává změny",
+      "remainder": "Bere zbytek",
+      "fixedHint": "Vždy částka, kterou jste naplánovali.",
+      "shrinkHint": "Sníží se, když ji tato výplata nepokryje.",
+      "absorbHint": "Klesne, když jsou účty dražší nebo výplata nižší, a vzroste, když jsou levnější.",
+      "remainderHint": "Vše, co z této výplaty zbude po všem ostatním."
+    },
     "sort": {
       "title": "Řadit",
       "default": "Seskupeně",
@@ -253,7 +265,8 @@
   "amountSheet": {
     "subtitle": "Jen výplata %{date}",
     "hint": "Výchozí částka je %{amount}. Ostatní výplaty si ji ponechají.",
-    "useDefault": "Použít výchozí částku"
+    "useDefault": "Použít výchozí částku",
+    "flexHint": "Tato rezerva se upravuje sama. Částka, kterou zde uložíte, zůstane pro tuto výplatu pevná."
   },
   "settings": {
     "appearance": "Vzhled",

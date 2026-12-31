@@ -54,7 +54,8 @@
     "markSetAside": "将%{payee}标记为已预留",
     "markUnpaid": "将%{payee}标记为未付",
     "moveThis": "移动%{payee}",
-    "shortAhead": "%{date} · %{source}的工资差 %{amount}"
+    "shortAhead": "%{date} · %{source}的工资差 %{amount}",
+    "plannedOf": "计划 %{amount}"
   },
   "income": {
     "emptyTitle": "还没有收入",
@@ -196,6 +197,17 @@
       "bill": "账单",
       "setAside": "预留"
     },
+    "flex": {
+      "label": "工资变动时",
+      "fixed": "保持不变",
+      "shrink": "不足时减少",
+      "absorb": "吸收变动",
+      "remainder": "取剩余金额",
+      "fixedHint": "始终为计划金额。",
+      "shrinkHint": "这笔工资不够支付时会减少。",
+      "absorbHint": "账单增加或工资减少时下调，账单减少时上调。",
+      "remainderHint": "这笔工资扣除其他所有项目后剩下的金额。"
+    },
     "sort": {
       "title": "排序",
       "default": "分组",
@@ -250,7 +262,8 @@
   "amountSheet": {
     "subtitle": "仅%{date}这笔工资",
     "hint": "默认金额为 %{amount}。其他工资保持默认。",
-    "useDefault": "使用默认金额"
+    "useDefault": "使用默认金额",
+    "flexHint": "此预留会自动调整。在这里保存的金额将在这笔工资中固定不变。"
   },
   "settings": {
     "appearance": "外观",

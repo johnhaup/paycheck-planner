@@ -54,7 +54,8 @@
     "markSetAside": "Đánh dấu %{payee} đã để dành",
     "markUnpaid": "Đánh dấu %{payee} chưa trả",
     "moveThis": "Chuyển %{payee}",
-    "shortAhead": "Kỳ lương %{date} · %{source} thiếu %{amount}"
+    "shortAhead": "Kỳ lương %{date} · %{source} thiếu %{amount}",
+    "plannedOf": "trên %{amount}"
   },
   "income": {
     "emptyTitle": "Chưa có thu nhập",
@@ -196,6 +197,17 @@
       "bill": "Hóa đơn",
       "setAside": "Khoản để dành"
     },
+    "flex": {
+      "label": "Khi kỳ lương thay đổi",
+      "fixed": "Giữ nguyên",
+      "shrink": "Giảm nếu thiếu",
+      "absorb": "Bù trừ thay đổi",
+      "remainder": "Lấy phần còn lại",
+      "fixedHint": "Luôn là số tiền bạn đã dự tính.",
+      "shrinkHint": "Giảm khi kỳ lương này không đủ chi trả.",
+      "absorbHint": "Giảm khi hóa đơn cao hơn hoặc lương thấp hơn, và tăng khi hóa đơn thấp hơn.",
+      "remainderHint": "Phần còn lại của kỳ lương này sau mọi khoản khác."
+    },
     "sort": {
       "title": "Sắp xếp",
       "default": "Theo nhóm",
@@ -250,7 +262,8 @@
   "amountSheet": {
     "subtitle": "Chỉ kỳ lương %{date}",
     "hint": "Mặc định là %{amount}. Các kỳ lương khác giữ mặc định.",
-    "useDefault": "Dùng số tiền mặc định"
+    "useDefault": "Dùng số tiền mặc định",
+    "flexHint": "Khoản để dành này tự điều chỉnh. Số tiền bạn lưu ở đây sẽ cố định cho kỳ lương này."
   },
   "settings": {
     "appearance": "Giao diện",

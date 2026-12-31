@@ -54,7 +54,8 @@
     "markSetAside": "Tandai %{payee} sudah disisihkan",
     "markUnpaid": "Tandai %{payee} belum dibayar",
     "moveThis": "Pindahkan %{payee}",
-    "shortAhead": "Gaji %{date} · %{source} kurang %{amount}"
+    "shortAhead": "Gaji %{date} · %{source} kurang %{amount}",
+    "plannedOf": "dari %{amount}"
   },
   "income": {
     "emptyTitle": "Belum ada pemasukan",
@@ -196,6 +197,17 @@
       "bill": "Tagihan",
       "setAside": "Sisihan"
     },
+    "flex": {
+      "label": "Saat gaji berubah",
+      "fixed": "Tetap sama",
+      "shrink": "Turun jika kurang",
+      "absorb": "Menyerap perubahan",
+      "remainder": "Ambil sisanya",
+      "fixedHint": "Selalu sejumlah yang kamu rencanakan.",
+      "shrinkHint": "Turun saat gaji ini tidak cukup menutupinya.",
+      "absorbHint": "Turun saat tagihan lebih mahal atau gaji lebih kecil, dan naik saat tagihan lebih murah.",
+      "remainderHint": "Berapa pun sisa gaji ini setelah semua yang lain."
+    },
     "sort": {
       "title": "Urutkan",
       "default": "Dikelompokkan",
@@ -250,7 +262,8 @@
   "amountSheet": {
     "subtitle": "Hanya gaji %{date}",
     "hint": "Bawaannya %{amount}. Gaji lain tetap memakai nilai bawaan.",
-    "useDefault": "Pakai jumlah bawaan"
+    "useDefault": "Pakai jumlah bawaan",
+    "flexHint": "Sisihan ini menyesuaikan sendiri. Jumlah yang kamu simpan di sini tetap untuk gaji ini."
   },
   "settings": {
     "appearance": "Tampilan",

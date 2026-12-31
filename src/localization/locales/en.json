@@ -58,7 +58,8 @@
     "markSetAside": "Mark %{payee} set aside",
     "markUnpaid": "Mark %{payee} unpaid",
     "moveThis": "Move %{payee}",
-    "shortAhead": "%{date} · %{source} is short by %{amount}"
+    "shortAhead": "%{date} · %{source} is short by %{amount}",
+    "plannedOf": "of %{amount}"
   },
   "income": {
     "emptyTitle": "No income yet",
@@ -201,6 +202,17 @@
       "bill": "Bill",
       "setAside": "Set-aside"
     },
+    "flex": {
+      "label": "When the paycheck changes",
+      "fixed": "Stays the same",
+      "shrink": "Shrinks if short",
+      "absorb": "Absorbs changes",
+      "remainder": "Takes what's left",
+      "fixedHint": "Always the amount you planned.",
+      "shrinkHint": "Drops when this paycheck can't cover it.",
+      "absorbHint": "Goes down when bills cost more or pay is lower, and up when they cost less.",
+      "remainderHint": "Whatever this paycheck has left after everything else."
+    },
     "icons": {
       "home": "Home",
       "car": "Car",
@@ -255,7 +267,8 @@
   "amountSheet": {
     "subtitle": "%{date} paycheck only",
     "hint": "Default is %{amount}. Other paychecks keep the default.",
-    "useDefault": "Use default amount"
+    "useDefault": "Use default amount",
+    "flexHint": "This set-aside adjusts on its own. An amount you save here stays fixed for this paycheck."
   },
   "settings": {
     "appearance": "Appearance",

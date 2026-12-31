@@ -54,7 +54,8 @@
     "markSetAside": "%{payee} ayrıldı olarak işaretle",
     "markUnpaid": "%{payee} ödenmedi olarak işaretle",
     "moveThis": "%{payee} taşı",
-    "shortAhead": "%{date} · %{source} maaşında %{amount} eksik"
+    "shortAhead": "%{date} · %{source} maaşında %{amount} eksik",
+    "plannedOf": "planlanan: %{amount}"
   },
   "income": {
     "emptyTitle": "Henüz gelir yok",
@@ -197,6 +198,17 @@
       "bill": "Fatura",
       "setAside": "Rezerv"
     },
+    "flex": {
+      "label": "Maaş değiştiğinde",
+      "fixed": "Aynı kalır",
+      "shrink": "Yetmezse küçülür",
+      "absorb": "Değişimi karşılar",
+      "remainder": "Kalanı alır",
+      "fixedHint": "Her zaman planladığın tutar.",
+      "shrinkHint": "Bu maaş onu karşılayamadığında düşer.",
+      "absorbHint": "Faturalar arttığında veya maaş düştüğünde azalır, faturalar azaldığında artar.",
+      "remainderHint": "Diğer her şeyden sonra bu maaştan ne kalırsa."
+    },
     "sort": {
       "title": "Sırala",
       "default": "Gruplu",
@@ -251,7 +263,8 @@
   "amountSheet": {
     "subtitle": "Yalnızca %{date} maaşı",
     "hint": "Varsayılan %{amount}. Diğer maaşlar varsayılanı korur.",
-    "useDefault": "Varsayılan tutarı kullan"
+    "useDefault": "Varsayılan tutarı kullan",
+    "flexHint": "Bu rezerv kendiliğinden ayarlanır. Burada kaydettiğin tutar bu maaş için sabit kalır."
   },
   "settings": {
     "appearance": "Görünüm",
