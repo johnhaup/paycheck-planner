@@ -1,6 +1,6 @@
 import { format, isFriday, nextFriday, startOfDay, subMonths, subWeeks } from "date-fns";
 import type { ExpenseIcon } from "@/constants/expenseIcons";
-import type { Expense, ExpenseAssignment, IncomeSource } from "@/types";
+import type { Expense, ExpenseAssignment, IncomeSource, PaycheckSlot } from "@/types";
 import { getPaychecks, parseLocalDate } from "@/utils/payDates";
 import { t } from "@/localization/i18n";
 
@@ -38,8 +38,10 @@ export function buildDemoData(today: Date, firstPayday = isFriday(today) ? today
   const brightlineDate = format(nextBrightline.date, ISO_DATE);
   const mesaDate = format(nextMesa.date, ISO_DATE);
   const otherMesaOrdinal = 1 - nextMesa.ordinal;
+  // A biweekly month's third paycheck (the 29th to 31st) has no slot of its own: it is the month's last
+  const brightlineSlot: PaycheckSlot = nextBrightline.ordinal > 1 ? "last" : nextBrightline.ordinal;
 
-  const monthly = (source: IncomeSource, paycheckOrdinal: number) => ({
+  const monthly = (source: IncomeSource, paycheckOrdinal: PaycheckSlot) => ({
     isRecurring: true,
     incomeSourceId: source.id,
     linkSchedule: "monthly" as const,
@@ -56,9 +58,9 @@ export function buildDemoData(today: Date, firstPayday = isFriday(today) ? today
     expenses: [
       { id: "demo-rent", payee: t("demo.rent"), amount: 1650, ...monthly(mesa, nextMesa.ordinal) },
       { id: "demo-groceries", payee: t("demo.groceries"), amount: 220, ...everyPaycheck(brightline) },
-      { id: "demo-car", payee: t("demo.carPayment"), amount: 389, link: PAY_LINK, ...monthly(brightline, nextBrightline.ordinal) },
+      { id: "demo-car", payee: t("demo.carPayment"), amount: 389, link: PAY_LINK, ...monthly(brightline, brightlineSlot) },
       { id: "demo-electric", payee: t("demo.electric"), amount: 96.4, link: PAY_LINK, ...monthly(mesa, nextMesa.ordinal) },
-      { id: "demo-internet", payee: t("demo.internet"), amount: 70, link: PAY_LINK, ...monthly(brightline, nextBrightline.ordinal) },
+      { id: "demo-internet", payee: t("demo.internet"), amount: 70, link: PAY_LINK, ...monthly(brightline, brightlineSlot) },
       { id: "demo-phone", payee: t("demo.phone"), amount: 85, ...monthly(mesa, otherMesaOrdinal) },
       { id: "demo-savings", payee: t("demo.savings"), amount: 250, ...everyPaycheck(brightline) },
       { id: "demo-streaming", payee: t("demo.streaming"), amount: 17.99, ...monthly(mesa, otherMesaOrdinal) },
