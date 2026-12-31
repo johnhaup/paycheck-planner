@@ -1,0 +1,26 @@
+appId: com.johnhaup.paycheckplanner
+# Starts with Power at 380 on Jan 1 (10-shrink.yaml)
+---
+- runFlow: launch.yaml
+- runFlow:
+    file: mode.yaml
+    env:
+      MODE: "Absorbs changes"
+      NAME: 20-form-absorb
+- takeScreenshot: 21-expenses-absorb
+- tapOn: "Paychecks"
+- waitForAnimationToEnd
+- takeScreenshot: 22-absorb-minus20-card
+- tapOn:
+    text: "JAN, 1, .*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Mark all paid"
+    timeout: 15000
+- takeScreenshot: 23-absorb-minus20-detail
+- runFlow:
+    file: power.yaml
+    env:
+      DIGITS: "430"
+- waitForAnimationToEnd
+- takeScreenshot: 24-absorb-plus30-detail

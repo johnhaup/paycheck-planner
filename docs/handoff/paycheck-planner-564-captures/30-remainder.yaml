@@ -1,0 +1,25 @@
+appId: com.johnhaup.paycheckplanner
+# Starts with Power at 430 on Jan 1 (20-absorb.yaml)
+---
+- runFlow: launch.yaml
+- runFlow:
+    file: mode.yaml
+    env:
+      MODE: "Takes what's left"
+      NAME: 30-form-remainder-no-amount
+- takeScreenshot: 31-expenses-remainder-label
+- tapOn: "Paychecks"
+- waitForAnimationToEnd
+- takeScreenshot: 32-remainder-plus30-card
+- tapOn:
+    text: "JAN, 1, .*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Mark all paid"
+    timeout: 15000
+- runFlow:
+    file: power.yaml
+    env:
+      DIGITS: "380"
+- waitForAnimationToEnd
+- takeScreenshot: 33-remainder-minus20-detail
