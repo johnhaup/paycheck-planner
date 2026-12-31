@@ -35,6 +35,11 @@ env:
     when:
       platform: Android
     file: ../steps/skip-tour.yaml
+# The sample budget can open on a paycheck below the expanded month summary.
+- scrollUntilVisible:
+    element: ".* in · .* assigned"
+    direction: UP
+    timeout: 20000
 - assertVisible: ".* in · .* assigned"
 - assertVisible: ".* paychecks"
 # The cards themselves, not just the header: on Android the list once came up empty under the pinned
@@ -207,9 +212,8 @@ env:
     timeout: 10000
 - tapOn: "Paychecks"
 - extendedWaitUntil:
-    visible: ${output.thisMonth}
+    visible: ${MONTH}
     timeout: 15000
-- assertVisible: ${output.thisMonthTotals}
 - extendedWaitUntil:
     notVisible: "Go to this month"
     timeout: 10000
@@ -223,6 +227,14 @@ env:
           rightOf: "\\d{1,2}:\\d{2}.*"
           leftOf: "Settings"
           above: ".* · left over"
+- scrollUntilVisible:
+    element: ".* · left over"
+    direction: UP
+    timeout: 20000
+- extendedWaitUntil:
+    visible: ${output.thisMonth}
+    timeout: 15000
+- assertVisible: ${output.thisMonthTotals}
 
 # Another month's chart column scrolls the list to that month, its rows under the
 # collapsed pills, and selects it (#257: the hero stays away until the top of the list).
