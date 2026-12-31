@@ -1,0 +1,23 @@
+appId: com.johnhaup.paycheckplanner
+# Starts as 30-remainder.yaml left it: takes what's left, Power 380 on Jan 1 (Savings 520)
+---
+- runFlow: launch.yaml
+- tapOn:
+    text: "JAN, 1, .*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Mark all paid"
+    timeout: 15000
+- tapOn: "Mark Savings set aside"
+- runFlow:
+    file: power.yaml
+    env:
+      DIGITS: "430"
+- waitForAnimationToEnd
+- takeScreenshot: 40-marked-then-plus30-stays-520
+- tapOn: "Change Savings amount for this paycheck"
+- extendedWaitUntil:
+    visible: "Save"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 41-amount-sheet-stored

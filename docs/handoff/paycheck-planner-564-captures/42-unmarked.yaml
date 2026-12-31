@@ -1,0 +1,24 @@
+appId: com.johnhaup.paycheckplanner
+---
+- runFlow: launch.yaml
+- tapOn: "Expenses"
+- extendedWaitUntil:
+    visible: "Add expense"
+    timeout: 15000
+- takeScreenshot: 42-expenses-goal-counts-520
+- tapOn: "Paychecks"
+- tapOn:
+    text: "JAN, 1, .*"
+    index: 0
+- extendedWaitUntil:
+    visible: "Mark all paid"
+    timeout: 15000
+- tapOn: "Mark Savings unpaid"
+- waitForAnimationToEnd
+- takeScreenshot: 43-unmarked-back-to-470
+- tapOn: "Change Savings amount for this paycheck"
+- extendedWaitUntil:
+    visible: "Save"
+    timeout: 15000
+- waitForAnimationToEnd
+- takeScreenshot: 44-amount-sheet-computed
