@@ -1,5 +1,4 @@
 # Android check of Paychecks polish and Scheduled appearance; Play slot 08 and promo scene (#562)
-
 Device: AVD `runner` (sdk_gphone64_x86_64, Android 15 / API 35, 1080x2400 @420), runner Release APK of this
 branch, free tier sample data. Play media: `Pixel_9_Pro` AVD, store demo APK.
 
