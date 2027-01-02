@@ -106,7 +106,10 @@ name: pro
 - extendedWaitUntil:
     visible: "Mark all paid"
     timeout: 15000
-- copyTextFrom: "-?\\$[0-9,]+\\.[0-9]{2}"
+- copyTextFrom:
+    text: "-?\\$[0-9,]+\\.[0-9]{2}"
+    above: "Change .* pay amount for this paycheck"
+    below: "Left over"
 - evalScript: ${output.leftOver = maestro.copiedText}
 - tapOn:
     text: "Change .* pay amount for this paycheck"
@@ -131,10 +134,18 @@ name: pro
 - extendedWaitUntil:
     notVisible: "Save"
     timeout: 15000
-- copyTextFrom: "-?\\$[0-9,]+\\.[0-9]{2}"
+- waitForAnimationToEnd
+- copyTextFrom:
+    text: "-?\\$[0-9,]+\\.[0-9]{2}"
+    above: "Change .* pay amount for this paycheck"
+    below: "Left over"
 - assertTrue: ${maestro.copiedText != output.leftOver}
 - takeScreenshot: pro-pay-amount
-- tapOn: "Back"
+# Save can disappear before the sheet finishes dismissing.
+- waitForAnimationToEnd
+- tapOn:
+    text: "Back"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: ".* · left over"
     timeout: 10000
@@ -186,7 +197,10 @@ name: pro
 - extendedWaitUntil:
     visible: "Mark all paid"
     timeout: 15000
-- copyTextFrom: "-?\\$[0-9,]+\\.[0-9]{2}"
+- copyTextFrom:
+    text: "-?\\$[0-9,]+\\.[0-9]{2}"
+    above: "Change .* pay amount for this paycheck"
+    below: "Left over"
 - evalScript: ${output.shortPay = String(Math.ceil(2100 - parseFloat(maestro.copiedText.replace(/[^0-9.]/g, ''))) + 100).split('')}
 # The row is at the end of the list, where it cannot be centred
 - scrollUntilVisible:
@@ -216,20 +230,31 @@ name: pro
     while:
       true: ${output.key < output.shortPay.length}
     commands:
-      - tapOn: ${output.shortPay[output.key]}
+      - tapOn:
+          text: ${output.shortPay[output.key]}
+          below: "Save"
       - evalScript: ${output.key = output.key + 1}
+- assertVisible: ${output.shortPay.join('')}
 - tapOn: "Save"
 - extendedWaitUntil:
     notVisible: "Save"
     timeout: 15000
-- copyTextFrom: "-?\\$[0-9,]+\\.[0-9]{2}"
+- waitForAnimationToEnd
+- copyTextFrom:
+    text: "-?\\$[0-9,]+\\.[0-9]{2}"
+    above: "Change .* pay amount for this paycheck"
+    below: "Left over"
 - assertTrue: ${maestro.copiedText == "$0.00"}
 - scrollUntilVisible:
     element: "of \\$500\\.00"
     direction: DOWN
     timeout: 10000
 - takeScreenshot: pro-set-aside-shrinks
-- tapOn: "Back"
+# Save can disappear before the sheet finishes dismissing.
+- waitForAnimationToEnd
+- tapOn:
+    text: "Back"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: ".* · left over"
     timeout: 10000
