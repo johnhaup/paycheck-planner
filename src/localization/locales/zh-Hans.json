@@ -364,7 +364,9 @@
     "about": "关于",
     "privacy": "隐私政策",
     "terms": "使用条款",
-    "version": "版本 %{version} (%{build})"
+    "version": "版本 %{version} (%{build})",
+    "askAfterLink": "打开付款链接后询问是否已付款",
+    "askAfterLinkHint": "未启用自动标记时，返回后询问。"
   },
   "notifications": {
     "channelName": "发薪日提醒",
@@ -502,5 +504,12 @@
       "sync": "同步让你的预算在所有设备上保持一致。",
       "data": "将预算备份到文件、从文件恢复，或将账单导出为电子表格。"
     }
+  },
+  "paymentPrompt": {
+    "title": "将%{name}标为已付款？",
+    "amount": "实付金额",
+    "hint": "如果账单金额不同，请修改。仅影响本次工资。",
+    "confirm": "标为已付款",
+    "cancel": "还没有"
   }
 }

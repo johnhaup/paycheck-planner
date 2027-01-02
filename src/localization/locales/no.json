@@ -365,7 +365,9 @@
     "about": "Om",
     "privacy": "Personvernerklæring",
     "terms": "Bruksvilkår",
-    "version": "Versjon %{version} (%{build})"
+    "version": "Versjon %{version} (%{build})",
+    "askAfterLink": "Spør om betaling etter en betalingslenke",
+    "askAfterLinkHint": "Ved retur hvis automatisk merking er av."
   },
   "notifications": {
     "channelName": "Lønningsdagsvarsler",
@@ -504,5 +506,12 @@
       "sync": "Synkronisering holder budsjettet likt på alle enhetene dine.",
       "data": "Ta sikkerhetskopi av budsjettet til en fil, gjenopprett det, eller eksporter regningene som regneark."
     }
+  },
+  "paymentPrompt": {
+    "title": "Merk %{name} som betalt?",
+    "amount": "Betalt beløp",
+    "hint": "Endre hvis regningen var annerledes. Bare denne lønnen endres.",
+    "confirm": "Merk som betalt",
+    "cancel": "Ikke ennå"
   }
 }

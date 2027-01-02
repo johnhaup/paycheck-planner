@@ -365,7 +365,9 @@
     "about": "Om",
     "privacy": "Privatlivspolitik",
     "terms": "Brugsbetingelser",
-    "version": "Version %{version} (%{build})"
+    "version": "Version %{version} (%{build})",
+    "askAfterLink": "Spørg om betaling efter et betalingslink",
+    "askAfterLinkHint": "Ved retur, hvis automatisk markering er slået fra."
   },
   "notifications": {
     "channelName": "Lønningsdagspåmindelser",
@@ -504,5 +506,12 @@
       "sync": "Synkronisering holder dit budget ens på alle dine enheder.",
       "data": "Sikkerhedskopiér dit budget til en fil, gendan det, eller eksportér dine regninger som regneark."
     }
+  },
+  "paymentPrompt": {
+    "title": "Markér %{name} som betalt?",
+    "amount": "Betalt beløb",
+    "hint": "Ret beløbet, hvis regningen var anderledes. Kun denne løn ændres.",
+    "confirm": "Markér som betalt",
+    "cancel": "Ikke endnu"
   }
 }

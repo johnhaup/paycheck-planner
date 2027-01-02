@@ -365,7 +365,9 @@
     "about": "Acerca de",
     "privacy": "Política de privacidad",
     "terms": "Condiciones de uso",
-    "version": "Versión %{version} (%{build})"
+    "version": "Versión %{version} (%{build})",
+    "askAfterLink": "Preguntar si se pagó tras abrir un enlace de pago",
+    "askAfterLinkHint": "Al volver, si el marcado automático está desactivado."
   },
   "notifications": {
     "channelName": "Recordatorios de cobro",
@@ -504,5 +506,12 @@
       "sync": "La sincronización mantiene tu presupuesto igual en todos tus dispositivos.",
       "data": "Guarda una copia del presupuesto en un archivo, restáurala o exporta tus facturas como hoja de cálculo."
     }
+  },
+  "paymentPrompt": {
+    "title": "¿Marcar %{name} como pagado?",
+    "amount": "Importe pagado",
+    "hint": "Ajústalo si la factura fue distinta. Solo cambia este pago de nómina.",
+    "confirm": "Marcar como pagado",
+    "cancel": "Todavía no"
   }
 }

@@ -367,7 +367,9 @@
     "about": "Despre",
     "privacy": "Politica de confidențialitate",
     "terms": "Condiții de utilizare",
-    "version": "Versiunea %{version} (%{build})"
+    "version": "Versiunea %{version} (%{build})",
+    "askAfterLink": "Întreabă dacă s-a plătit după deschiderea linkului",
+    "askAfterLinkHint": "La revenire, dacă marcarea automată este oprită."
   },
   "notifications": {
     "channelName": "Mementouri zi de salariu",
@@ -507,5 +509,12 @@
       "sync": "Sincronizarea păstrează bugetul la fel pe toate dispozitivele tale.",
       "data": "Salvează bugetul într-un fișier, restaurează-l sau exportă facturile ca foaie de calcul."
     }
+  },
+  "paymentPrompt": {
+    "title": "Marchezi %{name} ca plătit?",
+    "amount": "Suma plătită",
+    "hint": "Modifică suma dacă factura diferă. Se schimbă doar acest salariu.",
+    "confirm": "Marchează ca plătit",
+    "cancel": "Încă nu"
   }
 }

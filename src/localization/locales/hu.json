@@ -366,7 +366,9 @@
     "about": "Névjegy",
     "privacy": "Adatvédelmi irányelvek",
     "terms": "Felhasználási feltételek",
-    "version": "Verzió: %{version} (%{build})"
+    "version": "Verzió: %{version} (%{build})",
+    "askAfterLink": "Kérdés a fizetésről a fizetési link után",
+    "askAfterLinkHint": "Visszatéréskor, ha az automatikus jelölés ki van kapcsolva."
   },
   "notifications": {
     "channelName": "Fizetésnapi emlékeztetők",
@@ -505,5 +507,12 @@
       "sync": "A szinkronizálás minden eszközödön ugyanazon tartja a költségvetést.",
       "data": "Mentsd a költségvetést fájlba, állítsd vissza, vagy exportáld a számlákat táblázatként."
     }
+  },
+  "paymentPrompt": {
+    "title": "%{name} megjelölése kifizetettként?",
+    "amount": "Fizetett összeg",
+    "hint": "Ha eltér a számla, módosítsd. Csak ez a fizetés változik.",
+    "confirm": "Megjelölés kifizetettként",
+    "cancel": "Még nem"
   }
 }

@@ -365,7 +365,9 @@
     "about": "Hakkında",
     "privacy": "Gizlilik politikası",
     "terms": "Kullanım koşulları",
-    "version": "Sürüm %{version} (%{build})"
+    "version": "Sürüm %{version} (%{build})",
+    "askAfterLink": "Ödeme bağlantısından sonra ödendi mi diye sor",
+    "askAfterLinkHint": "Otomatik işaretleme kapalıysa dönüşte sor."
   },
   "notifications": {
     "channelName": "Maaş günü hatırlatıcıları",
@@ -504,5 +506,12 @@
       "sync": "Eşzamanlama bütçenizi tüm cihazlarınızda aynı tutar.",
       "data": "Bütçenizi bir dosyaya yedekleyin, geri yükleyin ya da faturalarınızı tablo olarak dışa aktarın."
     }
+  },
+  "paymentPrompt": {
+    "title": "%{name} ödendi olarak işaretlensin mi?",
+    "amount": "Ödenen tutar",
+    "hint": "Fatura farklıysa düzeltin. Yalnızca bu maaş değişir.",
+    "confirm": "Ödendi olarak işaretle",
+    "cancel": "Henüz değil"
   }
 }

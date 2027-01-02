@@ -369,7 +369,9 @@
     "about": "About",
     "privacy": "Privacy policy",
     "terms": "Terms of use",
-    "version": "Version %{version} (%{build})"
+    "version": "Version %{version} (%{build})",
+    "askAfterLink": "Ask to mark paid after a payment link",
+    "askAfterLinkHint": "Ask when you return, unless Auto-mark is on."
   },
   "notifications": {
     "channelName": "Payday reminders",
@@ -508,5 +510,12 @@
       "sync": "Sync keeps your budget the same on all your devices.",
       "data": "Back up your budget to a file, restore it, or export your bills as a spreadsheet."
     }
+  },
+  "paymentPrompt": {
+    "title": "Mark %{name} as paid?",
+    "amount": "Amount paid",
+    "hint": "Change it if the bill came out different. Only this paycheck changes.",
+    "confirm": "Mark as paid",
+    "cancel": "Not yet"
   }
 }

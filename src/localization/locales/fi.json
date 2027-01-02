@@ -365,7 +365,9 @@
     "about": "Tietoja",
     "privacy": "Tietosuojakäytäntö",
     "terms": "Käyttöehdot",
-    "version": "Versio %{version} (%{build})"
+    "version": "Versio %{version} (%{build})",
+    "askAfterLink": "Kysy maksusta maksulinkin avaamisen jälkeen",
+    "askAfterLinkHint": "Palatessa, jos automaattinen merkintä ei ole käytössä."
   },
   "notifications": {
     "channelName": "Palkkapäivämuistutukset",
@@ -504,5 +506,12 @@
       "sync": "Synkronointi pitää budjettisi samana kaikilla laitteillasi.",
       "data": "Varmuuskopioi budjetti tiedostoon, palauta se tai vie laskut taulukkona."
     }
+  },
+  "paymentPrompt": {
+    "title": "Merkitäänkö %{name} maksetuksi?",
+    "amount": "Maksettu summa",
+    "hint": "Korjaa summa, jos lasku poikkesi siitä. Vain tämä palkka muuttuu.",
+    "confirm": "Merkitse maksetuksi",
+    "cancel": "Ei vielä"
   }
 }

@@ -2,6 +2,7 @@ import { BottomSheet, type BottomSheetRef, type SheetTheme } from "@johnhaup/app
 import { useCallback, useMemo, useRef, type Ref } from "react";
 import {
   LayoutChangeEvent,
+  Pressable,
   ScrollView,
   type ScrollViewInstance,
   StyleSheet,
@@ -12,6 +13,7 @@ import { useT } from "@/hooks/useLocale";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
 import { useColors } from "@/hooks/useColors";
 import { MEASUREMENTS } from "@/constants/measurements";
+import { ProBadge } from "@/components/ProBadge";
 import { AppText } from "@/components/AppText";
 import { AppWordWrapText } from "@/components/AppWordWrapText";
 import { AppInput } from "@/components/AppInput";
@@ -29,7 +31,9 @@ interface Props {
   onSave: () => void;
   /** Shown under Save when this paycheck has its own amount. */
   resetTitle?: string;
-  onReset: () => void;
+  onReset?: () => void;
+  payment?: boolean;
+  onUnlock?: () => void;
 }
 
 export function AmountSheet({
@@ -44,6 +48,8 @@ export function AmountSheet({
   onSave,
   resetTitle,
   onReset,
+  payment = false,
+  onUnlock,
 }: Props) {
   const t = useT();
   const largeText = useAccessibilityTextSize();
@@ -105,16 +111,16 @@ export function AmountSheet({
 
   const footer = useMemo(() => (
     <View style={styles.actions}>
-      <AppButton title={t("common.save")} onPress={onSave} />
-      {resetTitle ? (
+      <AppButton title={payment ? t("paymentPrompt.confirm") : t("common.save")} onPress={onSave} />
+      {resetTitle && onReset ? (
         <AppButton title={resetTitle} variant="outline" onPress={onReset} />
       ) : null}
-      <AppButton title={t("common.cancel")} variant="quiet" onPress={onCancel} />
+      <AppButton title={payment ? t("paymentPrompt.cancel") : t("common.cancel")} variant="quiet" onPress={onCancel} />
     </View>
-  ), [t, onSave, resetTitle, onReset, onCancel]);
+  ), [payment, t, onSave, resetTitle, onReset, onCancel]);
 
   return (
-    <BottomSheet ref={sheetRef} theme={theme} footer={footer} onClosed={onClosed}>
+    <BottomSheet inline={payment} animateIn={!payment} ref={sheetRef} theme={theme} footer={footer} onClosed={onClosed}>
       <ScrollView
         ref={scrollRef}
         alwaysBounceVertical={false}
@@ -131,15 +137,23 @@ export function AmountSheet({
           )}
           <AppText variant="meta">{subtitle}</AppText>
         </View>
-        <AppInput
-          ref={inputRef}
-          value={amount}
-          onChangeText={onChangeAmount}
-          keyboardType="decimal-pad"
-          autoFocus
-          onFocus={selectAmount}
-          onLayout={handleInputLayout}
-        />
+        {onUnlock ? (
+          <Pressable accessibilityRole="button" onPress={onUnlock} style={styles.locked} onLayout={handleInputLayout}>
+            <AppText variant="rowTitle">{amount}</AppText>
+            <ProBadge />
+          </Pressable>
+        ) : (
+          <AppInput
+            accessibilityLabel={payment ? subtitle : undefined}
+            ref={inputRef}
+            value={amount}
+            onChangeText={onChangeAmount}
+            keyboardType="decimal-pad"
+            autoFocus={!payment}
+            onFocus={selectAmount}
+            onLayout={handleInputLayout}
+          />
+        )}
         <AppText variant="caption" style={styles.hint}>
           {hint}
         </AppText>
@@ -149,6 +163,13 @@ export function AmountSheet({
 }
 
 const styles = StyleSheet.create({
+  locked: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    alignItems: "center",
+    gap: MEASUREMENTS.spacing.md,
+    minHeight: 48,
+  },
   container: {
     paddingHorizontal: MEASUREMENTS.spacing.gutter,
     paddingVertical: MEASUREMENTS.spacing.lg,

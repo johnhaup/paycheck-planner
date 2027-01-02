@@ -58,12 +58,3 @@ export type TogglePaidHandler = (
 ) => void;
 
 export type EditAmountHandler = (expenseId: string, payDate: string, sourceId: string, dueDate?: string) => void;
-
-export type LinkTapHandler = (
-  link: string,
-  assignmentId: string,
-  expenseId: string,
-  payDate: string,
-  sourceId: string,
-  dueDate?: string
-) => void;

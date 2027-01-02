@@ -1,9 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { useRouter } from "expo-router";
 import { useStore } from "@/store";
-import { useThemeStore } from "@/stores/themeStore";
 import { PaycheckCard } from "@/components/paychecks/PaycheckCard";
-import { openPaymentLink } from "@/utils/links";
 import { useProGate } from "@/hooks/useProGate";
 import { askForReview, isAssignmentPaid } from "@/services/reviewPrompt";
 import type { PaycheckItem } from "@/components/paychecks/types";
@@ -21,7 +19,6 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
   const router = useRouter();
   const assignExpense = useStore((s) => s.assignExpense);
   const togglePaid = useStore((s) => s.togglePaid);
-  const autoMarkPaid = useThemeStore((s) => s.autoMarkPaidOnLinkTap);
   const { gate } = useProGate();
 
   const handleTogglePaid = useCallback(
@@ -31,20 +28,6 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
       if (isAssignmentPaid(id)) askForReview("bill-paid", () => isAssignmentPaid(id));
     },
     [assignExpense, togglePaid]
-  );
-
-  const handleLinkTap = useCallback(
-    (link: string, assignmentId: string, expenseId: string, payDate: string, sourceId: string, dueDate?: string) => {
-      openPaymentLink(link);
-      if (autoMarkPaid) {
-        const id = assignmentId || assignExpense(expenseId, payDate, sourceId, dueDate);
-        const assignment = useStore.getState().assignments.find((a) => a.id === id);
-        if (!assignment?.paid) {
-          togglePaid(id);
-        }
-      }
-    },
-    [autoMarkPaid, assignExpense, togglePaid]
   );
 
   const handlePressPaycheck = useCallback(
@@ -102,7 +85,6 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
         selected={selection && item.payDate === selection.payDate && item.sourceId === selection.sourceId}
         onPress={handlePressPaycheck}
         onTogglePaid={handleTogglePaid}
-        onLinkTap={handleLinkTap}
         onEditAmount={handleEditAmount}
         onEditPayAmount={handleEditPayAmount}
         onMoveBill={handleMoveBill}
@@ -113,7 +95,6 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
       selection,
       handlePressPaycheck,
       handleTogglePaid,
-      handleLinkTap,
       handleEditAmount,
       handleEditPayAmount,
       handleMoveBill,

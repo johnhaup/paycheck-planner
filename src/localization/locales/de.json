@@ -365,7 +365,9 @@
     "about": "Info",
     "privacy": "Datenschutzerklärung",
     "terms": "Nutzungsbedingungen",
-    "version": "Version %{version} (%{build})"
+    "version": "Version %{version} (%{build})",
+    "askAfterLink": "Nach einem Zahlungslink nach der Zahlung fragen",
+    "askAfterLinkHint": "Bei Rückkehr, wenn automatisches Markieren aus ist."
   },
   "notifications": {
     "channelName": "Zahltag-Erinnerungen",
@@ -504,5 +506,12 @@
       "sync": "Sync hält dein Budget auf all deinen Geräten gleich.",
       "data": "Sichere dein Budget in einer Datei, stelle es wieder her oder exportiere deine Rechnungen als Tabelle."
     }
+  },
+  "paymentPrompt": {
+    "title": "%{name} als bezahlt markieren?",
+    "amount": "Gezahlter Betrag",
+    "hint": "Bei abweichender Rechnung anpassen. Nur diese Gehaltszahlung ändert sich.",
+    "confirm": "Als bezahlt markieren",
+    "cancel": "Noch nicht"
   }
 }

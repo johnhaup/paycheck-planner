@@ -1,6 +1,8 @@
 const STUBS = {
   Platform: { OS: "android" as "android" | "ios" },
   AppState: { addEventListener: () => ({ remove() {} }) },
+  Share: {},
+  Linking: {},
   Keyboard: { dismiss: () => {} },
   AccessibilityInfo: {},
 };

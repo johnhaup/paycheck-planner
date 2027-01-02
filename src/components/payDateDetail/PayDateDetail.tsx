@@ -15,7 +15,7 @@ import {
 import { useNavigation, useRouter } from "expo-router";
 import { useStore } from "@/store";
 import { openPaymentLink } from "@/utils/links";
-import { useThemeStore } from "@/stores/themeStore";
+import { openBillLink } from "@/stores/paymentPromptStore";
 import { useColors } from "@/hooks/useColors";
 import { useT } from "@/hooks/useLocale";
 import { MEASUREMENTS } from "@/constants/measurements";
@@ -91,7 +91,6 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
   const addExpense = useStore((s) => s.addExpense);
   const unassignExpense = useStore((s) => s.unassignExpense);
   const togglePaid = useStore((s) => s.togglePaid);
-  const autoMarkPaid = useThemeStore((s) => s.autoMarkPaidOnLinkTap);
   // Changing one paycheck's bill or pay amount is Pro
   const { gate } = useProGate();
 
@@ -156,18 +155,9 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
 
   const handleOpenLink = useCallback(
     (link: string, expenseId: string, dueDate?: string) => {
-      openPaymentLink(link);
-      if (autoMarkPaid) {
-        const entry = assignedByKey.get(billKey(expenseId, dueDate));
-        if (entry && !entry.paid) {
-          togglePaid(entry.assignmentId);
-        } else if (!entry) {
-          const id = assignExpense(expenseId, payDate, sourceId, dueDate);
-          togglePaid(id);
-        }
-      }
+      openBillLink(link, { expenseId, payDate, sourceId, dueDate });
     },
-    [autoMarkPaid, assignedByKey, togglePaid, assignExpense, payDate, sourceId]
+    [payDate, sourceId]
   );
 
   // One-time bills live on a single paycheck; they're moved from the expense form, not added twice
@@ -210,8 +200,8 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
     [recentExpenses, addExpense, assignExpense, payDate, sourceId]
   );
 
-  // Tapping a recent row's link only opens it: the row is not a bill on any paycheck yet
-  const handleOpenRecentLink = useCallback((link: string) => {
+  // Available and Recent links have no bill on this paycheck to mark paid.
+  const handleUnassignedLink = useCallback((link: string) => {
     openPaymentLink(link);
   }, []);
 
@@ -373,7 +363,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
               isFirst={item.isFirst}
               isLast={item.isLast}
               onTogglePaid={handleTogglePaid}
-              onOpenLink={handleOpenLink}
+              onOpenLink={isAssigned ? handleOpenLink : handleUnassignedLink}
               onAssign={handleAssign}
               onUnassign={handleUnassign}
               onEditAmount={handleEditAmount}
@@ -392,7 +382,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
               isFirst={item.isFirst}
               isLast={item.isLast}
               onTogglePaid={noop}
-              onOpenLink={handleOpenRecentLink}
+              onOpenLink={handleUnassignedLink}
               onAssign={handleAddRecent}
               onUnassign={noop}
               onEditAmount={noop}
@@ -419,7 +409,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
       handleOpenLink,
       handleEditAmount,
       handleAddRecent,
-      handleOpenRecentLink,
+      handleUnassignedLink,
       t,
     ]
   );

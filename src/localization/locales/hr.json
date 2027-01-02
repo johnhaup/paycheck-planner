@@ -366,7 +366,9 @@
     "about": "O aplikaciji",
     "privacy": "Pravila privatnosti",
     "terms": "Uvjeti korištenja",
-    "version": "Verzija %{version} (%{build})"
+    "version": "Verzija %{version} (%{build})",
+    "askAfterLink": "Pitaj za plaćanje nakon otvaranja poveznice",
+    "askAfterLinkHint": "Po povratku, ako je automatsko označavanje isključeno."
   },
   "notifications": {
     "channelName": "Podsjetnici za plaću",
@@ -506,5 +508,12 @@
       "sync": "Sinkronizacija drži proračun jednakim na svim vašim uređajima.",
       "data": "Spremite proračun u datoteku, vratite ga ili izvezite račune kao proračunsku tablicu."
     }
+  },
+  "paymentPrompt": {
+    "title": "Označiti %{name} kao plaćeno?",
+    "amount": "Plaćeni iznos",
+    "hint": "Ispravite ako je račun drugačiji. Mijenja se samo ova plaća.",
+    "confirm": "Označi kao plaćeno",
+    "cancel": "Još ne"
   }
 }

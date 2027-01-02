@@ -365,7 +365,9 @@
     "about": "Acerca de",
     "privacy": "Política de privacidade",
     "terms": "Termos de utilização",
-    "version": "Versão %{version} (%{build})"
+    "version": "Versão %{version} (%{build})",
+    "askAfterLink": "Perguntar se pagou após abrir uma ligação de pagamento",
+    "askAfterLinkHint": "Ao voltar, se a marcação automática estiver desativada."
   },
   "notifications": {
     "channelName": "Lembretes do dia de pagamento",
@@ -504,5 +506,12 @@
       "sync": "A sincronização mantém o seu orçamento igual em todos os seus dispositivos.",
       "data": "Guarde uma cópia do orçamento num ficheiro, restaure-a ou exporte as contas como folha de cálculo."
     }
+  },
+  "paymentPrompt": {
+    "title": "Marcar %{name} como pago?",
+    "amount": "Montante pago",
+    "hint": "Ajuste se a fatura for diferente. Só este salário muda.",
+    "confirm": "Marcar como pago",
+    "cancel": "Ainda não"
   }
 }

@@ -366,7 +366,9 @@
     "about": "À propos",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",
-    "version": "Version %{version} (%{build})"
+    "version": "Version %{version} (%{build})",
+    "askAfterLink": "Demander si la facture a été payée après un lien de paiement",
+    "askAfterLinkHint": "Au retour, si le marquage automatique est désactivé."
   },
   "notifications": {
     "channelName": "Rappels de paie",
@@ -505,5 +507,12 @@
       "sync": "La synchronisation garde le même budget sur tous vos appareils.",
       "data": "Sauvegardez votre budget dans un fichier, restaurez-le ou exportez vos factures en tableur."
     }
+  },
+  "paymentPrompt": {
+    "title": "Marquer %{name} comme payé ?",
+    "amount": "Montant payé",
+    "hint": "Ajustez-le si la facture diffère. Seule cette paie change.",
+    "confirm": "Marquer comme payé",
+    "cancel": "Pas encore"
   }
 }

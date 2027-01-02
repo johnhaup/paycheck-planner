@@ -367,7 +367,9 @@
     "about": "O aplikaci",
     "privacy": "Zásady ochrany soukromí",
     "terms": "Podmínky použití",
-    "version": "Verze %{version} (%{build})"
+    "version": "Verze %{version} (%{build})",
+    "askAfterLink": "Po otevření odkazu se ptát na zaplacení",
+    "askAfterLinkHint": "Po návratu, pokud je automatické označení vypnuté."
   },
   "notifications": {
     "channelName": "Připomenutí výplaty",
@@ -508,5 +510,12 @@
       "sync": "Synchronizace udržuje rozpočet stejný na všech vašich zařízeních.",
       "data": "Zálohujte rozpočet do souboru, obnovte ho nebo exportujte účty jako tabulku."
     }
+  },
+  "paymentPrompt": {
+    "title": "Označit %{name} jako zaplaceno?",
+    "amount": "Zaplacená částka",
+    "hint": "Pokud se částka liší, upravte ji. Změna platí jen pro tuto výplatu.",
+    "confirm": "Označit jako zaplaceno",
+    "cancel": "Ještě ne"
   }
 }

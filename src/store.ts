@@ -4,7 +4,7 @@ import { getPaycheck, isEveryTwoWeeks, isExpenseLinkedToPaycheck } from "@/utils
 import { getScheduleChangeSkips } from "@/utils/billScheduleChange";
 import { isSavedMark, moveToNewSchedule } from "@/utils/payScheduleChange";
 import { billKey, getPaycheckBills, paycheckHasBill, type BillRef } from "@/utils/paycheckBills";
-import { getFlex, plannedAmount, type PaycheckAmount } from "@/utils/paycheckAmounts";
+import { assignmentOverride, getFlex, plannedAmount, type PaycheckAmount } from "@/utils/paycheckAmounts";
 import type {
   IncomeSource,
   Expense,
@@ -32,7 +32,7 @@ interface AppState {
   unassignExpense: (assignmentId: string) => void;
   togglePaid: (assignmentId: string) => void;
   /** Marks these bills paid on one paycheck, assigning any linked bill that isn't yet */
-  markPaid: (bills: BillRef[], payDate: string, incomeSourceId: string) => void;
+  markPaid: (bills: (BillRef & { editedAmount?: number })[], payDate: string, incomeSourceId: string) => void;
   setAssignmentAmount: (assignmentId: string, amount: number | undefined) => void;
   /** Moves a one-time expense to a single paycheck, keeping its paid state */
   rescheduleExpense: (expenseId: string, payDate: string, incomeSourceId: string) => void;
@@ -187,13 +187,19 @@ export const useStore = create<AppState>()(
     markPaid: (bills, payDate, incomeSourceId) =>
       set((s) => {
         const keyOf = (b: BillRef) => billKey(b.expenseId, b.dueDate);
-        const keys = new Set(bills.map(keyOf));
+        const keys = new Map(bills.map((bill) => [keyOf(bill), bill.editedAmount]));
+        function applyEdit<T extends BillRef>(row: T) {
+          const amount = keys.get(keyOf(row));
+          if (amount === undefined) return row;
+          const expense = s.expenses.find((e) => e.id === row.expenseId);
+          return { ...row, amount: assignmentOverride(expense, amount), amountStored: undefined };
+        }
         const isTarget = (a: ExpenseAssignment) =>
           !a.skipped && keys.has(keyOf(a)) && a.payDate === payDate && a.employerId === incomeSourceId;
         // Read once, before any of them is marked
         let shown: Map<string, PaycheckAmount> | undefined;
         const amounts = () => (shown ??= getPaycheckBills(s, payDate, incomeSourceId).amounts);
-        const assignments = s.assignments.map((a) => (isTarget(a) ? markedPaid(a, s.expenses, amounts) : a));
+        const assignments = s.assignments.map((a) => (isTarget(a) ? markedPaid(applyEdit(a), s.expenses, amounts) : a));
         const assigned = new Set(assignments.filter(isTarget).map(keyOf));
         for (const { expenseId, dueDate } of bills) {
           if (assigned.has(billKey(expenseId, dueDate))) continue;
@@ -201,7 +207,7 @@ export const useStore = create<AppState>()(
           assignments.push({
             id: randomUUID(),
             ...markedPaid(
-              { expenseId, payDate, employerId: incomeSourceId, ...(dueDate ? { dueDate } : {}) },
+              applyEdit({ expenseId, payDate, employerId: incomeSourceId, ...(dueDate ? { dueDate } : {}) }),
               s.expenses,
               amounts
             ),

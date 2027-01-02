@@ -1,0 +1,20 @@
+diff --git a/ios/WebBrowserModule.swift b/ios/WebBrowserModule.swift
+index 19946308caa29c612ee77d03ebebd05903e70470..7894cb567bd9b3da0c1de110b6a3440adef991aa 100644
+--- a/ios/WebBrowserModule.swift
++++ b/ios/WebBrowserModule.swift
+@@ -15,6 +15,7 @@ final public class WebBrowserModule: Module {
+ 
+   public func definition() -> ModuleDefinition {
+     Name("ExpoWebBrowser")
++    Events("onBrowserPresented")
+ 
+     AsyncFunction("openBrowserAsync") { (url: URL, options: WebBrowserOptions, promise: Promise) in
+       if vcDidPresent {
+@@ -39,6 +40,7 @@ final public class WebBrowserModule: Module {
+         self.currentWebBrowserSession = nil
+       } didPresent: {
+         self.vcDidPresent = true
++        self.sendEvent("onBrowserPresented")
+       }
+ 
+       self.currentWebBrowserSession?.open()

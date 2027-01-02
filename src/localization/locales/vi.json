@@ -364,7 +364,9 @@
     "about": "Giới thiệu",
     "privacy": "Chính sách quyền riêng tư",
     "terms": "Điều khoản sử dụng",
-    "version": "Phiên bản %{version} (%{build})"
+    "version": "Phiên bản %{version} (%{build})",
+    "askAfterLink": "Hỏi đã trả chưa sau khi mở liên kết thanh toán",
+    "askAfterLinkHint": "Hỏi khi quay lại nếu tắt tự động đánh dấu."
   },
   "notifications": {
     "channelName": "Nhắc ngày nhận lương",
@@ -502,5 +504,12 @@
       "sync": "Đồng bộ giữ ngân sách giống nhau trên mọi thiết bị của bạn.",
       "data": "Sao lưu ngân sách ra tệp, khôi phục, hoặc xuất hóa đơn thành bảng tính."
     }
+  },
+  "paymentPrompt": {
+    "title": "Đánh dấu %{name} đã trả?",
+    "amount": "Số tiền đã trả",
+    "hint": "Sửa nếu hóa đơn khác dự kiến. Chỉ kỳ lương này thay đổi.",
+    "confirm": "Đánh dấu đã trả",
+    "cancel": "Chưa"
   }
 }

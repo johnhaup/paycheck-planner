@@ -5,6 +5,7 @@
 # iOS adds the largest text size.
 appId: ${APP_ID}
 name: settings
+tags: [paycheck-planner-565]
 env:
   APP_ID: com.johnhaup.paycheckplanner
 ---
@@ -126,7 +127,19 @@ env:
     env:
       ROW: "Currency, .*"
       ABOVE: "Auto-mark paid on link tap"
-- tapOn: "Currency, .*"
+- assertVisible:
+    id: askAfterLink-on
+- tapOn:
+    id: askAfterLink-on
+- assertVisible:
+    id: askAfterLink-off
+- tapOn:
+    id: askAfterLink-off
+- assertVisible:
+    id: askAfterLink-on
+- tapOn:
+    text: "Currency, .*"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: "EUR.*"
     timeout: 10000
@@ -415,6 +428,9 @@ env:
           visible: "Plan every paycheck"
           timeout: 60000
       - tapOn: "Settings"
+      - scrollUntilVisible:
+          element: "Hide cents"
+          direction: DOWN
       - extendedWaitUntil:
           visible: "Hide cents"
           timeout: 15000
