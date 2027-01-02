@@ -37,6 +37,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · Lejárt",
     "goToThisMonth": "Ugrás erre a hónapra",
     "leftAfterBills": "%{month} · marad",
     "heroMeta": "%{income} bevétel · %{assigned} beosztva",

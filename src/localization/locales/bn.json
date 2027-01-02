@@ -40,6 +40,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · মেয়াদ পেরিয়েছে",
     "goToThisMonth": "এই মাসে যান",
     "leftAfterBills": "%{month} · বাকি",
     "heroMeta": "%{income} এসেছে · %{assigned} বরাদ্দ",

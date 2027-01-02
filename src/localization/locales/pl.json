@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · Po terminie",
     "goToThisMonth": "Przejdź do bieżącego miesiąca",
     "leftAfterBills": "%{month} · zostaje",
     "heroMeta": "Wpływy %{income} · przypisano %{assigned}",

@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · Прострочено",
     "goToThisMonth": "Перейти до поточного місяця",
     "leftAfterBills": "%{month} · залишається",
     "heroMeta": "Дохід %{income} · призначено %{assigned}",

@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · గడువు ముగిసింది",
     "goToThisMonth": "ఈ నెలకు వెళ్లు",
     "leftAfterBills": "%{month} · మిగిలింది",
     "heroMeta": "%{income} ఆదాయం · %{assigned} కేటాయించారు",

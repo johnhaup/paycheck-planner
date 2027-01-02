@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · Po splatnosti",
     "goToThisMonth": "Přejít na tento měsíc",
     "leftAfterBills": "%{month} · zbývá",
     "heroMeta": "Příjem %{income} · přiřazeno %{assigned}",

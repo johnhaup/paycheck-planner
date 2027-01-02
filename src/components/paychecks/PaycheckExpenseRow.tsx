@@ -13,8 +13,7 @@ import { AppCheckCircle } from "@/components/AppCheckCircle";
 import { AppSetAsideIcon } from "@/components/AppSetAsideIcon";
 import { AppSwipeActions, type SwipeAction } from "@/components/AppSwipeActions";
 import { AppWordWrapText } from "@/components/AppWordWrapText";
-import { formatDueDay, parseLocalDate } from "@/utils/payDates";
-import { formatMonthDay } from "@/utils/dates";
+import { PaycheckDueLabel } from "@/components/paychecks/PaycheckDueLabel";
 import type {
   EditAmountHandler,
   LinkTapHandler,
@@ -172,13 +171,12 @@ export function PaycheckExpenseRow({
                   </>
                 )}
               </Pressable>
-              {expense.dueDate ? (
-                <AppText variant="caption">
-                  {t("expenses.meta.due", { date: formatMonthDay(parseLocalDate(expense.dueDate)) })}
-                </AppText>
-              ) : expense.dueDay !== undefined ? (
-                <AppText variant="caption">{formatDueDay(expense.dueDay)}</AppText>
-              ) : null}
+              <PaycheckDueLabel
+                dueDate={expense.dueDate}
+                dueDay={expense.dueDay}
+                payDate={payDate}
+                showOverdue={!expense.paid}
+              />
             </View>
             <Pressable
               style={amountPressStyle}

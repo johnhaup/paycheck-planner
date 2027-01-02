@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · Quá hạn",
     "goToThisMonth": "Về tháng này",
     "leftAfterBills": "%{month} · còn lại",
     "heroMeta": "Thu %{income} · đã phân bổ %{assigned}",
