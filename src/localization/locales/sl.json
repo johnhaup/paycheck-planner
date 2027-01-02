@@ -366,7 +366,9 @@
     "about": "O aplikaciji",
     "privacy": "Pravilnik o zasebnosti",
     "terms": "Pogoji uporabe",
-    "version": "Različica %{version} (%{build})"
+    "version": "Različica %{version} (%{build})",
+    "askAfterLink": "Po odprtju povezave vprašaj o plačilu",
+    "askAfterLinkHint": "Ob vrnitvi, če je samodejno označevanje izklopljeno."
   },
   "notifications": {
     "channelName": "Opomniki za plačo",
@@ -507,5 +509,12 @@
       "sync": "Sinhronizacija ohranja enak proračun na vseh vaših napravah.",
       "data": "Proračun shranite v datoteko, ga obnovite ali račune izvozite kot preglednico."
     }
+  },
+  "paymentPrompt": {
+    "title": "Označim %{name} kot plačano?",
+    "amount": "Plačani znesek",
+    "hint": "Popravite, če je račun drugačen. Spremeni se le ta plača.",
+    "confirm": "Označi kot plačano",
+    "cancel": "Še ne"
   }
 }

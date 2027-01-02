@@ -363,7 +363,9 @@
     "about": "Perihal",
     "privacy": "Dasar privasi",
     "terms": "Terma penggunaan",
-    "version": "Versi %{version} (%{build})"
+    "version": "Versi %{version} (%{build})",
+    "askAfterLink": "Tanya status bayaran selepas pautan pembayaran",
+    "askAfterLinkHint": "Apabila kembali jika penandaan automatik dimatikan."
   },
   "notifications": {
     "channelName": "Peringatan hari gaji",
@@ -501,5 +503,12 @@
       "sync": "Penyegerakan mengekalkan bajet yang sama pada semua peranti anda.",
       "data": "Sandarkan bajet ke fail, pulihkan, atau eksport bil sebagai hamparan."
     }
+  },
+  "paymentPrompt": {
+    "title": "Tandakan %{name} sudah dibayar?",
+    "amount": "Jumlah dibayar",
+    "hint": "Ubah jika bil berbeza. Hanya gaji ini berubah.",
+    "confirm": "Tanda sudah dibayar",
+    "cancel": "Belum lagi"
   }
 }

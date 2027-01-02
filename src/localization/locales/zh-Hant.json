@@ -363,7 +363,9 @@
     "about": "關於",
     "privacy": "隱私權政策",
     "terms": "使用條款",
-    "version": "版本 %{version} (%{build})"
+    "version": "版本 %{version} (%{build})",
+    "askAfterLink": "開啟付款連結後詢問是否已付款",
+    "askAfterLinkHint": "未啟用自動標記時，返回後詢問。"
   },
   "notifications": {
     "channelName": "發薪日提醒",
@@ -501,5 +503,12 @@
       "sync": "同步讓你的預算在所有裝置上保持一致。",
       "data": "將預算備份到檔案、從檔案回復，或將帳單匯出為試算表。"
     }
+  },
+  "paymentPrompt": {
+    "title": "將%{name}標為已付款？",
+    "amount": "實付金額",
+    "hint": "如果帳單金額不同，請修改。只影響本次薪資。",
+    "confirm": "標為已付款",
+    "cancel": "還沒有"
   }
 }

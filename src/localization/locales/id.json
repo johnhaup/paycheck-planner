@@ -363,7 +363,9 @@
     "about": "Tentang",
     "privacy": "Kebijakan privasi",
     "terms": "Ketentuan penggunaan",
-    "version": "Versi %{version} (%{build})"
+    "version": "Versi %{version} (%{build})",
+    "askAfterLink": "Tanyakan status lunas setelah membuka tautan pembayaran",
+    "askAfterLinkHint": "Saat kembali jika penandaan otomatis mati."
   },
   "notifications": {
     "channelName": "Pengingat gajian",
@@ -501,5 +503,12 @@
       "sync": "Sinkronisasi menjaga anggaran tetap sama di semua perangkat Anda.",
       "data": "Cadangkan anggaran ke file, pulihkan, atau ekspor tagihan sebagai spreadsheet."
     }
+  },
+  "paymentPrompt": {
+    "title": "Tandai %{name} lunas?",
+    "amount": "Jumlah dibayar",
+    "hint": "Ubah jika tagihan berbeda. Hanya gaji ini yang berubah.",
+    "confirm": "Tandai lunas",
+    "cancel": "Belum"
   }
 }

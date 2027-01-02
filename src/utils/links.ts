@@ -1,4 +1,5 @@
-import { Linking, Platform, Share } from "react-native";
+import { requireNativeModule } from "expo";
+import { AppState, Linking, Platform, Share } from "react-native";
 import * as Application from "expo-application";
 import * as StoreReview from "expo-store-review";
 import * as WebBrowser from "expo-web-browser";
@@ -10,31 +11,66 @@ import { normalizeLink } from "@/utils/normalizeLink";
 // A second tap while the sheet is still coming up would reject ("already presenting")
 // and show the failure alert for a link that did open.
 let browserOpen = false;
+let cancelExternal: (() => void) | undefined;
 
 /**
  * Web links open in a browser sheet over the app (SFSafariViewController / Custom Tabs), so
  * autofill, passkeys and Apple Pay work and dismissing it returns to the same screen.
  * Other schemes (tel:, mailto:, app links) go to the system.
  */
-export function openPaymentLink(link: string) {
+export function openPaymentLink(link: string, onPresented?: () => void) {
   const url = normalizeLink(link) ?? link;
   if (!/^https?:\/\//i.test(url)) {
-    Linking.openURL(url).catch(() => tell(t("links.openFailed"), link));
+    cancelExternal?.();
+    let departed = false;
+    let returned = false;
+    let opened = false;
+    const stop = () => {
+      subscription?.remove();
+      if (cancelExternal === stop) cancelExternal = undefined;
+    };
+    const finish = () => {
+      if (cancelExternal !== stop || !opened || !returned) return;
+      stop();
+      onPresented?.();
+    };
+    const subscription = onPresented && AppState.addEventListener("change", (state) => {
+      if (state === "background") departed = true;
+      if (departed && state === "active") returned = true;
+      finish();
+    });
+    cancelExternal = stop;
+    Linking.openURL(url).then(() => {
+      opened = true;
+      finish();
+    }, () => {
+      stop();
+      tell(t("links.openFailed"), link);
+    });
     return;
   }
-  openWebPage(url, link);
+  openWebPage(url, link, onPresented);
 }
 
 /** A web page in a browser sheet over the app; a message showing `shown` when it cannot open. */
-export function openWebPage(url: string, shown = url) {
+export function openWebPage(url: string, shown = url, onPresented?: () => void) {
   const fail = () => tell(t("links.openFailed"), shown);
   if (browserOpen) return;
+  cancelExternal?.();
   browserOpen = true;
+  // On iOS the promise settles at dismissal. Our Expo patch emits at presentation completion.
+  const presented = Platform.OS === "ios" && onPresented
+    ? requireNativeModule<{ addListener(event: "onBrowserPresented", listener: () => void): { remove(): void } }>("ExpoWebBrowser")
+        .addListener("onBrowserPresented", onPresented)
+    : undefined;
   WebBrowser.openBrowserAsync(url, {
     presentationStyle: WebBrowser.WebBrowserPresentationStyle.PAGE_SHEET,
   })
-    .catch(fail)
+    .then(({ type }) => {
+      if (Platform.OS === "android" && type === "opened") onPresented?.();
+    }, fail)
     .finally(() => {
+      presented?.remove();
       browserOpen = false;
     });
 }

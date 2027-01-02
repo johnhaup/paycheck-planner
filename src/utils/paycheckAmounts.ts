@@ -5,6 +5,10 @@ export function getPayAmount(source: IncomeSource, payDate: string, overrides: P
   return overrides.find((o) => o.sourceId === source.id && o.payDate === payDate)?.payAmount ?? source.payAmount;
 }
 
+export function assignmentOverride(expense: Expense | undefined, amount: number) {
+  return !getFlex(expense) && amount === expense?.amount ? undefined : amount;
+}
+
 /** How this expense adjusts itself on a paycheck; undefined for a bill, a fixed set-aside or a value this version does not know. */
 export function getFlex(expense: Expense | undefined): ExpenseFlex | undefined {
   if (expense?.kind !== "set-aside") return undefined;

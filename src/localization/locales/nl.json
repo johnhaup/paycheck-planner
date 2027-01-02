@@ -364,7 +364,9 @@
     "about": "Over",
     "privacy": "Privacybeleid",
     "terms": "Gebruiksvoorwaarden",
-    "version": "Versie %{version} (%{build})"
+    "version": "Versie %{version} (%{build})",
+    "askAfterLink": "Na een betaallink vragen of er betaald is",
+    "askAfterLinkHint": "Bij terugkeer als automatisch markeren uitstaat."
   },
   "notifications": {
     "channelName": "Betaaldagherinneringen",
@@ -503,5 +505,12 @@
       "sync": "Synchronisatie houdt je budget gelijk op al je apparaten.",
       "data": "Maak een back-up van je budget in een bestand, zet het terug of exporteer je rekeningen als spreadsheet."
     }
+  },
+  "paymentPrompt": {
+    "title": "%{name} als betaald markeren?",
+    "amount": "Betaald bedrag",
+    "hint": "Pas aan als de rekening afweek. Alleen dit salaris verandert.",
+    "confirm": "Als betaald markeren",
+    "cancel": "Nog niet"
   }
 }

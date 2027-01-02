@@ -10,6 +10,7 @@ export const SETTINGS_STORES = {
     fields: {
       themeMode: "themeMode",
       themeSchedule: "themeSchedule",
+      askToMarkPaidAfterLink: "askToMarkPaidAfterLink",
       autoMarkPaidOnLinkTap: "autoMarkPaidOnLinkTap",
       hideCents: "hideCents",
       showWhatsNew: "whatsNew.enabled",

@@ -363,7 +363,9 @@
     "about": "정보",
     "privacy": "개인정보 처리방침",
     "terms": "이용 약관",
-    "version": "버전 %{version} (%{build})"
+    "version": "버전 %{version} (%{build})",
+    "askAfterLink": "결제 링크를 연 후 납부 여부 묻기",
+    "askAfterLinkHint": "자동 표시가 꺼져 있으면 돌아올 때 묻습니다."
   },
   "notifications": {
     "channelName": "급여일 알림",
@@ -501,5 +503,12 @@
       "sync": "동기화하면 모든 기기에서 같은 예산을 볼 수 있습니다.",
       "data": "예산을 파일로 백업하거나 복원하고, 청구서를 스프레드시트로 내보낼 수 있습니다."
     }
+  },
+  "paymentPrompt": {
+    "title": "%{name} 납부 완료로 표시할까요?",
+    "amount": "납부 금액",
+    "hint": "청구액이 다르면 수정하세요. 이번 급여에만 적용됩니다.",
+    "confirm": "납부 완료로 표시",
+    "cancel": "아직 안 했어요"
   }
 }

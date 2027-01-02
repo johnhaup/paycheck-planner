@@ -6,6 +6,7 @@ import { KeyboardProvider } from "react-native-keyboard-controller";
 import { DarkTheme, DefaultTheme, SplashScreen, Stack, ThemeProvider, useRouter } from "expo-router";
 import { SQLiteProvider } from "expo-sqlite";
 import { CloudSyncProvider } from "@johnhaup/expo-cloud-sync";
+import { PaymentPromptSheet } from "@/components/PaymentPromptSheet";
 import { TourProvider } from "@johnhaup/app-kit/tour";
 import { requireOptionalNativeModule } from "expo";
 import { StatusBar } from "expo-status-bar";
@@ -271,6 +272,7 @@ function RootNavigator({ launched }: { launched: boolean }) {
           <Stack.Screen name="feature-request" options={keyboardSheetOptions} />
           <Stack.Screen name="whats-new" options={whatsNewOptions} />
         </Stack>
+        <PaymentPromptSheet />
         </TourProvider>
         </AppAskProvider>
         <Toaster theme={isDark ? "dark" : "light"} toastOptions={toastOptions} {...toasterProps} />

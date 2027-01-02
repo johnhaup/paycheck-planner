@@ -365,7 +365,9 @@
     "about": "Informazioni",
     "privacy": "Informativa sulla privacy",
     "terms": "Condizioni d'uso",
-    "version": "Versione %{version} (%{build})"
+    "version": "Versione %{version} (%{build})",
+    "askAfterLink": "Chiedi se la fattura è pagata dopo un link di pagamento",
+    "askAfterLinkHint": "Al ritorno, se la spunta automatica è disattivata."
   },
   "notifications": {
     "channelName": "Promemoria giorno di paga",
@@ -504,5 +506,12 @@
       "sync": "La sincronizzazione mantiene il budget uguale su tutti i tuoi dispositivi.",
       "data": "Salva il budget in un file, ripristinalo o esporta le bollette come foglio di calcolo."
     }
+  },
+  "paymentPrompt": {
+    "title": "Segnare %{name} come pagato?",
+    "amount": "Importo pagato",
+    "hint": "Modificalo se la fattura è diversa. Cambia solo questa busta paga.",
+    "confirm": "Segna come pagato",
+    "cancel": "Non ancora"
   }
 }

@@ -365,7 +365,9 @@
     "about": "Om",
     "privacy": "Integritetspolicy",
     "terms": "Användarvillkor",
-    "version": "Version %{version} (%{build})"
+    "version": "Version %{version} (%{build})",
+    "askAfterLink": "Fråga om betalning efter en betalningslänk",
+    "askAfterLinkHint": "Vid återkomst om automatisk markering är av."
   },
   "notifications": {
     "channelName": "Lönedagspåminnelser",
@@ -504,5 +506,12 @@
       "sync": "Synkronisering håller budgeten likadan på alla dina enheter.",
       "data": "Säkerhetskopiera budgeten till en fil, återställ den eller exportera räkningarna som kalkylark."
     }
+  },
+  "paymentPrompt": {
+    "title": "Markera %{name} som betald?",
+    "amount": "Betalt belopp",
+    "hint": "Ändra om räkningen blev annorlunda. Bara denna lön ändras.",
+    "confirm": "Markera som betald",
+    "cancel": "Inte än"
   }
 }

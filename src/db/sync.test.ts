@@ -209,8 +209,12 @@ describe("two devices", () => {
     writeSetting(a, "themeSchedule", { light: 420, dark: 1200 }, 2000);
     writeSetting(a, "currency", "EUR", 2000);
     writeSetting(a, "hideCents", true, 2000);
+    writeSetting(a, "askToMarkPaidAfterLink", false, 2000);
     await settle(cloud, a, b);
-    expect(readSettings(b)).toEqual({ currency: "EUR", hideCents: true });
+    expect(readSettings(b)).toEqual({ askToMarkPaidAfterLink: false, currency: "EUR", hideCents: true });
+    writeSetting(b, "askToMarkPaidAfterLink", true, 3000);
+    await settle(cloud, b, a);
+    expect(readSettings(a).askToMarkPaidAfterLink).toBe(true);
   });
 
   test("a new install that changes settings before its first sync takes the iCloud settings (HAU-806)", async () => {

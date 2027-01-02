@@ -76,6 +76,8 @@ export default function SettingsScreen() {
   const { currency } = useLocale();
   const themeMode = useThemeStore((s) => s.themeMode);
   const setThemeMode = useThemeStore((s) => s.setThemeMode);
+  const askAfterLink = useThemeStore((s) => s.askToMarkPaidAfterLink);
+  const setAskAfterLink = useThemeStore((s) => s.setAskToMarkPaidAfterLink);
   const autoMarkPaid = useThemeStore((s) => s.autoMarkPaidOnLinkTap);
   const setAutoMarkPaid = useThemeStore((s) => s.setAutoMarkPaidOnLinkTap);
   const hideCents = useThemeStore((s) => s.hideCents);
@@ -403,6 +405,13 @@ export default function SettingsScreen() {
                   hint={t("settings.autoMarkPaidHint")}
                   value={autoMarkPaid}
                   onValueChange={setAutoMarkPaid}
+                />
+                <SettingsToggleRow
+                  label={t("settings.askAfterLink")}
+                  hint={t("settings.askAfterLinkHint")}
+                  value={askAfterLink}
+                  onValueChange={setAskAfterLink}
+                  testID={askAfterLink ? "askAfterLink-on" : "askAfterLink-off"}
                 />
                 <SettingsLinkRow label={t("settings.currency")} value={currencyValue} onPress={handleOpenCurrency} />
 

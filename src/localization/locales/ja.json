@@ -363,7 +363,9 @@
     "about": "情報",
     "privacy": "プライバシーポリシー",
     "terms": "利用規約",
-    "version": "バージョン %{version} (%{build})"
+    "version": "バージョン %{version} (%{build})",
+    "askAfterLink": "支払いリンクを開いた後に支払いを確認",
+    "askAfterLinkHint": "自動で支払い済みにしない場合、戻ったときに確認します。"
   },
   "notifications": {
     "channelName": "給料日のリマインダー",
@@ -501,5 +503,12 @@
       "sync": "同期すると、すべてのデバイスで同じ予算を使えます。",
       "data": "予算をファイルにバックアップ・復元したり、支払いを表計算ファイルに書き出せます。"
     }
+  },
+  "paymentPrompt": {
+    "title": "%{name}を支払い済みにしますか？",
+    "amount": "支払額",
+    "hint": "請求額が違う場合は修正してください。今回の給与にのみ反映されます。",
+    "confirm": "支払い済みにする",
+    "cancel": "まだです"
   }
 }

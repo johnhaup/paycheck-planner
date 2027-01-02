@@ -367,7 +367,9 @@
     "about": "Informació",
     "privacy": "Política de privadesa",
     "terms": "Condicions d'ús",
-    "version": "Versió %{version} (%{build})"
+    "version": "Versió %{version} (%{build})",
+    "askAfterLink": "Pregunta si s’ha pagat després de l’enllaç",
+    "askAfterLinkHint": "En tornar, si el marcatge automàtic està desactivat."
   },
   "notifications": {
     "channelName": "Recordatoris de cobrament",
@@ -506,5 +508,12 @@
       "sync": "La sincronització manté el pressupost igual a tots els teus dispositius.",
       "data": "Fes una còpia del pressupost en un fitxer, restaura-la o exporta les factures com a full de càlcul."
     }
+  },
+  "paymentPrompt": {
+    "title": "Vols marcar %{name} com a pagat?",
+    "amount": "Import pagat",
+    "hint": "Canvia’l si la factura és diferent. Només afecta aquesta nòmina.",
+    "confirm": "Marca com a pagat",
+    "cancel": "Encara no"
   }
 }

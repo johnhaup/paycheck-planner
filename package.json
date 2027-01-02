@@ -5,7 +5,7 @@
   "dependencies": {
     "@expo-google-fonts/manrope": "^0.4.3",
     "@expo/vector-icons": "^15.0.2",
-    "@johnhaup/app-kit": "git+ssh://git@github.com/johnhaup/app-kit.git#v0.12.8",
+    "@johnhaup/app-kit": "git+ssh://git@github.com/johnhaup/app-kit.git#v0.12.10",
     "@johnhaup/expo-cloud-sync": "github:johnhaup/expo-cloud-sync#v0.4.8",
     "@react-native-community/datetimepicker": "9.2.1",
     "date-fns": "^4.4.0",
@@ -89,6 +89,7 @@
   },
   "private": true,
   "patchedDependencies": {
-    "react-native-screens@4.30.1": "patches/react-native-screens@4.30.1.patch"
+    "react-native-screens@4.30.1": "patches/react-native-screens@4.30.1.patch",
+    "expo-web-browser@58.1.0": "patches/expo-web-browser@58.1.0.patch"
   }
 }

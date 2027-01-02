@@ -526,3 +526,40 @@ test("moving an adjusting set-aside's stored amount to another paycheck keeps it
     amountStored: true,
   });
 });
+
+const { unpaidPayment, shouldAskAfterLink } = await import("@/utils/paymentLink");
+const { getPaycheckBills } = await import("@/utils/paycheckBills");
+
+test("only ask for an unpaid bill with Ask enabled and Auto-mark disabled", () => {
+  for (const unpaid of [true, false]) {
+    for (const ask of [true, false]) {
+      for (const auto of [true, false]) {
+        expect(shouldAskAfterLink(unpaid, ask, auto)).toBe([unpaid, ask, auto].join() === "true,true,false");
+      }
+    }
+  }
+});
+
+test("payment uses the displayed amount, assigns once and only changes this paycheck", () => {
+  const target = { expenseId: rent.id, payDate: diner.firstPayDate, sourceId: diner.id };
+  expect(unpaidPayment(useStore.getState(), target)?.amount).toBe(100);
+  expect(unpaidPayment(useStore.getState(), { ...target, sourceId: other.id })).toBeUndefined();
+  useStore.getState().markPaid([{ ...target, editedAmount: 87.35 }], target.payDate, diner.id);
+  const state = useStore.getState();
+  expect(unpaidPayment(state, target)).toBeUndefined();
+  expect(getPaycheckBills(state, target.payDate, diner.id).remaining).toBe(712.65);
+  expect(row(rentRow.id)).toEqual(rentRow);
+  expect(state.expenses.find((e) => e.id === rent.id)?.amount).toBe(100);
+});
+
+test("payment keeps zero, clears a default override and preserves an unedited one", () => {
+  for (const editedAmount of [0, 100, undefined]) {
+    seed();
+    useStore.getState().togglePaid(rentRow.id);
+    const target = { expenseId: rent.id, payDate: rentRow.payDate, sourceId: diner.id };
+    expect(unpaidPayment(useStore.getState(), target)?.amount).toBe(50);
+    useStore.getState().markPaid([{ ...target, editedAmount }], target.payDate, diner.id);
+    expect(row(rentRow.id)?.amount).toBe(editedAmount === 100 ? undefined : editedAmount ?? 50);
+    expect(row(rentRow.id)?.paid).toBe(true);
+  }
+});

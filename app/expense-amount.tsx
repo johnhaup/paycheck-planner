@@ -15,7 +15,7 @@ import { parseAmount } from "@/utils/parseAmount";
 import { amountDecimal, amountText, currencyDecimals } from "@/utils/money";
 import { usePaycheckBills } from "@/hooks/usePaycheckBills";
 import { billKey } from "@/utils/paycheckBills";
-import { getFlex } from "@/utils/paycheckAmounts";
+import { assignmentOverride, getFlex } from "@/utils/paycheckAmounts";
 
 export default function ExpenseAmountScreen() {
   const router = useRouter();
@@ -60,11 +60,11 @@ export default function ExpenseAmountScreen() {
     // Linked bills have no assignment until something on this paycheck is changed
     writeOnClose(() => {
       const id = assignment?.id || assignExpense(expenseId, payDate, sourceId, dueDate);
-      setAssignmentAmount(id, !adjusts && parsed === expense?.amount ? undefined : parsed);
+      setAssignmentAmount(id, assignmentOverride(expense, parsed));
     });
     hapticSuccess();
     sheetRef.current?.close();
-  }, [amount, writeOnClose, assignment, assignExpense, expenseId, payDate, sourceId, dueDate, setAssignmentAmount, expense, adjusts, t]);
+  }, [amount, writeOnClose, assignment, assignExpense, expenseId, payDate, sourceId, dueDate, setAssignmentAmount, expense, t]);
 
   const handleReset = useCallback(() => {
     if (assignment) {

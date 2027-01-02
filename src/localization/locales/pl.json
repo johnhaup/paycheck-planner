@@ -366,7 +366,9 @@
     "about": "Informacje",
     "privacy": "Polityka prywatności",
     "terms": "Warunki korzystania",
-    "version": "Wersja %{version} (%{build})"
+    "version": "Wersja %{version} (%{build})",
+    "askAfterLink": "Pytaj o zapłatę po otwarciu linku do płatności",
+    "askAfterLinkHint": "Po powrocie, gdy automatyczne oznaczanie jest wyłączone."
   },
   "notifications": {
     "channelName": "Przypomnienia o wypłacie",
@@ -507,5 +509,12 @@
       "sync": "Synchronizacja utrzymuje ten sam budżet na wszystkich Twoich urządzeniach.",
       "data": "Zapisz kopię budżetu w pliku, przywróć ją lub wyeksportuj rachunki jako arkusz."
     }
+  },
+  "paymentPrompt": {
+    "title": "Oznaczyć %{name} jako opłacone?",
+    "amount": "Zapłacona kwota",
+    "hint": "Popraw, jeśli rachunek był inny. Zmieni się tylko ta wypłata.",
+    "confirm": "Oznacz jako opłacone",
+    "cancel": "Jeszcze nie"
   }
 }
