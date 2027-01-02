@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · ਮਿਆਦ ਲੰਘ ਗਈ",
     "goToThisMonth": "ਇਸ ਮਹੀਨੇ 'ਤੇ ਜਾਓ",
     "leftAfterBills": "%{month} · ਬਾਕੀ",
     "heroMeta": "%{income} ਆਏ · %{assigned} ਅਸਾਈਨ",

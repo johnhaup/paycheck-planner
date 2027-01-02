@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · 逾期",
     "goToThisMonth": "回到本月",
     "leftAfterBills": "%{month} · 剩餘",
     "heroMeta": "收入 %{income} · 已分配 %{assigned}",

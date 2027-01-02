@@ -11,8 +11,7 @@ import { AppText } from "@/components/AppText";
 import { AppWordWrapText } from "@/components/AppWordWrapText";
 import { AppCheckCircle } from "@/components/AppCheckCircle";
 import { AppSetAsideIcon } from "@/components/AppSetAsideIcon";
-import { formatDueDay, parseLocalDate } from "@/utils/payDates";
-import { formatMonthDay } from "@/utils/dates";
+import { PaycheckDueLabel } from "@/components/paychecks/PaycheckDueLabel";
 import { getFlex } from "@/utils/paycheckAmounts";
 import type { Expense } from "@/types";
 import { DIM_ON_PRESS, dimOnPress } from "@/constants/press";
@@ -213,15 +212,12 @@ export function PayDateExpenseRow({
           {plannedAmount !== undefined ? (
             <AppText variant="caption">{t("paychecks.plannedOf", { amount: formatMoney(plannedAmount) })}</AppText>
           ) : null}
-          {dueDate ? (
-            <AppText variant="caption">
-              {t("expenses.meta.due", { date: formatMonthDay(parseLocalDate(dueDate)) })}
-            </AppText>
-          ) : expense.dueDay !== undefined && expense.isRecurring ? (
-            <AppText variant="caption">
-              {formatDueDay(expense.dueDay, parseLocalDate(payDate))}
-            </AppText>
-          ) : null}
+          <PaycheckDueLabel
+            dueDate={dueDate}
+            dueDay={expense.isRecurring ? expense.dueDay : undefined}
+            payDate={payDate}
+            showOverdue={isAssigned && !isPaid}
+          />
           {isLinkedPreload && stacked ? (
             <AppText variant="caption">{t("payDate.linked")}</AppText>
           ) : null}

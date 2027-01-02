@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · Erääntynyt",
     "goToThisMonth": "Siirry tähän kuukauteen",
     "leftAfterBills": "%{month} · jäljellä",
     "heroMeta": "%{income} tuloja · %{assigned} kohdistettu",

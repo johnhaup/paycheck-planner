@@ -37,6 +37,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · Förfallen",
     "goToThisMonth": "Gå till den här månaden",
     "leftAfterBills": "%{month} · kvar",
     "heroMeta": "%{income} in · %{assigned} tilldelat",

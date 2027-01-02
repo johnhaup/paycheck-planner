@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · Dospjelo",
     "goToThisMonth": "Idi na ovaj mjesec",
     "leftAfterBills": "%{month} · ostaje",
     "heroMeta": "Prihod %{income} · dodijeljeno %{assigned}",

@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · Vadesi geçti",
     "goToThisMonth": "Bu aya git",
     "leftAfterBills": "%{month} · kalan",
     "heroMeta": "%{income} gelir · %{assigned} atanmış",

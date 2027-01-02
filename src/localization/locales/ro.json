@@ -37,6 +37,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · Restant",
     "goToThisMonth": "Mergi la luna curentă",
     "leftAfterBills": "%{month} · rămas",
     "heroMeta": "%{income} venit · %{assigned} alocat",

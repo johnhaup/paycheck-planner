@@ -5,6 +5,7 @@
 # No step names a month, so the flow passes on any date.
 appId: ${APP_ID}
 name: paychecks
+tags: [paycheck-planner-572]
 env:
   APP_ID: com.johnhaup.paycheckplanner
   # A month's bar in the chart, or its pill once collapsed: "November (this month), $1.3k left", "January 2027, $5k left"
@@ -281,6 +282,8 @@ env:
     visible: "This paycheck"
     timeout: 10000
 - assertVisible: "Left over"
+# The sample paycheck contains undated bills and must keep its usual labels.
+- assertNotVisible: ".*Overdue.*"
 # The Available section sits under this paycheck's bills: on screen at the default
 # text size, below the fold with larger text (#364), so scroll to it, not assert.
 - scrollUntilVisible:

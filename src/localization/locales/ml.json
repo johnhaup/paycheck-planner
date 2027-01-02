@@ -36,6 +36,7 @@
     "pro": "Pro"
   },
   "paychecks": {
+    "overdueDueDate": "%{due} · കാലാവധി കഴിഞ്ഞു",
     "goToThisMonth": "ഈ മാസത്തിലേക്ക് പോകുക",
     "leftAfterBills": "%{month} · ബാക്കി",
     "heroMeta": "%{income} വരവ് · %{assigned} നീക്കിവെച്ചു",
