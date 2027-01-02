@@ -200,8 +200,8 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
     [recentExpenses, addExpense, assignExpense, payDate, sourceId]
   );
 
-  // Tapping a recent row's link only opens it: the row is not a bill on any paycheck yet
-  const handleOpenRecentLink = useCallback((link: string) => {
+  // Available and Recent links have no bill on this paycheck to mark paid.
+  const handleUnassignedLink = useCallback((link: string) => {
     openPaymentLink(link);
   }, []);
 
@@ -363,7 +363,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
               isFirst={item.isFirst}
               isLast={item.isLast}
               onTogglePaid={handleTogglePaid}
-              onOpenLink={isAssigned ? handleOpenLink : handleOpenRecentLink}
+              onOpenLink={isAssigned ? handleOpenLink : handleUnassignedLink}
               onAssign={handleAssign}
               onUnassign={handleUnassign}
               onEditAmount={handleEditAmount}
@@ -382,7 +382,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
               isFirst={item.isFirst}
               isLast={item.isLast}
               onTogglePaid={noop}
-              onOpenLink={handleOpenRecentLink}
+              onOpenLink={handleUnassignedLink}
               onAssign={handleAddRecent}
               onUnassign={noop}
               onEditAmount={noop}
@@ -409,7 +409,7 @@ export function PayDateDetail({ payDate, sourceId, contentContainerStyle, embedd
       handleOpenLink,
       handleEditAmount,
       handleAddRecent,
-      handleOpenRecentLink,
+      handleUnassignedLink,
       t,
     ]
   );

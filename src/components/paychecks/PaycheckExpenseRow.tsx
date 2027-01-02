@@ -1,3 +1,4 @@
+import { openBillLink } from "@/stores/paymentPromptStore";
 import { useCallback, useMemo } from "react";
 import { View, Pressable, StyleSheet, useWindowDimensions } from "react-native";
 import Animated from "react-native-reanimated";
@@ -17,7 +18,6 @@ import { formatDueDay, parseLocalDate } from "@/utils/payDates";
 import { formatMonthDay } from "@/utils/dates";
 import type {
   EditAmountHandler,
-  LinkTapHandler,
   PaycheckExpense,
   TogglePaidHandler,
 } from "@/components/paychecks/types";
@@ -38,7 +38,6 @@ interface Props {
   payDate: string;
   sourceId: string;
   onTogglePaid: TogglePaidHandler;
-  onLinkTap: LinkTapHandler;
   onEditAmount: EditAmountHandler;
   onMove: EditAmountHandler;
 }
@@ -48,7 +47,6 @@ export function PaycheckExpenseRow({
   payDate,
   sourceId,
   onTogglePaid,
-  onLinkTap,
   onEditAmount,
   onMove,
 }: Props) {
@@ -65,9 +63,9 @@ export function PaycheckExpenseRow({
 
   const handleLinkTap = useCallback(() => {
     if (expense.link) {
-      onLinkTap(expense.link, expense.assignmentId, expense.expenseId, payDate, sourceId, expense.dueDate);
+      openBillLink(expense.link, { expenseId: expense.expenseId, payDate, sourceId, dueDate: expense.dueDate });
     }
-  }, [onLinkTap, expense.link, expense.assignmentId, expense.expenseId, payDate, sourceId, expense.dueDate]);
+  }, [expense.link, expense.expenseId, payDate, sourceId, expense.dueDate]);
 
   const handleEditAmount = useCallback(() => {
     onEditAmount(expense.expenseId, payDate, sourceId, expense.dueDate);

@@ -17,7 +17,6 @@ import { PaidProgress } from "@/components/paychecks/PaidProgress";
 import { PaycheckExpenseRow } from "@/components/paychecks/PaycheckExpenseRow";
 import type {
   EditAmountHandler,
-  LinkTapHandler,
   PaycheckItem,
   TogglePaidHandler,
 } from "@/components/paychecks/types";
@@ -36,7 +35,6 @@ interface Props {
   selected?: boolean;
   onPress: (payDate: string, sourceId: string) => void;
   onTogglePaid: TogglePaidHandler;
-  onLinkTap: LinkTapHandler;
   onEditAmount: EditAmountHandler;
   onEditPayAmount: (payDate: string, sourceId: string) => void;
   onMoveBill: (payDate: string, sourceId: string) => void;
@@ -48,7 +46,6 @@ export const PaycheckCard = memo(function PaycheckCard({
   selected,
   onPress,
   onTogglePaid,
-  onLinkTap,
   onEditAmount,
   onEditPayAmount,
   onMoveBill,
@@ -164,7 +161,6 @@ export const PaycheckCard = memo(function PaycheckCard({
             payDate={item.payDate}
             sourceId={item.sourceId}
             onTogglePaid={onTogglePaid}
-            onLinkTap={onLinkTap}
             onEditAmount={onEditAmount}
             onMove={onMoveExpense}
           />

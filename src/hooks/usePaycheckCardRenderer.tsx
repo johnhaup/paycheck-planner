@@ -1,7 +1,6 @@
 import { useCallback, useMemo } from "react";
 import { useRouter } from "expo-router";
 import { useStore } from "@/store";
-import { openBillLink } from "@/stores/paymentPromptStore";
 import { PaycheckCard } from "@/components/paychecks/PaycheckCard";
 import { useProGate } from "@/hooks/useProGate";
 import { askForReview, isAssignmentPaid } from "@/services/reviewPrompt";
@@ -29,13 +28,6 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
       if (isAssignmentPaid(id)) askForReview("bill-paid", () => isAssignmentPaid(id));
     },
     [assignExpense, togglePaid]
-  );
-
-  const handleLinkTap = useCallback(
-    (link: string, assignmentId: string, expenseId: string, payDate: string, sourceId: string, dueDate?: string) => {
-      openBillLink(link, { expenseId, payDate, sourceId, dueDate });
-    },
-    []
   );
 
   const handlePressPaycheck = useCallback(
@@ -93,7 +85,6 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
         selected={selection && item.payDate === selection.payDate && item.sourceId === selection.sourceId}
         onPress={handlePressPaycheck}
         onTogglePaid={handleTogglePaid}
-        onLinkTap={handleLinkTap}
         onEditAmount={handleEditAmount}
         onEditPayAmount={handleEditPayAmount}
         onMoveBill={handleMoveBill}
@@ -104,7 +95,6 @@ export function usePaycheckCardRenderer(selection?: Selection, onSelect?: (payDa
       selection,
       handlePressPaycheck,
       handleTogglePaid,
-      handleLinkTap,
       handleEditAmount,
       handleEditPayAmount,
       handleMoveBill,
