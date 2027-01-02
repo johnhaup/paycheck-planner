@@ -25,6 +25,7 @@
 #   gate's re-run of the failed flow is what covers a failed launch.
 appId: com.johnhaup.paycheckplanner
 name: smoke
+tags: [paycheck-planner-568]
 ---
 - launchApp:
     clearState: true
@@ -66,6 +67,8 @@ name: smoke
     visible: "What is left this month after every bill is paid."
     timeout: 15000
 - assertVisible: "1 of 5"
+- assertVisible:
+    id: "tourCard"
 - tapOn:
     id: "tourNext"
 - extendedWaitUntil:
@@ -100,6 +103,8 @@ name: smoke
     visible: "Get a reminder on payday and for bills that are still unpaid."
     timeout: 10000
 - assertVisible: "1 of 4"
+- assertVisible:
+    id: "tourCard"
 - tapOn:
     id: "tourNext"
 - extendedWaitUntil:
