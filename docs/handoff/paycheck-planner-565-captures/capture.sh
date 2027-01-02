@@ -32,3 +32,8 @@ record_flow() {
   wait $recorder
   tail -6 "$name.log"
 }
+# Keep the Paychecks Done and Pay date swipe in sequence.
+make_clips() {
+  ffmpeg -v error -y -ss 14.8 -t 2.8 -i card.mov -ss 25.1 -t 3.3 -i detail.mov -filter_complex '[0:v]fps=60,scale=720:-2,setsar=1[a];[1:v]fps=60,scale=720:-2,setsar=1[b];[a][b]concat=n=2:v=1:a=0' -c:v libx264 -crf 17 -pix_fmt yuv420p -movflags faststart "$C/real.mp4"
+  ffmpeg -v error -y -i "$C/real.mp4" -vf 'setpts=4*PTS' -r 30 -c:v libx264 -crf 17 -movflags faststart "$C/slow.mp4"
+}
