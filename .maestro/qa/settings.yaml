@@ -126,7 +126,7 @@ env:
     file: ../steps/settings-row.yaml
     env:
       ROW: "Currency, .*"
-      ABOVE: "Ask to mark paid after a payment link"
+      ABOVE: "Auto-mark paid on link tap"
 - assertVisible:
     id: askAfterLink-on
 - tapOn:
@@ -137,7 +137,9 @@ env:
     id: askAfterLink-off
 - assertVisible:
     id: askAfterLink-on
-- tapOn: "Currency, .*"
+- tapOn:
+    text: "Currency, .*"
+    retryTapIfNoChange: true
 - extendedWaitUntil:
     visible: "EUR.*"
     timeout: 10000
@@ -426,6 +428,9 @@ env:
           visible: "Plan every paycheck"
           timeout: 60000
       - tapOn: "Settings"
+      - scrollUntilVisible:
+          element: "Hide cents"
+          direction: DOWN
       - extendedWaitUntil:
           visible: "Hide cents"
           timeout: 15000
