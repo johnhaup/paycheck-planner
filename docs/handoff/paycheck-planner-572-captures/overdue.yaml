@@ -43,6 +43,7 @@ appId: com.johnhaup.paycheckplanner
 - assertVisible: "\\$1,870(\\.00)?"
 - takeScreenshot: detail-dark
 - tapOn: "Mark Yesterday bill paid"
+- runFlow: ../../../.maestro/steps/rating-sheet.yaml
 - assertNotVisible: "Due .* · Overdue"
 - assertVisible: "\\$1,870(\\.00)?"
 - assertVisible: "\\$11(\\.00)?"
@@ -88,3 +89,12 @@ appId: com.johnhaup.paycheckplanner
     visible: "Due .* · Overdue"
     timeout: 15000
 - takeScreenshot: detail-light
+- tapOn: "Back|Navigate up"
+- scrollUntilVisible:
+    element: "No bills yet · tap to assign"
+    direction: DOWN
+    centerElement: true
+- tapOn: "No bills yet · tap to assign"
+- assertVisible: "This paycheck"
+- assertNotVisible: ".*Overdue.*"
+- takeScreenshot: detail-empty
