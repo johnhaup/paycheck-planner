@@ -10,7 +10,7 @@ metro_url=$2
 label=$3
 cd "$capture_dir"
 
-xcrun simctl io "$device" recordVideo "$label.mov" &
+xcrun simctl io "$device" recordVideo "/tmp/runner-scratch-1982152371/$label.mov" &
 recorder=$!
 trap 'kill -INT "$recorder"; wait "$recorder" || true' EXIT
 maestro --udid "$device" test -e "METRO_URL=$metro_url" ../../../.maestro/qa/smoke.yaml
