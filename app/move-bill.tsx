@@ -121,7 +121,7 @@ export default function MoveBillScreen() {
   const { height: windowHeight } = useWindowDimensions();
   const { top: topInset } = useSafeAreaInsets();
   // A fit-to-contents sheet cannot grow past the top of the screen. At large text sizes the chips are
-  // taller than that, so the body is capped to the window (as in AmountSheet): the chips scroll under
+  // taller than that, so the body is capped to the window. The chips scroll under
   // Move, which floats above the navigation bar (Android) or the home indicator (iOS).
   const bar = useFloatingBar();
   const containerStyle = useMemo(
@@ -148,7 +148,7 @@ export default function MoveBillScreen() {
   const canMove = !!expenseId && !!selectedTarget;
 
   return (
-    // Never flattened, and an empty view ahead of the ScrollView: see AmountSheet
+    // Keep the native form sheet from resizing this inner scroll view.
     <View style={containerStyle} collapsable={false}>
       <View collapsable={false} />
       <ScrollView

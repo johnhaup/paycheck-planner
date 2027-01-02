@@ -30,7 +30,7 @@ const ERRORS: Record<Exclude<FeatureRequestResult, "sent">, TranslationKey> = {
 };
 
 /**
- * "Request a feature" from Settings: a fit-to-contents form sheet capped, like AmountSheet, to the
+ * "Request a feature" from Settings: a fit-to-contents form sheet capped to the
  * space above the keyboard so Send stays visible; the text scrolls under it. A failed send keeps the
  * text and says why under the field. While a send is in flight Send shows a spinner and ignores taps.
  */
@@ -82,7 +82,7 @@ export default function FeatureRequestScreen() {
   );
 
   return (
-    // Never flattened, and an empty view ahead of the ScrollView: see AmountSheet
+    // Keep the native form sheet from resizing this inner scroll view.
     <View style={containerStyle} collapsable={false}>
       <View collapsable={false} />
       <ScrollView

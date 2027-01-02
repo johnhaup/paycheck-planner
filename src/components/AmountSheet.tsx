@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useRef } from "react";
+import { BottomSheet, type BottomSheetRef, type SheetTheme } from "@johnhaup/app-kit/sheet";
+import { useCallback, useMemo, useRef, type Ref } from "react";
 import {
   LayoutChangeEvent,
   ScrollView,
@@ -9,16 +10,17 @@ import {
 } from "react-native";
 import { useT } from "@/hooks/useLocale";
 import { useAccessibilityTextSize } from "@/hooks/useAccessibilityTextSize";
-import { useBottomPadding } from "@/hooks/useBottomPadding";
-import { useKeyboardSheetStyle } from "@/hooks/useKeyboardSheetStyle";
+import { useColors } from "@/hooks/useColors";
 import { MEASUREMENTS } from "@/constants/measurements";
 import { AppText } from "@/components/AppText";
 import { AppWordWrapText } from "@/components/AppWordWrapText";
 import { AppInput } from "@/components/AppInput";
 import { AppButton } from "@/components/AppButton";
-import { AppFloatingBar, useFloatingBar } from "@/components/AppFloatingBar";
 
 interface Props {
+  sheetRef: Ref<BottomSheetRef>;
+  onClosed: () => void;
+  onCancel: () => void;
   title: string;
   subtitle: string;
   hint: string;
@@ -30,23 +32,10 @@ interface Props {
   onReset: () => void;
 }
 
-/**
- * The body of a fit-to-contents form sheet that edits one amount.
- *
- * The sheet cannot grow past the top of the screen, so at large text sizes its
- * content used to run under the number pad, Save included. The body is capped
- * to the space between the sheet's top and the keyboard: the buttons float at
- * the bottom of that space and the text scrolls under them.
- *
- * On iOS react-native-screens sizes a form sheet's scroll view to the whole
- * sheet, which drew this one behind the buttons. It finds the scroll view
- * among the direct subviews of the screen's content wrapper, or down the chain
- * of first subviews (RNSScreen.mm, tryFindDescendantScrollView). The body is
- * therefore never flattened into the wrapper, and an empty view sits ahead of
- * the ScrollView: neither search reaches it, so it keeps the frame the layout
- * gave it.
- */
 export function AmountSheet({
+  sheetRef,
+  onClosed,
+  onCancel,
   title,
   subtitle,
   hint,
@@ -58,10 +47,7 @@ export function AmountSheet({
 }: Props) {
   const t = useT();
   const largeText = useAccessibilityTextSize();
-  // Android: the sheet runs under the navigation bar, unless the keyboard (which covers it) is up
-  const sheetStyle = useKeyboardSheetStyle();
-  const bar = useFloatingBar();
-  const bottomPadding = useBottomPadding();
+  const colors = useColors();
 
   const scrollRef = useRef<ScrollViewInstance>(null);
   const inputRef = useRef<TextInputInstance>(null);
@@ -106,20 +92,36 @@ export function AmountSheet({
     [showInput]
   );
 
-  const containerStyle = useMemo(() => [styles.container, sheetStyle], [sheetStyle]);
-  const barStyle = useMemo(() => [styles.actions, bottomPadding], [bottomPadding]);
+  const theme = useMemo<SheetTheme>(() => ({
+    scrim: colors.shadow,
+    scrimOpacity: 0.5,
+    handleColor: colors.textMuted,
+    surface: {
+      backgroundColor: colors.modalBackground,
+      borderTopLeftRadius: MEASUREMENTS.radius.card,
+      borderTopRightRadius: MEASUREMENTS.radius.card,
+    },
+  }), [colors]);
+
+  const footer = useMemo(() => (
+    <View style={styles.actions}>
+      <AppButton title={t("common.save")} onPress={onSave} />
+      {resetTitle ? (
+        <AppButton title={resetTitle} variant="outline" onPress={onReset} />
+      ) : null}
+      <AppButton title={t("common.cancel")} variant="quiet" onPress={onCancel} />
+    </View>
+  ), [t, onSave, resetTitle, onReset, onCancel]);
 
   return (
-    <View style={containerStyle} collapsable={false}>
-      <View collapsable={false} />
+    <BottomSheet ref={sheetRef} theme={theme} footer={footer} onClosed={onClosed}>
       <ScrollView
         ref={scrollRef}
         alwaysBounceVertical={false}
         keyboardShouldPersistTaps="handled"
         onLayout={handleScrollLayout}
         onContentSizeChange={handleContentSizeChange}
-        contentContainerStyle={bar.contentPadding}
-        scrollIndicatorInsets={bar.scrollIndicatorInsets}
+        contentContainerStyle={styles.container}
       >
         <View style={styles.heading}>
           {largeText ? (
@@ -142,20 +144,14 @@ export function AmountSheet({
           {hint}
         </AppText>
       </ScrollView>
-      <AppFloatingBar onLayout={bar.onLayout} contentStyle={barStyle}>
-        <AppButton title={t("common.save")} onPress={onSave} />
-        {resetTitle ? (
-          <AppButton title={resetTitle} variant="outline" onPress={onReset} />
-        ) : null}
-      </AppFloatingBar>
-    </View>
+    </BottomSheet>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: MEASUREMENTS.spacing.gutter,
-    paddingTop: MEASUREMENTS.spacing.xxl,
+    paddingVertical: MEASUREMENTS.spacing.lg,
   },
   heading: {
     gap: MEASUREMENTS.spacing.xs,
