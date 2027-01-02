@@ -22,3 +22,13 @@ flow() {
 reopen() {
   xcrun simctl launch --terminate-running-process "$D" "$A" --initialUrl "$METRO_URL" -skipTips true -EXDevMenuShowsAtLaunch NO -EXDevMenuShowFloatingActionButton NO -EXDevMenuIsOnboardingFinished YES -proStoreMock true "$@"
 }
+record_flow() {
+  local name=$1
+  xcrun simctl io "$D" recordVideo --codec=h264 --force "$name.mov" >video.log 2>&1 &
+  local recorder=$!
+  flow "$2" >"$name.log" 2>&1
+  sleep 1
+  kill -INT $recorder
+  wait $recorder
+  tail -6 "$name.log"
+}
