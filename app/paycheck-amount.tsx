@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import type { BottomSheetRef } from "@johnhaup/app-kit/sheet";
+import { useCallback, useRef, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useStore } from "@/store";
 import { useMoneyFormat } from "@/hooks/useMoneyFormat";
@@ -15,6 +16,7 @@ import { amountDecimal, amountText, currencyDecimals } from "@/utils/money";
 
 export default function PaycheckAmountScreen() {
   const router = useRouter();
+  const sheetRef = useRef<BottomSheetRef>(null);
   const { format: formatMoney } = useMoneyFormat();
   const t = useT();
   const { payDate, sourceId } = useLocalSearchParams<{ payDate: string; sourceId: string }>();
@@ -28,6 +30,9 @@ export default function PaycheckAmountScreen() {
     amountText(override?.payAmount ?? source?.payAmount)
   );
 
+  const handleClosed = useCallback(() => router.back(), [router]);
+  const handleCancel = useCallback(() => sheetRef.current?.close(), []);
+
   const handleSave = useCallback(() => {
     const parsed = parseAmount(amount, currencyDecimals(), amountDecimal());
     if (isNaN(parsed) || parsed < 0) {
@@ -38,14 +43,14 @@ export default function PaycheckAmountScreen() {
       setPaycheckAmount(sourceId, payDate, parsed === source?.payAmount ? undefined : parsed)
     );
     hapticSuccess();
-    router.back();
-  }, [amount, writeOnClose, setPaycheckAmount, sourceId, payDate, source, router, t]);
+    sheetRef.current?.close();
+  }, [amount, writeOnClose, setPaycheckAmount, sourceId, payDate, source, t]);
 
   const handleReset = useCallback(() => {
     writeOnClose(() => setPaycheckAmount(sourceId, payDate, undefined));
     hapticSuccess();
-    router.back();
-  }, [writeOnClose, setPaycheckAmount, sourceId, payDate, router]);
+    sheetRef.current?.close();
+  }, [writeOnClose, setPaycheckAmount, sourceId, payDate]);
 
   // Nothing in the app opens this sheet without a paycheck: a link from outside is ignored (#523)
   if (!source || !isLocalDate(payDate)) {
@@ -54,6 +59,9 @@ export default function PaycheckAmountScreen() {
 
   return (
     <AmountSheet
+      sheetRef={sheetRef}
+      onClosed={handleClosed}
+      onCancel={handleCancel}
       title={source.name}
       subtitle={t("payAmountSheet.subtitle", { date: formatShortDate(parseLocalDate(payDate)) })}
       hint={t("payAmountSheet.hint", { amount: formatMoney(source.payAmount) })}

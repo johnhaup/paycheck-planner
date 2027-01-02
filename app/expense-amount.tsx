@@ -1,4 +1,5 @@
-import { useCallback, useState } from "react";
+import type { BottomSheetRef } from "@johnhaup/app-kit/sheet";
+import { useCallback, useRef, useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useStore } from "@/store";
 import { useMoneyFormat } from "@/hooks/useMoneyFormat";
@@ -18,6 +19,7 @@ import { getFlex } from "@/utils/paycheckAmounts";
 
 export default function ExpenseAmountScreen() {
   const router = useRouter();
+  const sheetRef = useRef<BottomSheetRef>(null);
   const { format: formatMoney } = useMoneyFormat();
   const t = useT();
   const { expenseId, payDate, sourceId, dueDate } = useLocalSearchParams<{
@@ -46,6 +48,9 @@ export default function ExpenseAmountScreen() {
     amountText(assignment?.amount ?? amounts.get(billKey(expenseId, dueDate))?.amount ?? expense?.amount)
   );
 
+  const handleClosed = useCallback(() => router.back(), [router]);
+  const handleCancel = useCallback(() => sheetRef.current?.close(), []);
+
   const handleSave = useCallback(() => {
     const parsed = parseAmount(amount, currencyDecimals(), amountDecimal());
     if (isNaN(parsed) || parsed < 0) {
@@ -58,16 +63,16 @@ export default function ExpenseAmountScreen() {
       setAssignmentAmount(id, !adjusts && parsed === expense?.amount ? undefined : parsed);
     });
     hapticSuccess();
-    router.back();
-  }, [amount, writeOnClose, assignment, assignExpense, expenseId, payDate, sourceId, dueDate, setAssignmentAmount, expense, adjusts, router, t]);
+    sheetRef.current?.close();
+  }, [amount, writeOnClose, assignment, assignExpense, expenseId, payDate, sourceId, dueDate, setAssignmentAmount, expense, adjusts, t]);
 
   const handleReset = useCallback(() => {
     if (assignment) {
       writeOnClose(() => setAssignmentAmount(assignment.id, undefined));
     }
     hapticSuccess();
-    router.back();
-  }, [writeOnClose, assignment, setAssignmentAmount, router]);
+    sheetRef.current?.close();
+  }, [writeOnClose, assignment, setAssignmentAmount]);
 
   // An amount stored by marking it set aside is money already saved, not a typed one to undo
   const isCustom = assignment?.amount !== undefined && !assignment.amountStored;
@@ -79,6 +84,9 @@ export default function ExpenseAmountScreen() {
 
   return (
     <AmountSheet
+      sheetRef={sheetRef}
+      onClosed={handleClosed}
+      onCancel={handleCancel}
       title={expense.payee}
       subtitle={t("amountSheet.subtitle", { date: formatShortDate(parseLocalDate(payDate)) })}
       hint={adjusts ? t("amountSheet.flexHint") : t("amountSheet.hint", { amount: formatMoney(expense.amount) })}
